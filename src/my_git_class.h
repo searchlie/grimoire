@@ -7,5 +7,89 @@ class MyGitClass : public godot::RefCounted {
 protected:
     static void _bind_methods();
 public:
+    /**
+     * @brief libgit2 のエラーコードを文字列に変換します。
+     * @param p_error libgit2 の戻り値
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    static godot::String get_git_error(int p_error);
+
+    /**
+     * @brief リポジトリの状態を取得します。
+     * @param p_path リポジトリのパス
+     * @return クリーンな状態の場合 "clean"、作業中の場合 "in-progress"、失敗時はエラーメッセージ
+     */
     godot::String get_repo_state(const godot::String &p_path);
+
+    /**
+     * @brief 指定したファイルをインデックスに追加します。
+     * @param p_repo_path リポジトリのパス
+     * @param p_file_path 追加するファイルのパス（リポジトリルートからの相対パス）
+     * @param p_update true の場合、追跡されている全ファイルの変更をインデックスに追加します（--update 相当）。
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String add(const godot::String &p_repo_path, const godot::String &p_file_path, bool p_update = false);
+
+    /**
+     * @brief ステージングされた変更をコミットします。
+     * @param p_repo_path リポジトリのパス
+     * @param p_message コミットメッセージ
+     * @param p_author_name 作者名
+     * @param p_author_email 作者のメールアドレス
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String commit(const godot::String &p_repo_path, const godot::String &p_message, const godot::String &p_author_name, const godot::String &p_author_email);
+
+    /**
+     * @brief ファイルを追加してそのままコミットします。
+     * @param p_repo_path リポジトリのパス
+     * @param p_file_path 追加するファイルのパス（update が true の場合は無視されます）
+     * @param p_message コミットメッセージ
+     * @param p_author_name 作者名
+     * @param p_author_email 作者のメールアドレス
+     * @param p_update true の場合、追跡されている全ファイルの変更を追加してからコミットします。
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String add_and_commit(const godot::String &p_repo_path, const godot::String &p_file_path, const godot::String &p_message, const godot::String &p_author_name, const godot::String &p_author_email, bool p_update = false);
+
+    /**
+     * @brief 指定したブランチに切り替えます。
+     * @param p_repo_path リポジトリのパス
+     * @param p_branch_name 切り替え先のブランチ名
+     * @param p_create true の場合、ブランチが存在しなければ作成してから切り替えます。
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String switch_branch(const godot::String &p_repo_path, const godot::String &p_branch_name, bool p_create = false);
+
+    /**
+     * @brief 指定したファイルをHEADの状態に復元します。
+     * @param p_repo_path リポジトリのパス
+     * @param p_file_path 復元するファイルのパス（リポジトリルートからの相対パス）
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String restore(const godot::String &p_repo_path, const godot::String &p_file_path);
+
+    /**
+     * @brief 指定したブランチを現在のブランチにマージします。
+     * @param p_repo_path リポジトリのパス
+     * @param p_branch_name マージするブランチ名
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String merge(const godot::String &p_repo_path, const godot::String &p_branch_name);
+
+    /**
+     * @brief 指定パスに新規Gitリポジトリを初期化します。
+     * @param p_path リポジトリを作成するディレクトリのパス
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String init_repository(const godot::String &p_path);
+
+    /**
+     * @brief リポジトリの設定にキーと値を設定します。
+     * @param p_repo_path リポジトリのパス
+     * @param p_key 設定キー（例: "user.name"）
+     * @param p_value 設定値
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String set_config(const godot::String &p_repo_path, const godot::String &p_key, const godot::String &p_value);
 };

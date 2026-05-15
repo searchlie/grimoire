@@ -5,21 +5,30 @@
 
 using namespace godot;
 
-void MyGitClass::_bind_methods() {
-    ClassDB::bind_method(D_METHOD("get_repo_state", "path"), &MyGitClass::get_repo_state);
+/**
+ * @brief libgit2 のエラーコードを文字列に変換します。
+ * @param p_error libgit2 の戻り値
+ * @return 成功時は "success"、失敗時はエラーメッセージ
+ */
+String MyGitClass::get_git_error(int p_error) {
+    if (p_error >= 0) {
+        return "success";
+    }
+    const git_error *e = git_error_last();
+    if (e != nullptr && e->message != nullptr) {
+        return String("error: ") + String::utf8(e->message);
+    }
+    return "error: unknown";
 }
 
-String MyGitClass::get_repo_state(const String &p_path) {
-    git_libgit2_init();
-    git_repository *repo = nullptr;
-    std::string path = p_path.utf8().get_data();
-    int error = git_repository_open(&repo, path.c_str());
-    if (error < 0) {
-        git_libgit2_shutdown();
-        return "error: could not open repo";
-    }
-    git_repository_state_t state = (git_repository_state_t)git_repository_state(repo);
-    git_repository_free(repo);
-    git_libgit2_shutdown();
-    return state == GIT_REPOSITORY_STATE_NONE ? "clean" : "in-progress";
+void MyGitClass::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("get_repo_state", "path"), &MyGitClass::get_repo_state);
+    ClassDB::bind_method(D_METHOD("add", "repo_path", "file_path", "update"), &MyGitClass::add, DEFVAL(false));
+    ClassDB::bind_method(D_METHOD("commit", "repo_path", "message", "author_name", "author_email"), &MyGitClass::commit);
+    ClassDB::bind_method(D_METHOD("add_and_commit", "repo_path", "file_path", "message", "author_name", "author_email", "update"), &MyGitClass::add_and_commit, DEFVAL(false));
+    ClassDB::bind_method(D_METHOD("switch_branch", "repo_path", "branch_name", "create"), &MyGitClass::switch_branch, DEFVAL(false));
+    ClassDB::bind_method(D_METHOD("restore", "repo_path", "file_path"), &MyGitClass::restore);
+    ClassDB::bind_method(D_METHOD("merge", "repo_path", "branch_name"), &MyGitClass::merge);
+    ClassDB::bind_method(D_METHOD("init_repository", "path"), &MyGitClass::init_repository);
+    ClassDB::bind_method(D_METHOD("set_config", "repo_path", "key", "value"), &MyGitClass::set_config);
 }

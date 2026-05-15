@@ -1,0 +1,22 @@
+{
+  // Godot LSP への接続設定
+  "godotTools.editorPath.godot4": "/mnt/c/Godot/Godot_v4.6.2-stable_win64.exe",
+  "godotTools.lsp.serverPort": 6005,
+
+  // ファイル監視の除外（パフォーマンス改善）
+  "files.watcherExclude": {
+    "**/.godot/**": true,
+    "**/export/**": true
+  },
+
+  // 改行コードをLFに統一（Godot側と合わせる）
+  "files.eol": "\n",
+
+  // GDScript のフォーマット設定
+  "[gdscript]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false,   // GDScriptはタブ推奨
+    "editor.formatOnSave": false    // godot-toolsのフォーマッタに任せる場合はfalse
+  },
+  "cmake.ignoreCMakeListsMissing": true
+}

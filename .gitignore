@@ -1,4 +1,5 @@
 demo/.godot
+demo/addons
 *.dblite
 *.os
 *.dll

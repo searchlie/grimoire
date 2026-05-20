@@ -1,40 +1,41 @@
 # AGENTS.md — git_extension
 
-## Project summary
+## プロジェクト概要
 
-Godot 4.6 GDExtension (C++) wrapping **libgit2** to expose Git operations to GDScript. Registers a single `MyGitClass` (RefCounted). The demo project under `demo/` is a modified Godot "Save/Load" demo that uses the extension to version-control save files — it also serves as the test harness via GUT.
+**libgit2** をラップした Godot 4.6 GDExtension（C++）。Git 操作を GDScript から利用可能にする。単一の `MyGitClass`（RefCounted）を登録する。`demo/` 配下のデモプロジェクトは Godot の「Save/Load」デモを改造したもので、セーブファイルのバージョン管理にこの拡張を使用している。併せて GUT によるテストハーネスとしても機能する。
 
-## Architecture
+## アーキテクチャ
 
 ```
-src/register_types.*   — GDExtension entry point (git_extension_init)
-src/my_git_class.h     — MyGitClass declaration
+src/register_types.*   — GDExtension エントリポイント (git_extension_init)
+src/my_git_class.h     — MyGitClass 宣言
 src/my_git_class.cpp   — _bind_methods + get_git_error
 src/my_git_class_repo.cpp       — init_repository, get_repo_state
 src/my_git_class_index.cpp      — add, restore
 src/my_git_class_commit.cpp     — commit, add_and_commit
 src/my_git_class_branch.cpp     — switch_branch, merge
 src/my_git_class_config.cpp     — set_config
-godot-cpp/             — submodule: C++ bindings (master/v10.x)
-thirdparty/libgit2/    — submodule: libgit2 C library
-demo/                  — Godot 4.6 project (test app + GUT tests)
+godot-cpp/             — サブモジュール: C++ バインディング (master/v10.x)
+thirdparty/libgit2/    — サブモジュール: libgit2 C ライブラリ
+demo/                  — Godot 4.6 プロジェクト (テストアプリ + GUT テスト)
 ```
 
-## First-time setup
+## 初回セットアップ
 
 ```
 git submodule update --init --recursive
 ```
 
-### GUT test framework
+### GUT テストフレームワーク
 
-The `demo/addons/` directory is **gitignored** — only the `.gdextension` file is tracked. Install GUT into the demo project through the Godot AssetLib or manually. The `.gdextension` and `.gutconfig.json` are already in place once GUT is present.
+`demo/addons/` ディレクトリは **gitignore** されている — `.gdextension` ファイルのみが追跡対象。GUT は Godot AssetLib または手動で demo プロジェクトにインストールする。GUT が配置されれば `.gdextension` と `.gutconfig.json` は既に所定の位置にある。
 
-## Build
+## ビルド
+- 注意！既にGDExtensionはビルド済みである(`demo/adons/git_extension`)。ビルドには時間がかかるため、`src`ディレクトリ内のソースコードを書き換えない限り、再ビルドは不要である。
 
-### 1. Build libgit2 (static library, one-time)
+### 1. libgit2 のビルド（静的ライブラリ、初回のみ）
 
-From WSL, cross-compile for Windows using the provided CMake toolchain:
+WSL から、付属の CMake ツールチェーンを使用して Windows 向けにクロスコンパイル:
 
 ```bash
 cmake -B thirdparty/libgit2/build-windows -S thirdparty/libgit2 \
@@ -43,46 +44,46 @@ cmake -B thirdparty/libgit2/build-windows -S thirdparty/libgit2 \
 cmake --build thirdparty/libgit2/build-windows
 ```
 
-The SConstruct hardcodes the path `thirdparty/libgit2/build-windows` for headers and static lib (`git2`).
+SConstruct はヘッダと静的ライブラリ (`git2`) のパスとして `thirdparty/libgit2/build-windows` をハードコードしている。
 
-### 2. Build the GDExtension
+### 2. GDExtension のビルド
 
 ```bash
 scons platform=windows target=template_debug
-# or: target=template_release
+# または: target=template_release
 ```
 
-SCons produces `demo/addons/git_extension/bin/libgit_extension.dll` (MinGW cross-compile prefix is `lib`).
+SCons は `demo/addons/git_extension/bin/libgit_extension.dll` を出力する（MinGW クロスコンパイルのプレフィックスは `lib`）。
 
-**Important naming mismatch:** The `.gdextension` file expects **different filenames per target**:
+**重要な命名の不一致:** `.gdextension` ファイルはターゲットごとに **異なるファイル名** を期待している:
 - `libgit_extension_debug.dll`
 - `libgit_extension_release.dll`
 
-SCons outputs the same basename regardless of target. Rename manually after build to match the `.gdextension` entries.
+SCons はターゲットに関わらず同じベース名で出力する。ビルド後に手動でリネームし、`.gdextension` のエントリに合わせること。
 
-For other platforms, consult the library paths in `demo/addons/git_extension/git_extension.gdextension` and rename accordingly (the `.gdextension` file is the authoritative source for runtime library resolution).
+他のプラットフォームについては、`demo/addons/git_extension/git_extension.gdextension` のライブラリパスを参照し、適宜リネームすること（`.gdextension` ファイルがランタイムのライブラリ解決における信頼できる情報源である）。
 
-## Run tests
+## テストの実行
 
-Tests use **GUT** and live in `demo/test/unit/`. Run from the console:
+テストは **GUT** を使用し、`demo/test/unit/` に配置されている。コンソールから実行:
 
 ```bash
 /mnt/c/Godot/Godot_v4.6.2-stable_win64_console.exe --headless --path demo \
   -s addons/gut/gut_cmdln.gd
 ```
 
-The Godot path must match what's configured in `.vscode/settings.json` (`gut-extension.godotOverridePath`). Adjust if your Godot install differs.
+Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`）の設定と一致させること。Godot のインストール先が異なる場合は適宜調整する。
 
-GUT config lives at `demo/.gutconfig.json` (the root-level `.gutconfig.json_` is a stale copy — ignore it).
+GUT の設定は `demo/.gutconfig.json` にある（ルートの `.gutconfig.json_` は古いコピーなので無視してよい）。
 
-## Key conventions and gotchas
+## 主な規約と注意点
 
-- **GDScript indentation**: tabs, not spaces (`.vscode/settings.json:23`)
-- **Line endings**: LF only (`.vscode/settings.json:17`)
-- **Godot version**: targets 4.6 (`compatibility_minimum = "4.6"` in `.gdextension`, `config/features=PackedStringArray("4.6")` in `project.godot`)
-- **Every method calls `git_libgit2_init()`/`git_libgit2_shutdown()` independently** — these are not ref-counted globally; each method manages its own lifecycle
-- **`MyGitClass`** methods return `String` ("success" or an error message), not Godot Error codes
-- **`add(…, p_update=true)`** calls `git_index_update_all` (like `git add --update`), ignoring the `p_file_path` parameter entirely
-- **`.gitignore`** excludes `demo/addons` entirely, including GUT. Files in subdirectories can still be tracked if committed before the ignore rule was added — the `.gdextension` and its `.uid` are exceptions
-- **Windows cross-compile** is the main dev workflow (WSL → MinGW), as reflected in the SConstruct platform conditions and the CMake toolchain file
-- **No CI workflows** exist in this repo
+- **GDScript のインデント**: タブ、スペース不可（`.vscode/settings.json:23`）
+- **改行コード**: LF のみ（`.vscode/settings.json:17`）
+- **Godot バージョン**: 4.6 ターゲット（`.gdextension` の `compatibility_minimum = "4.6"`、`project.godot` の `config/features=PackedStringArray("4.6")`）
+- **すべてのメソッドが `git_libgit2_init()` / `git_libgit2_shutdown()` を個別に呼び出す** — これらはグローバルに参照カウントされない。各メソッドが自身のライフサイクルを管理する
+- **`MyGitClass`** のメソッドは Godot の Error コードではなく `String`（"success" またはエラーメッセージ）を返す
+- **`add(…, p_update=true)`** は `p_file_path` パラメータを完全に無視し、`git_index_update_all` を呼び出す（`git add --update` と同様）
+- **`.gitignore`** は `demo/addons` 全体を除外する（GUT も含む）。サブディレクトリのファイルでも、ignore ルールが追加される前にコミットされていれば追跡可能 — `.gdextension` とその `.uid` は例外
+- **Windows クロスコンパイル** が主な開発ワークフロー（WSL → MinGW）。SConscript のプラットフォーム条件と CMake ツールチェーンファイルにその設定が反映されている
+- **このリポジトリに CI ワークフローはない**

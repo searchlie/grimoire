@@ -92,4 +92,20 @@ public:
      * @return 成功時は "success"、失敗時はエラーメッセージ
      */
     godot::String set_config(const godot::String &p_repo_path, const godot::String &p_key, const godot::String &p_value);
+
+    /**
+     * @brief リポジトリのコミット履歴を取得します。
+     * @param p_repo_path リポジトリのパス
+     * @param p_max_count 取得する最大コミット数（0以下の場合は制限なし）
+     * @return Array[Dictionary]。各Dictionaryは hash, message, time(int), parents(PackedStringArray) を含む。失敗時は空のArray。
+     */
+    godot::Array get_commit_log(const godot::String &p_repo_path, int p_max_count);
+
+    /**
+     * @brief 指定したコミットにチェックアウトします（HEADを移動）。
+     * @param p_repo_path リポジトリのパス
+     * @param p_commit_hash チェックアウトするコミットのハッシュ（OID文字列）
+     * @return 成功時は "success"、失敗時はエラーメッセージ
+     */
+    godot::String checkout_commit(const godot::String &p_repo_path, const godot::String &p_commit_hash);
 };

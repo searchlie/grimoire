@@ -31,4 +31,6 @@ void MyGitClass::_bind_methods() {
     ClassDB::bind_method(D_METHOD("merge", "repo_path", "branch_name"), &MyGitClass::merge);
     ClassDB::bind_method(D_METHOD("init_repository", "path"), &MyGitClass::init_repository);
     ClassDB::bind_method(D_METHOD("set_config", "repo_path", "key", "value"), &MyGitClass::set_config);
+    ClassDB::bind_method(D_METHOD("get_commit_log", "repo_path", "max_count"), &MyGitClass::get_commit_log, DEFVAL(0));
+    ClassDB::bind_method(D_METHOD("checkout_commit", "repo_path", "commit_hash"), &MyGitClass::checkout_commit);
 }

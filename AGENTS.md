@@ -74,6 +74,8 @@ SCons はターゲットに関わらず同じベース名で出力する。ビ�
 
 Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`）の設定と一致させること。Godot のインストール先が異なる場合は適宜調整する。
 
+ `-gtest` オプションで特定のテストファイルを実行できる。
+
 GUT の設定は `demo/.gutconfig.json` にある（ルートの `.gutconfig.json_` は古いコピーなので無視してよい）。
 
 ## 主な規約と注意点

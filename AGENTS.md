@@ -76,7 +76,7 @@ Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`�
 
  `-gtest` オプションで特定のテストファイルを実行できる。
 
-GUT の設定は `demo/.gutconfig.json` にある（ルートの `.gutconfig.json_` は古いコピーなので無視してよい）。
+GUT の設定は `demo/.gutconfig.json` にある。
 
 ## 主な規約と注意点
 

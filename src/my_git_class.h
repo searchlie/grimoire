@@ -108,4 +108,11 @@ public:
      * @return 成功時は "success"、失敗時はエラーメッセージ
      */
     godot::String checkout_commit(const godot::String &p_repo_path, const godot::String &p_commit_hash);
+
+    /**
+     * @brief 現在の全ローカルブランチを取得します。
+     * @param p_repo_path リポジトリのパス
+     * @return Dictionary。キーはブランチ名、値は [hash: String, is_head: bool] の Array。失敗時は空の Dictionary。
+     */
+    godot::Dictionary get_local_branches(const godot::String &p_repo_path);
 };

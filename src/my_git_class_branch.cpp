@@ -292,3 +292,53 @@ String MyGitClass::merge(const String &p_repo_path, const String &p_branch_name)
     git_libgit2_shutdown();
     return "error: cannot merge";
 }
+
+/**
+ * @brief 現在の全ローカルブランチを取得します。
+ * @param p_repo_path リポジトリのパス
+ * @return Dictionary。キーはブランチ名、値は [hash: String, is_head: bool] の Array。失敗時は空の Dictionary。
+ */
+Dictionary MyGitClass::get_local_branches(const String &p_repo_path) {
+    git_libgit2_init();
+    git_repository *repo = nullptr;
+    std::string repo_path = p_repo_path.utf8().get_data();
+    int error = git_repository_open(&repo, repo_path.c_str());
+    if (error < 0) {
+        git_libgit2_shutdown();
+        return Dictionary();
+    }
+
+    git_branch_iterator *iter = nullptr;
+    error = git_branch_iterator_new(&iter, repo, GIT_BRANCH_LOCAL);
+    if (error < 0) {
+        git_repository_free(repo);
+        git_libgit2_shutdown();
+        return Dictionary();
+    }
+
+    Dictionary result;
+    git_reference *ref = nullptr;
+    git_branch_t branch_type;
+
+    while (git_branch_next(&ref, &branch_type, iter) == 0) {
+        const char *branch_name = git_reference_shorthand(ref);
+        const git_oid *oid = git_reference_target(ref);
+        bool is_head = git_branch_is_head(ref) == 1;
+
+        char hash_str[GIT_OID_SHA1_HEXSIZE + 1];
+        git_oid_tostr(hash_str, sizeof(hash_str), oid);
+
+        Array info;
+        info.append(String::utf8(hash_str));
+        info.append(is_head);
+        result[String::utf8(branch_name)] = info;
+
+        git_reference_free(ref);
+    }
+
+    git_branch_iterator_free(iter);
+    git_repository_free(repo);
+    git_libgit2_shutdown();
+
+    return result;
+}

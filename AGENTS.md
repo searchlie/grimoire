@@ -18,6 +18,14 @@ src/my_git_class_config.cpp     — set_config
 godot-cpp/             — サブモジュール: C++ バインディング (master/v10.x)
 thirdparty/libgit2/    — サブモジュール: libgit2 C ライブラリ
 demo/                  — Godot 4.6 プロジェクト (テストアプリ + GUT テスト)
+demo/src/pmap/         — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)
+  result.gd            — PMapResult（成否コンテナ）
+  hamt.gd              — HAMT（Hash Array Mapped Trie）
+  commit.gd            — Commit（コミットノード）
+  store.gd             — Store（コミットグラフ・ブランチ・GC・永続化）
+  merge.gd             — LCA 探索 / 3-way マージ
+  utils.gd             — flatten / unflatten（ネスト辞書 ↔ フラット辞書変換）
+  pmap.gd              — PMap（ユーザー向け不変辞書型 API）
 ```
 
 ## 初回セットアップ
@@ -89,3 +97,28 @@ GUT の設定は `demo/.gutconfig.json` にある。
 - **`.gitignore`** は `demo/addons` 全体を除外する（GUT も含む）。サブディレクトリのファイルでも、ignore ルールが追加される前にコミットされていれば追跡可能 — `.gdextension` とその `.uid` は例外
 - **Windows クロスコンパイル** が主な開発ワークフロー（WSL → MinGW）。SConscript のプラットフォーム条件と CMake ツールチェーンファイルにその設定が反映されている
 - **このリポジトリに CI ワークフローはない**
+
+---
+
+## GDScript ライブラリ移植（pmap）の規約と注意点
+
+`demo/src/pmap/` 配下は、Python の `persistent_map` を GDScript に移植した HAMT ベースの不変辞書型ライブラリ。
+
+### エラー表現
+- GDScript に `raise` がないため、操作の成否は **結果オブジェクト方式**（`PMapResult`：`ok` / `value` / `error` / `details`）で返す
+
+### クラス設計
+- **内部クラスは別ファイルに分離する**。`extends RefCounted` 付き inner class は `preload` 経由で `.new()` が使えない場合がある（`Commit` → `commit.gd`）
+- 他スクリプトから型参照されるクラスには **`class_name` を付ける**（`PMap`、`Store`）。`Array[PMap]` や関数シグネチャで必須
+
+### Typed Array
+- GDScript の `Array[int]` は実行時に厳格にチェックされる。**公開 API の引数は `Array` とし、内部で `Array[int]` にキャスト** する
+
+### センチネル値
+- Python の `is` に相当する同一インスタンス比較がないため、センチネル値（`_DELETED`）を使う場合は **型チェックを含む専用比較関数** を用意する。異なる型を `==` / `!=` で比較するとランタイムエラー
+
+### 循環参照
+- `preload` で相互参照するとコンパイルエラー。**`load()` で遅延ロード** するか、インターフェースを分離する
+
+### 永続化
+- `JSON.parse_string()` は整数を **float に変換** する。JSON ラウンドトリップ後の値を扱う場合は型を考慮する

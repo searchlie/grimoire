@@ -33,7 +33,7 @@ Array MyGitClass::get_commit_log(const String &p_repo_path, int p_max_count) {
     }
 
     git_revwalk_sorting(walker, GIT_SORT_TOPOLOGICAL | GIT_SORT_TIME);
-    error = git_revwalk_push_head(walker);
+    error = git_revwalk_push_glob(walker, "refs/heads/*");
     if (error < 0) {
         git_revwalk_free(walker);
         git_repository_free(repo);

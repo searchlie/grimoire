@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://k82b2qtrjuse"
-path="res://.godot/imported/Terrain (32x32).png-0c0c45dce30e6ff67c2d7e6ccf452d06.ctex"
+path="res://.godot/imported/terrain_32.png-f7a7b12bad2ac9e998163ebc3e7b8046.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/tilesets/terrain_32.png"
-dest_files=["res://.godot/imported/Terrain (32x32).png-0c0c45dce30e6ff67c2d7e6ccf452d06.ctex"]
+dest_files=["res://.godot/imported/terrain_32.png-f7a7b12bad2ac9e998163ebc3e7b8046.ctex"]
 
 [params]
 

@@ -3175,16 +3175,19 @@ position = Vector2(-73, -54)
 scale = Vector2(4, 4)
 
 [node name="Clock" type="Polygon2D" parent="." unique_id=459714]
+visible = false
 color = Color(0.98777467, 0.9574104, 0.9518449, 1)
 polygon = PackedVector2Array(0, 0, 0, 16, 16, 16, 16, 0)
 script = ExtResource("5_ppgk2")
 
 [node name="ToMain" type="Polygon2D" parent="." unique_id=188813112]
+visible = false
 scale = Vector2(0.2, 0.2)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(0, 0, 0, 8, 64, 8, 64, 0)
 
 [node name="ToDevelop" type="Polygon2D" parent="." unique_id=515148914]
+visible = false
 scale = Vector2(0.2, 0.2)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(0, 0, 0, 8, 64, 8, 64, 0)

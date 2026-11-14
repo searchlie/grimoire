@@ -83,7 +83,6 @@ func blood_effect():
 func apply_movement(delta: float):
 	if can_jump:
 		velocity.y = jump_force  # ジャンプ力を適用
-		blood_effect()
 		can_jump = false
 	elif supress_jump:
 		velocity.y = MIN_JUMP_VELOCITY

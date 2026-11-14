@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://p5js0806emgj"]
 
-[ext_resource type="Texture2D" uid="uid://bi7h73k7so183" path="res://assets/DungeonTileSet.png" id="1_krkfe"]
-[ext_resource type="Texture2D" uid="uid://5y1yucse47ii" path="res://assets/( D&K ) Caves Tile V.2.png" id="2_t350k"]
+[ext_resource type="Texture2D" uid="uid://bi7h73k7so183" path="res://assets/tilesets/dungeon_tileset.png" id="1_krkfe"]
+[ext_resource type="Texture2D" uid="uid://5y1yucse47ii" path="res://assets/tilesets/caves_tile_v2.png" id="2_t350k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_choun"]
 resource_name = "dungeon"

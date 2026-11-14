@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://cls0t1am1d526" path="res://main/main.gd" id="1_85g3d"]
 [ext_resource type="Shader" uid="uid://d0s07hlvauqpd" path="res://effects/vhs_effect.gdshader" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://sxay65it8ta4" path="res://levels/level.tscn" id="3_tefeu"]
-[ext_resource type="AudioStream" uid="uid://c8jqcnrmweklg" path="res://assets/camera_shutter.mp3" id="5_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://c8jqcnrmweklg" path="res://assets/sfx/camera_shutter.mp3" id="5_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://cfu60boabltbf" path="res://ui/pause_menu/pause_menu.tscn" id="6_eb6dy"]
-[ext_resource type="AudioStream" uid="uid://badkrp3f0m0rf" path="res://assets/rewind_short.mp3" id="7_trceg"]
+[ext_resource type="AudioStream" uid="uid://badkrp3f0m0rf" path="res://assets/sfx/rewind_short.mp3" id="7_trceg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_85g3d"]
 shader = ExtResource("1_tipki")

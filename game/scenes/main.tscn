@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bme724s77hr8h"]
+
+[ext_resource type="Script" uid="uid://cls0t1am1d526" path="res://scripts/main.gd" id="1_85g3d"]
+[ext_resource type="Shader" uid="uid://d0s07hlvauqpd" path="res://scenes/vhs_effect.gdshader" id="1_tipki"]
+[ext_resource type="PackedScene" uid="uid://sxay65it8ta4" path="res://scenes/level.tscn" id="3_tefeu"]
+[ext_resource type="AudioStream" uid="uid://c8jqcnrmweklg" path="res://assets/camera_shutter.mp3" id="5_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://cfu60boabltbf" path="res://scenes/pause_menu.tscn" id="6_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://badkrp3f0m0rf" path="res://assets/rewind_short.mp3" id="7_trceg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_85g3d"]
+shader = ExtResource("1_tipki")
+shader_parameter/intensity = 1.0
+shader_parameter/scanline_strength = 0.3
+shader_parameter/raster_strength = 0.01
+shader_parameter/aberration_strength = 0.005
+shader_parameter/time_offset = 0.0
+
+[node name="Main" type="Node2D" unique_id=514992048]
+script = ExtResource("1_85g3d")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1571735494]
+material = SubResource("ShaderMaterial_85g3d")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2003606269]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Level" parent="SubViewportContainer/SubViewport" unique_id=1352892604 instance=ExtResource("3_tefeu")]
+
+[node name="ShutterSound" type="AudioStreamPlayer" parent="." unique_id=1572395370]
+stream = ExtResource("5_ya4ey")
+
+[node name="RewindSound" type="AudioStreamPlayer" parent="." unique_id=120547182]
+stream = ExtResource("7_trceg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2139222083]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1184517688]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1710867313]
+layer = 2
+
+[node name="pauseMenu" parent="CanvasLayer2" unique_id=1534778814 instance=ExtResource("6_eb6dy")]
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bxo22hefpba8v"]
+
+[ext_resource type="Script" uid="uid://d1ysuqo8lsu2b" path="res://scripts/dialogue_manager_test.gd" id="1_r83o8"]
+
+[node name="DialogueManagerTest" type="Node2D" unique_id=1706122787]
+script = ExtResource("1_r83o8")
+
+[node name="DialogueButton" type="Button" parent="." unique_id=1096498125]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "ダイアログ実行"
+
+[connection signal="pressed" from="DialogueButton" to="." method="_on_dialogue_button_pressed"]

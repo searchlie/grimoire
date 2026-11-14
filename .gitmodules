@@ -1,11 +1,2 @@
-[submodule "godot-cpp"]
-	path = godot-cpp
-	url = https://github.com/godotengine/godot-cpp
-[submodule "thirdparty/libgit2"]
-	path = thirdparty/libgit2
-	url = https://github.com/libgit2/libgit2
-[submodule "thirdparty/pyrsistent"]
-	path = thirdparty/pyrsistent
-	url = https://github.com/tobgu/pyrsistent.git
 [submodule "thirdparty/pmap"]
 	path = thirdparty/pmap

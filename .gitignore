@@ -1,5 +1,5 @@
-demo/.godot
-demo/addons
+game/.godot
+game/addons
 *.dblite
 *.os
 *.dll

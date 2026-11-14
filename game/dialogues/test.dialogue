@@ -1,0 +1,12 @@
+~ start
+ネイサン: [[Hi|Hello|Howdy]], this is some dialogue.
+ネイサン: Here are some choices.
+- First one
+	ネイサン: You picked the first one.
+- Second one
+	ネイサン: You picked the second one.
+- Start again => start
+- End the conversation => END
+ネイサン: For more information see the online documentation.
+ネイサン: 人類社会のすべての構成員の固有の尊厳と平等で
+=> END

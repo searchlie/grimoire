@@ -48,13 +48,13 @@ func apply_gravity(delta: float):
 # プレイヤーの入力を取得
 func get_input():
 	# 左右移動の入力を取得
-	direction.x = Input.get_axis("ui_left", "ui_right")
+	direction.x = Input.get_axis("move_left", "move_right")
 
 	# ジャンプの入力処理
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		can_jump = true
 
-	if Input.is_action_just_released("ui_accept") and velocity.y < MIN_JUMP_VELOCITY:
+	if Input.is_action_just_released("jump") and velocity.y < MIN_JUMP_VELOCITY:
 		supress_jump = true
 
 const BLOOD_PARTICLES = preload("res://effects/blood_splash.tscn")

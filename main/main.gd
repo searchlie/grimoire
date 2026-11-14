@@ -148,7 +148,7 @@ func _input(event: InputEvent)->void:
 			store.delete_branch(another_branch)
 			message.appear(player.position, "MERGED!", Color(0,1,0))
 		else:
-#			message.appear(lca.position, "CONFLICT!", Color(1,0,0))
+			message.appear(lca.position, "CONFLICT!", Color(1,0,0))
 			# 引数: (中心, 半径, 色, 塗りつぶし[省略時true], 線幅[省略時-1.0], アンチエイリアス)
 			clock.position = lca.position
 			to_main.position = lca.position

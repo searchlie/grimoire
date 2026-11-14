@@ -18,11 +18,17 @@ const EDGE_W := 3.0
 const SCROLL_TIME := 0.2
 const WHEEL_STEP := 60.0
 
+const RUBY_COLOR := Color(1.0, 0.3, 0.3)
+const SAPPHIRE_COLOR := Color(0.35, 0.5, 1.0)
+const PLAIN_COLOR := Color(1, 1, 1)
+const ORPHAN_COLOR := Color(0.6, 0.6, 0.6, 0.35)
+
+## 分類ごとのノードの色（BOTH は左右に塗り分けるのでここにはない）
 const CLASS_COLORS := {
-	CommitGraphClassify.RUBY: Color(1.0, 0.3, 0.3),
-	CommitGraphClassify.SAPPHIRE: Color(0.35, 0.5, 1.0),
-	CommitGraphClassify.BOTH: Color(1, 1, 1),
-	CommitGraphClassify.ORPHAN: Color(0.6, 0.6, 0.6, 0.35),
+	CommitGraphClassify.RUBY: RUBY_COLOR,
+	CommitGraphClassify.SAPPHIRE: SAPPHIRE_COLOR,
+	CommitGraphClassify.REACHABLE: PLAIN_COLOR,
+	CommitGraphClassify.ORPHAN: ORPHAN_COLOR,
 }
 
 var _scroll: ScrollContainer
@@ -36,6 +42,7 @@ var _current_branch := ""
 var _layout := {}   # cid → Vector2i(列, レーン)
 var _classes := {}  # cid → 分類
 var _buttons := {}  # cid → Button
+var _dots := {}     # cid → ノードの丸を描く Control（点滅対象）
 var _pending_cid := -1
 var _scroll_tween: Tween
 var _blink_tween: Tween
@@ -88,6 +95,7 @@ func refresh(store: Store, current_branch: String) -> void:
 	for child in _canvas.get_children():
 		child.queue_free()
 	_buttons.clear()
+	_dots.clear()
 
 	var max_cell := Vector2i.ZERO
 	for cid: int in _layout:
@@ -103,34 +111,58 @@ func refresh(store: Store, current_branch: String) -> void:
 
 	var branches := store.list_branches()
 	if branches.has(current_branch):
-		var head: Button = _buttons[branches[current_branch]]
-		_start_blink(head)
-		head.grab_focus.call_deferred()
+		var head_cid: int = branches[current_branch]
+		_start_blink(_dots[head_cid])
+		_buttons[head_cid].grab_focus.call_deferred()
 
 
 func _make_node_button(cid: int) -> Button:
+	# ボタン自体は透明にし、丸は子の dot に描く（左右の塗り分けと点滅のため）
 	var button := Button.new()
-	var color: Color = CLASS_COLORS[_classes[cid]]
-	button.add_theme_stylebox_override("normal", _circle(color, Color.TRANSPARENT))
-	button.add_theme_stylebox_override("hover", _circle(color.lightened(0.3), Color.TRANSPARENT))
-	button.add_theme_stylebox_override("pressed", _circle(color.darkened(0.3), Color.TRANSPARENT))
-	button.add_theme_stylebox_override("focus", _circle(Color.TRANSPARENT, Color(1, 1, 0.4)))
+	button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	button.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
+	button.add_theme_stylebox_override("hover", _ring(Color(1, 1, 1, 0.5)))
+	button.add_theme_stylebox_override("focus", _ring(Color(1, 1, 0.4)))
 	button.size = Vector2.ONE * NODE_R * 2
+	var dot := Control.new()
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.size = button.size
+	dot.draw.connect(_draw_dot.bind(dot, _classes[cid]))
+	button.add_child(dot)
+	_dots[cid] = dot
 	button.position = _cell_pos(_layout[cid]) - Vector2.ONE * NODE_R
 	button.focus_entered.connect(_on_node_focused.bind(cid))
 	button.pressed.connect(_on_node_pressed.bind(cid))
 	return button
 
 
-func _circle(bg: Color, border: Color) -> StyleBoxFlat:
+## ノードの外側に出る輪（フォーカス・ホバー表示）
+func _ring(color: Color) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
-	box.bg_color = bg
-	box.set_corner_radius_all(int(NODE_R))
-	if border.a > 0:
-		box.set_border_width_all(3)
-		box.border_color = border
-		box.set_expand_margin_all(3)
+	box.draw_center = false
+	box.set_corner_radius_all(int(NODE_R) + 3)
+	box.set_border_width_all(3)
+	box.border_color = color
+	box.set_expand_margin_all(3)
 	return box
+
+
+## ノードの丸。両方のブランチが指すコミットは左を赤、右を青に塗り分ける。
+func _draw_dot(dot: Control, cls: String) -> void:
+	var center := Vector2.ONE * NODE_R
+	if cls == CommitGraphClassify.BOTH:
+		dot.draw_colored_polygon(_half_disc(center, PI / 2.0), RUBY_COLOR)
+		dot.draw_colored_polygon(_half_disc(center, -PI / 2.0), SAPPHIRE_COLOR)
+	else:
+		dot.draw_circle(center, NODE_R, CLASS_COLORS[cls], true, -1.0, true)
+
+
+## start から反時計回りに半周する半円（start = PI/2 なら左半分）
+func _half_disc(center: Vector2, start: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for i in 17:
+		points.append(center + Vector2.from_angle(start + PI * i / 16.0) * NODE_R)
+	return points
 
 
 func _add_branch_labels() -> void:
@@ -140,15 +172,25 @@ func _add_branch_labels() -> void:
 		by_head.get_or_add(branches[name], []).append(name)
 	for cid: int in by_head:
 		var names: Array = by_head[cid]
-		names.sort()
-		for i in names.size():
+		names.sort()  # ruby → sapphire の順（丸の左＝赤、右＝青とそろう）
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for name: String in names:
 			var label := Label.new()
-			label.text = names[i]
-			label.add_theme_color_override("font_color", CLASS_COLORS.get(names[i], Color.WHITE))
+			label.text = name
+			label.add_theme_color_override("font_color", CLASS_COLORS.get(name, PLAIN_COLOR))
 			label.add_theme_font_size_override("font_size", 12)
-			label.position = _cell_pos(_layout[cid]) + Vector2(-NODE_R, -NODE_R - 18 - 14 * i)
 			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_canvas.add_child(label)
+			row.add_child(label)
+		_canvas.add_child(row)
+		# 1つならノードの真上に中央ぞろえ、2つなら2つの境界をノードの真上に置く
+		var row_size := row.get_combined_minimum_size()
+		var anchor_x := row_size.x / 2.0
+		if names.size() == 2:
+			var first: Label = row.get_child(0)
+			anchor_x = first.get_combined_minimum_size().x + row.get_theme_constant("separation") / 2.0
+		row.position = _cell_pos(_layout[cid]) + Vector2(-anchor_x, -NODE_R - 4 - row_size.y)
 
 
 func _cell_pos(cell: Vector2i) -> Vector2:
@@ -160,7 +202,8 @@ func _cell_pos(cell: Vector2i) -> Vector2:
 func _draw_edges() -> void:
 	for cid: int in _layout:
 		var parents: Array = _store.commits[cid].parents
-		var color: Color = CLASS_COLORS[_classes[cid]]
+		# 線は置き去りならグレー、それ以外は白（ブランチの色は先頭ノードだけ）
+		var color := ORPHAN_COLOR if _classes[cid] == CommitGraphClassify.ORPHAN else PLAIN_COLOR
 		for i in parents.size():
 			if not _layout.has(parents[i]):
 				continue
@@ -233,12 +276,12 @@ func _scroll_to_center(node: Control) -> void:
 	_scroll_tween.tween_property(_scroll, "scroll_vertical", int(maxf(target.y, 0)), SCROLL_TIME)
 
 
-func _start_blink(button: Button) -> void:
+func _start_blink(dot: Control) -> void:
 	if _blink_tween:
 		_blink_tween.kill()
 	_blink_tween = create_tween().set_loops()
-	_blink_tween.tween_property(button, "modulate:a", 0.3, 0.5)
-	_blink_tween.tween_property(button, "modulate:a", 1.0, 0.5)
+	_blink_tween.tween_property(dot, "modulate:a", 0.3, 0.5)
+	_blink_tween.tween_property(dot, "modulate:a", 1.0, 0.5)
 
 
 ## ホイールで横スクロール、左ドラッグで自由にパン

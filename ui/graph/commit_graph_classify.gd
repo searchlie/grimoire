@@ -2,33 +2,37 @@
 class_name CommitGraphClassify
 extends RefCounted
 
-const RUBY := "ruby"
-const SAPPHIRE := "sapphire"
-const BOTH := "both"
-const ORPHAN := "orphan"
+const RUBY := "ruby"            ## ruby だけが指している先頭
+const SAPPHIRE := "sapphire"    ## sapphire だけが指している先頭
+const BOTH := "both"            ## 両方のブランチが指している先頭
+const REACHABLE := "reachable"  ## 先頭ではないが、どちらかのブランチから到達できる
+const ORPHAN := "orphan"        ## どのブランチからも到達できない（置き去り）
 
 
 ## commits（cid → Commit）と branches（名前 → cid）から {cid: 分類} を返す。
 static func classify(commits: Dictionary, branches: Dictionary) -> Dictionary:
-	var in_ruby := _ancestors(commits, branches.get(RUBY, -1))
-	var in_sapphire := _ancestors(commits, branches.get(SAPPHIRE, -1))
+	var ruby_head: int = branches.get(RUBY, -1)
+	var sapphire_head: int = branches.get(SAPPHIRE, -1)
+	var reachable := _ancestors(commits, [ruby_head, sapphire_head])
 	var result := {}
 	for cid in commits:
-		if in_ruby.has(cid) and in_sapphire.has(cid):
+		if cid == ruby_head and cid == sapphire_head:
 			result[cid] = BOTH
-		elif in_ruby.has(cid):
+		elif cid == ruby_head:
 			result[cid] = RUBY
-		elif in_sapphire.has(cid):
+		elif cid == sapphire_head:
 			result[cid] = SAPPHIRE
+		elif reachable.has(cid):
+			result[cid] = REACHABLE
 		else:
 			result[cid] = ORPHAN
 	return result
 
 
-## head 自身とその全祖先の集合（Dictionary をセットとして使う）
-static func _ancestors(commits: Dictionary, head: int) -> Dictionary:
+## heads 自身とその全祖先の集合（Dictionary をセットとして使う）
+static func _ancestors(commits: Dictionary, heads: Array) -> Dictionary:
 	var seen := {}
-	var stack: Array = [head]
+	var stack: Array = heads.duplicate()
 	while not stack.is_empty():
 		var cid: int = stack.pop_back()
 		if seen.has(cid) or not commits.has(cid):

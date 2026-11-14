@@ -50,7 +50,10 @@ func refresh_graph() -> void:
 
 	# 現在のブランチの先頭にフォーカス
 	if current_branch in branches:
-		$GraphEdit.get_node(str(branches[current_branch])).grab_focus.call_deferred()
+		var head_node: GraphNode = $GraphEdit.get_node(str(branches[current_branch]))
+		head_node.grab_focus.call_deferred()
+		# ノードのサイズ確定後に、先頭ノードが画面中央に来るようスクロール
+		_center_on.call_deferred(head_node)
 
 	# ブランチの表示をリセット
 	get_tree().call_group("branch_pointer", "queue_free")
@@ -69,6 +72,12 @@ func refresh_graph() -> void:
 					node.start_blink()
 				$GraphEdit.get_node(commit).add_child(node)
 				i=i+1
+
+## 指定ノードの中心が GraphEdit の表示領域の中央に来るようにスクロールする
+func _center_on(node: GraphNode) -> void:
+	var ge: GraphEdit = $GraphEdit
+	var node_center := (node.position_offset + node.size / 2.0) * ge.zoom
+	ge.scroll_offset = node_center - ge.size / 2.0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta):

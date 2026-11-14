@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2f5yb06ajnrv"]
 
 [ext_resource type="Script" uid="uid://di4mu4uf0vldy" path="res://player/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://c2282sd6kus6l" path="res://player/sprites/everetta/witch_spritesheet_192x160_C.png" id="2_rkbax"]
+[ext_resource type="Texture2D" uid="uid://c2282sd6kus6l" path="res://player/sprites/everetta/witch_spritesheet_192x160_c.png" id="2_rkbax"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1dw6"]
 atlas = ExtResource("2_rkbax")

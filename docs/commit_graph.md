@@ -5,7 +5,7 @@
 
 ## ゲームの仕組み
 
-- ブランチは `main` / `develop` の最大2本（現状どおり）。ゴースト（マーカー）もこの2本ぶんだけ。
+- ブランチは `ruby` / `sapphire` の最大2本（対等な関係で、幹と枝の区別はない）。ゴースト（マーカー）もこの2本ぶんだけ。
 - **戻る** = 現在のブランチの先頭を、選んだコミットへ移す（`git reset --hard` 相当）。
 - reset で置き去りになったコミット（どのブランチからも到達できないもの）は削除せず、グラフに残す。選べばそこへ戻れる。
 - **gc ボタン**: 確認ダイアログを1回出してから、置き去りのコミットをまとめて削除する（`Store.gc()`）。
@@ -35,8 +35,8 @@
 
   | 分類 | 色 |
   |---|---|
-  | `main` のみから到達できる | 赤（ゴーストと同じ） |
-  | `develop` のみから到達できる | 青（ゴーストと同じ） |
+  | `ruby` のみから到達できる | 赤（ゴーストと同じ） |
+  | `sapphire` のみから到達できる | 青（ゴーストと同じ） |
   | 両方から到達できる | 白 |
   | どこからも到達できない（置き去り） | 半透明のグレー |
 
@@ -65,7 +65,7 @@
 | モジュール | 役割 |
 |---|---|
 | `ui/graph/commit_graph_layout.gd` | 純粋関数。コミット群 → `{cid: Vector2i(列, レーン)}` |
-| `ui/graph/commit_graph_classify.gd` | 純粋関数。コミット群 + ブランチ → `{cid: "main" / "develop" / "both" / "orphan"}` |
+| `ui/graph/commit_graph_classify.gd` | 純粋関数。コミット群 + ブランチ → `{cid: "ruby" / "sapphire" / "both" / "orphan"}` |
 | `Store.checkout_commit(id)` | 任意のコミットの PMap を返す（reset 後の読み込み用） |
 | `ui/graph/commit_graph.tscn` | ScrollContainer + Canvas（`_draw()` で矢印を描く）+ ノード Button + 詳細欄 + gc ボタン |
 

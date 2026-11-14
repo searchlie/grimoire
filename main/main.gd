@@ -1,14 +1,14 @@
 extends Node2D
 var store := Store.new()
-var current_branch := "main"
+var current_branch := "ruby"
 var _flash_tween: Tween
 var _rewind_tween: Tween
 @onready var white_rect := $CanvasLayer/ColorRect
 @onready var player := $SubViewportContainer/SubViewport/Level/Player
 @onready var lca := $SubViewportContainer/SubViewport/Level/LCA
 @onready var clock := $SubViewportContainer/SubViewport/Level/Clock
-@onready var to_main := $SubViewportContainer/SubViewport/Level/ToMain
-@onready var to_develop := $SubViewportContainer/SubViewport/Level/ToDevelop
+@onready var to_ruby := $SubViewportContainer/SubViewport/Level/ToRuby
+@onready var to_sapphire := $SubViewportContainer/SubViewport/Level/ToSapphire
 @onready var message := $SubViewportContainer/SubViewport/Level/Message
 @onready var shutter := $ShutterSound
 @onready var rewind := $RewindSound
@@ -20,7 +20,7 @@ func _ready() -> void:
 	white_rect.modulate.a = 0.0
 	var mat = container.material as ShaderMaterial
 	mat.set_shader_parameter("intensity", 0)
-	first_commit("main")
+	first_commit("ruby")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -130,7 +130,7 @@ func _input(event: InputEvent)->void:
 	elif event.is_action_pressed("quick_load"):
 		quick_load(current_branch)
 	elif event.is_action_pressed("switch_branch"):
-		var another_branch :String= "develop" if current_branch == "main" else "main"
+		var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
 		if another_branch not in store.list_branches():
 			var id:int = quick_save(current_branch)
 			store.create_branch(another_branch, id)
@@ -141,13 +141,13 @@ func _input(event: InputEvent)->void:
 			quick_load(another_branch)
 			message.appear(player.position, "SWITCHED!", Color(0,1,0))
 		current_branch = another_branch
-#		player/AnimationSprite2D.modulate = Color(1,0,0) if current_branch == "main" else Color(0,0,1)
+#		player/AnimationSprite2D.modulate = Color(1,0,0) if current_branch == "ruby" else Color(0,0,1)
 		
 	elif event.is_action_pressed("merge_branch"):
 		if len(store.list_branches())<2:
 			message.appear(player.position, "NO OTHER BRANCH!", Color(1,0,0))
 			return
-		var another_branch :String= "develop" if current_branch == "main" else "main"
+		var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
 		var current_commit :Variant= store.checkout(current_branch).value
 		var another_commit :Variant= store.checkout(another_branch).value
 		var res = current_commit.merge(another_commit)
@@ -165,7 +165,7 @@ func _input(event: InputEvent)->void:
 			message.appear(lca.position, "CONFLICT!", Color(1,0,0))
 			# 引数: (中心, 半径, 色, 塗りつぶし[省略時true], 線幅[省略時-1.0], アンチエイリアス)
 			clock.position = lca.position
-			to_main.position = lca.position
-			to_main.look_at($SubViewportContainer/SubViewport/Level/main.position)
-			to_develop.position = lca.position
-			to_develop.look_at($SubViewportContainer/SubViewport/Level/develop.position)
+			to_ruby.position = lca.position
+			to_ruby.look_at($SubViewportContainer/SubViewport/Level/ruby.position)
+			to_sapphire.position = lca.position
+			to_sapphire.look_at($SubViewportContainer/SubViewport/Level/sapphire.position)

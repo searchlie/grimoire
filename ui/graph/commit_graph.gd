@@ -19,8 +19,8 @@ const SCROLL_TIME := 0.2
 const WHEEL_STEP := 60.0
 
 const CLASS_COLORS := {
-	CommitGraphClassify.MAIN: Color(1.0, 0.3, 0.3),
-	CommitGraphClassify.DEVELOP: Color(0.35, 0.5, 1.0),
+	CommitGraphClassify.RUBY: Color(1.0, 0.3, 0.3),
+	CommitGraphClassify.SAPPHIRE: Color(0.35, 0.5, 1.0),
 	CommitGraphClassify.BOTH: Color(1, 1, 1),
 	CommitGraphClassify.ORPHAN: Color(0.6, 0.6, 0.6, 0.35),
 }

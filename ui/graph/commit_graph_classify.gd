@@ -2,24 +2,24 @@
 class_name CommitGraphClassify
 extends RefCounted
 
-const MAIN := "main"
-const DEVELOP := "develop"
+const RUBY := "ruby"
+const SAPPHIRE := "sapphire"
 const BOTH := "both"
 const ORPHAN := "orphan"
 
 
 ## commits（cid → Commit）と branches（名前 → cid）から {cid: 分類} を返す。
 static func classify(commits: Dictionary, branches: Dictionary) -> Dictionary:
-	var in_main := _ancestors(commits, branches.get(MAIN, -1))
-	var in_develop := _ancestors(commits, branches.get(DEVELOP, -1))
+	var in_ruby := _ancestors(commits, branches.get(RUBY, -1))
+	var in_sapphire := _ancestors(commits, branches.get(SAPPHIRE, -1))
 	var result := {}
 	for cid in commits:
-		if in_main.has(cid) and in_develop.has(cid):
+		if in_ruby.has(cid) and in_sapphire.has(cid):
 			result[cid] = BOTH
-		elif in_main.has(cid):
-			result[cid] = MAIN
-		elif in_develop.has(cid):
-			result[cid] = DEVELOP
+		elif in_ruby.has(cid):
+			result[cid] = RUBY
+		elif in_sapphire.has(cid):
+			result[cid] = SAPPHIRE
 		else:
 			result[cid] = ORPHAN
 	return result

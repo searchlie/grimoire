@@ -14,12 +14,12 @@ tile_set = ExtResource("1_2r41h")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
-[node name="main" type="Sprite2D" parent="." unique_id=1695087351]
+[node name="ruby" type="Sprite2D" parent="." unique_id=1695087351]
 modulate = Color(3.2944162, 0, 0, 0.39215687)
 position = Vector2(-238, -57)
 scale = Vector2(4, 4)
 
-[node name="develop" type="Sprite2D" parent="." unique_id=976378263]
+[node name="sapphire" type="Sprite2D" parent="." unique_id=976378263]
 modulate = Color(0, 0, 3.2944162, 0.39215687)
 position = Vector2(-157, -56)
 scale = Vector2(4, 4)
@@ -45,13 +45,13 @@ color = Color(0.98777467, 0.9574104, 0.9518449, 1)
 polygon = PackedVector2Array(0, 0, 0, 16, 16, 16, 16, 0)
 script = ExtResource("5_ppgk2")
 
-[node name="ToMain" type="Polygon2D" parent="." unique_id=188813112]
+[node name="ToRuby" type="Polygon2D" parent="." unique_id=188813112]
 visible = false
 scale = Vector2(0.2, 0.2)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(0, 0, 0, 8, 64, 8, 64, 0)
 
-[node name="ToDevelop" type="Polygon2D" parent="." unique_id=515148914]
+[node name="ToSapphire" type="Polygon2D" parent="." unique_id=515148914]
 visible = false
 scale = Vector2(0.2, 0.2)
 color = Color(0, 0, 1, 1)

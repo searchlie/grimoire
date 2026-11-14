@@ -19,7 +19,7 @@ scripts/graph_control.gd    — メインシーンの Store からコミット�
 scripts/save_load_pmap.gd   — main.gd の save/load 処理の旧コピー（未使用）
 dialogues/                  — Dialogue Manager アドオン用の会話データ
 test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge）
-addons/pmap/                   — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)
+addons/pmap/                — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)
   result.gd            — PMapResult（成否コンテナ）
   hamt.gd              — HAMT（Hash Array Mapped Trie）
   commit.gd            — Commit（コミットノード）
@@ -31,7 +31,7 @@ addons/pmap/                   — GDScript 移植: HAMT ベース不変辞書�
 
 ## 初回セットアップ
 
-`addons/` は **gitignore** されているため、以下のアドオンは各自 Godot AssetLib 等で `addons/` に配置し、プロジェクト設定で有効化する:
+`addons/` は **gitignore** されている（自作の `addons/pmap/` のみ例外として追跡）ため、以下の外部アドオンは各自 Godot AssetLib 等で `addons/` に配置し、プロジェクト設定で有効化する:
 - `gut` — テストフレームワーク（設定は `.gutconfig.json`）
 - `dialogue_manager` — 会話システム（autoload `DialogueManager`）
 - `open_godot_mcp` — Open Godot MCP のエディタブリッジ（`open-godot-mcp` の uv キャッシュ内 `share/open_godot_mcp/addons/open_godot_mcp` からコピー）
@@ -52,7 +52,7 @@ Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`�
 - **GDScript のインデント**: タブ、スペース不可（`.vscode/settings.json`）
 - **改行コード**: LF のみ（`.vscode/settings.json`）
 - **Godot バージョン**: 4.6 ターゲット（`project.godot` の `config/features=PackedStringArray("4.6")`）
-- **`.gitignore`** は `.godot/` と `addons/` を除外する
+- **`.gitignore`** は `.godot/` と `addons/*` を除外する（`!addons/pmap/` で pmap のみ追跡対象）
 - **このリポジトリに CI ワークフローはない**
 
 ---

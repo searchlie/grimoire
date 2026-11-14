@@ -7,6 +7,8 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 セーブデータを「コミット・ブランチ・マージ」で扱う。プレイヤーはクイックセーブ（コミット）、ブランチ作成・切り替え、ブランチのマージをゲーム内で行い、ポーズメニューでコミット履歴グラフを確認できる。
 
+ポーズメニューのグラフで過去のコミットを選ぶと、現在のブランチの先頭がそのコミットへ戻る（`git reset --hard` 相当）。戻ったことで置き去りになったコミットは半透明でグラフに残り、選べば再びそこへ戻れる。置き去りのコミットは GC ボタンでまとめて削除できる。詳しい仕様は [docs/commit_graph.md](docs/commit_graph.md)。
+
 セーブ状態のバージョン管理は **pmap**（`addons/pmap/`）で行う。Python の `persistent_map` を移植した HAMT ベースの不変辞書 + コミットグラフで、純 GDScript のためネイティブビルドは不要。
 
 （経緯: 当初は libgit2 をラップした C++ GDExtension `MyGitClass` で実装していたが、pmap に置き換えて削除済み。）
@@ -39,6 +41,27 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 | マージ | Enter |
 | ポーズメニュー（コミット履歴グラフ） | Esc |
 
+ポーズメニュー（コミット履歴グラフ）内の操作:
+
+| 操作 | キー・マウス |
+|---|---|
+| ノード（コミット）間の移動 | 矢印キー |
+| 選んだコミットに戻る | Enter（確認ダイアログで OK） |
+| スクロール | マウスドラッグ（自由）／ホイール（横） |
+| 置き去りのコミットを削除 | GC ボタン（確認ダイアログで OK） |
+
+- Enter は通常プレイ中は「マージ」、ポーズ中は「決定」になる。
+
+グラフの見方（横向き、時間は左 → 右、矢印は過去 → 未来）:
+
+| 表示 | 意味 |
+|---|---|
+| 赤 | `main` からのみ到達できるコミット |
+| 青 | `develop` からのみ到達できるコミット |
+| 白 | 両方のブランチから到達できるコミット |
+| 半透明のグレー | どのブランチからも到達できない（置き去りの）コミット |
+| 点滅 | 現在のブランチの先頭 |
+
 - コンフリクト状態でマージ（Enter）を押すとブザー音が鳴り、赤字で「CONFLICT！」と表示される。マージは実行されない。
 - ゴースト表示は、別ブランチの自分の位置を示す。
 
@@ -52,17 +75,21 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 ```
 project.godot               — Godot 4.6 プロジェクト（リポジトリルート = プロジェクトルート）
 main/main.tscn            — メインシーン（level / pause_menu を含む）
-main/main.gd             — 入力処理。Store を保持し、save / load / switch_branch / merge を実行
-ui/pause_menu/pause_menu.gd       — ポーズメニュー。開くと GraphControl.refresh_graph() を呼ぶ
-ui/graph/graph_control.gd    — メインシーンの Store からコミット履歴グラフ（GraphEdit）とブランチポインタを描画
+main/main.gd             — 入力処理。Store を保持し、save / load / switch_branch / merge / reset_to（グラフから過去に戻る）を実行
+ui/pause_menu/pause_menu.gd       — ポーズメニュー。開くと CommitGraph.refresh() を呼び、グラフのシグナルを main へ中継
+ui/graph/commit_graph.gd          — コミット履歴グラフ（自作 Control）。描画・選択・スクロールのみで Store は操作しない
+ui/graph/commit_graph_layout.gd   — 純粋関数：コミット群 → 各コミットの (列, レーン)
+ui/graph/commit_graph_classify.gd — 純粋関数：コミットの色分類（main / develop / 両方 / 置き去り）
+docs/commit_graph.md        — コミットグラフの仕様書
 sandbox/save_load_pmap.gd   — main.gd の save/load 処理の旧コピー（未使用）
+sandbox/commit_graph_preview.tscn — グラフの見た目確認用シーン（サンプル履歴を表示）
 dialogues/                  — Dialogue Manager アドオン用の会話データ
-test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge）
+test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge / test_commit_graph_layout / test_commit_graph_classify）
 addons/pmap/                — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)
   result.gd            — PMapResult（成否コンテナ）
   hamt.gd              — HAMT（Hash Array Mapped Trie）
   commit.gd            — Commit（コミットノード）
-  store.gd             — Store（コミットグラフ・ブランチ・GC・永続化）
+  store.gd             — Store（コミットグラフ・ブランチ・GC・永続化。checkout_commit で任意のコミットを読み込み）
   merge.gd             — LCA 探索 / 3-way マージ
   utils.gd             — flatten / unflatten（ネスト辞書 ↔ フラット辞書変換）
   pmap.gd              — PMap（ユーザー向け不変辞書型 API）
@@ -80,8 +107,18 @@ addons/pmap/                — GDScript 移植: HAMT ベース不変辞書型�
 テストは **GUT** を使用し、`test/unit/` に配置されている。コンソールから実行:
 
 ```bash
+# WSL
 /mnt/c/Godot/Godot_v4.6.2-stable_win64_console.exe --headless --path . \
   -s addons/gut/gut_cmdln.gd
+# Git Bash
+/c/Godot/Godot_v4.6.2-stable_win64_console.exe --headless --path . \
+  -s addons/gut/gut_cmdln.gd
+```
+
+グラフの見た目だけを確認したいときは `sandbox/commit_graph_preview.tscn` を実行する。`--shot=<path>` を付けると画像を保存して終了する:
+
+```bash
+/c/Godot/Godot_v4.6.2-stable_win64_console.exe res://sandbox/commit_graph_preview.tscn -- --shot=graph.png
 ```
 
 Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`）の設定と一致させること。`-gtest` オプションで特定のテストファイルを実行できる。
@@ -98,6 +135,15 @@ Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`�
 - 待ちはフレーム数または条件（接地するまで等）で書き、実時間のミリ秒指定はしない。
 - 入力は `Input.parse_input_event` 経由で送ること。`Input.action_press` 単体では `_input()` に届かない。
 - 全レベル分＋詰みチェック（事故手順→resetで復旧→解法が通る）をヘッドレスで一括実行し、失敗時はレベルとステップ位置を報告する。
+
+#### Open Godot MCP でのプレイテストの注意
+
+LLM がエディタ経由でゲームを操作するときのコツ:
+- 起動は `godot_game play {"scene": "res://main/main.tscn"}` のようにシーンを明示する。
+- `godot_input key` は「押す」だけを送る。ボタンは離した時点で反応するので、`{"key": "Enter", "pressed": false}` で「離す」も送る。
+- `sequence` でまとめて送ったキーは届かないことがある。1回ずつ `key` を送る。
+- `mouse_button` の座標はウィンドウ座標。640×352 を3倍に拡大し上に12pxの帯があるため、（x×3, y×3+12）に変換する。
+- 確認ダイアログ（埋め込みウィンドウ）はスクリーンショットに写らない。`godot_exec` で `visible` を読んで確かめる。
 
 #### LLMの役割（探索と保守）
 

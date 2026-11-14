@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://2f5yb06ajnrv"]
 
 [ext_resource type="Script" uid="uid://di4mu4uf0vldy" path="res://player/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://d2x52xqcx1rfj" path="res://assets/little_witch/JumpAnimation.png" id="2_qlg0r"]
-[ext_resource type="Texture2D" uid="uid://bgr6qj6e7s2mm" path="res://assets/red-riding-hood_1.png" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://d2x52xqcx1rfj" path="res://player/sprites/little_witch/jump.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://bgr6qj6e7s2mm" path="res://player/sprites/red_riding_hood.png" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
 atlas = ExtResource("2_qlg0r")

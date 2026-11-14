@@ -1,5 +1,3 @@
-game/.godot
-game/addons
-*.dblite
-*.os
-*.dll
+.godot/
+addons/
+*.tmp

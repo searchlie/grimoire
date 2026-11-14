@@ -1,8 +1,8 @@
 extends GutTest
 
-const Store = preload("res://src/pmap/store.gd")
-const Hamt = preload("res://src/pmap/hamt.gd")
-const PMapResult = preload("res://src/pmap/result.gd")
+const Store = preload("res://addons/pmap/store.gd")
+const Hamt = preload("res://addons/pmap/hamt.gd")
+const PMapResult = preload("res://addons/pmap/result.gd")
 
 var _tmp_counter: int = 0
 

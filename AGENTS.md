@@ -4,9 +4,9 @@
 
 セーブデータを「コミット・ブランチ・マージ」で扱う Godot 4.6 の 2D アクションゲーム（リポジトリルート）。プレイヤーはクイックセーブ（コミット）、ブランチ作成・切り替え、ブランチのマージをゲーム内で行い、ポーズメニューでコミット履歴グラフを確認できる。
 
-セーブ状態のバージョン管理は **pmap**（`src/pmap/`）で行う。Python の `persistent_map` を移植した HAMT ベースの不変辞書 + コミットグラフで、純 GDScript のためネイティブビルドは不要。
+セーブ状態のバージョン管理は **pmap**（`addons/pmap/`）で行う。Python の `persistent_map` を移植した HAMT ベースの不変辞書 + コミットグラフで、純 GDScript のためネイティブビルドは不要。
 
-（経緯: 当初は libgit2 をラップした C++ GDExtension `MyGitClass` で実装していたが、pmap に置き換えて削除済み。リポジトリ名 `git_extension` はその名残。）
+（経緯: 当初は libgit2 をラップした C++ GDExtension `MyGitClass` で実装していたが、pmap に置き換えて削除済み。）
 
 ## アーキテクチャ
 
@@ -19,7 +19,7 @@ scripts/graph_control.gd    — メインシーンの Store からコミット�
 scripts/save_load_pmap.gd   — main.gd の save/load 処理の旧コピー（未使用）
 dialogues/                  — Dialogue Manager アドオン用の会話データ
 test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge）
-src/pmap/                   — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)
+addons/pmap/                   — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)
   result.gd            — PMapResult（成否コンテナ）
   hamt.gd              — HAMT（Hash Array Mapped Trie）
   commit.gd            — Commit（コミットノード）
@@ -58,7 +58,7 @@ Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`�
 ---
 ## GDScript ライブラリ移植（pmap）の規約と注意点
 
-`src/pmap/` 配下は、Python の `persistent_map` を GDScript に移植した HAMT ベースの不変辞書型ライブラリ。
+`addons/pmap/` 配下は、Python の `persistent_map` を GDScript に移植した HAMT ベースの不変辞書型ライブラリ。
 
 ### エラー表現
 - GDScript に `raise` がないため、操作の成否は **結果オブジェクト方式**（`PMapResult`：`ok` / `value` / `error` / `details`）で返す

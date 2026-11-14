@@ -1,6 +1,6 @@
 extends GutTest
 
-const Hamt = preload("res://src/pmap/hamt.gd")
+const Hamt = preload("res://addons/pmap/hamt.gd")
 
 func test_hamt_empty_get():
 	var node = Hamt.EMPTY

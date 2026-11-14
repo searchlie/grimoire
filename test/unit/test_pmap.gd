@@ -1,8 +1,8 @@
 extends GutTest
 
-const PMap = preload("res://src/pmap/pmap.gd")
-const Store = preload("res://src/pmap/store.gd")
-const PMapResult = preload("res://src/pmap/result.gd")
+const PMap = preload("res://addons/pmap/pmap.gd")
+const Store = preload("res://addons/pmap/store.gd")
+const PMapResult = preload("res://addons/pmap/result.gd")
 
 var _tmp_counter: int = 0
 
@@ -611,7 +611,7 @@ func test_checkout_missing_branch():
 
 # --- flatten / unflatten ---
 
-const Utils = preload("res://src/pmap/utils.gd")
+const Utils = preload("res://addons/pmap/utils.gd")
 
 func test_flatten_basic():
 	var nested = {"a": {"a-0": "apple", "a-1": "orange"}, "b": {"b-0": "banana", "b-2": "grape"}}

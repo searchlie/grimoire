@@ -15,8 +15,8 @@
 ##     - 両方が同じ値に変更 → その値を採用。
 ##     - 片方のみが削除 → 削除を採用（結果から除外）。
 
-const PMapResult = preload("res://src/pmap/result.gd")
-const Hamt = preload("res://src/pmap/hamt.gd")
+const PMapResult = preload("res://addons/pmap/result.gd")
+const Hamt = preload("res://addons/pmap/hamt.gd")
 
 
 ## 削除されたキーを「値なし」として区別するためのセンチネル。

@@ -20,11 +20,11 @@
 class_name PMap
 extends RefCounted
 
-const PMapResult = preload("res://src/pmap/result.gd")
-const Store = preload("res://src/pmap/store.gd")
-const Hamt = preload("res://src/pmap/hamt.gd")
-const Merge = preload("res://src/pmap/merge.gd")
-const Utils = preload("res://src/pmap/utils.gd")
+const PMapResult = preload("res://addons/pmap/result.gd")
+const Store = preload("res://addons/pmap/store.gd")
+const Hamt = preload("res://addons/pmap/hamt.gd")
+const Merge = preload("res://addons/pmap/merge.gd")
+const Utils = preload("res://addons/pmap/utils.gd")
 
 
 var _store: Store

@@ -23,6 +23,7 @@ config/features=PackedStringArray("4.6")
 [autoload]
 
 DialogueManager="*uid://c3rodes2l3gxb"
+McpRuntimeAutoload="*res://addons/open_godot_mcp/runtime/runtime_autoload.gd"
 
 [debug]
 

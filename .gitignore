@@ -1,3 +1,4 @@
 .godot/
-addons/
+addons/*
+!addons/pmap/
 *.tmp

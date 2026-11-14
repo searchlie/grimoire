@@ -16,9 +16,9 @@
 class_name Store
 extends RefCounted
 
-const PMapResult = preload("res://src/pmap/result.gd")
-const Hamt = preload("res://src/pmap/hamt.gd")
-const Commit = preload("res://src/pmap/commit.gd")
+const PMapResult = preload("res://addons/pmap/result.gd")
+const Hamt = preload("res://addons/pmap/hamt.gd")
+const Commit = preload("res://addons/pmap/commit.gd")
 
 
 ## コミット ID（int）→ Commit の辞書。
@@ -238,6 +238,6 @@ static func load(path: String) -> PMapResult:
 func checkout(branch: String) -> PMapResult:
 	if not branches.has(branch):
 		return PMapResult.new(false, null, "branch '" + branch + "' does not exist")
-	var PMapClass = load("res://src/pmap/pmap.gd")
+	var PMapClass = load("res://addons/pmap/pmap.gd")
 	var pm = PMapClass._from_commit(branches[branch], self)
 	return PMapResult.new(true, pm)

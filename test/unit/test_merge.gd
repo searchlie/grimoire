@@ -1,8 +1,8 @@
 extends GutTest
 
-const Merge = preload("res://src/pmap/merge.gd")
-const Store = preload("res://src/pmap/store.gd")
-const Hamt = preload("res://src/pmap/hamt.gd")
+const Merge = preload("res://addons/pmap/merge.gd")
+const Store = preload("res://addons/pmap/store.gd")
+const Hamt = preload("res://addons/pmap/hamt.gd")
 
 func test_find_lca_direct_parent():
 	var store = Store.new()

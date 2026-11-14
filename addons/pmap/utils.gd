@@ -10,7 +10,7 @@ class_name Utils
 ##     - キーにセパレータ文字を含めてはいけない（"a.b" は "a"→"b" と区別不能になる）。
 ##     - 値が Dictionary 以外（Array / int / String 等）の場合は再帰せず葉として保存する。
 
-const PMapResult = preload("res://src/pmap/result.gd")
+const PMapResult = preload("res://addons/pmap/result.gd")
 
 
 ## ネスト辞書をフラット辞書に変換する。

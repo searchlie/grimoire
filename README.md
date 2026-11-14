@@ -66,6 +66,18 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 - コンフリクト状態でマージ（Enter）を押すとブザー音が鳴り、赤字で「CONFLICT！」と表示される。マージは実行されない。
 - ゴースト表示は、別ブランチの自分の位置を示す。
 
+### リモートリポジトリ
+
+リモートは2つある。
+
+| リモート名 | リポジトリ | 役割 |
+|---|---|---|
+| `origin` | `searchlie/git-game` | 開発用の本拠地。Game Off 後も更新を続ける |
+| `gameoff` | `searchlie/grimoire` | GitHub Game Off 2026 の提出用（公開リポジトリ）。Issue もこちらで管理する |
+
+- Game Off の締め切り（2026-12-02 06:37 JST）までは、両方に同じ内容を push して同期させる。
+- Game Off 後は `gameoff` を更新せず、`origin`（git-game）だけで開発を続ける。
+
 ### その他の約束
 
 - レンダラーは Compatibility（Web書き出しの必須条件）。

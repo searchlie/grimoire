@@ -1,7 +1,7 @@
 extends Control
 
-var graph_node_button : PackedScene = load("res://scenes/graph_node_button.tscn")
-var branch_pointer : PackedScene = load("res://scenes/branch_pointer.tscn")
+var graph_node_button : PackedScene = load("res://ui/graph/graph_node_button.tscn")
+var branch_pointer : PackedScene = load("res://ui/graph/branch_pointer.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

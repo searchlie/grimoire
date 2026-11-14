@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cnnxy8cn22mka"]
 
-[ext_resource type="Script" uid="uid://cfntdms0ntvo6" path="res://scripts/graph_control.gd" id="1_sqwre"]
-[ext_resource type="Script" uid="uid://b5bevbb435m5h" path="res://scripts/graph_edit.gd" id="2_n3tuo"]
+[ext_resource type="Script" uid="uid://cfntdms0ntvo6" path="res://ui/graph/graph_control.gd" id="1_sqwre"]
+[ext_resource type="Script" uid="uid://b5bevbb435m5h" path="res://ui/graph/graph_edit.gd" id="2_n3tuo"]
 
 [node name="Main" type="Control" unique_id=2792161]
 layout_mode = 3

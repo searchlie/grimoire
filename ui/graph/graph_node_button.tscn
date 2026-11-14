@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dddtb8ran4wrc"]
 
-[ext_resource type="Script" uid="uid://dqsykscw3gprm" path="res://scripts/graph_node.gd" id="1_4g303"]
+[ext_resource type="Script" uid="uid://dqsykscw3gprm" path="res://ui/graph/graph_node.gd" id="1_4g303"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4g303"]
 content_margin_left = 18.0

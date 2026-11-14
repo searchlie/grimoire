@@ -12,11 +12,11 @@
 
 ```
 project.godot               — Godot 4.6 プロジェクト（リポジトリルート = プロジェクトルート）
-scenes/main.tscn            — メインシーン（level / pause_menu を含む）
-scripts/main.gd             — 入力処理。Store を保持し、save / load / switch_branch / merge を実行
-scripts/pause_menu.gd       — ポーズメニュー。開くと GraphControl.refresh_graph() を呼ぶ
-scripts/graph_control.gd    — メインシーンの Store からコミット履歴グラフ（GraphEdit）とブランチポインタを描画
-scripts/save_load_pmap.gd   — main.gd の save/load 処理の旧コピー（未使用）
+main/main.tscn            — メインシーン（level / pause_menu を含む）
+main/main.gd             — 入力処理。Store を保持し、save / load / switch_branch / merge を実行
+ui/pause_menu/pause_menu.gd       — ポーズメニュー。開くと GraphControl.refresh_graph() を呼ぶ
+ui/graph/graph_control.gd    — メインシーンの Store からコミット履歴グラフ（GraphEdit）とブランチポインタを描画
+sandbox/save_load_pmap.gd   — main.gd の save/load 処理の旧コピー（未使用）
 dialogues/                  — Dialogue Manager アドオン用の会話データ
 test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge）
 addons/pmap/                — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)

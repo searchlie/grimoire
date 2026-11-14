@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxo22hefpba8v"]
 
-[ext_resource type="Script" uid="uid://d1ysuqo8lsu2b" path="res://scripts/dialogue_manager_test.gd" id="1_r83o8"]
+[ext_resource type="Script" uid="uid://d1ysuqo8lsu2b" path="res://sandbox/dialogue_manager_test.gd" id="1_r83o8"]
 
 [node name="DialogueManagerTest" type="Node2D" unique_id=1706122787]
 script = ExtResource("1_r83o8")

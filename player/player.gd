@@ -57,7 +57,7 @@ func get_input():
 	if Input.is_action_just_released("ui_accept") and velocity.y < MIN_JUMP_VELOCITY:
 		supress_jump = true
 
-const BLOOD_PARTICLES = preload("res://scenes/blood_splash.tscn")
+const BLOOD_PARTICLES = preload("res://effects/blood_splash.tscn")
 
 func blood_effect():
 	# 2. インスタンス化（生成）する

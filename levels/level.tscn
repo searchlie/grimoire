@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://sxay65it8ta4"]
 
 [ext_resource type="TileSet" uid="uid://dw7jda854rddb" path="res://assets/32.tres" id="1_2r41h"]
-[ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://scenes/player.tscn" id="2_ppgk2"]
-[ext_resource type="Script" uid="uid://788uda4oo7bn" path="res://scripts/message.gd" id="5_2r41h"]
-[ext_resource type="Script" uid="uid://bix5804p5bjw6" path="res://scenes/clock.gd" id="5_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://player/player.tscn" id="2_ppgk2"]
+[ext_resource type="Script" uid="uid://788uda4oo7bn" path="res://ui/message/message.gd" id="5_2r41h"]
+[ext_resource type="Script" uid="uid://bix5804p5bjw6" path="res://levels/objects/clock.gd" id="5_ppgk2"]
 [ext_resource type="Texture2D" uid="uid://cpkd73giv4uiu" path="res://assets/Pixel Art - Library of Books_64px-Sheet.png" id="6_2r41h"]
-[ext_resource type="PackedScene" uid="uid://cuhxrx2mna5fb" path="res://scenes/needle_ceiling.tscn" id="7_klq6b"]
+[ext_resource type="PackedScene" uid="uid://cuhxrx2mna5fb" path="res://levels/objects/needle_ceiling.tscn" id="7_klq6b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_klq6b"]
 texture = ExtResource("6_2r41h")

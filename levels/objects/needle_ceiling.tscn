@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cuhxrx2mna5fb"]
 
 [ext_resource type="TileSet" uid="uid://p5js0806emgj" path="res://assets/16.tres" id="1_fsb17"]
-[ext_resource type="Script" uid="uid://cagtuay1k6m8t" path="res://scenes/needle_ceiling.gd" id="1_xwjuk"]
+[ext_resource type="Script" uid="uid://cagtuay1k6m8t" path="res://levels/objects/needle_ceiling.gd" id="1_xwjuk"]
 
 [sub_resource type="Curve2D" id="Curve2D_xwjuk"]
 _data = {

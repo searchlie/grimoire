@@ -180,3 +180,18 @@ func test_stale_commit_error():
 	store.gc()
 	var res = store.get_commit(id1)
 	assert_false(res.ok)
+
+
+func test_checkout_commit_returns_that_commits_data():
+	var store = Store.new()
+	var id0 = store.add_commit({"x": 1}, [])
+	store.add_commit({"x": 2}, [id0])
+	var res = store.checkout_commit(id0)
+	assert_true(res.ok, res.error)
+	assert_eq(res.value["x"], 1)
+	assert_eq(res.value.commit_id, id0)
+
+func test_checkout_commit_fails_for_unknown_id():
+	var store = Store.new()
+	var res = store.checkout_commit(42)
+	assert_false(res.ok)

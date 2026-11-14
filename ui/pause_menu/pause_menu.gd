@@ -8,6 +8,8 @@ var ui_enabled : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.process_mode = Node.PROCESS_MODE_ALWAYS
+	$CommitGraph.commit_selected.connect(_on_commit_selected)
+	$CommitGraph.gc_requested.connect(_on_gc_requested)
 	disableUI()
 
 
@@ -30,7 +32,7 @@ func enableUI() -> void:
 	get_tree().paused = true
 	self.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	$GraphControl.refresh_graph()
+	_refresh_graph()
 
 func disableUI() -> void:
 	ui_enabled = false
@@ -50,3 +52,20 @@ func _on_resume_pressed() -> void:
 
 func _on_exit_pressed() -> void:
 	exitGame()
+
+
+func _refresh_graph() -> void:
+	# pmap の Store はメインシーン (main.gd) が保持している
+	var main := get_tree().current_scene
+	$CommitGraph.refresh(main.store, main.current_branch)
+
+
+## グラフで戻る先が確定した: メニューを閉じてから巻き戻す
+func _on_commit_selected(cid: int) -> void:
+	disableUI()
+	get_tree().current_scene.reset_to(cid)
+
+
+func _on_gc_requested() -> void:
+	get_tree().current_scene.store.gc()
+	_refresh_graph()

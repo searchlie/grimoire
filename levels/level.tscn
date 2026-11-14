@@ -14,15 +14,6 @@ tile_set = ExtResource("1_2r41h")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
-[node name="Player" parent="." unique_id=1518520198 instance=ExtResource("2_ppgk2")]
-position = Vector2(125, -83)
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=701669371]
-limit_left = 0
-limit_top = -352
-limit_right = 640
-limit_bottom = 0
-
 [node name="main" type="Sprite2D" parent="." unique_id=1695087351]
 modulate = Color(3.2944162, 0, 0, 0.39215687)
 position = Vector2(-238, -57)
@@ -38,6 +29,15 @@ visible = false
 modulate = Color(0, 3.2944162, 0, 0.39215687)
 position = Vector2(-73, -54)
 scale = Vector2(4, 4)
+
+[node name="Player" parent="." unique_id=1518520198 instance=ExtResource("2_ppgk2")]
+position = Vector2(69, -51)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=701669371]
+limit_left = 0
+limit_top = -352
+limit_right = 640
+limit_bottom = 0
 
 [node name="Clock" type="Polygon2D" parent="." unique_id=459714]
 visible = false
@@ -68,4 +68,4 @@ script = ExtResource("5_2r41h")
 metadata/_edit_use_anchors_ = true
 
 [node name="NeedleCeiling" parent="." unique_id=893159335 instance=ExtResource("7_klq6b")]
-position = Vector2(176, -352)
+position = Vector2(377, -337)

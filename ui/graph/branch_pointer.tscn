@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://driq557t5q3ua"]
-
-[ext_resource type="Script" uid="uid://cyr7564ekmnl8" path="res://ui/graph/branch_pointer.gd" id="1_5ngkt"]
-
-[node name="BranchPointer" type="Polygon2D" unique_id=1146330068 groups=["branch_pointer"]]
-offset = Vector2(-10, -22)
-polygon = PackedVector2Array(0, 0, 10, 17.3, 20, 0)
-script = ExtResource("1_5ngkt")

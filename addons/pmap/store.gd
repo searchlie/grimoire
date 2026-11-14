@@ -241,3 +241,15 @@ func checkout(branch: String) -> PMapResult:
 	var PMapClass = load("res://addons/pmap/pmap.gd")
 	var pm = PMapClass._from_commit(branches[branch], self)
 	return PMapResult.new(true, pm)
+
+
+## 任意のコミットを参照する PMap を返す（コミットグラフから過去に戻る用）。
+##
+## @param commit_id: チェックアウトするコミット ID（int）。
+## @return: 成功時は value に PMap を含む Result。存在しない／GC 済みなら stale エラー。
+func checkout_commit(commit_id: int) -> PMapResult:
+	var cres = get_commit(commit_id)
+	if not cres.ok:
+		return cres
+	var PMapClass = load("res://addons/pmap/pmap.gd")
+	return PMapResult.new(true, PMapClass._from_commit(commit_id, self))

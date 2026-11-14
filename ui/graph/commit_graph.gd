@@ -1,0 +1,262 @@
+## ポーズメニューのコミットグラフ。仕様: docs/commit_graph.md
+##
+## 表示と選択だけを担当し、Store は操作しない。
+## 戻る先が決まったら commit_selected、gc が確定したら gc_requested を出す。
+class_name CommitGraph
+extends Control
+
+signal commit_selected(cid: int)
+signal gc_requested
+
+const COL_W := 56.0
+const LANE_H := 48.0
+const NODE_R := 10.0
+const MARGIN := Vector2(48, 40)
+const ARROW_LEN := 9.0
+const ARROW_HALF_W := 5.0
+const EDGE_W := 3.0
+const SCROLL_TIME := 0.2
+const WHEEL_STEP := 60.0
+
+const CLASS_COLORS := {
+	CommitGraphClassify.MAIN: Color(1.0, 0.3, 0.3),
+	CommitGraphClassify.DEVELOP: Color(0.35, 0.5, 1.0),
+	CommitGraphClassify.BOTH: Color(1, 1, 1),
+	CommitGraphClassify.ORPHAN: Color(0.6, 0.6, 0.6, 0.35),
+}
+
+var _scroll: ScrollContainer
+var _canvas: Control
+var _detail: Label
+var _confirm_reset: ConfirmationDialog
+var _confirm_gc: ConfirmationDialog
+
+var _store: Store
+var _current_branch := ""
+var _layout := {}   # cid → Vector2i(列, レーン)
+var _classes := {}  # cid → 分類
+var _buttons := {}  # cid → Button
+var _pending_cid := -1
+var _scroll_tween: Tween
+var _blink_tween: Tween
+var _dragging := false
+
+
+func _ready() -> void:
+	var vbox := VBoxContainer.new()
+	vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(vbox)
+
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.follow_focus = false  # 自前で滑らかに追う
+	_scroll.gui_input.connect(_on_scroll_gui_input)
+	vbox.add_child(_scroll)
+
+	_canvas = Control.new()
+	_canvas.mouse_filter = Control.MOUSE_FILTER_PASS
+	_canvas.draw.connect(_draw_edges)
+	_scroll.add_child(_canvas)
+
+	var bottom := HBoxContainer.new()
+	vbox.add_child(bottom)
+	_detail = Label.new()
+	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bottom.add_child(_detail)
+	var gc_button := Button.new()
+	gc_button.text = "GC"
+	gc_button.focus_mode = Control.FOCUS_NONE
+	gc_button.pressed.connect(func() -> void: _confirm_gc.popup_centered())
+	bottom.add_child(gc_button)
+
+	_confirm_reset = ConfirmationDialog.new()
+	_confirm_reset.confirmed.connect(func() -> void: commit_selected.emit(_pending_cid))
+	add_child(_confirm_reset)
+	_confirm_gc = ConfirmationDialog.new()
+	_confirm_gc.dialog_text = "置き去りのコミットを削除しますか？\n（元に戻せません）"
+	_confirm_gc.confirmed.connect(func() -> void: gc_requested.emit())
+	add_child(_confirm_gc)
+
+
+## Store の内容でグラフを作り直し、現在のブランチの先頭を中央に表示する。
+func refresh(store: Store, current_branch: String) -> void:
+	_store = store
+	_current_branch = current_branch
+	_layout = CommitGraphLayout.compute(store.commits)
+	_classes = CommitGraphClassify.classify(store.commits, store.list_branches())
+
+	for child in _canvas.get_children():
+		child.queue_free()
+	_buttons.clear()
+
+	var max_cell := Vector2i.ZERO
+	for cid: int in _layout:
+		var cell: Vector2i = _layout[cid]
+		max_cell = max_cell.max(cell)
+		var button := _make_node_button(cid)
+		_canvas.add_child(button)
+		_buttons[cid] = button
+	_canvas.custom_minimum_size = _cell_pos(max_cell) + MARGIN
+
+	_add_branch_labels()
+	_canvas.queue_redraw()
+
+	var branches := store.list_branches()
+	if branches.has(current_branch):
+		var head: Button = _buttons[branches[current_branch]]
+		_start_blink(head)
+		head.grab_focus.call_deferred()
+
+
+func _make_node_button(cid: int) -> Button:
+	var button := Button.new()
+	var color: Color = CLASS_COLORS[_classes[cid]]
+	button.add_theme_stylebox_override("normal", _circle(color, Color.TRANSPARENT))
+	button.add_theme_stylebox_override("hover", _circle(color.lightened(0.3), Color.TRANSPARENT))
+	button.add_theme_stylebox_override("pressed", _circle(color.darkened(0.3), Color.TRANSPARENT))
+	button.add_theme_stylebox_override("focus", _circle(Color.TRANSPARENT, Color(1, 1, 0.4)))
+	button.size = Vector2.ONE * NODE_R * 2
+	button.position = _cell_pos(_layout[cid]) - Vector2.ONE * NODE_R
+	button.focus_entered.connect(_on_node_focused.bind(cid))
+	button.pressed.connect(_on_node_pressed.bind(cid))
+	return button
+
+
+func _circle(bg: Color, border: Color) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = bg
+	box.set_corner_radius_all(int(NODE_R))
+	if border.a > 0:
+		box.set_border_width_all(3)
+		box.border_color = border
+		box.set_expand_margin_all(3)
+	return box
+
+
+func _add_branch_labels() -> void:
+	var by_head := {}  # cid → [ブランチ名]
+	var branches := _store.list_branches()
+	for name: String in branches:
+		by_head.get_or_add(branches[name], []).append(name)
+	for cid: int in by_head:
+		var names: Array = by_head[cid]
+		names.sort()
+		for i in names.size():
+			var label := Label.new()
+			label.text = names[i]
+			label.add_theme_color_override("font_color", CLASS_COLORS.get(names[i], Color.WHITE))
+			label.add_theme_font_size_override("font_size", 12)
+			label.position = _cell_pos(_layout[cid]) + Vector2(-NODE_R, -NODE_R - 18 - 14 * i)
+			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_canvas.add_child(label)
+
+
+func _cell_pos(cell: Vector2i) -> Vector2:
+	return MARGIN + Vector2(cell.x * COL_W, cell.y * LANE_H)
+
+
+# --- 矢印の描画 ---------------------------------------------------------------
+
+func _draw_edges() -> void:
+	for cid: int in _layout:
+		var parents: Array = _store.commits[cid].parents
+		var color: Color = CLASS_COLORS[_classes[cid]]
+		for i in parents.size():
+			if not _layout.has(parents[i]):
+				continue
+			var points := _edge_points(_cell_pos(_layout[parents[i]]), _cell_pos(_layout[cid]), i > 0)
+			_canvas.draw_polyline(points, color, EDGE_W, true)
+			_draw_arrow_head(points, color)
+
+
+## 親 → 子の折れ線。枝分かれは親の直後で、マージは子の直前でレーンを移る。
+func _edge_points(from: Vector2, to: Vector2, is_merge: bool) -> PackedVector2Array:
+	var start := from + Vector2(NODE_R, 0)
+	var end := to - Vector2(NODE_R + ARROW_LEN, 0)
+	if is_equal_approx(from.y, to.y):
+		return PackedVector2Array([start, end])
+	var curve_from := start if not is_merge else Vector2(to.x - COL_W, from.y)
+	var curve_to := Vector2(curve_from.x + COL_W - NODE_R * 2, to.y)
+	var points := PackedVector2Array()
+	if is_merge:
+		points.append(start)
+	points.append_array(_s_curve(curve_from, curve_to))
+	points.append(end)
+	return points
+
+
+func _s_curve(a: Vector2, b: Vector2) -> PackedVector2Array:
+	var mid_x := (a.x + b.x) / 2.0
+	var c1 := Vector2(mid_x, a.y)
+	var c2 := Vector2(mid_x, b.y)
+	var points := PackedVector2Array()
+	for i in 13:
+		var t := i / 12.0
+		points.append(a.bezier_interpolate(c1, c2, b, t))
+	return points
+
+
+func _draw_arrow_head(points: PackedVector2Array, color: Color) -> void:
+	var tip := points[points.size() - 1] + Vector2(ARROW_LEN, 0)
+	var back := points[points.size() - 1]
+	var side := Vector2(0, ARROW_HALF_W)
+	_canvas.draw_colored_polygon(PackedVector2Array([tip, back - side, back + side]), color)
+
+
+# --- 操作 ---------------------------------------------------------------------
+
+func _on_node_focused(cid: int) -> void:
+	var commit = _store.commits[cid]
+	var heads: Array[String] = []
+	var branches := _store.list_branches()
+	for name: String in branches:
+		if branches[name] == cid:
+			heads.append(name)
+	_detail.text = "#%d  %s%s" % [cid, commit.message,
+		("   [%s]" % ", ".join(heads)) if not heads.is_empty() else ""]
+	_scroll_to_center(_buttons[cid])
+
+
+func _on_node_pressed(cid: int) -> void:
+	_pending_cid = cid
+	_confirm_reset.dialog_text = "#%d に戻りますか？\n（%s の先頭がここへ移動します）" % [cid, _current_branch]
+	_confirm_reset.popup_centered()
+
+
+func _scroll_to_center(node: Control) -> void:
+	# ノードがまだ配置前（refresh 直後）でも位置は確定しているので計算できる
+	var target := node.position + node.size / 2.0 - _scroll.size / 2.0
+	if _scroll_tween:
+		_scroll_tween.kill()
+	_scroll_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_scroll_tween.tween_property(_scroll, "scroll_horizontal", int(maxf(target.x, 0)), SCROLL_TIME)
+	_scroll_tween.tween_property(_scroll, "scroll_vertical", int(maxf(target.y, 0)), SCROLL_TIME)
+
+
+func _start_blink(button: Button) -> void:
+	if _blink_tween:
+		_blink_tween.kill()
+	_blink_tween = create_tween().set_loops()
+	_blink_tween.tween_property(button, "modulate:a", 0.3, 0.5)
+	_blink_tween.tween_property(button, "modulate:a", 1.0, 0.5)
+
+
+## ホイールで横スクロール、左ドラッグで自由にパン
+func _on_scroll_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		match event.button_index:
+			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_LEFT:
+				if event.pressed:
+					_scroll.scroll_horizontal -= int(WHEEL_STEP)
+				_scroll.accept_event()
+			MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_RIGHT:
+				if event.pressed:
+					_scroll.scroll_horizontal += int(WHEEL_STEP)
+				_scroll.accept_event()
+			MOUSE_BUTTON_LEFT:
+				_dragging = event.pressed
+	elif event is InputEventMouseMotion and _dragging:
+		if _scroll_tween:
+			_scroll_tween.kill()
+		_scroll.scroll_horizontal -= int(event.relative.x)
+		_scroll.scroll_vertical -= int(event.relative.y)

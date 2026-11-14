@@ -35,7 +35,8 @@ func flash_effect()->void:
 		_flash_tween.kill()
 	
 	white_rect.modulate.a = 1.0  # 即座に白く
-	_flash_tween = create_tween()
+	# ポーズ中もフェードを止めない（直後にポーズすると白いまま固まるため）
+	_flash_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_flash_tween.tween_property(white_rect, "modulate:a", 0.0, 0.2)  # 0.3秒でフェード
 
 func rewind_effect()->void:
@@ -110,6 +111,19 @@ func quick_load(branch:String) -> void:
 	player.position.x = pm["player_pos_x"]
 	player.position.y = pm["player_pos_y"]
 	
+## 現在のブランチの先頭を cid へ移し、その状態に戻る（コミットグラフから呼ばれる）
+func reset_to(cid: int) -> void:
+	var res := store.checkout_commit(cid)
+	if not res.ok:
+		push_error(res.error)
+		return
+	store.update_branch(current_branch, cid)
+	rewind_effect()
+	var pm: Variant = res.value
+	player.position.x = pm["player_pos_x"]
+	player.position.y = pm["player_pos_y"]
+	refresh_marker(current_branch)
+
 func _input(event: InputEvent)->void:
 	if event.is_action_pressed("quick_save"):
 		quick_save(current_branch)

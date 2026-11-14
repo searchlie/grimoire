@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cfu60boabltbf"]
 
 [ext_resource type="Script" uid="uid://ce8iomr6smhlk" path="res://ui/pause_menu/pause_menu.gd" id="1_7gexk"]
-[ext_resource type="PackedScene" uid="uid://cnnxy8cn22mka" path="res://ui/graph/graph_control.tscn" id="3_05uyy"]
+[ext_resource type="Script" path="res://ui/graph/commit_graph.gd" id="2_cgraph"]
 
 [node name="pauseMenu" type="Control" unique_id=1534778814]
 layout_mode = 3
@@ -12,9 +12,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7gexk")
 
-[node name="GraphControl" parent="." unique_id=2792161 instance=ExtResource("3_05uyy")]
+[node name="CommitGraph" type="Control" parent="."]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
 offset_right = -20.0
-offset_bottom = -22.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_cgraph")

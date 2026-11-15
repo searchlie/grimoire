@@ -260,6 +260,9 @@ func _show_stone_dialogue() -> void:
 	if is_instance_valid(_stone_balloon):
 		return
 	_stone_balloon = DialogueManager.show_dialogue_balloon_scene(STONE_BALLOON_SCENE, IN_STONE_DIALOGUE, "in_stone")
+	# 配置が決まるまでは隠しておく（既定位置＝画面下に空の balloon が一瞬出るのを防ぐ）
+	# （visible は Dialogue Manager 側が開始時に戻すので、透明度で隠す）
+	_stone_balloon.get_node("Balloon").modulate.a = 0.0
 	_layout_stone_balloon.call_deferred(_stone_balloon)
 
 ## balloon を小さくし、プレイヤーと重ならない位置（プレイヤーの上、入らなければ下）に置く
@@ -290,6 +293,7 @@ func _layout_stone_balloon(balloon_root: Node) -> void:
 	if y < 0.0:
 		y = p.y + PLAYER_HALF_HEIGHT + STONE_BALLOON_GAP
 	box.position = Vector2(x, y)
+	balloon.modulate.a = 1.0
 
 ## SubViewport 内のプレイヤー位置を画面座標に変換する
 func _player_screen_position() -> Vector2:

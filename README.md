@@ -181,7 +181,7 @@ LLM がエディタ経由でゲームを操作するときのコツ:
 - **GDScript のインデント**: タブ、スペース不可（`.vscode/settings.json`）
 - **改行コード**: LF のみ（`.vscode/settings.json`）
 - **Godot バージョン**: 4.6 ターゲット（`project.godot` の `config/features=PackedStringArray("4.6")`）
-- **`.gitignore`** は `.godot/` と `addons/*` を除外する（`!addons/pmap/` で pmap のみ追跡対象）
+- **`.gitignore`** は `.godot/` と `addons/*` を除外する（例外として `!addons/pmap/` と `!addons/dialogue_manager/` を追跡対象）
 - **このリポジトリに CI ワークフローはない**
 
 ---

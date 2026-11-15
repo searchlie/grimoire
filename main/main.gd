@@ -15,6 +15,10 @@ var _rewind_tween: Tween
 @onready var animated_sprite := $SubViewportContainer/SubViewport/Level/Player/AnimatedSprite2D
 @onready var container = $SubViewportContainer
 
+## 「同じ座標」とみなす許容誤差（px）。LCA との差がこれ以内なら LCA の値として記録する（Issue #20）
+const POS_TOLERANCE := 8.0
+const Merge = preload("res://addons/pmap/merge.gd")
+
 const IN_STONE_DIALOGUE := preload("res://dialogues/in_stone.dialogue")
 ## 石の中にいる間ずっと出すチュートリアル風のヒント（ウィンドウなし）
 var _stone_hint: Label
@@ -92,7 +96,6 @@ func clear_marker(marker:String)->void:
 	
 func first_commit(branch:String) -> int:
 	refresh_marker(branch)
-	player.position = player.position.snapped(Vector2(10,10))
 	var id :int = store.add_commit({
 		"player_pos_x": player.position.x,
 		"player_pos_y": player.position.y,
@@ -102,15 +105,29 @@ func first_commit(branch:String) -> int:
 
 func quick_save(branch:String)->int:
 	flash_effect()
-	refresh_marker(branch)	
-	player.position = player.position.snapped(Vector2(10,10))
-	var id :int = store.add_commit({
-			"player_pos_x": player.position.x,
-			"player_pos_y": player.position.y,
-		},
-	 [store.list_branches()[branch]], "Quick Save")
+	refresh_marker(branch)
+	var head: int = store.list_branches()[branch]
+	var id :int = store.add_commit(_commit_pos(branch, head),
+		[head], "Quick Save")
 	store.update_branch(branch, id)
 	return id
+
+## コミットに記録する座標。もう一方のブランチとの LCA との差が POS_TOLERANCE 以内の軸は
+## LCA の値に揃える（キャラ自体は動かさない）
+func _commit_pos(branch: String, head: int) -> Dictionary:
+	var pos := {"player_pos_x": player.position.x, "player_pos_y": player.position.y}
+	var other := "sapphire" if branch == "ruby" else "ruby"
+	var branches := store.list_branches()
+	if other not in branches:
+		return pos
+	var lca_id: int = Merge.find_lca(store, head, branches[other])
+	if lca_id < 0:
+		return pos
+	var lca_pm: Variant = store.checkout_commit(lca_id).value
+	for key in pos:
+		if absf(pos[key] - lca_pm[key]) <= POS_TOLERANCE:
+			pos[key] = lca_pm[key]
+	return pos
 
 func quick_load(branch:String) -> void:
 	rewind_effect()

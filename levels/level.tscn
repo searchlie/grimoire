@@ -31,7 +31,7 @@ position = Vector2(-73, -54)
 scale = Vector2(4, 4)
 
 [node name="Player" parent="." unique_id=1518520198 instance=ExtResource("2_ppgk2")]
-position = Vector2(449, -211)
+position = Vector2(62, -53)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=701669371]
 limit_left = 0

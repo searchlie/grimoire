@@ -4,3 +4,4 @@ addons/*
 !addons/dialogue_manager/
 *.tmp
 export/
+even-terminal*

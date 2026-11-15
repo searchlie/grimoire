@@ -27,6 +27,13 @@ var GRAVITY = ProjectSettings.get_setting("physics/2d/default_gravity")
 var can_jump: bool = false  # ジャンプ可能かどうかのフラグ
 var supress_jump: bool = false  # ジャンプ抑制フラグ
 
+## 足場を離れてからジャンプを受け付ける猶予（秒）
+const COYOTE_TIME: float = 0.1
+## 着地前に押したジャンプを保持する時間（秒）
+const JUMP_BUFFER_TIME: float = 0.1
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
+
 # プレイヤーの移動と状態管理
 var direction: Vector2 = Vector2.ZERO
 var state: PLAYER_STATE = PLAYER_STATE.IDLE  # 現在の状態
@@ -64,9 +71,20 @@ func get_input():
 	# 左右移動の入力を取得
 	direction.x = Input.get_axis("move_left", "move_right")
 
-	# ジャンプの入力処理
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	# ジャンプの入力処理（#20: コヨーテタイムと先行入力）
+	var delta := get_physics_process_delta_time()
+	if is_on_floor():
+		coyote_timer = COYOTE_TIME
+	else:
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = JUMP_BUFFER_TIME
+	else:
+		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
 		can_jump = true
+		jump_buffer_timer = 0.0
+		coyote_timer = 0.0  # 空中での二段ジャンプを防ぐ
 
 	if Input.is_action_just_released("jump") and velocity.y < MIN_JUMP_VELOCITY:
 		supress_jump = true
@@ -98,6 +116,9 @@ func apply_movement(delta: float):
 	if can_jump:
 		velocity.y = jump_force  # ジャンプ力を適用
 		can_jump = false
+		# 先行入力で、着地前にボタンを離していたら小ジャンプにする
+		if not Input.is_action_pressed("jump"):
+			velocity.y = MIN_JUMP_VELOCITY
 	elif supress_jump:
 		velocity.y = MIN_JUMP_VELOCITY
 		supress_jump = false

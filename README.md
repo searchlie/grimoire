@@ -84,6 +84,7 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 - 作業は main から作業ブランチを切って行う。
 - 終わったら PR は作らず、ローカルで main にマージしてから push する。
+- Issue の完了条件の一部を実装したら、push 後にその Issue（`gameoff` 側）のチェックボックスにチェックを入れる（`gh issue edit <番号> -R searchlie/grimoire --body-file <file>`）。
 
 ### その他の約束
 

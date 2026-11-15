@@ -274,7 +274,7 @@ func _on_node_focused(cid: int) -> void:
 	_set_selected_style(_buttons[cid], true)
 	_focused_cid = cid
 	_focus_frame = Engine.get_process_frames()
-	_load_button.disabled = not _can_load(cid)
+	_load_button.disabled = false
 	commit_focused.emit(cid)
 	var commit = _store.commits[cid]
 	var heads: Array[String] = []
@@ -298,13 +298,9 @@ func _on_node_pressed() -> void:
 		_load_focused()
 
 
-## 現在のブランチの先頭へ戻っても何も変わらないので、それ以外のときだけロードできる
-func _can_load(cid: int) -> bool:
-	return _store.list_branches().get(_current_branch, -1) != cid
-
-
+## 現在のブランチの先頭でもロードできる（クイックロードと同じ）
 func _load_focused() -> void:
-	if _focused_cid >= 0 and _can_load(_focused_cid):
+	if _focused_cid >= 0:
 		commit_selected.emit(_focused_cid)
 
 

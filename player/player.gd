@@ -16,7 +16,7 @@ var GRAVITY = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 # 移動関連の設定
 @export_group("move")
-@export var move_speed: float = 200.0
+@export var move_speed: float = 140.0  # px/秒（#20: 120〜160 の範囲で調整）
 
 # ジャンプ関連の設定
 @export_group("jump")

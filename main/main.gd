@@ -10,8 +10,9 @@ var _rewind_tween: Tween
 @onready var to_ruby := $SubViewportContainer/SubViewport/Level/ToRuby
 @onready var to_sapphire := $SubViewportContainer/SubViewport/Level/ToSapphire
 @onready var message := $SubViewportContainer/SubViewport/Level/Message
-@onready var shutter := $ShutterSound
-@onready var rewind := $RewindSound
+@onready var shutter_sound := $ShutterSound
+@onready var rewind_sound := $RewindSound
+@onready var beep_sound := $BeepSound
 @onready var animated_sprite := $SubViewportContainer/SubViewport/Level/Player/AnimatedSprite2D
 @onready var container = $SubViewportContainer
 
@@ -39,7 +40,7 @@ func _process(_delta: float) -> void:
 
 func flash_effect()->void:
 	# シャッター音を鳴らす
-	shutter.play()
+	shutter_sound.play()
 	
 	# フラッシュ
 	if _flash_tween:
@@ -56,7 +57,7 @@ func rewind_effect()->void:
 		_rewind_tween.kill()
 	_rewind_tween = create_tween()
 
-	rewind.play()
+	rewind_sound.play()
 	# 一瞬エフェクトを強くして戻す
 	# フェーズ1：一瞬で強くする（intensity と raster_strength を同時に上げる）
 	_rewind_tween.set_parallel(true)
@@ -210,6 +211,7 @@ func merge_branch() -> void:
 		if not player.in_stone:
 			message.appear(player.position, "MERGED!", Color(0,1,0))
 	else:
+		beep_sound.play()
 		message.appear(lca.position, "CONFLICT!", Color(1,0,0))
 		clock.position = lca.position
 		to_ruby.position = lca.position

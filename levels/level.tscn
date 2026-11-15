@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://player/player.tscn" id="2_ppgk2"]
 [ext_resource type="Script" uid="uid://788uda4oo7bn" path="res://ui/message/message.gd" id="5_2r41h"]
 [ext_resource type="Script" uid="uid://bix5804p5bjw6" path="res://levels/objects/clock.gd" id="5_ppgk2"]
+[ext_resource type="Script" path="res://levels/objects/energy_line.gd" id="8_energy"]
 [ext_resource type="PackedScene" uid="uid://cuhxrx2mna5fb" path="res://levels/objects/needle_ceiling.tscn" id="7_klq6b"]
 
 [node name="Level" type="Node2D" unique_id=1352892604]
@@ -13,6 +14,21 @@ tile_map_data = PackedByteArray("AAAUAPD/AAACAAgAAAAUAO//AAACAAgAAAAUAO7/AAACAAg
 tile_set = ExtResource("1_2r41h")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
+
+[node name="LcaToRuby" type="Node2D" parent="."]
+visible = false
+script = ExtResource("8_energy")
+color = Color(1, 0.2, 0.3, 0.6)
+
+[node name="LcaToSapphire" type="Node2D" parent="."]
+visible = false
+script = ExtResource("8_energy")
+color = Color(0.25, 0.45, 1, 0.6)
+
+[node name="LCA" type="Polygon2D" parent="." unique_id=1211783285]
+visible = false
+color = Color(0.68, 0.3, 0.95, 0.9)
+polygon = PackedVector2Array(0, -6, 5, 0, 0, 6, -5, 0)
 
 [node name="ruby" type="Sprite2D" parent="." unique_id=1695087351]
 modulate = Color(3.2944162, 0, 0, 0.39215687)
@@ -29,11 +45,6 @@ modulate = Color(1.8, 0, 3.2944162, 0.39215687)
 position = Vector2(-310, -56)
 scale = Vector2(4, 4)
 
-[node name="LCA" type="Sprite2D" parent="." unique_id=1211783285]
-visible = false
-modulate = Color(0, 3.2944162, 0, 0.39215687)
-position = Vector2(-73, -54)
-scale = Vector2(4, 4)
 
 [node name="Player" parent="." unique_id=1518520198 instance=ExtResource("2_ppgk2")]
 position = Vector2(62, -53)

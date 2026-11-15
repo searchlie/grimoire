@@ -20,6 +20,8 @@ const BRANCH_COLOR_SHADER := preload("res://player/branch_color.gdshader")
 @onready var white_rect := $CanvasLayer/ColorRect
 @onready var player := $SubViewportContainer/SubViewport/Level/Player
 @onready var lca := $SubViewportContainer/SubViewport/Level/LCA
+@onready var lca_to_ruby := $SubViewportContainer/SubViewport/Level/LcaToRuby
+@onready var lca_to_sapphire := $SubViewportContainer/SubViewport/Level/LcaToSapphire
 @onready var clock := $SubViewportContainer/SubViewport/Level/Clock
 @onready var to_ruby := $SubViewportContainer/SubViewport/Level/ToRuby
 @onready var to_sapphire := $SubViewportContainer/SubViewport/Level/ToSapphire
@@ -124,6 +126,42 @@ func clear_marker(marker:String)->void:
 	marker_node.modulate.a = 0 
 #	marker_node.position.y = -100
 	
+## LCA の菱形と、LCA → 各ゴーストのエネルギー線を更新する。
+## 線は LCA の座標だけを使い、真横（x だけ変えた）か真縦（y だけ変えた）のときだけ出す。
+## 両軸とも変えたブランチ・何も変えていないブランチには線を出さない
+func _refresh_lca_links() -> void:
+	var branches := store.list_branches()
+	if not (branches.has("ruby") and branches.has("sapphire")):
+		lca.visible = false
+		lca_to_ruby.visible = false
+		lca_to_sapphire.visible = false
+		return
+	var lca_id: int = Merge.find_lca(store, branches["ruby"], branches["sapphire"])
+	if lca_id < 0:
+		lca.visible = false
+		lca_to_ruby.visible = false
+		lca_to_sapphire.visible = false
+		return
+	var lca_pos := _commit_position(lca_id)
+	lca.position = lca_pos
+	lca.visible = true
+	_update_lca_link(lca_to_ruby, lca_pos, _commit_position(branches["ruby"]))
+	_update_lca_link(lca_to_sapphire, lca_pos, _commit_position(branches["sapphire"]))
+
+func _commit_position(cid: int) -> Vector2:
+	var pm: Variant = store.checkout_commit(cid).value
+	return Vector2(pm["player_pos_x"], pm["player_pos_y"])
+
+func _update_lca_link(line: Node2D, lca_pos: Vector2, head_pos: Vector2) -> void:
+	var dx := head_pos.x != lca_pos.x
+	var dy := head_pos.y != lca_pos.y
+	if dx == dy:  # 両軸とも変えた、または何も変えていない
+		line.visible = false
+		return
+	var end := Vector2(head_pos.x, lca_pos.y) if dx else Vector2(lca_pos.x, head_pos.y)
+	line.set_points(lca_pos, end)
+	line.visible = true
+
 func first_commit(branch:String) -> int:
 	refresh_marker(branch)
 	var id :int = store.add_commit({
@@ -140,6 +178,7 @@ func quick_save(branch:String)->int:
 	var id :int = store.add_commit(_commit_pos(branch, head),
 		[head], "Quick Save")
 	store.update_branch(branch, id)
+	_refresh_lca_links()
 	return id
 
 ## コミットに記録する座標。もう一方のブランチとの LCA との差が POS_TOLERANCE 以内の軸は
@@ -179,6 +218,7 @@ func reset_to(cid: int) -> void:
 	player.position.y = pm["player_pos_y"]
 	update_stone()
 	refresh_marker(current_branch)
+	_refresh_lca_links()
 
 func _input(event: InputEvent)->void:
 	# リセット・切替は石の中でも効く（詰み回避の要）。プレイヤーの物理処理の外で受ける
@@ -229,7 +269,7 @@ func switch_branch() -> void:
 		_rename_marker(AMETHYST, "ruby")
 		store.create_branch("sapphire", id)
 		refresh_marker("sapphire")
-		refresh_marker("LCA")
+		_refresh_lca_links()
 		message.appear(player.position, "BRANCHED!", Color(0,0,1))
 		current_branch = "sapphire"
 	else:
@@ -275,13 +315,13 @@ func merge_branch() -> void:
 		store.update_branch(current_branch, pm.commit_id)
 		refresh_marker(current_branch)
 		clear_marker(another_branch)
-		clear_marker("LCA")
 		store.delete_branch(another_branch)
 		# 1 本に戻ったので amethyst に改名する
 		store.rename_branch(current_branch, AMETHYST)
 		_rename_marker(current_branch, AMETHYST)
 		current_branch = AMETHYST
 		_apply_branch_color(true)
+		_refresh_lca_links()
 		update_stone()
 		if not player.in_stone:
 			message.appear(player.position, "MERGED!", Color(0,1,0))

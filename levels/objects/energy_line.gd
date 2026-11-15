@@ -8,9 +8,20 @@ extends Node2D
 @export var gap_length := 10.0
 ## 流れる速さ（px/秒）。0 で止まる
 @export var speed := 24.0
-## 線の太さ（px）
-@export var width := 2.0
+## ブランチの色（にじみの色。芯もこの色を白に寄せて作る）
 @export var color := Color(1, 1, 1, 0.5)
+@export_group("Glow")
+## 芯（明るい細線）の太さ（px）
+@export var width := 2.0
+## 芯をどれだけ白に寄せるか（0 = ブランチ色そのまま、1 = 真っ白）
+@export_range(0.0, 1.0) var core_whiteness := 0.6
+## にじみ（太い薄線）の太さ（px）。0 でにじみなし
+@export var glow_width := 6.0
+## にじみの不透明度
+@export_range(0.0, 1.0) var glow_alpha := 0.3
+## 破線の後端の明るさ（先端を 1 とした割合）。1 で彗星効果なし
+@export_range(0.0, 1.0) var tail_alpha := 0.15
+@export_group("")
 ## ゴーストに重ならないよう、終点（ゴースト側）の手前で線を止める距離（px）。
 ## 横線は x 方向、縦線は y 方向の値を使う（プレイヤーは 32x40 なので半分＋余白）
 @export var end_margin_x := 22.0
@@ -53,5 +64,18 @@ func _draw() -> void:
 		var a := clampf(start, 0.0, length)
 		var b := clampf(start + dash_length, 0.0, length)
 		if b > a:
-			draw_line(from + dir * a, from + dir * b, color, width)
+			# 先端（to 側）ほど明るい。端で切れた破線も本来の位置で明るさを決める
+			var ta := lerpf(tail_alpha, 1.0, (a - start) / dash_length)
+			var tb := lerpf(tail_alpha, 1.0, (b - start) / dash_length)
+			_draw_dash(from + dir * a, from + dir * b, ta, tb)
 		start += period
+
+
+## にじみ → 芯の順に、後端 ta・先端 tb の明るさで 1 本の破線を描く
+func _draw_dash(pa: Vector2, pb: Vector2, ta: float, tb: float) -> void:
+	var points := PackedVector2Array([pa, pb])
+	if glow_width > 0.0:
+		var g := Color(color, glow_alpha)
+		draw_polyline_colors(points, PackedColorArray([Color(g, g.a * ta), Color(g, g.a * tb)]), glow_width)
+	var c := Color(color.lerp(Color.WHITE, core_whiteness), 1.0)
+	draw_polyline_colors(points, PackedColorArray([Color(c, ta), Color(c, tb)]), width)

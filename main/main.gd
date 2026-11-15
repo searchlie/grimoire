@@ -21,8 +21,19 @@ const POS_TOLERANCE := 8.0
 const Merge = preload("res://addons/pmap/merge.gd")
 
 const IN_STONE_DIALOGUE := preload("res://dialogues/in_stone.dialogue")
+## 小さめの balloon（フォント 8px 前後）をベースに、さらにサイズ・位置を調整して使う
+const STONE_BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
+## balloon の本文（in_stone.dialogue と同じ文。幅の計算に使う）
+const STONE_TEXT := "いしのなかにいる"
+const STONE_BALLOON_FONT_SIZE := 12
+## プレイヤースプライト（32x40, 中心原点）の半分の高さ
+const PLAYER_HALF_HEIGHT := 20.0
+## プレイヤーと balloon の間の余白
+const STONE_BALLOON_GAP := 4.0
 ## 石の中にいる間ずっと出すチュートリアル風のヒント（ウィンドウなし）
 var _stone_hint: Label
+## ヒントを重ねる最下段の床ブロック 1 列の高さ
+const HINT_ROW_HEIGHT := 32.0
 ## 表示中の「いしのなかにいる」balloon（無ければ null）
 var _stone_balloon: Node
 
@@ -248,7 +259,42 @@ func update_stone() -> void:
 func _show_stone_dialogue() -> void:
 	if is_instance_valid(_stone_balloon):
 		return
-	_stone_balloon = DialogueManager.show_dialogue_balloon(IN_STONE_DIALOGUE, "in_stone")
+	_stone_balloon = DialogueManager.show_dialogue_balloon_scene(STONE_BALLOON_SCENE, IN_STONE_DIALOGUE, "in_stone")
+	_layout_stone_balloon.call_deferred(_stone_balloon)
+
+## balloon を小さくし、プレイヤーと重ならない位置（プレイヤーの上、入らなければ下）に置く
+func _layout_stone_balloon(balloon_root: Node) -> void:
+	# balloon は DialogueManager 側で遅延開始されるので、本文が入るまで待つ
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_instance_valid(balloon_root):
+		return
+	var balloon: Control = balloon_root.get_node("Balloon")
+	balloon.theme = balloon.theme.duplicate()
+	balloon.theme.default_font_size = STONE_BALLOON_FONT_SIZE
+	# 一行に収める：折り返しを止め、全文の幅を最初から確保する（タイプ中に箱が伸び縮みしないように）
+	var label: RichTextLabel = balloon_root.get_node("%DialogueLabel")
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var font := balloon.get_theme_default_font()
+	var text_w := font.get_string_size(STONE_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, STONE_BALLOON_FONT_SIZE).x
+	label.custom_minimum_size = Vector2(ceil(text_w) + 2, 0)
+	var box: Control = balloon.get_node("MarginContainer")
+	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	box.size = Vector2.ZERO
+	var box_size := box.get_combined_minimum_size()
+	box.size = box_size
+	var screen := get_viewport().get_visible_rect().size
+	var p := _player_screen_position()
+	var x := clampf(p.x - box_size.x / 2.0, 0.0, screen.x - box_size.x)
+	var y := p.y - PLAYER_HALF_HEIGHT - STONE_BALLOON_GAP - box_size.y
+	if y < 0.0:
+		y = p.y + PLAYER_HALF_HEIGHT + STONE_BALLOON_GAP
+	box.position = Vector2(x, y)
+
+## SubViewport 内のプレイヤー位置を画面座標に変換する
+func _player_screen_position() -> Vector2:
+	var in_viewport: Vector2 = player.get_global_transform_with_canvas().origin
+	return container.get_global_transform_with_canvas() * (in_viewport * container.stretch_shrink)
 
 func _close_stone_dialogue() -> void:
 	if is_instance_valid(_stone_balloon):
@@ -258,12 +304,15 @@ func _close_stone_dialogue() -> void:
 func _create_stone_hint() -> void:
 	_stone_hint = Label.new()
 	_stone_hint.text = "Pキー：ポーズ → グラフで過去のコミットへ"
-	_stone_hint.add_theme_font_size_override("font_size", 24)
+	_stone_hint.add_theme_font_size_override("font_size", 14)
 	_stone_hint.add_theme_color_override("font_outline_color", Color.BLACK)
-	_stone_hint.add_theme_constant_override("outline_size", 6)
-	_stone_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_stone_hint.add_theme_constant_override("outline_size", 4)
+	# 最下段の床ブロック 1 列（画面下端から 32px）に重ねて表示する
+	_stone_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_stone_hint.offset_top = -HINT_ROW_HEIGHT
+	_stone_hint.offset_bottom = 0
 	_stone_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_stone_hint.position.y = 24
+	_stone_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_stone_hint.visible = false
 	$CanvasLayer.add_child(_stone_hint)
 

@@ -31,7 +31,16 @@ var supress_jump: bool = false  # ジャンプ抑制フラグ
 var direction: Vector2 = Vector2.ZERO
 var state: PLAYER_STATE = PLAYER_STATE.IDLE  # 現在の状態
 ## 石（ブロック）の中に埋まっているか。true の間は移動・ジャンプ・重力をすべて止める
-var in_stone: bool = false
+## 石の中ではアニメーションも止める（idle が動き続けると不自然なため）
+var in_stone: bool = false:
+	set(value):
+		in_stone = value
+		if not is_node_ready():
+			return
+		if value:
+			animated_sprite_2d.pause()
+		else:
+			animated_sprite_2d.play()
 
 # 物理処理のメインループ
 func _physics_process(delta: float) -> void:

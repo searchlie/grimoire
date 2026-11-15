@@ -10,6 +10,7 @@ func _ready() -> void:
 	self.process_mode = Node.PROCESS_MODE_ALWAYS
 	$CommitGraph.commit_selected.connect(_on_commit_selected)
 	$CommitGraph.gc_requested.connect(_on_gc_requested)
+	$CommitGraph.commit_focused.connect(_on_commit_focused)
 	disableUI()
 
 
@@ -64,6 +65,25 @@ func _refresh_graph() -> void:
 func _on_commit_selected(cid: int) -> void:
 	disableUI()
 	get_tree().current_scene.reset_to(cid)
+
+
+## フォーカス中のコミットに保存されたプレイヤー位置へ光る点を出す
+func _on_commit_focused(cid: int) -> void:
+	var main := get_tree().current_scene
+	var pm: Variant = main.store.checkout_commit(cid).value
+	var level_pos := Vector2(pm["player_pos_x"], pm["player_pos_y"])
+	$WarpDot.show_at(_level_to_local(main, level_pos))
+
+
+## Level 内の座標 → このメニューのローカル座標。
+## Level → SubViewport の画面（カメラ込み）→ SubViewportContainer → 画面 → メニュー の順に変換する
+func _level_to_local(main: Node, level_pos: Vector2) -> Vector2:
+	var container: SubViewportContainer = main.get_node("SubViewportContainer")
+	var level: Node2D = container.get_node("SubViewport/Level")
+	var in_viewport := level.get_global_transform_with_canvas() * level_pos
+	var in_container := in_viewport * float(container.stretch_shrink)
+	var on_screen := container.get_global_transform_with_canvas() * in_container
+	return get_global_transform_with_canvas().affine_inverse() * on_screen
 
 
 func _on_gc_requested() -> void:

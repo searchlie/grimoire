@@ -7,6 +7,8 @@ extends Control
 
 signal commit_selected(cid: int)
 signal gc_requested
+## フォーカス（＝選択）が cid に移った
+signal commit_focused(cid: int)
 
 const COL_W := 56.0
 const LANE_H := 48.0
@@ -273,6 +275,7 @@ func _on_node_focused(cid: int) -> void:
 	_focused_cid = cid
 	_focus_frame = Engine.get_process_frames()
 	_load_button.disabled = not _can_load(cid)
+	commit_focused.emit(cid)
 	var commit = _store.commits[cid]
 	var heads: Array[String] = []
 	var branches := _store.list_branches()

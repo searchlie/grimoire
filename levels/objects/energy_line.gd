@@ -11,6 +11,10 @@ extends Node2D
 ## 線の太さ（px）
 @export var width := 2.0
 @export var color := Color(1, 1, 1, 0.5)
+## ゴーストに重ならないよう、終点（ゴースト側）の手前で線を止める距離（px）。
+## 横線は x 方向、縦線は y 方向の値を使う（プレイヤーは 32x40 なので半分＋余白）
+@export var end_margin_x := 22.0
+@export var end_margin_y := 26.0
 
 var from := Vector2.ZERO
 var to := Vector2.ZERO
@@ -19,7 +23,11 @@ var _phase := 0.0
 
 func set_points(a: Vector2, b: Vector2) -> void:
 	from = a
-	to = b
+	var d := b - a
+	# 主に動いている軸の余白だけ手前で止める（真横／真縦の線を想定）
+	var margin := end_margin_x if absf(d.x) >= absf(d.y) else end_margin_y
+	var length := d.length()
+	to = a + d * maxf(length - margin, 0.0) / length if length > 0.0 else a
 	queue_redraw()
 
 

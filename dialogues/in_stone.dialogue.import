@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c45qdtu5v83kv"
+path="res://.godot/imported/in_stone.dialogue-f7acbc5b0eb727eb909fad85b3bbe792.tres"
+
+[deps]
+
+source_file="res://dialogues/in_stone.dialogue"
+dest_files=["res://.godot/imported/in_stone.dialogue-f7acbc5b0eb727eb909fad85b3bbe792.tres"]
+
+[params]
+
+defaults=true

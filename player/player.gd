@@ -30,9 +30,14 @@ var supress_jump: bool = false  # ジャンプ抑制フラグ
 # プレイヤーの移動と状態管理
 var direction: Vector2 = Vector2.ZERO
 var state: PLAYER_STATE = PLAYER_STATE.IDLE  # 現在の状態
+## 石（ブロック）の中に埋まっているか。true の間は移動・ジャンプ・重力をすべて止める
+var in_stone: bool = false
 
 # 物理処理のメインループ
 func _physics_process(delta: float) -> void:
+	if in_stone:
+		velocity = Vector2.ZERO
+		return
 	apply_gravity(delta)  # 重力の適用
 	get_input()  # 入力の取得
 	apply_movement(delta)  # 移動の適用

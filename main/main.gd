@@ -15,11 +15,18 @@ var _rewind_tween: Tween
 @onready var animated_sprite := $SubViewportContainer/SubViewport/Level/Player/AnimatedSprite2D
 @onready var container = $SubViewportContainer
 
+const IN_STONE_DIALOGUE := preload("res://dialogues/in_stone.dialogue")
+## 石の中にいる間ずっと出すチュートリアル風のヒント（ウィンドウなし）
+var _stone_hint: Label
+## 表示中の「いしのなかにいる」balloon（無ければ null）
+var _stone_balloon: Node
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	white_rect.modulate.a = 0.0
 	var mat = container.material as ShaderMaterial
 	mat.set_shader_parameter("intensity", 0)
+	_create_stone_hint()
 	first_commit("ruby")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -110,6 +117,7 @@ func quick_load(branch:String) -> void:
 	var pm :Variant= store.checkout(branch).value
 	player.position.x = pm["player_pos_x"]
 	player.position.y = pm["player_pos_y"]
+	update_stone()
 	
 ## 現在のブランチの先頭を cid へ移し、その状態に戻る（コミットグラフから呼ばれる）
 func reset_to(cid: int) -> void:
@@ -122,50 +130,129 @@ func reset_to(cid: int) -> void:
 	var pm: Variant = res.value
 	player.position.x = pm["player_pos_x"]
 	player.position.y = pm["player_pos_y"]
+	update_stone()
 	refresh_marker(current_branch)
 
 func _input(event: InputEvent)->void:
+	# リセット・切替は石の中でも効く（詰み回避の要）。プレイヤーの物理処理の外で受ける
 	if event.is_action_pressed("quick_save"):
-		quick_save(current_branch)
+		try_commit()
 	elif event.is_action_pressed("quick_load"):
 		quick_load(current_branch)
 	elif event.is_action_pressed("switch_branch"):
-		var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
-		if another_branch not in store.list_branches():
-			var id:int = quick_save(current_branch)
-			store.create_branch(another_branch, id)
-			refresh_marker(another_branch)
-			refresh_marker("LCA")
-			message.appear(player.position, "BRANCHED!", Color(0,0,1))
-		else:
-			quick_load(another_branch)
-			message.appear(player.position, "SWITCHED!", Color(0,1,0))
-		current_branch = another_branch
-#		player/AnimationSprite2D.modulate = Color(1,0,0) if current_branch == "ruby" else Color(0,0,1)
-		
+		switch_branch()
 	elif event.is_action_pressed("merge_branch"):
-		if len(store.list_branches())<2:
-			message.appear(player.position, "NO OTHER BRANCH!", Color(1,0,0))
+		merge_branch()
+
+## コミット。石の中では reset 先が石の中になって詰むので行わない
+func try_commit() -> void:
+	if player.in_stone:
+		_show_stone_dialogue()
+		return
+	quick_save(current_branch)
+
+func switch_branch() -> void:
+	var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
+	if another_branch not in store.list_branches():
+		if player.in_stone:
+			# 新しいブランチを作るにはコミットが要るので、石の中ではできない
+			_show_stone_dialogue()
 			return
-		var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
-		var current_commit :Variant= store.checkout(current_branch).value
-		var another_commit :Variant= store.checkout(another_branch).value
-		var res = current_commit.merge(another_commit)
-		if res.ok:
-			var pm:Variant = res.value
-			player.position.x = pm["player_pos_x"]
-			player.position.y = pm["player_pos_y"]
-			store.update_branch(current_branch, pm.commit_id)
-			refresh_marker(current_branch)
-			clear_marker(another_branch)
-			clear_marker("LCA")
-			store.delete_branch(another_branch)
+		var id:int = quick_save(current_branch)
+		store.create_branch(another_branch, id)
+		refresh_marker(another_branch)
+		refresh_marker("LCA")
+		message.appear(player.position, "BRANCHED!", Color(0,0,1))
+	else:
+		quick_load(another_branch)
+		message.appear(player.position, "SWITCHED!", Color(0,1,0))
+	current_branch = another_branch
+
+func merge_branch() -> void:
+	if player.in_stone:
+		_show_stone_dialogue()
+		return
+	if len(store.list_branches())<2:
+		message.appear(player.position, "NO OTHER BRANCH!", Color(1,0,0))
+		return
+	var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
+	var current_commit :Variant= store.checkout(current_branch).value
+	var another_commit :Variant= store.checkout(another_branch).value
+	var res = current_commit.merge(another_commit)
+	if res.ok:
+		var pm:Variant = res.value
+		# 式どおりに移動する（押し出しも拒否もしない）
+		player.position.x = pm["player_pos_x"]
+		player.position.y = pm["player_pos_y"]
+		store.update_branch(current_branch, pm.commit_id)
+		refresh_marker(current_branch)
+		clear_marker(another_branch)
+		clear_marker("LCA")
+		store.delete_branch(another_branch)
+		update_stone()
+		if not player.in_stone:
 			message.appear(player.position, "MERGED!", Color(0,1,0))
-		else:
-			message.appear(lca.position, "CONFLICT!", Color(1,0,0))
-			# 引数: (中心, 半径, 色, 塗りつぶし[省略時true], 線幅[省略時-1.0], アンチエイリアス)
-			clock.position = lca.position
-			to_ruby.position = lca.position
-			to_ruby.look_at($SubViewportContainer/SubViewport/Level/ruby.position)
-			to_sapphire.position = lca.position
-			to_sapphire.look_at($SubViewportContainer/SubViewport/Level/sapphire.position)
+	else:
+		message.appear(lca.position, "CONFLICT!", Color(1,0,0))
+		clock.position = lca.position
+		to_ruby.position = lca.position
+		to_ruby.look_at($SubViewportContainer/SubViewport/Level/ruby.position)
+		to_sapphire.position = lca.position
+		to_sapphire.look_at($SubViewportContainer/SubViewport/Level/sapphire.position)
+
+# ---- いしのなかにいる ----
+
+## プレイヤーの現在位置が衝突物と重なっているか（自分自身は除く）
+func is_player_in_stone() -> bool:
+	var shape_node: CollisionShape2D = player.get_node("CollisionShape2D")
+	var params := PhysicsShapeQueryParameters2D.new()
+	params.shape = shape_node.shape
+	params.transform = shape_node.global_transform
+	params.collision_mask = player.collision_mask
+	params.exclude = [player.get_rid()]
+	var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
+	return not space.intersect_shape(params, 1).is_empty()
+
+## 石の中かどうかを判定し直し、表示を切り替える
+func update_stone() -> void:
+	var was_in := bool(player.in_stone)
+	player.in_stone = is_player_in_stone()
+	if player.in_stone:
+		player.velocity = Vector2.ZERO
+		_stone_hint.visible = true
+		if not was_in:
+			_show_stone_dialogue()
+	else:
+		_stone_hint.visible = false
+		_close_stone_dialogue()
+
+func _show_stone_dialogue() -> void:
+	if is_instance_valid(_stone_balloon):
+		return
+	_stone_balloon = DialogueManager.show_dialogue_balloon(IN_STONE_DIALOGUE, "in_stone")
+
+func _close_stone_dialogue() -> void:
+	if is_instance_valid(_stone_balloon):
+		_stone_balloon.queue_free()
+	_stone_balloon = null
+
+func _create_stone_hint() -> void:
+	_stone_hint = Label.new()
+	_stone_hint.text = "Pキー：ポーズ → グラフで過去のコミットへ"
+	_stone_hint.add_theme_font_size_override("font_size", 24)
+	_stone_hint.add_theme_color_override("font_outline_color", Color.BLACK)
+	_stone_hint.add_theme_constant_override("outline_size", 6)
+	_stone_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_stone_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stone_hint.position.y = 24
+	_stone_hint.visible = false
+	$CanvasLayer.add_child(_stone_hint)
+
+## テスト・デバッグ用の状態スナップショット
+func _state() -> Dictionary:
+	return {
+		"in_stone": player.in_stone,
+		"branch": current_branch,
+		"player_pos": player.position,
+		"dialogue_open": is_instance_valid(_stone_balloon),
+	}

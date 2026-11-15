@@ -6,7 +6,12 @@ var _rewind_tween: Tween
 var _branch_color_tween: Tween
 
 ## プレイヤーの紫を置き換える色相（ゴースト・コミットグラフの赤／青に合わせる）
-const BRANCH_HUES := {"ruby": 1.0, "sapphire": 0.61}  # ruby は 0.0 と同じ赤。1.0 にすると切り替え時に紫を経由する
+## ブランチごとの服の色。hue は色相（ruby の 1.0 は 0.0 と同じ赤だが、1.0 にすると切り替え時に紫を経由する）、
+## sat / val は元の紫に対する彩度・明度の倍率（暗くくすんだ赤は茶色に見えるので ruby は彩度を上げる）
+const BRANCH_COLORS := {
+	"ruby": {"hue": 0.98, "sat": 1.5, "val": 0.95},
+	"sapphire": {"hue": 0.61, "sat": 1.0, "val": 0.8},
+}
 const BRANCH_COLOR_SHADER := preload("res://player/branch_color.gdshader")
 @onready var white_rect := $CanvasLayer/ColorRect
 @onready var player := $SubViewportContainer/SubViewport/Level/Player
@@ -210,15 +215,19 @@ func switch_branch() -> void:
 ## プレイヤーの服の色を現在のブランチの色にする。animate なら色相をなめらかに回す
 func _apply_branch_color(animate: bool) -> void:
 	var mat := animated_sprite.material as ShaderMaterial
-	var hue: float = BRANCH_HUES[current_branch]
+	var c: Dictionary = BRANCH_COLORS[current_branch]
 	if _branch_color_tween:
 		_branch_color_tween.kill()
 	if not animate:
-		mat.set_shader_parameter("target_hue", hue)
+		mat.set_shader_parameter("target_hue", c.hue)
+		mat.set_shader_parameter("sat_scale", c.sat)
+		mat.set_shader_parameter("value_boost", c.val)
 		return
-	var from: float = mat.get_shader_parameter("target_hue")
-	_branch_color_tween = create_tween()
-	_branch_color_tween.tween_method(func(v): mat.set_shader_parameter("target_hue", v), from, hue, 0.25)
+	_branch_color_tween = create_tween().set_parallel()
+	for key in [["target_hue", c.hue], ["sat_scale", c.sat], ["value_boost", c.val]]:
+		var param: String = key[0]
+		var from: float = mat.get_shader_parameter(param)
+		_branch_color_tween.tween_method(func(v): mat.set_shader_parameter(param, v), from, key[1], 0.25)
 
 func merge_branch() -> void:
 	if player.in_stone:

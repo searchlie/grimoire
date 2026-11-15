@@ -23,6 +23,7 @@ const SAPPHIRE_COLOR := Color(0.35, 0.5, 1.0)
 const AMETHYST_COLOR := Color(0.75, 0.4, 1.0)
 const PLAIN_COLOR := Color(1, 1, 1)
 const ORPHAN_COLOR := Color(0.6, 0.6, 0.6, 0.35)
+const SELECTED_RING_COLOR := Color(1, 1, 0.4)
 
 ## 分類ごとのノードの色（BOTH は左右に塗り分けるのでここにはない）
 const CLASS_COLORS := {
@@ -36,7 +37,7 @@ const CLASS_COLORS := {
 var _scroll: ScrollContainer
 var _canvas: Control
 var _detail: Label
-var _confirm_reset: ConfirmationDialog
+var _load_button: Button
 var _confirm_gc: ConfirmationDialog
 
 var _store: Store
@@ -45,7 +46,9 @@ var _layout := {}   # cid → Vector2i(列, レーン)
 var _classes := {}  # cid → 分類
 var _buttons := {}  # cid → Button
 var _dots := {}     # cid → ノードの丸を描く Control（点滅対象）
-var _pending_cid := -1
+var _focused_cid := -1
+var _focus_frame := -1  # フォーカスが移ったフレーム（クリック1回目を見分ける）
+var _press_armed := false  # このボタン押下がロードとして有効か
 var _scroll_tween: Tween
 var _blink_tween: Tween
 var _dragging := false
@@ -72,15 +75,18 @@ func _ready() -> void:
 	_detail = Label.new()
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(_detail)
+	_load_button = Button.new()
+	_load_button.text = "ロード"
+	_load_button.focus_mode = Control.FOCUS_NONE  # 押してもノードのフォーカス（＝選択）を奪わない
+	_load_button.disabled = true
+	_load_button.pressed.connect(_load_focused)
+	bottom.add_child(_load_button)
 	var gc_button := Button.new()
 	gc_button.text = "GC"
 	gc_button.focus_mode = Control.FOCUS_NONE
 	gc_button.pressed.connect(func() -> void: _confirm_gc.popup_centered())
 	bottom.add_child(gc_button)
 
-	_confirm_reset = ConfirmationDialog.new()
-	_confirm_reset.confirmed.connect(func() -> void: commit_selected.emit(_pending_cid))
-	add_child(_confirm_reset)
 	_confirm_gc = ConfirmationDialog.new()
 	_confirm_gc.dialog_text = "置き去りのコミットを削除しますか？\n（元に戻せません）"
 	_confirm_gc.confirmed.connect(func() -> void: gc_requested.emit())
@@ -98,6 +104,8 @@ func refresh(store: Store, current_branch: String) -> void:
 		child.queue_free()
 	_buttons.clear()
 	_dots.clear()
+	_focused_cid = -1
+	_load_button.disabled = true
 
 	var max_cell := Vector2i.ZERO
 	for cid: int in _layout:
@@ -121,10 +129,10 @@ func refresh(store: Store, current_branch: String) -> void:
 func _make_node_button(cid: int) -> Button:
 	# ボタン自体は透明にし、丸は子の dot に描く（左右の塗り分けと点滅のため）
 	var button := Button.new()
-	button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	button.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
-	button.add_theme_stylebox_override("hover", _ring(Color(1, 1, 1, 0.5)))
-	button.add_theme_stylebox_override("focus", _ring(Color(1, 1, 0.4)))
+	# Godot 4.6 はマウスで移ったフォーカスの focus スタイルを描かないので、
+	# 選択中の輪は focus ではなく normal 等の差し替えで出す（_set_selected_style）
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	_set_selected_style(button, false)
 	button.size = Vector2.ONE * NODE_R * 2
 	var dot := Control.new()
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -134,11 +142,19 @@ func _make_node_button(cid: int) -> Button:
 	_dots[cid] = dot
 	button.position = _cell_pos(_layout[cid]) - Vector2.ONE * NODE_R
 	button.focus_entered.connect(_on_node_focused.bind(cid))
-	button.pressed.connect(_on_node_pressed.bind(cid))
+	button.button_down.connect(_on_node_down.bind(cid))
+	button.pressed.connect(_on_node_pressed)
 	return button
 
 
-## ノードの外側に出る輪（フォーカス・ホバー表示）
+func _set_selected_style(button: Button, selected: bool) -> void:
+	var base: StyleBox = _ring(SELECTED_RING_COLOR) if selected else StyleBoxEmpty.new()
+	button.add_theme_stylebox_override("normal", base)
+	button.add_theme_stylebox_override("pressed", base)
+	button.add_theme_stylebox_override("hover", base if selected else _ring(Color(1, 1, 1, 0.5)))
+
+
+## ノードの外側に出る輪（選択・ホバー表示）
 func _ring(color: Color) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
 	box.draw_center = false
@@ -251,6 +267,12 @@ func _draw_arrow_head(points: PackedVector2Array, color: Color) -> void:
 # --- 操作 ---------------------------------------------------------------------
 
 func _on_node_focused(cid: int) -> void:
+	if _buttons.has(_focused_cid):
+		_set_selected_style(_buttons[_focused_cid], false)
+	_set_selected_style(_buttons[cid], true)
+	_focused_cid = cid
+	_focus_frame = Engine.get_process_frames()
+	_load_button.disabled = not _can_load(cid)
 	var commit = _store.commits[cid]
 	var heads: Array[String] = []
 	var branches := _store.list_branches()
@@ -262,10 +284,25 @@ func _on_node_focused(cid: int) -> void:
 	_scroll_to_center(_buttons[cid])
 
 
-func _on_node_pressed(cid: int) -> void:
-	_pending_cid = cid
-	_confirm_reset.dialog_text = "#%d に戻りますか？\n（%s の先頭がここへ移動します）" % [cid, _current_branch]
-	_confirm_reset.popup_centered()
+## クリックはフォーカスを移してから button_down が来る。
+## 同じフレームでフォーカスが移ったなら、それは選択のためのクリックなのでロードしない。
+func _on_node_down(cid: int) -> void:
+	_press_armed = not (_focused_cid == cid and _focus_frame == Engine.get_process_frames())
+
+
+func _on_node_pressed() -> void:
+	if _press_armed:
+		_load_focused()
+
+
+## 現在のブランチの先頭へ戻っても何も変わらないので、それ以外のときだけロードできる
+func _can_load(cid: int) -> bool:
+	return _store.list_branches().get(_current_branch, -1) != cid
+
+
+func _load_focused() -> void:
+	if _focused_cid >= 0 and _can_load(_focused_cid):
+		commit_selected.emit(_focused_cid)
 
 
 func _scroll_to_center(node: Control) -> void:

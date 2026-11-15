@@ -3,6 +3,11 @@ var store := Store.new()
 var current_branch := "ruby"
 var _flash_tween: Tween
 var _rewind_tween: Tween
+var _branch_color_tween: Tween
+
+## プレイヤーの紫を置き換える色相（ゴースト・コミットグラフの赤／青に合わせる）
+const BRANCH_HUES := {"ruby": 1.0, "sapphire": 0.61}  # ruby は 0.0 と同じ赤。1.0 にすると切り替え時に紫を経由する
+const BRANCH_COLOR_SHADER := preload("res://player/branch_color.gdshader")
 @onready var white_rect := $CanvasLayer/ColorRect
 @onready var player := $SubViewportContainer/SubViewport/Level/Player
 @onready var lca := $SubViewportContainer/SubViewport/Level/LCA
@@ -43,7 +48,11 @@ func _ready() -> void:
 	var mat = container.material as ShaderMaterial
 	mat.set_shader_parameter("intensity", 0)
 	_create_stone_hint()
+	var branch_mat := ShaderMaterial.new()
+	branch_mat.shader = BRANCH_COLOR_SHADER
+	animated_sprite.material = branch_mat
 	first_commit("ruby")
+	_apply_branch_color(false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -196,6 +205,20 @@ func switch_branch() -> void:
 		quick_load(another_branch)
 		message.appear(player.position, "SWITCHED!", Color(0,1,0))
 	current_branch = another_branch
+	_apply_branch_color(true)
+
+## プレイヤーの服の色を現在のブランチの色にする。animate なら色相をなめらかに回す
+func _apply_branch_color(animate: bool) -> void:
+	var mat := animated_sprite.material as ShaderMaterial
+	var hue: float = BRANCH_HUES[current_branch]
+	if _branch_color_tween:
+		_branch_color_tween.kill()
+	if not animate:
+		mat.set_shader_parameter("target_hue", hue)
+		return
+	var from: float = mat.get_shader_parameter("target_hue")
+	_branch_color_tween = create_tween()
+	_branch_color_tween.tween_method(func(v): mat.set_shader_parameter("target_hue", v), from, hue, 0.25)
 
 func merge_branch() -> void:
 	if player.in_stone:

@@ -1,0 +1,39 @@
+extends GutTest
+## ブランチが 1 本のときは amethyst。分岐で ruby（元の側）/ sapphire（新しい側）、マージで amethyst に戻る
+
+var main: Node
+
+func before_each():
+	main = load("res://main/main.tscn").instantiate()
+	add_child_autofree(main)
+	await wait_physics_frames(2)
+
+func test_starts_as_amethyst():
+	assert_eq(main.current_branch, "amethyst")
+	assert_eq(main.store.list_branches().keys(), ["amethyst"])
+
+func test_branch_renames_origin_to_ruby_and_moves_to_sapphire():
+	main.switch_branch()
+	assert_eq(main.current_branch, "sapphire")
+	var branches: Dictionary = main.store.list_branches()
+	assert_eq(branches.keys().size(), 2)
+	assert_true(branches.has("ruby"))
+	assert_true(branches.has("sapphire"))
+
+func test_switch_after_branch_goes_to_ruby():
+	main.switch_branch()
+	main.switch_branch()
+	assert_eq(main.current_branch, "ruby")
+
+func test_merge_returns_to_amethyst():
+	main.switch_branch()
+	main.merge_branch()
+	assert_eq(main.current_branch, "amethyst")
+	assert_eq(main.store.list_branches().keys(), ["amethyst"])
+
+func test_branch_again_after_merge():
+	main.switch_branch()
+	main.merge_branch()
+	main.switch_branch()
+	assert_eq(main.current_branch, "sapphire")
+	assert_true(main.store.list_branches().has("ruby"))

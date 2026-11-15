@@ -20,6 +20,7 @@ const WHEEL_STEP := 60.0
 
 const RUBY_COLOR := Color(1.0, 0.3, 0.3)
 const SAPPHIRE_COLOR := Color(0.35, 0.5, 1.0)
+const AMETHYST_COLOR := Color(0.75, 0.4, 1.0)
 const PLAIN_COLOR := Color(1, 1, 1)
 const ORPHAN_COLOR := Color(0.6, 0.6, 0.6, 0.35)
 
@@ -27,6 +28,7 @@ const ORPHAN_COLOR := Color(0.6, 0.6, 0.6, 0.35)
 const CLASS_COLORS := {
 	CommitGraphClassify.RUBY: RUBY_COLOR,
 	CommitGraphClassify.SAPPHIRE: SAPPHIRE_COLOR,
+	CommitGraphClassify.AMETHYST: AMETHYST_COLOR,
 	CommitGraphClassify.REACHABLE: PLAIN_COLOR,
 	CommitGraphClassify.ORPHAN: ORPHAN_COLOR,
 }

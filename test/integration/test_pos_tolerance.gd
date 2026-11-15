@@ -14,13 +14,13 @@ func _head_pos(branch: String) -> Vector2:
 	return Vector2(pm["player_pos_x"], pm["player_pos_y"])
 
 func _branch_at_lca() -> Vector2:
-	main.switch_branch()  # sapphire を作成（この時点が LCA）
+	main.switch_branch()  # amethyst → ruby、sapphire を作成（この時点が LCA）
 	return _head_pos("sapphire")
 
 func test_commit_does_not_move_player():
 	var p: Vector2 = main.player.position + Vector2(3.3, 0)
 	main.player.position = p
-	main.quick_save("ruby")
+	main.quick_save("amethyst")
 	assert_eq(main.player.position, p)
 
 func test_within_tolerance_records_lca_value():
@@ -39,5 +39,5 @@ func test_outside_tolerance_records_raw_value():
 func test_single_branch_records_raw_value():
 	var p: Vector2 = main.player.position + Vector2(1, 1)
 	main.player.position = p
-	main.quick_save("ruby")
-	assert_eq(_head_pos("ruby"), p)
+	main.quick_save("amethyst")
+	assert_eq(_head_pos("amethyst"), p)

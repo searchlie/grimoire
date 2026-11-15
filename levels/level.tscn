@@ -24,6 +24,11 @@ modulate = Color(0, 0, 3.2944162, 0.39215687)
 position = Vector2(-157, -56)
 scale = Vector2(4, 4)
 
+[node name="amethyst" type="Sprite2D" parent="."]
+modulate = Color(1.8, 0, 3.2944162, 0.39215687)
+position = Vector2(-310, -56)
+scale = Vector2(4, 4)
+
 [node name="LCA" type="Sprite2D" parent="." unique_id=1211783285]
 visible = false
 modulate = Color(0, 3.2944162, 0, 0.39215687)

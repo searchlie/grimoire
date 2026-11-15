@@ -34,7 +34,7 @@ func _enter_stone() -> void:
 	var p0: Vector2 = main.player.position
 	var stone := _stone_position()
 	assert_ne(stone, Vector2.INF, "内側のブロックが見つからない")
-	main.switch_branch()            # sapphire を P0 で作成
+	main.switch_branch()            # amethyst → ruby に改名し、sapphire を P0 で作成
 	main.player.position = stone
 	main.quick_save("sapphire")     # sapphire: P0 + d
 	main.switch_branch()            # ruby(P0) に戻る

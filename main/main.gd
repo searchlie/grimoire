@@ -1,6 +1,9 @@
 extends Node2D
 var store := Store.new()
-var current_branch := "ruby"
+## ブランチが 1 本のときは amethyst。分岐すると元の側が ruby、新しい側が sapphire になり、
+## マージすると残った側が amethyst に戻る
+const AMETHYST := "amethyst"
+var current_branch := AMETHYST
 var _flash_tween: Tween
 var _rewind_tween: Tween
 var _branch_color_tween: Tween
@@ -9,6 +12,7 @@ var _branch_color_tween: Tween
 ## ブランチごとの服の色。hue は色相（ruby の 1.0 は 0.0 と同じ赤だが、1.0 にすると切り替え時に紫を経由する）、
 ## sat / val は元の紫に対する彩度・明度の倍率（暗くくすんだ赤は茶色に見えるので ruby は彩度を上げる）
 const BRANCH_COLORS := {
+	"amethyst": {"hue": 0.79, "sat": 1.0, "val": 1.0},  # 元のスプライトの紫そのまま
 	"ruby": {"hue": 0.98, "sat": 1.5, "val": 0.95},
 	"sapphire": {"hue": 0.61, "sat": 1.0, "val": 0.8},
 }
@@ -56,7 +60,7 @@ func _ready() -> void:
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
-	first_commit("ruby")
+	first_commit(AMETHYST)
 	_apply_branch_color(false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -142,7 +146,7 @@ func quick_save(branch:String)->int:
 ## LCA の値に揃える（キャラ自体は動かさない）
 func _commit_pos(branch: String, head: int) -> Dictionary:
 	var pos := {"player_pos_x": player.position.x, "player_pos_y": player.position.y}
-	var other := "sapphire" if branch == "ruby" else "ruby"
+	var other := _other_branch(branch)
 	var branches := store.list_branches()
 	if other not in branches:
 		return pos
@@ -194,22 +198,45 @@ func try_commit() -> void:
 		return
 	quick_save(current_branch)
 
+## ruby ⇔ sapphire。amethyst（1 本だけ）には相手がいないので ""
+func _other_branch(branch: String) -> String:
+	match branch:
+		"ruby": return "sapphire"
+		"sapphire": return "ruby"
+	return ""
+
+## マーカー（ゴースト）の名前を変える：old のゴーストを消し、new のゴーストを同じ場所に出す
+func _rename_marker(old_name: String, new_name: String) -> void:
+	var level := $SubViewportContainer/SubViewport/Level
+	var old_node: Sprite2D = level.get_node(old_name)
+	var new_node: Sprite2D = level.get_node(new_name)
+	new_node.texture = old_node.texture
+	new_node.global_position = old_node.global_position
+	new_node.scale = old_node.scale
+	new_node.rotation = old_node.rotation
+	new_node.modulate.a = old_node.modulate.a
+	clear_marker(old_name)
+
 func switch_branch() -> void:
-	var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
-	if another_branch not in store.list_branches():
+	if current_branch == AMETHYST:
 		if player.in_stone:
 			# 新しいブランチを作るにはコミットが要るので、石の中ではできない
 			_show_stone_dialogue()
 			return
-		var id:int = quick_save(current_branch)
-		store.create_branch(another_branch, id)
-		refresh_marker(another_branch)
+		# 分岐：元の側（amethyst）が ruby になり、新しい sapphire へ移る
+		var id:int = quick_save(AMETHYST)
+		store.rename_branch(AMETHYST, "ruby")
+		_rename_marker(AMETHYST, "ruby")
+		store.create_branch("sapphire", id)
+		refresh_marker("sapphire")
 		refresh_marker("LCA")
 		message.appear(player.position, "BRANCHED!", Color(0,0,1))
+		current_branch = "sapphire"
 	else:
+		var another_branch := _other_branch(current_branch)
 		quick_load(another_branch)
 		message.appear(player.position, "SWITCHED!", Color(0,1,0))
-	current_branch = another_branch
+		current_branch = another_branch
 	_apply_branch_color(true)
 
 ## プレイヤーの服の色を現在のブランチの色にする。animate なら色相をなめらかに回す
@@ -236,7 +263,7 @@ func merge_branch() -> void:
 	if len(store.list_branches())<2:
 		message.appear(player.position, "NO OTHER BRANCH!", Color(1,0,0))
 		return
-	var another_branch :String= "sapphire" if current_branch == "ruby" else "ruby"
+	var another_branch := _other_branch(current_branch)
 	var current_commit :Variant= store.checkout(current_branch).value
 	var another_commit :Variant= store.checkout(another_branch).value
 	var res = current_commit.merge(another_commit)
@@ -250,6 +277,11 @@ func merge_branch() -> void:
 		clear_marker(another_branch)
 		clear_marker("LCA")
 		store.delete_branch(another_branch)
+		# 1 本に戻ったので amethyst に改名する
+		store.rename_branch(current_branch, AMETHYST)
+		_rename_marker(current_branch, AMETHYST)
+		current_branch = AMETHYST
+		_apply_branch_color(true)
 		update_stone()
 		if not player.in_stone:
 			message.appear(player.position, "MERGED!", Color(0,1,0))

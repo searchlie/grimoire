@@ -110,6 +110,21 @@ func delete_branch(name: String) -> PMapResult:
 	return PMapResult.new(true)
 
 
+## ブランチの名前を変える。指すコミットはそのまま。
+##
+## @param old_name: 今のブランチ名（String）。
+## @param new_name: 新しいブランチ名（String）。既に存在する名前は不可。
+## @return: 成功時は ok=true、失敗時はエラーメッセージ付き Result。
+func rename_branch(old_name: String, new_name: String) -> PMapResult:
+	if not branches.has(old_name):
+		return PMapResult.new(false, null, "branch '" + old_name + "' does not exist")
+	if branches.has(new_name):
+		return PMapResult.new(false, null, "branch '" + new_name + "' already exists")
+	branches[new_name] = branches[old_name]
+	branches.erase(old_name)
+	return PMapResult.new(true)
+
+
 ## ブランチ名 → コミット ID の辞書のコピーを返す。
 ##
 ## @return: branches のシャローコピー（Dictionary）。

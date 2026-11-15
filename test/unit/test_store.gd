@@ -195,3 +195,23 @@ func test_checkout_commit_fails_for_unknown_id():
 	var store = Store.new()
 	var res = store.checkout_commit(42)
 	assert_false(res.ok)
+
+func test_rename_branch():
+	var store = Store.new()
+	var id = store.add_commit({}, [])
+	store.create_branch("amethyst", id)
+	var res = store.rename_branch("amethyst", "ruby")
+	assert_true(res.ok, res.error)
+	assert_eq(store.list_branches(), {"ruby": id})
+
+func test_rename_branch_missing():
+	var store = Store.new()
+	assert_false(store.rename_branch("amethyst", "ruby").ok)
+
+func test_rename_branch_to_existing():
+	var store = Store.new()
+	var id = store.add_commit({}, [])
+	store.create_branch("ruby", id)
+	store.create_branch("sapphire", id)
+	assert_false(store.rename_branch("ruby", "sapphire").ok)
+	assert_eq(store.list_branches(), {"ruby": id, "sapphire": id})

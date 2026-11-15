@@ -79,6 +79,11 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 - Game Off の締め切り（2026-12-02 06:37 JST）までは、両方に同じ内容を push して同期させる。
 - Game Off 後は `gameoff` を更新せず、`origin`（git-game）だけで開発を続ける。
 
+### ブランチ運用
+
+- 作業は main から作業ブランチを切って行う。
+- 終わったら PR は作らず、ローカルで main にマージしてから push する。
+
 ### その他の約束
 
 - レンダラーは Compatibility（Web書き出しの必須条件）。
@@ -111,10 +116,15 @@ addons/pmap/                — GDScript 移植: HAMT ベース不変辞書型�
 
 ## 初回セットアップ
 
-`addons/` は **gitignore** されている（自作の `addons/pmap/` のみ例外として追跡）ため、以下の外部アドオンは各自 Godot AssetLib 等で `addons/` に配置し、プロジェクト設定で有効化する:
-- `gut` — テストフレームワーク（設定は `.gutconfig.json`）
-- `dialogue_manager` — 会話システム（autoload `DialogueManager`）
-- `open_godot_mcp` — Open Godot MCP のエディタブリッジ（`open-godot-mcp` の uv キャッシュ内 `share/open_godot_mcp/addons/open_godot_mcp` からコピー）
+`addons/` は **gitignore** されている。例外として追跡しているのは、自作の `addons/pmap/` と、実行時に必要な `addons/dialogue_manager/`（3.10.1 を同梱、autoload `DialogueManager`）の2つ。そのため、clone してすぐにゲームを起動できる。
+
+テストを実行する場合だけ、**gut** を手動で導入する（同梱していない）:
+
+1. GUT の GitHub リリース [v9.6.0](https://github.com/bitwes/Gut/releases/tag/v9.6.0) の zip をダウンロードする（バージョンは 9.6.0 に固定）。
+2. zip 内の `addons/gut/` を、このプロジェクトの `addons/gut/` に配置する。
+3. **配置してから** プロジェクトを開く。gut はプロジェクト設定で有効化済みなので、追加の操作は不要（配置前に開くと「プラグインが見つからない」エラーが出るが、ゲームの起動には影響しない）。テストの設定は `.gutconfig.json`。
+
+開発者向け（任意）: `open_godot_mcp` は Open Godot MCP のエディタブリッジ（`open-godot-mcp` の uv キャッシュ内 `share/open_godot_mcp/addons/open_godot_mcp` からコピー）。開発専用のため、コードフリーズ時に `project.godot` から参照（autoload `McpRuntimeAutoload` と有効プラグイン）を外す（Issue #14）。
 
 ## テストの実行
 

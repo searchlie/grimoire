@@ -1,5 +1,6 @@
 .godot/
 addons/*
 !addons/pmap/
+!addons/dialogue_manager/
 *.tmp
 export/

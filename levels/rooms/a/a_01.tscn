@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://sxay65it8ta4"]
 
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://levels/objects/breakable_floor.tscn" id="breakable"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
 [ext_resource type="PackedScene" uid="uid://cuhxrx2mna5fb" path="res://levels/objects/needle_ceiling.tscn" id="needle"]
-[ext_resource type="PackedScene" path="res://levels/objects/breakable_floor.tscn" id="breakable"]
 
 [node name="A01" unique_id=987486484 instance=ExtResource("base")]
 
@@ -13,7 +13,7 @@ tile_map_data = PackedByteArray("AAAUAPD/AAACAAgAAAAUAO//AAACAAgAAAAUAO7/AAACAAg
 [node name="DecorationLayer" parent="." index="1" unique_id=637515817]
 tile_map_data = PackedByteArray("AAAQAPr/AgAFAAEAAAALAPr/AgACAAEAAAABAPr/AgADAAEAAAADAPj/AgAEAAMAAAADAPn/AgAEAAQAAAALAPj/AgAEAAMAAAALAPn/AgAEAAQAAAAEAPj/AgAFAAMAAAAEAPn/AgAFAAQAAAAMAPj/AgAFAAMAAAAMAPn/AgAFAAQAAAAGAPr/AgACAAEAAAAHAPr/AgAEAAEAAAACAPr/AgAEAAEAAAA=")
 
-[node name="start" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=1612394688]
+[node name="start" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=1165334864]
 position = Vector2(63, -493)
 
 [node name="right" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="1" unique_id=804680391]
@@ -27,5 +27,5 @@ target_entrance = &"left"
 [node name="NeedleCeiling" parent="." index="4" unique_id=1610078727 instance=ExtResource("needle")]
 position = Vector2(867, -158)
 
-[node name="BreakableFloor" parent="." instance=ExtResource("breakable")]
+[node name="BreakableFloor" parent="." index="5" unique_id=96994142 instance=ExtResource("breakable")]
 position = Vector2(400, -176)

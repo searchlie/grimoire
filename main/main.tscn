@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cls0t1am1d526" path="res://main/main.gd" id="1_85g3d"]
 [ext_resource type="Shader" uid="uid://d0s07hlvauqpd" path="res://effects/vhs_effect.gdshader" id="1_tipki"]
+[ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://player/player.tscn" id="2_ppgk2"]
+[ext_resource type="Script" uid="uid://788uda4oo7bn" path="res://ui/message/message.gd" id="5_2r41h"]
+[ext_resource type="Script" uid="uid://bix5804p5bjw6" path="res://levels/objects/clock.gd" id="5_ppgk2"]
 [ext_resource type="AudioStream" uid="uid://c8jqcnrmweklg" path="res://assets/sfx/camera_shutter.mp3" id="5_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://cph3d6opa2g8e" path="res://assets/sfx/beep.mp3" id="6_4dugh"]
 [ext_resource type="PackedScene" uid="uid://cfu60boabltbf" path="res://ui/pause_menu/pause_menu.tscn" id="6_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://badkrp3f0m0rf" path="res://assets/sfx/rewind_short.mp3" id="7_trceg"]
-[ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://player/player.tscn" id="2_ppgk2"]
-[ext_resource type="Script" uid="uid://788uda4oo7bn" path="res://ui/message/message.gd" id="5_2r41h"]
-[ext_resource type="Script" uid="uid://bix5804p5bjw6" path="res://levels/objects/clock.gd" id="5_ppgk2"]
-[ext_resource type="Script" path="res://levels/objects/energy_line.gd" id="8_energy"]
+[ext_resource type="Script" uid="uid://bgxhqxdf5lrmu" path="res://levels/objects/energy_line.gd" id="8_energy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_85g3d"]
 shader = ExtResource("1_tipki")
@@ -21,6 +21,8 @@ shader_parameter/time_offset = 0.0
 
 [node name="Main" type="Node2D" unique_id=514992048]
 script = ExtResource("1_85g3d")
+start_room = "uid://byhihokjkvnqe"
+start_entrance = &"left"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1571735494]
 material = SubResource("ShaderMaterial_85g3d")
@@ -40,16 +42,16 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(640, 352)
 render_target_update_mode = 4
 
-[node name="RoomContainer" type="Node2D" parent="SubViewportContainer/SubViewport"]
+[node name="RoomContainer" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=1173130874]
 
-[node name="Stage" type="Node2D" parent="SubViewportContainer/SubViewport"]
+[node name="Stage" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=844394593]
 
-[node name="LcaToRuby" type="Node2D" parent="SubViewportContainer/SubViewport/Stage"]
+[node name="LcaToRuby" type="Node2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=973500061]
 visible = false
 script = ExtResource("8_energy")
 color = Color(1, 0.2, 0.3, 0.6)
 
-[node name="LcaToSapphire" type="Node2D" parent="SubViewportContainer/SubViewport/Stage"]
+[node name="LcaToSapphire" type="Node2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=878760031]
 visible = false
 script = ExtResource("8_energy")
 color = Color(0.25, 0.45, 1, 0.6)
@@ -69,7 +71,7 @@ modulate = Color(0, 0, 3.2944162, 0.39215687)
 position = Vector2(-157, -56)
 scale = Vector2(4, 4)
 
-[node name="amethyst" type="Sprite2D" parent="SubViewportContainer/SubViewport/Stage"]
+[node name="amethyst" type="Sprite2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=1336420290]
 modulate = Color(1.8, 0, 3.2944162, 0.39215687)
 position = Vector2(-310, -56)
 scale = Vector2(4, 4)

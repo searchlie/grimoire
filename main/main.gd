@@ -121,6 +121,8 @@ func enter_room(path: String, entrance: StringName) -> void:
 		store = rooms[path].store
 		current_branch = rooms[path].branch
 		_restore_markers()
+		# 立ち位置はコミットしないが、部屋の状態は HEAD に戻す（仕様 項目12）
+		_apply_room_state(store.checkout(current_branch).value)
 	else:
 		store = Store.new()
 		current_branch = AMETHYST
@@ -275,10 +277,12 @@ func _update_lca_link(line: Node2D, lca_pos: Vector2, head_pos: Vector2) -> void
 
 func first_commit(branch:String) -> int:
 	refresh_marker(branch)
-	var id :int = store.add_commit({
+	var data := {
 		"player_pos_x": player.position.x,
 		"player_pos_y": player.position.y,
-		}, [], "First commit")
+		}
+	data.merge(_room_state())
+	var id :int = store.add_commit(data, [], "First commit")
 	store.create_branch(branch, id)
 	return id
 
@@ -298,16 +302,38 @@ func _commit_pos(branch: String, head: int) -> Dictionary:
 	var pos := {"player_pos_x": player.position.x, "player_pos_y": player.position.y}
 	var other := _other_branch(branch)
 	var branches := store.list_branches()
-	if other not in branches:
-		return pos
-	var lca_id: int = Merge.find_lca(store, head, branches[other])
-	if lca_id < 0:
-		return pos
-	var lca_pm: Variant = store.checkout_commit(lca_id).value
-	for key in pos:
-		if absf(pos[key] - lca_pm[key]) <= POS_TOLERANCE:
-			pos[key] = lca_pm[key]
+	if other in branches:
+		var lca_id: int = Merge.find_lca(store, head, branches[other])
+		if lca_id >= 0:
+			var lca_pm: Variant = store.checkout_commit(lca_id).value
+			for key in pos:
+				if absf(pos[key] - lca_pm[key]) <= POS_TOLERANCE:
+					pos[key] = lca_pm[key]
+	pos.merge(_room_state())
 	return pos
+
+## 部屋の中で git に記録するもの（グループ "versioned" のノード）の状態（仕様 項目14）
+const ROOM_STATE_PREFIX := "obj:"
+
+func _versioned_nodes() -> Array[Node]:
+	var out: Array[Node] = []
+	for node in get_tree().get_nodes_in_group("versioned"):
+		if room and room.is_ancestor_of(node):
+			out.append(node)
+	return out
+
+func _room_state() -> Dictionary:
+	var d := {}
+	for node in _versioned_nodes():
+		d[ROOM_STATE_PREFIX + str(room.get_path_to(node))] = node.save_state()
+	return d
+
+## コミットに記録された部屋の状態を戻す。記録の無いノードはそのまま
+func _apply_room_state(pm: Variant) -> void:
+	for node in _versioned_nodes():
+		var key := ROOM_STATE_PREFIX + str(room.get_path_to(node))
+		if pm.has(key):
+			node.load_state(pm.get_value(key))
 
 func quick_load(branch:String) -> void:
 	rewind_effect()
@@ -318,8 +344,9 @@ func _load_position(branch: String) -> void:
 	var pm :Variant= store.checkout(branch).value
 	player.position.x = pm["player_pos_x"]
 	player.position.y = pm["player_pos_y"]
+	_apply_room_state(pm)
 	update_stone()
-	
+
 ## 現在のブランチの先頭を cid へ移し、その状態に戻る（コミットグラフから呼ばれる）
 func reset_to(cid: int) -> void:
 	var res := store.checkout_commit(cid)
@@ -331,6 +358,7 @@ func reset_to(cid: int) -> void:
 	var pm: Variant = res.value
 	player.position.x = pm["player_pos_x"]
 	player.position.y = pm["player_pos_y"]
+	_apply_room_state(pm)
 	update_stone()
 	refresh_marker(current_branch)
 	_refresh_lca_links()
@@ -447,6 +475,7 @@ func merge_branch() -> void:
 		# 式どおりに移動する（押し出しも拒否もしない）
 		player.position.x = pm["player_pos_x"]
 		player.position.y = pm["player_pos_y"]
+		_apply_room_state(pm)
 		store.update_branch(current_branch, pm.commit_id)
 		refresh_marker(current_branch)
 		var absorbed: Sprite2D = $SubViewportContainer/SubViewport/Stage.get_node(another_branch)

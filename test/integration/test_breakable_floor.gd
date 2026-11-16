@@ -1,0 +1,51 @@
+extends GutTest
+## 壊れる床（仕様 項目14）：踏むと壊れ、R・reset・再入室で HEAD の状態に戻る
+
+const A02 := "res://levels/rooms/a/a_02.tscn"
+
+var main: Node
+var floor_node: BreakableFloor
+
+func before_each():
+	main = load("res://main/main.tscn").instantiate()
+	add_child_autofree(main)
+	await wait_physics_frames(2)
+	floor_node = main.room.get_node("BreakableFloor")
+
+## 床の真上に落として踏ませる
+func _step_on_floor() -> void:
+	main.player.position = floor_node.position + Vector2(0, -60)
+	main.player.velocity = Vector2.ZERO
+	await wait_physics_frames(30)
+
+func test_floor_breaks_when_stepped_on():
+	assert_false(floor_node.broken)
+	await _step_on_floor()
+	assert_true(floor_node.broken, "上から乗ると壊れる")
+	assert_gt(main.player.position.y, floor_node.position.y, "床を抜けて下へ落ちる")
+
+func test_quick_load_restores_floor():
+	await _step_on_floor()
+	main.quick_load(main.current_branch)
+	assert_false(floor_node.broken, "R で床も HEAD の状態に戻る")
+
+func test_commit_after_break_keeps_it_broken():
+	await _step_on_floor()
+	main.quick_save(main.current_branch)
+	floor_node.broken = false
+	main.quick_load(main.current_branch)
+	assert_true(floor_node.broken, "壊れた後のコミットには壊れた状態が記録される")
+
+func test_reset_to_first_commit_restores_floor():
+	await _step_on_floor()
+	main.quick_save(main.current_branch)
+	main.reset_to(0)
+	assert_false(floor_node.broken)
+
+func test_reentry_restores_head_room_state():
+	await _step_on_floor()
+	main.quick_save(main.current_branch)
+	main.enter_room(A02, &"left")
+	main.enter_room("res://levels/rooms/a/a_01.tscn", &"right")
+	var reentered: BreakableFloor = main.room.get_node("BreakableFloor")
+	assert_true(reentered.broken, "再入室では HEAD の部屋の状態を復元する")

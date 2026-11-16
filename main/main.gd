@@ -35,18 +35,18 @@ var merge_sound: AudioStreamPlayer
 ## LCA の菱形とエネルギー線をマージ時にフェードさせる Tween
 var _lca_fade_tween: Tween
 @onready var white_rect := $CanvasLayer/ColorRect
-@onready var player := $SubViewportContainer/SubViewport/Level/Player
-@onready var lca := $SubViewportContainer/SubViewport/Level/LCA
-@onready var lca_to_ruby := $SubViewportContainer/SubViewport/Level/LcaToRuby
-@onready var lca_to_sapphire := $SubViewportContainer/SubViewport/Level/LcaToSapphire
-@onready var clock := $SubViewportContainer/SubViewport/Level/Clock
-@onready var to_ruby := $SubViewportContainer/SubViewport/Level/ToRuby
-@onready var to_sapphire := $SubViewportContainer/SubViewport/Level/ToSapphire
-@onready var message := $SubViewportContainer/SubViewport/Level/Message
+@onready var player := $SubViewportContainer/SubViewport/Stage/Player
+@onready var lca := $SubViewportContainer/SubViewport/Stage/LCA
+@onready var lca_to_ruby := $SubViewportContainer/SubViewport/Stage/LcaToRuby
+@onready var lca_to_sapphire := $SubViewportContainer/SubViewport/Stage/LcaToSapphire
+@onready var clock := $SubViewportContainer/SubViewport/Stage/Clock
+@onready var to_ruby := $SubViewportContainer/SubViewport/Stage/ToRuby
+@onready var to_sapphire := $SubViewportContainer/SubViewport/Stage/ToSapphire
+@onready var message := $SubViewportContainer/SubViewport/Stage/Message
 @onready var shutter_sound := $ShutterSound
 @onready var rewind_sound := $RewindSound
 @onready var beep_sound := $BeepSound
-@onready var animated_sprite := $SubViewportContainer/SubViewport/Level/Player/AnimatedSprite2D
+@onready var animated_sprite := $SubViewportContainer/SubViewport/Stage/Player/AnimatedSprite2D
 @onready var container = $SubViewportContainer
 
 ## 「同じ座標」とみなす許容誤差（px）。LCA との差がこれ以内なら LCA の値として記録する（Issue #20）
@@ -77,7 +77,7 @@ func _ready() -> void:
 	mat.set_shader_parameter("intensity", 0)
 	_create_stone_hint()
 	fx = BranchFx.new()
-	$SubViewportContainer/SubViewport/Level.add_child(fx)
+	$SubViewportContainer/SubViewport/Stage.add_child(fx)
 	branch_sound = _make_sound(BRANCH_SOUND)
 	switch_sound = _make_sound(SWITCH_SOUND)
 	merge_sound = _make_sound(MERGE_SOUND)
@@ -138,7 +138,7 @@ func refresh_marker(marker:String)->void:
 	var current_frame_index: int = animated_sprite.frame	
 	var current_texture: Texture2D = current_sprite_frames.get_frame_texture(current_animation, current_frame_index)	
 
-	var marker_node := $SubViewportContainer/SubViewport/Level.get_node(marker)
+	var marker_node := $SubViewportContainer/SubViewport/Stage.get_node(marker)
 	BranchFx.stop_pop(marker_node)
 	marker_node.texture = current_texture
 	marker_node.global_position = animated_sprite.global_position
@@ -151,7 +151,7 @@ func refresh_marker(marker:String)->void:
 #	marker_node.position = player.position
 
 func clear_marker(marker:String)->void:
-	var marker_node := $SubViewportContainer/SubViewport/Level.get_node(marker)
+	var marker_node := $SubViewportContainer/SubViewport/Stage.get_node(marker)
 	BranchFx.stop_pop(marker_node)
 	marker_node.modulate.a = 0 
 #	marker_node.position.y = -100
@@ -299,7 +299,7 @@ func _other_branch(branch: String) -> String:
 
 ## マーカー（ゴースト）の名前を変える：old のゴーストを消し、new のゴーストを同じ場所に出す
 func _rename_marker(old_name: String, new_name: String) -> void:
-	var level := $SubViewportContainer/SubViewport/Level
+	var level := $SubViewportContainer/SubViewport/Stage
 	var old_node: Sprite2D = level.get_node(old_name)
 	var new_node: Sprite2D = level.get_node(new_name)
 	BranchFx.stop_pop(new_node)
@@ -324,7 +324,7 @@ func switch_branch() -> void:
 		refresh_marker("sapphire")
 		_refresh_lca_links()
 		# 紫が赤と青に割れ、赤はゴーストとして残る
-		var ruby_ghost: Sprite2D = $SubViewportContainer/SubViewport/Level.get_node("ruby")
+		var ruby_ghost: Sprite2D = $SubViewportContainer/SubViewport/Stage.get_node("ruby")
 		fx.split(ruby_ghost.texture, animated_sprite.global_position, ruby_ghost.scale,
 			FX_COLORS["ruby"], FX_COLORS["sapphire"])
 		fx.pop_in(ruby_ghost)
@@ -334,7 +334,7 @@ func switch_branch() -> void:
 	else:
 		var another_branch := _other_branch(current_branch)
 		# 未コミットの移動は消える：今の位置の残像を自分のゴースト（＝先頭のコミット）へ引き戻す
-		var level := $SubViewportContainer/SubViewport/Level
+		var level := $SubViewportContainer/SubViewport/Stage
 		var own_ghost: Sprite2D = level.get_node(current_branch)
 		var target_ghost: Sprite2D = level.get_node(another_branch)
 		var from: Vector2 = animated_sprite.global_position
@@ -386,7 +386,7 @@ func merge_branch() -> void:
 		player.position.y = pm["player_pos_y"]
 		store.update_branch(current_branch, pm.commit_id)
 		refresh_marker(current_branch)
-		var absorbed: Sprite2D = $SubViewportContainer/SubViewport/Level.get_node(another_branch)
+		var absorbed: Sprite2D = $SubViewportContainer/SubViewport/Stage.get_node(another_branch)
 		var absorbed_texture := absorbed.texture
 		var absorbed_from := absorbed.global_position
 		var absorbed_scale := absorbed.scale
@@ -411,9 +411,9 @@ func merge_branch() -> void:
 		message.appear(lca.position, "CONFLICT!", Color(1,0,0))
 		clock.position = lca.position
 		to_ruby.position = lca.position
-		to_ruby.look_at($SubViewportContainer/SubViewport/Level/ruby.position)
+		to_ruby.look_at($SubViewportContainer/SubViewport/Stage/ruby.position)
 		to_sapphire.position = lca.position
-		to_sapphire.look_at($SubViewportContainer/SubViewport/Level/sapphire.position)
+		to_sapphire.look_at($SubViewportContainer/SubViewport/Stage/sapphire.position)
 
 # ---- いしのなかにいる ----
 

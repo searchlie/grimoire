@@ -12,11 +12,13 @@ const Z := 1
 func split(texture: Texture2D, pos: Vector2, sprite_scale: Vector2, ruby_color: Color, sapphire_color: Color) -> void:
 	for side in [[-1.0, ruby_color], [1.0, sapphire_color]]:
 		var s := _sprite(texture, pos, sprite_scale, Color(side[1], 0.7))
-		var out := pos + Vector2(8.0 * side[0], 0.0)
+		var out := pos + Vector2(10.0 * side[0], 0.0)
+		# 白フラッシュ（0.2 秒）に埋もれないよう、少し開いたまま留めてから戻す
 		var t := s.create_tween()
-		t.tween_property(s, "position", out, 0.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-		t.tween_property(s, "position", pos, 0.15).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-		t.parallel().tween_property(s, "modulate:a", 0.0, 0.15)
+		t.tween_property(s, "position", out, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		t.tween_interval(0.12)
+		t.tween_property(s, "position", pos, 0.16).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		t.parallel().tween_property(s, "modulate:a", 0.0, 0.16)
 		t.tween_callback(s.queue_free)
 
 
@@ -26,9 +28,21 @@ func pop_in(ghost: Sprite2D) -> void:
 	var base_alpha := ghost.modulate.a
 	ghost.scale = base_scale * 1.3
 	ghost.modulate.a = 0.8
+	stop_pop(ghost)
 	var t := ghost.create_tween().set_parallel()
+	ghost.set_meta("pop_tween", t)
 	t.tween_property(ghost, "scale", base_scale, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	t.tween_property(ghost, "modulate:a", base_alpha, 0.35)
+
+
+
+## pop_in を途中で止める（ゴーストを消す・置き直すときに、Tween が値を上書きしないように）
+static func stop_pop(ghost: Sprite2D) -> void:
+	if ghost.has_meta("pop_tween"):
+		var t: Tween = ghost.get_meta("pop_tween")
+		if t and t.is_valid():
+			t.kill()
+		ghost.remove_meta("pop_tween")
 
 
 ## 切替：from → to へ光の筋を走らせる（先端が先に進み、尾が追いかけて消える）

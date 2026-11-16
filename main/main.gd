@@ -137,6 +137,7 @@ func refresh_marker(marker:String)->void:
 	var current_texture: Texture2D = current_sprite_frames.get_frame_texture(current_animation, current_frame_index)	
 
 	var marker_node := $SubViewportContainer/SubViewport/Level.get_node(marker)
+	BranchFx.stop_pop(marker_node)
 	marker_node.texture = current_texture
 	marker_node.global_position = animated_sprite.global_position
 #	marker_node.flip_h = animated_sprite.flip_h
@@ -149,6 +150,7 @@ func refresh_marker(marker:String)->void:
 
 func clear_marker(marker:String)->void:
 	var marker_node := $SubViewportContainer/SubViewport/Level.get_node(marker)
+	BranchFx.stop_pop(marker_node)
 	marker_node.modulate.a = 0 
 #	marker_node.position.y = -100
 	
@@ -294,6 +296,7 @@ func _rename_marker(old_name: String, new_name: String) -> void:
 	var level := $SubViewportContainer/SubViewport/Level
 	var old_node: Sprite2D = level.get_node(old_name)
 	var new_node: Sprite2D = level.get_node(new_name)
+	BranchFx.stop_pop(new_node)
 	new_node.texture = old_node.texture
 	new_node.global_position = old_node.global_position
 	new_node.scale = old_node.scale
@@ -314,7 +317,13 @@ func switch_branch() -> void:
 		store.create_branch("sapphire", id)
 		refresh_marker("sapphire")
 		_refresh_lca_links()
-		message.appear(player.position, "BRANCHED!", Color(0,0,1))
+		# 紫が赤と青に割れ、赤はゴーストとして残る
+		var ruby_ghost: Sprite2D = $SubViewportContainer/SubViewport/Level.get_node("ruby")
+		fx.split(ruby_ghost.texture, animated_sprite.global_position, ruby_ghost.scale,
+			FX_COLORS["ruby"], FX_COLORS["sapphire"])
+		fx.pop_in(ruby_ghost)
+		branch_sound.play()
+		message.appear(player.position, "BRANCHED!", FX_COLORS["sapphire"])
 		current_branch = "sapphire"
 	else:
 		var another_branch := _other_branch(current_branch)

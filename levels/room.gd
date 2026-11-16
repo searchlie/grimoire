@@ -1,6 +1,13 @@
 class_name Room extends Node2D
 ## 1 画面 = 1 部屋。タイルとギミック、入口（Entrances）と出口（Exits）を持つ。
-## コミット履歴は部屋の中には持たない（退室で破棄されるため）。main が部屋 ID ごとに保存する。
+## コミット履歴は部屋の中には持たない。履歴はワールドで 1 つ（main が持つ。仕様 項目12）。
+
+## ワールド座標でのこの部屋の原点。コミットにはローカル座標 + world_offset を記録する。
+## 実際の配置と対応させる必要はない。部屋をまたぐマージを必ずコンフリクトにするため、
+## 部屋どうしで x・y とも ROOM_OFFSET_MIN_GAP 以上離すこと（test_room_offsets で検査）
+@export var world_offset := Vector2.ZERO
+## world_offset の部屋どうしの最小の差（x・y それぞれ）。部屋の大きさ（640×352）より大きくする
+const ROOM_OFFSET_MIN_GAP := 1000.0
 
 ## プレイヤーが出口に触れた。main が受けて部屋を入れ替える
 signal exit_reached(target_room: String, target_entrance: StringName)

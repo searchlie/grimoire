@@ -5,6 +5,9 @@ var main: Node
 
 func before_each():
 	main = load("res://main/main.tscn").instantiate()
+	# main.tscn の開始部屋は試作中に変わるので、テストは a_01 から始める
+	main.start_room = "res://levels/rooms/a/a_01.tscn"
+	main.start_entrance = &"start"
 	add_child_autofree(main)
 	await wait_physics_frames(2)
 	main.player.set_physics_process(false)  # 物理で位置が動かないよう止める

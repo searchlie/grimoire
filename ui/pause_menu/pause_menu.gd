@@ -67,11 +67,13 @@ func _on_commit_selected(cid: int) -> void:
 	get_tree().current_scene.reset_to(cid)
 
 
-## フォーカス中のコミットに保存されたプレイヤー位置へ光る点を出す
+## フォーカス中のコミットに保存されたプレイヤー位置へ光る点を出す（別の部屋のコミットなら出さない）
 func _on_commit_focused(cid: int) -> void:
 	var main := get_tree().current_scene
-	var pm: Variant = main.store.checkout_commit(cid).value
-	var level_pos := Vector2(pm["player_pos_x"], pm["player_pos_y"])
+	var level_pos: Variant = main.commit_local_position(cid)
+	if level_pos == null:
+		$WarpDot.visible = false
+		return
 	$WarpDot.show_at(_level_to_local(main, level_pos))
 
 

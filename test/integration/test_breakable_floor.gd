@@ -49,3 +49,14 @@ func test_reentry_restores_head_room_state():
 	main.enter_room("res://levels/rooms/a/a_01.tscn", &"right")
 	var reentered: BreakableFloor = main.room.get_node("BreakableFloor")
 	assert_true(reentered.broken, "再入室では HEAD の部屋の状態を復元する")
+
+func test_edge_does_not_break_until_center():
+	# 右端に乗るだけでは壊れない
+	main.player.position = floor_node.position + Vector2(12, -60)
+	main.player.velocity = Vector2.ZERO
+	await wait_physics_frames(30)
+	assert_false(floor_node.broken, "端に乗っただけでは壊れない")
+	# 中心まで来たら壊れる
+	main.player.position.x = floor_node.position.x
+	await wait_physics_frames(3)
+	assert_true(floor_node.broken, "中心まで来たら壊れる")

@@ -17,6 +17,21 @@ const BRANCH_COLORS := {
 	"sapphire": {"hue": 0.61, "sat": 1.0, "val": 0.8},
 }
 const BRANCH_COLOR_SHADER := preload("res://player/branch_color.gdshader")
+## 演出（リング・光の筋・残像）に使うブランチの色（Issue #22）
+const FX_COLORS := {
+	"amethyst": Color(0.75, 0.35, 1.0),
+	"ruby": Color(1.0, 0.25, 0.3),
+	"sapphire": Color(0.3, 0.5, 1.0),
+}
+const BRANCH_SOUND := preload("res://assets/sfx/branch.wav")
+const SWITCH_SOUND := preload("res://assets/sfx/switch.wav")
+const MERGE_SOUND := preload("res://assets/sfx/merge.wav")
+var fx: BranchFx
+var branch_sound: AudioStreamPlayer
+var switch_sound: AudioStreamPlayer
+var merge_sound: AudioStreamPlayer
+## LCA の菱形とエネルギー線をマージ時にフェードさせる Tween
+var _lca_fade_tween: Tween
 @onready var white_rect := $CanvasLayer/ColorRect
 @onready var player := $SubViewportContainer/SubViewport/Level/Player
 @onready var lca := $SubViewportContainer/SubViewport/Level/LCA
@@ -59,11 +74,22 @@ func _ready() -> void:
 	var mat = container.material as ShaderMaterial
 	mat.set_shader_parameter("intensity", 0)
 	_create_stone_hint()
+	fx = BranchFx.new()
+	$SubViewportContainer/SubViewport/Level.add_child(fx)
+	branch_sound = _make_sound(BRANCH_SOUND)
+	switch_sound = _make_sound(SWITCH_SOUND)
+	merge_sound = _make_sound(MERGE_SOUND)
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
 	first_commit(AMETHYST)
 	_apply_branch_color(false)
+
+func _make_sound(stream: AudioStream) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	add_child(p)
+	return p
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -130,6 +156,11 @@ func clear_marker(marker:String)->void:
 ## 線は LCA の座標だけを使い、真横（x だけ変えた）か真縦（y だけ変えた）のときだけ出す。
 ## 両軸とも変えたブランチ・何も変えていないブランチには線を出さない
 func _refresh_lca_links() -> void:
+	if _lca_fade_tween:
+		_lca_fade_tween.kill()
+		_lca_fade_tween = null
+	for n in [lca, lca_to_ruby, lca_to_sapphire]:
+		n.modulate.a = 1.0
 	var branches := store.list_branches()
 	if not (branches.has("ruby") and branches.has("sapphire")):
 		lca.visible = false
@@ -147,6 +178,19 @@ func _refresh_lca_links() -> void:
 	lca.visible = true
 	_update_lca_link(lca_to_ruby, lca_pos, _commit_position(branches["ruby"]))
 	_update_lca_link(lca_to_sapphire, lca_pos, _commit_position(branches["sapphire"]))
+
+## LCA の菱形とエネルギー線を 0.2 秒で消す（マージで 1 本に戻ったとき）
+func _fade_lca_links() -> void:
+	if _lca_fade_tween:
+		_lca_fade_tween.kill()
+	_lca_fade_tween = create_tween().set_parallel()
+	for n in [lca, lca_to_ruby, lca_to_sapphire]:
+		if n.visible:
+			_lca_fade_tween.tween_property(n, "modulate:a", 0.0, 0.2)
+	_lca_fade_tween.chain().tween_callback(func():
+		for n in [lca, lca_to_ruby, lca_to_sapphire]:
+			n.visible = false
+			n.modulate.a = 1.0)
 
 func _commit_position(cid: int) -> Vector2:
 	var pm: Variant = store.checkout_commit(cid).value
@@ -314,6 +358,10 @@ func merge_branch() -> void:
 		player.position.y = pm["player_pos_y"]
 		store.update_branch(current_branch, pm.commit_id)
 		refresh_marker(current_branch)
+		var absorbed: Sprite2D = $SubViewportContainer/SubViewport/Level.get_node(another_branch)
+		var absorbed_texture := absorbed.texture
+		var absorbed_from := absorbed.global_position
+		var absorbed_scale := absorbed.scale
 		clear_marker(another_branch)
 		store.delete_branch(another_branch)
 		# 1 本に戻ったので amethyst に改名する
@@ -321,10 +369,15 @@ func merge_branch() -> void:
 		_rename_marker(current_branch, AMETHYST)
 		current_branch = AMETHYST
 		_apply_branch_color(true)
-		_refresh_lca_links()
+		_fade_lca_links()
 		update_stone()
+		# 取り込んだブランチのゴーストが吸い込まれて消え、紫に戻る（石の中ならリング・音・文字は出さない）
+		var ring := Color(FX_COLORS[AMETHYST], 0.0 if player.in_stone else 1.0)
+		fx.absorb(absorbed_texture, absorbed_from, animated_sprite.global_position, absorbed_scale,
+			FX_COLORS[another_branch], ring)
 		if not player.in_stone:
-			message.appear(player.position, "MERGED!", Color(0,1,0))
+			merge_sound.play()
+			message.appear(player.position, "MERGED!", FX_COLORS[AMETHYST])
 	else:
 		beep_sound.play()
 		message.appear(lca.position, "CONFLICT!", Color(1,0,0))

@@ -53,7 +53,8 @@ var _lca_fade_tween: Tween
 ## 最初に入る部屋と入口
 @export_file("*.tscn") var start_room := "res://levels/rooms/a/a_01.tscn"
 @export var start_entrance: StringName = &"start"
-## 部屋 ID（シーンのパス）→ {"store": Store, "branch": String}。
+## 部屋 ID（シーンのパス）→ {"store": Store, "branch": String, "snapshot": Dictionary}。
+## snapshot は退室時の部屋の状態（未コミットの変更を含む。作業ツリーに当たる）。
 ## 退室しても消さない（仕様 項目12）。今いる部屋の分は store / current_branch が持ち、退室時に書き戻す
 var rooms := {}
 ## 今いる部屋
@@ -103,7 +104,7 @@ func _ready() -> void:
 ## 再入室なら保存した履歴に戻す。立ち位置は未コミットの変更として扱う
 func enter_room(path: String, entrance: StringName) -> void:
 	if room:
-		rooms[room.scene_file_path] = {"store": store, "branch": current_branch}
+		rooms[room.scene_file_path] = {"store": store, "branch": current_branch, "snapshot": _room_state()}
 		room_container.remove_child(room)
 		room.queue_free()
 	room = (load(path) as PackedScene).instantiate()
@@ -121,8 +122,8 @@ func enter_room(path: String, entrance: StringName) -> void:
 		store = rooms[path].store
 		current_branch = rooms[path].branch
 		_restore_markers()
-		# 立ち位置はコミットしないが、部屋の状態は HEAD に戻す（仕様 項目12）
-		_apply_room_state(store.checkout(current_branch).value)
+		# 部屋の状態は退室時のまま（未コミットの変更も残る）。R で HEAD に戻る（仕様 項目12）
+		_apply_room_snapshot(rooms[path].snapshot)
 	else:
 		store = Store.new()
 		current_branch = AMETHYST
@@ -327,6 +328,13 @@ func _room_state() -> Dictionary:
 	for node in _versioned_nodes():
 		d[ROOM_STATE_PREFIX + str(room.get_path_to(node))] = node.save_state()
 	return d
+
+## 退室時に取った部屋のスナップショットを戻す
+func _apply_room_snapshot(snapshot: Dictionary) -> void:
+	for node in _versioned_nodes():
+		var key := ROOM_STATE_PREFIX + str(room.get_path_to(node))
+		if snapshot.has(key):
+			node.load_state(snapshot[key])
 
 ## コミットに記録された部屋の状態を戻す。記録の無いノードはそのまま
 func _apply_room_state(pm: Variant) -> void:

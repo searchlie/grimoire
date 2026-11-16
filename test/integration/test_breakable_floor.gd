@@ -42,13 +42,14 @@ func test_reset_to_first_commit_restores_floor():
 	main.reset_to(0)
 	assert_false(floor_node.broken)
 
-func test_reentry_restores_head_room_state():
-	await _step_on_floor()
-	main.quick_save(main.current_branch)
+func test_reentry_keeps_uncommitted_room_state():
+	await _step_on_floor()  # コミットせずに壊す
 	main.enter_room(A02, &"left")
 	main.enter_room("res://levels/rooms/a/a_01.tscn", &"right")
 	var reentered: BreakableFloor = main.room.get_node("BreakableFloor")
-	assert_true(reentered.broken, "再入室では HEAD の部屋の状態を復元する")
+	assert_true(reentered.broken, "再入室では退室時の部屋の状態（未コミットの変更を含む）に戻る")
+	main.quick_load(main.current_branch)
+	assert_false(reentered.broken, "R で HEAD の状態（壊れる前）に戻る")
 
 func test_edge_does_not_break_until_center():
 	# 右端に乗るだけでは壊れない

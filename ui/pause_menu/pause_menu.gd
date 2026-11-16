@@ -75,11 +75,11 @@ func _on_commit_focused(cid: int) -> void:
 	$WarpDot.show_at(_level_to_local(main, level_pos))
 
 
-## Level 内の座標 → このメニューのローカル座標。
-## Level → SubViewport の画面（カメラ込み）→ SubViewportContainer → 画面 → メニュー の順に変換する
+## Stage 内の座標 → このメニューのローカル座標。
+## Stage → SubViewport の画面（カメラ込み）→ SubViewportContainer → 画面 → メニュー の順に変換する
 func _level_to_local(main: Node, level_pos: Vector2) -> Vector2:
 	var container: SubViewportContainer = main.get_node("SubViewportContainer")
-	var level: Node2D = container.get_node("SubViewport/Level")
+	var level: Node2D = container.get_node("SubViewport/Stage")
 	var in_viewport := level.get_global_transform_with_canvas() * level_pos
 	var in_container := in_viewport * float(container.stretch_shrink)
 	var on_screen := container.get_global_transform_with_canvas() * in_container

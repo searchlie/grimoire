@@ -4,7 +4,7 @@
 class_name BranchFx
 extends Node2D
 
-## ゴーストより手前・プレイヤーより奥に出したいので、Level の中で z を少しだけ上げる
+## ゴーストより手前・プレイヤーより奥に出したいので、Stage の中で z を少しだけ上げる
 const Z := 1
 
 

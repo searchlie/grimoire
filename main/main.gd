@@ -48,6 +48,18 @@ var _lca_fade_tween: Tween
 @onready var beep_sound := $BeepSound
 @onready var animated_sprite := $SubViewportContainer/SubViewport/Stage/Player/AnimatedSprite2D
 @onready var container = $SubViewportContainer
+@onready var room_container := $SubViewportContainer/SubViewport/RoomContainer
+
+## 最初に入る部屋と入口
+@export_file("*.tscn") var start_room := "res://levels/rooms/a/a_01.tscn"
+@export var start_entrance: StringName = &"start"
+## 部屋 ID（シーンのパス）→ {"store": Store, "branch": String}。
+## 退室しても消さない（仕様 項目12）。今いる部屋の分は store / current_branch が持ち、退室時に書き戻す
+var rooms := {}
+## 今いる部屋
+var room: Room
+## 出口に触れてから部屋を入れ替えるまでの間 true（同じフレームの二重遷移を防ぐ）
+var _changing_room := false
 
 ## 「同じ座標」とみなす許容誤差（px）。LCA との差がこれ以内なら LCA の値として記録する（Issue #20）
 const POS_TOLERANCE := 8.0
@@ -84,8 +96,59 @@ func _ready() -> void:
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
-	first_commit(AMETHYST)
+	enter_room(start_room, start_entrance)
+
+## 部屋に入る。今の部屋の履歴を保存してから入れ替え、プレイヤーを entrance に立たせる。
+## 初めての部屋なら最初のコミットを作る（部屋ごとの git init）。
+## 再入室なら保存した履歴に戻す。立ち位置は未コミットの変更として扱う
+func enter_room(path: String, entrance: StringName) -> void:
+	if room:
+		rooms[room.scene_file_path] = {"store": store, "branch": current_branch}
+		room_container.remove_child(room)
+		room.queue_free()
+	room = (load(path) as PackedScene).instantiate()
+	room_container.add_child(room)
+	room.exit_reached.connect(_on_exit_reached)
+	player.position = room.entrance_position(entrance)
+	player.velocity = Vector2.ZERO
+	# 入口は石の中に置かない約束なので、前の部屋の「石の中」は持ち越さない
+	player.in_stone = false
+	_stone_hint.visible = false
+	_close_stone_dialogue()
+	for m in ["ruby", "sapphire", AMETHYST]:
+		clear_marker(m)
+	if rooms.has(path):
+		store = rooms[path].store
+		current_branch = rooms[path].branch
+		_restore_markers()
+	else:
+		store = Store.new()
+		current_branch = AMETHYST
+		first_commit(AMETHYST)
+	_refresh_lca_links()
 	_apply_branch_color(false)
+	_changing_room = false
+
+func _on_exit_reached(target_room: String, target_entrance: StringName) -> void:
+	if _changing_room:
+		return
+	_changing_room = true
+	# 物理処理（body_entered）の最中に部屋を消さないよう、フレームの終わりに入れ替える
+	enter_room.call_deferred(target_room, target_entrance)
+
+## 再入室したとき、各ブランチの先頭の位置にゴーストを置き直す（画像は立ちポーズの 1 枚目）
+func _restore_markers() -> void:
+	var tex: Texture2D = animated_sprite.sprite_frames.get_frame_texture("idle", 0)
+	var stage := $SubViewportContainer/SubViewport/Stage
+	var branches := store.list_branches()
+	for b in branches:
+		var node: Sprite2D = stage.get_node(b)
+		BranchFx.stop_pop(node)
+		node.texture = tex
+		node.global_position = _commit_position(branches[b]) + animated_sprite.position
+		node.scale = Vector2.ONE
+		node.rotation = 0.0
+		node.modulate.a = 0.3
 
 func _make_sound(stream: AudioStream) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
@@ -508,6 +571,7 @@ func _create_stone_hint() -> void:
 ## テスト・デバッグ用の状態スナップショット
 func _state() -> Dictionary:
 	return {
+		"room": room.scene_file_path,
 		"in_stone": player.in_stone,
 		"branch": current_branch,
 		"player_pos": player.position,

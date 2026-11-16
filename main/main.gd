@@ -26,6 +26,8 @@ const FX_COLORS := {
 const BRANCH_SOUND := preload("res://assets/sfx/branch.wav")
 const SWITCH_SOUND := preload("res://assets/sfx/switch.wav")
 const MERGE_SOUND := preload("res://assets/sfx/merge.wav")
+## 切替音の高さ（ruby 行きは低め、sapphire 行きは高め）
+const SWITCH_PITCH := {"ruby": 0.84, "sapphire": 1.12}
 var fx: BranchFx
 var branch_sound: AudioStreamPlayer
 var switch_sound: AudioStreamPlayer
@@ -246,6 +248,10 @@ func _commit_pos(branch: String, head: int) -> Dictionary:
 
 func quick_load(branch:String) -> void:
 	rewind_effect()
+	_load_position(branch)
+
+## branch の先頭の位置へプレイヤーを移す（演出なし）
+func _load_position(branch: String) -> void:
 	var pm :Variant= store.checkout(branch).value
 	player.position.x = pm["player_pos_x"]
 	player.position.y = pm["player_pos_y"]
@@ -327,8 +333,21 @@ func switch_branch() -> void:
 		current_branch = "sapphire"
 	else:
 		var another_branch := _other_branch(current_branch)
-		quick_load(another_branch)
-		message.appear(player.position, "SWITCHED!", Color(0,1,0))
+		# 未コミットの移動は消える：今の位置の残像を自分のゴースト（＝先頭のコミット）へ引き戻す
+		var level := $SubViewportContainer/SubViewport/Level
+		var own_ghost: Sprite2D = level.get_node(current_branch)
+		var target_ghost: Sprite2D = level.get_node(another_branch)
+		var from: Vector2 = animated_sprite.global_position
+		if from.distance_to(own_ghost.global_position) > POS_TOLERANCE:
+			var tex: Texture2D = animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation, animated_sprite.frame)
+			fx.snap_back(tex, from, own_ghost.global_position, own_ghost.scale, FX_COLORS[current_branch])
+		# 意識が移る：今の自分の位置 → 移動先のゴーストへ光が走る（巻き戻しの演出は R 専用）
+		var to: Vector2 = target_ghost.global_position
+		_load_position(another_branch)
+		fx.trail(own_ghost.global_position, to, FX_COLORS[another_branch])
+		switch_sound.pitch_scale = SWITCH_PITCH[another_branch]
+		switch_sound.play()
+		message.appear(player.position, "SWITCHED!", FX_COLORS[another_branch])
 		current_branch = another_branch
 	_apply_branch_color(true)
 

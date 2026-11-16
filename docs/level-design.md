@@ -37,7 +37,7 @@ levels/
 | ノード | 役割 |
 |---|---|
 | `Room`（ルート、`room.gd`） | 入口の位置を返す。出口に触れたことを main に知らせる |
-| `BlockLayer` | タイル。タイルセット（`tileset_32.tres`）と quadrant サイズはここで決める |
+| `TerrainLayer` | タイル。タイルセット（`tileset_32.tres`）と quadrant サイズはここで決める |
 | `Entrances` | 入口（Marker2D）を入れる空の入れ物 |
 | `Exits` | 出口（`room_exit.tscn`）を入れる空の入れ物 |
 
@@ -53,10 +53,10 @@ levels/
 
 | やりたいこと | 編集するもの |
 |---|---|
-| タイルを置く・消す | 子シーンの `BlockLayer` |
+| タイルを置く・消す | 子シーンの `TerrainLayer` |
 | 入口・出口を置く | 子シーンの `Entrances` / `Exits` の下 |
 | ギミック（トゲ天井など）を置く | 子シーンのルートの下 |
-| 全部屋で使うタイルセットを変える | 親シーンの `BlockLayer` |
+| 全部屋で使うタイルセットを変える | 親シーンの `TerrainLayer` |
 | 全部屋に新しいレイヤー（背景・装飾など）を足す | 親シーンにノードを足す |
 | 部屋の共通の振る舞いを変える | `levels/room.gd` |
 | 出口そのものの判定の大きさや振る舞いを変える | `levels/objects/room_exit.tscn` / `.gd` |
@@ -73,7 +73,7 @@ levels/
 
 1. エディタで `levels/room.tscn` を右クリック →「新規継承シーン」。
 2. ルートの名前を `A03` のように変え、`levels/rooms/a/a_03.tscn` として保存する。
-3. `BlockLayer` にタイルを置く。外周の壁は2マス（左右は x=-1〜0 と 19〜20、天井は y=-12〜-11、床は y=-1〜0 のセル）。
+3. `TerrainLayer` にタイルを置く。外周の壁は2マス（左右は x=-1〜0 と 19〜20、天井は y=-12〜-11、床は y=-1〜0 のセル）。
 4. 入口を置く：`Entrances` の下に Marker2D を足し、名前を付ける（下の「入口と出口」を参照）。
 5. 出口を置く：`Exits` の下に `levels/objects/room_exit.tscn` をインスタンス化し、`target_room`（行き先の部屋のシーン）と `target_entrance`（行き先の入口の名前）を設定する。
 6. 行き先の部屋の側にも、戻ってくるための入口と出口を足す（一方通行にするなら、戻る側の出口は置かない）。

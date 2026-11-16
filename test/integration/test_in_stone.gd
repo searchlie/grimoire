@@ -19,7 +19,7 @@ func _solid(layer: TileMapLayer, c: Vector2i) -> bool:
 
 ## 衝突ブロックの内側（上下左右も衝突ブロック）にあるセルの中心を、10px 単位に丸めて返す
 func _stone_position() -> Vector2:
-	var layer: TileMapLayer = main.room.get_node("BlockLayer")
+	var layer: TileMapLayer = main.room.get_node("TerrainLayer")
 	for c in layer.get_used_cells():
 		var ok := _solid(layer, c)
 		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:

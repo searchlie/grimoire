@@ -9,9 +9,9 @@ const Z := 1
 
 
 ## 作成：pos から赤と青の残像が左右に割れ、赤は ruby_pos（ゴースト）、青は sapphire_pos（プレイヤー）に収まる
-func split(texture: Texture2D, pos: Vector2, sprite_scale: Vector2, ruby_color: Color, sapphire_color: Color) -> void:
+func split(texture: Texture2D, pos: Vector2, sprite_scale: Vector2, sprite_rotation: float, ruby_color: Color, sapphire_color: Color) -> void:
 	for side in [[-1.0, ruby_color], [1.0, sapphire_color]]:
-		var s := _sprite(texture, pos, sprite_scale, Color(side[1], 0.7))
+		var s := _sprite(texture, pos, sprite_scale, sprite_rotation, Color(side[1], 0.7))
 		var out := pos + Vector2(10.0 * side[0], 0.0)
 		# 白フラッシュ（0.2 秒）に埋もれないよう、少し開いたまま留めてから戻す
 		var t := s.create_tween()
@@ -68,8 +68,8 @@ func trail(from: Vector2, to: Vector2, color: Color) -> void:
 
 
 ## 未コミットの移動が消えることを見せる：from の残像が to（自分のゴースト）へ引き戻されて消える
-func snap_back(texture: Texture2D, from: Vector2, to: Vector2, sprite_scale: Vector2, color: Color) -> void:
-	var s := _sprite(texture, from, sprite_scale, Color(color, 0.5))
+func snap_back(texture: Texture2D, from: Vector2, to: Vector2, sprite_scale: Vector2, sprite_rotation: float, color: Color) -> void:
+	var s := _sprite(texture, from, sprite_scale, sprite_rotation, Color(color, 0.5))
 	var t := s.create_tween()
 	t.tween_property(s, "position", to, 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	t.parallel().tween_property(s, "modulate:a", 0.0, 0.2).set_ease(Tween.EASE_IN)
@@ -78,8 +78,8 @@ func snap_back(texture: Texture2D, from: Vector2, to: Vector2, sprite_scale: Vec
 
 ## マージ：取り込まれるゴースト（の複製）が from から to へ加速しながら縮んで飛び込み、
 ## 到着時に ring_color のリングを広げる（ring_color.a が 0 ならリングなし）
-func absorb(texture: Texture2D, from: Vector2, to: Vector2, sprite_scale: Vector2, color: Color, ring_color: Color) -> void:
-	var s := _sprite(texture, from, sprite_scale, Color(color, 0.6))
+func absorb(texture: Texture2D, from: Vector2, to: Vector2, sprite_scale: Vector2, sprite_rotation: float, color: Color, ring_color: Color) -> void:
+	var s := _sprite(texture, from, sprite_scale, sprite_rotation, Color(color, 0.6))
 	var t := s.create_tween()
 	t.tween_property(s, "position", to, 0.25).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	t.parallel().tween_property(s, "scale", sprite_scale * 0.3, 0.25).set_ease(Tween.EASE_IN)
@@ -107,11 +107,13 @@ func _ring(pos: Vector2, color: Color, radius: float, duration: float) -> void:
 	t.chain().tween_callback(ring.queue_free)
 
 
-func _sprite(texture: Texture2D, pos: Vector2, sprite_scale: Vector2, color: Color) -> Sprite2D:
+## 左向きは scale.y = -1 と rotation = PI の組み合わせで表すので、scale と rotation は必ず両方渡す
+func _sprite(texture: Texture2D, pos: Vector2, sprite_scale: Vector2, sprite_rotation: float, color: Color) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = texture
 	s.position = pos
 	s.scale = sprite_scale
+	s.rotation = sprite_rotation
 	s.modulate = color
 	s.z_index = Z
 	add_child(s)

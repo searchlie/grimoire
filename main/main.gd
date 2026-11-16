@@ -388,7 +388,7 @@ func switch_branch() -> void:
 		_refresh_lca_links()
 		# 紫が赤と青に割れ、赤はゴーストとして残る
 		var ruby_ghost: Sprite2D = $SubViewportContainer/SubViewport/Stage.get_node("ruby")
-		fx.split(ruby_ghost.texture, animated_sprite.global_position, ruby_ghost.scale,
+		fx.split(ruby_ghost.texture, animated_sprite.global_position, ruby_ghost.scale, ruby_ghost.rotation,
 			FX_COLORS["ruby"], FX_COLORS["sapphire"])
 		fx.pop_in(ruby_ghost)
 		branch_sound.play()
@@ -403,7 +403,7 @@ func switch_branch() -> void:
 		var from: Vector2 = animated_sprite.global_position
 		if from.distance_to(own_ghost.global_position) > POS_TOLERANCE:
 			var tex: Texture2D = animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation, animated_sprite.frame)
-			fx.snap_back(tex, from, own_ghost.global_position, own_ghost.scale, FX_COLORS[current_branch])
+			fx.snap_back(tex, from, own_ghost.global_position, own_ghost.scale, own_ghost.rotation, FX_COLORS[current_branch])
 		# 意識が移る：今の自分の位置 → 移動先のゴーストへ光が走る（巻き戻しの演出は R 専用）
 		var to: Vector2 = target_ghost.global_position
 		_load_position(another_branch)
@@ -453,6 +453,7 @@ func merge_branch() -> void:
 		var absorbed_texture := absorbed.texture
 		var absorbed_from := absorbed.global_position
 		var absorbed_scale := absorbed.scale
+		var absorbed_rotation := absorbed.rotation
 		clear_marker(another_branch)
 		store.delete_branch(another_branch)
 		# 1 本に戻ったので amethyst に改名する
@@ -464,7 +465,7 @@ func merge_branch() -> void:
 		update_stone()
 		# 取り込んだブランチのゴーストが吸い込まれて消え、紫に戻る（石の中ならリング・音・文字は出さない）
 		var ring := Color(FX_COLORS[AMETHYST], 0.0 if player.in_stone else 1.0)
-		fx.absorb(absorbed_texture, absorbed_from, animated_sprite.global_position, absorbed_scale,
+		fx.absorb(absorbed_texture, absorbed_from, animated_sprite.global_position, absorbed_scale, absorbed_rotation,
 			FX_COLORS[another_branch], ring)
 		if not player.in_stone:
 			merge_sound.play()

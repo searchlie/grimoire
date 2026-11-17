@@ -4,8 +4,8 @@
 
 GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラットフォーマー。
 テーマは SHIFT。git風のブランチ／マージが核の仕組み。
-
 セーブデータを「コミット・ブランチ・マージ」で扱う。プレイヤーはクイックセーブ（コミット）、ブランチ作成・切り替え、ブランチのマージをゲーム内で行い、ポーズメニューでコミット履歴グラフを確認できる。
+
 
 ポーズメニューのグラフで過去のコミットを選ぶと、現在のブランチの先頭がそのコミットへ戻る（`git reset --hard` 相当）。戻ったことで置き去りになったコミットは半透明でグラフに残り、選べば再びそこへ戻れる。置き去りのコミットは GC ボタンでまとめて削除できる。詳しい仕様は [docs/commit_graph.md](docs/commit_graph.md)。
 
@@ -42,7 +42,7 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 | ポーズメニュー（コミット履歴グラフ） | Esc / P（Web 版は P 推奨） |
 | 水晶玉と話す（近くで） | ↑ |
 
-ポーズメニュー（コミット履歴グラフ）内の操作:
+ポーズメニュー（コミット履歴グラフ）内の操作：
 
 | 操作 | キー・マウス |
 |---|---|
@@ -72,7 +72,6 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 ### リモートリポジトリ
 
 リモートは2つある。
-
 | リモート名 | リポジトリ | 役割 |
 |---|---|---|
 | `origin` | `searchlie/git-game` | 開発用の本拠地。Game Off 後も更新を続ける |
@@ -80,6 +79,7 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 - Game Off の締め切り（2026-12-02 06:37 JST）までは、両方に同じ内容を push して同期させる。
 - Game Off 後は `gameoff` を更新せず、`origin`（git-game）だけで開発を続ける。
+
 
 ### ブランチ運用
 
@@ -92,29 +92,36 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 - レンダラーは Compatibility（Web書き出しの必須条件）。
 - `export_presets.cfg` は commit する（書き出し設定の再現用）。`.godot/` と書き出し成果物は commit しない。
 
+## Issue運用方針
+
+- Issue はボード／マイルストーン用の索引カード。本文を直接編集して常に最新に保つ。Issue にはコメントを書かない（コメントは溜まって読む人の文脈を食い、本文と矛盾しうる）。
+- 本文の形式：仕様/やること、完了条件、現状、更新履歴（日付＋1行）。
+- 報告や質問は phew 経由でやり取りし、マネージャー（Muse）が本文へ折り込む。実装者が GitHub から自律的に動くことは想定していない（自律的な目標システムは使っていない）。
+- 仕様の正本は `docs/` であり、Issue の本文ではない。
+
 ## アーキテクチャ
 
 ```
 project.godot               — Godot 4.6 プロジェクト（リポジトリルート = プロジェクトルート）
-main/main.tscn            — メインシーン（level / pause_menu を含む）
-main/main.gd             — 入力処理。Store を保持し、save / load / switch_branch / merge / reset_to（グラフから過去に戻る）を実行
-ui/pause_menu/pause_menu.gd       — ポーズメニュー。開くと CommitGraph.refresh() を呼び、グラフのシグナルを main へ中継
-ui/graph/commit_graph.gd          — コミット履歴グラフ（自作 Control）。描画・選択・スクロールのみで Store は操作しない
-ui/graph/commit_graph_layout.gd   — 純粋関数：コミット群 → 各コミットの (列, レーン)
+main/main.tscn              — メインシーン（level / pause_menu を含む）
+main/main.gd                — 入力処理。Store を保持し、save / load / switch_branch / merge / reset_to（グラフから過去に戻る）を実行
+ui/pause_menu/pause_menu.gd — ポーズメニュー。開くと CommitGraph.refresh() を呼び、グラフのシグナルを main へ中継
+ui/graph/commit_graph.gd    — コミット履歴グラフ（自作 Control）。描画・選択・スクロールのみで Store は操作しない
+ui/graph/commit_graph_layout.gd — 純粋関数：コミット群 → 各コミットの（列、レーン）
 ui/graph/commit_graph_classify.gd — 純粋関数：コミットの色分類（ruby の先頭 / sapphire の先頭 / 両方の先頭 / 到達可能 / 置き去り）
 docs/commit_graph.md        — コミットグラフの仕様書
 sandbox/save_load_pmap.gd   — main.gd の save/load 処理の旧コピー（未使用）
-sandbox/commit_graph_preview.tscn — グラフの見た目確認用シーン（サンプル履歴を表示）
+sandbox/commit_graph_preview.tscn — グラフ見た目確認用シーン（サンプル履歴を表示）
 dialogues/                  — Dialogue Manager アドオン用の会話データ
 test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge / test_commit_graph_layout / test_commit_graph_classify）
-addons/pmap/                — GDScript 移植: HAMT ベース不変辞書型ライブラリ (pmap)
-  result.gd            — PMapResult（成否コンテナ）
-  hamt.gd              — HAMT（Hash Array Mapped Trie）
-  commit.gd            — Commit（コミットノード）
-  store.gd             — Store（コミットグラフ・ブランチ・GC・永続化。checkout_commit で任意のコミットを読み込み）
-  merge.gd             — LCA 探索 / 3-way マージ
-  utils.gd             — flatten / unflatten（ネスト辞書 ↔ フラット辞書変換）
-  pmap.gd              — PMap（ユーザー向け不変辞書型 API）
+addons/pmap/                — GDScript 移植：HAMT ベース不変辞書型ライブラリ（pmap）
+  result.gd                 — PMapResult（成否コンテナ）
+  hamt.gd                   — HAMT（Hash Array Mapped Trie）
+  commit.gd                 — Commit（コミットノード）
+  store.gd                  — Store（コミットグラフ・ブランチ・GC・永続化。checkout_commit で任意のコミットを読み込み）
+  merge.gd                  — LCA 探索 / 3-way マージ
+  utils.gd                  — flatten / unflatten（ネスト辞書 ↔ フラット辞書変換）
+  pmap.gd                   — PMap（ユーザー向け不変辞書型 API）
 ```
 
 ## 初回セットアップ
@@ -156,7 +163,7 @@ Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`�
 
 #### GUTの役割（再生と判定）
 
-- 解法スクリプト（入力列＋assert）を再生する実行基盤。GutInputSenderで実際の入力イベントを送り、フレーム基準で決定的に再現する。
+- 解法スクリプト（入力列+assert）を再生する実行基盤。GutInputSenderで実際の入力イベントを送り、フレーム基準で決定的に再現する。
 - 解法スクリプトはデータ（ステップ列）として持ち、レベル追加はデータ追加で対応する。ステップ例：`{hold: "move_right", frames: 30}`、`{press: "commit"}`、`{assert_tile: [13, 5]}`。
 - assertはピクセル座標ではなく状態で行う：タイル座標、鍵の所持、現在のブランチとコミットの有無、コンフリクトの有無、クリアフラグ。
 - 待ちはフレーム数または条件（接地するまで等）で書き、実時間のミリ秒指定はしない。
@@ -182,9 +189,9 @@ LLM がエディタ経由でゲームを操作するときのコツ:
 
 ## 主な規約と注意点
 
-- **GDScript のインデント**: タブ、スペース不可（`.vscode/settings.json`）
-- **改行コード**: LF のみ（`.vscode/settings.json`）
-- **Godot バージョン**: 4.6 ターゲット（`project.godot` の `config/features=PackedStringArray("4.6")`）
+- **GDScript のインデント**：タブ、スペース不可（`.vscode/settings.json`）
+- **改行コード**：LF のみ（`.vscode/settings.json`）
+- **Godot バージョン**：4.6 ターゲット（`project.godot` の `config/features=PackedStringArray("4.6")`）
 - **`.gitignore`** は `.godot/` と `addons/*` を除外する（例外として `!addons/pmap/` と `!addons/dialogue_manager/` を追跡対象）
 - **このリポジトリに CI ワークフローはない**
 
@@ -198,7 +205,7 @@ LLM がエディタ経由でゲームを操作するときのコツ:
 
 ### クラス設計
 - **内部クラスは別ファイルに分離する**。`extends RefCounted` 付き inner class は `preload` 経由で `.new()` が使えない場合がある（`Commit` → `commit.gd`）
-- 他スクリプトから型参照されるクラスには **`class_name` を付ける**（`PMap`、`Store`）。`Array[PMap]` や関数シグネチャで必須
+- 他スクリプトから型参照されるクラスには **class_name を付ける**（`PMap`、`Store`）。`Array[PMap]` や関数シグネチャで必須
 
 ### Typed Array
 - GDScript の `Array[int]` は実行時に厳格にチェックされる。**公開 API の引数は `Array` とし、内部で `Array[int]` にキャスト** する
@@ -210,4 +217,4 @@ LLM がエディタ経由でゲームを操作するときのコツ:
 - `preload` で相互参照するとコンパイルエラー。**`load()` で遅延ロード** するか、インターフェースを分離する
 
 ### 永続化
-- `JSON.parse_string()` は整数を **float に変換** する。JSON ラウンドトリップ後の値を扱う場合は型を考慮する
+- `JSON.parse_string()` は整数を **`float` に変換** する。JSON ラウンドトリップ後の値を扱う場合は型を考慮する

@@ -59,7 +59,9 @@ var _lca_fade_tween: Tween
 var world_state := {}
 ## 今いる部屋
 var room: Room
-## 出口に触れてから部屋を入れ替えるまでの間 true（同じフレームの二重遷移を防ぐ）
+## 出口に触れてから、部屋を入れ替えて物理が落ち着くまでの間 true。
+## 入れ替えた直後の物理フレームでは、プレイヤーの当たり判定がまだ前の部屋の位置に残っていて、
+## 新しい部屋の同じ座標にある出口に触れたことになり、2 つ先の部屋へ連鎖してしまうため
 var _changing_room := false
 
 ## 「同じ座標」とみなす許容誤差（px）。LCA との差がこれ以内なら LCA の値として記録する（Issue #20）
@@ -114,7 +116,6 @@ func enter_room(path: String, entrance: StringName) -> void:
 	_restore_markers()
 	_refresh_lca_links()
 	_apply_branch_color(false)
-	_changing_room = false
 
 ## 部屋のシーンを入れ替え、作業ツリーにある状態を戻す（プレイヤーは動かさない）。
 ## keep_current なら今の部屋の状態を作業ツリーに書き込んでから入れ替える
@@ -124,10 +125,18 @@ func _load_room(path: String, keep_current: bool) -> void:
 			_save_live_room_state()
 		room_container.remove_child(room)
 		room.queue_free()
+	_changing_room = true
 	room = (load(path) as PackedScene).instantiate()
 	room_container.add_child(room)
 	room.exit_reached.connect(_on_exit_reached)
 	_apply_live_room_state()
+	_unlock_room_change.call_deferred()
+
+## 部屋を入れ替えてから物理フレームを 2 つ待って、出口を再び受け付ける
+func _unlock_room_change() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_changing_room = false
 
 func _on_exit_reached(target_room: String, target_entrance: StringName) -> void:
 	if _changing_room:

@@ -4,6 +4,7 @@ extends GutTest
 
 const A01 := "res://levels/rooms/a/a_01.tscn"
 const A02 := "res://levels/rooms/a/a_02.tscn"
+const A03 := "res://levels/rooms/a/a_03.tscn"
 
 var main: Node
 
@@ -119,6 +120,16 @@ func test_walking_into_exit_changes_room():
 	assert_eq(main.room.scene_file_path, A02)
 	# 着いたあとは重力で少し動くので、入口の近くにいればよい
 	assert_almost_eq(main.player.position, main.room.entrance_position(&"left"), Vector2(4, 4))
+
+## 出口の位置が行き先の部屋の別の出口と重なっていても、2 つ先の部屋へ連鎖して飛ばない
+## （a_03 の左の出口と a_02 の左の出口はほぼ同じ座標）
+func test_exit_does_not_chain_into_overlapping_exit_of_next_room():
+	main.enter_room(A03, &"left")
+	main.player.set_physics_process(true)
+	await wait_physics_frames(2)
+	main.player.position = Vector2(-9, -65)
+	await wait_physics_frames(8)
+	assert_eq(main.room.scene_file_path, A02)
 
 ## 部屋をまたぐマージを必ずコンフリクトにするため、world_offset は x・y とも十分離す
 func test_room_offsets_are_far_apart():

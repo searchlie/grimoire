@@ -166,7 +166,8 @@ Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`�
 #### Open Godot MCP でのプレイテストの注意
 
 LLM がエディタ経由でゲームを操作するときのコツ:
-- 起動は `godot_game play {"scene": "res://main/main.tscn"}` のようにシーンを明示する。
+- 起動は `godot_game play {"scene": "res://main/main.tscn"}` のようにシーンを明示する。**省略すると前回起動したシーンがもう一度起動する**。部屋を単体で起動するとカメラが無く、部屋の隅しか写らない（エディタの不調と見間違えやすい）。迷ったら `godot_exec` で `get_tree().current_scene.name` を確かめる。
+- 特定の部屋を見たいときは、`main/main.tscn` の `start_room` と `start_entrance` を一時的に書き換えて main を起動する（見終わったら戻す）。
 - `godot_input key` は「押す」だけを送る。ボタンは離した時点で反応するので、`{"key": "Enter", "pressed": false}` で「離す」も送る。
 - `sequence` でまとめて送ったキーは届かないことがある。1回ずつ `key` を送る。
 - `mouse_button` の座標はウィンドウ座標。640×352 を3倍に拡大し上に12pxの帯があるため、（x×3, y×3+12）に変換する。

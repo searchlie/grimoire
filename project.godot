@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="grimoire"
+config/name="G.I.T. — Grimoire of Interwoven Timelines"
 config/description="1画面パズルプラットフォーマー。 テーマは SHIFT。git風のブランチ／マージが核の仕組み。"
 config/tags=PackedStringArray("filesystem")
 run/main_scene="uid://bme724s77hr8h"

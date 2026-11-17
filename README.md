@@ -1,4 +1,4 @@
-# grimoire
+# G.I.T. — Grimoire of Interwoven Timelines
 
 ## プロジェクト概要
 

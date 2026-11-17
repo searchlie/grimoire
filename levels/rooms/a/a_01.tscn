@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://sxay65it8ta4"]
 
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
-[ext_resource type="PackedScene" path="res://levels/objects/breakable_floor.tscn" id="breakable"]
+[ext_resource type="PackedScene" path="res://levels/objects/breakable_floor_right.tscn" id="breakable"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
 [ext_resource type="PackedScene" uid="uid://cuhxrx2mna5fb" path="res://levels/objects/needle_ceiling.tscn" id="needle"]
 
@@ -27,5 +27,5 @@ target_entrance = &"left"
 [node name="NeedleCeiling" parent="." index="4" unique_id=1610078727 instance=ExtResource("needle")]
 position = Vector2(867, -158)
 
-[node name="BreakableFloor" parent="." index="5" unique_id=96994142 instance=ExtResource("breakable")]
+[node name="BreakableFloorRight" parent="." index="5" unique_id=96994142 instance=ExtResource("breakable")]
 position = Vector2(400, -176)

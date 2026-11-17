@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ub74q0l1fysa"]
 
-[ext_resource type="Script" path="res://levels/objects/breakable_floor.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b6lmul6ag8qok" path="res://levels/objects/breakable_floor.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://cbjnoactomsvo" path="res://assets/tilesets/decorations_32.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
@@ -9,21 +9,21 @@ size = Vector2(32, 10.666667)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(32, 4)
 
-[node name="BreakableFloor" type="StaticBody2D"]
+[node name="BreakableFloorRight" type="StaticBody2D" unique_id=2058329366]
 script = ExtResource("1_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1305193909]
 texture = ExtResource("2_tex")
 region_enabled = true
 region_rect = Rect2(128, 32, 32, 32)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1143693773]
 position = Vector2(0, -10.666667)
 shape = SubResource("RectangleShape2D_body")
 one_way_collision = true
 
-[node name="TopSensor" type="Area2D" parent="."]
+[node name="TopSensor" type="Area2D" parent="." unique_id=1279140788]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TopSensor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopSensor" unique_id=904415285]
 position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_top")

@@ -53,10 +53,10 @@ var _lca_fade_tween: Tween
 ## 最初に入る部屋と入口
 @export_file("*.tscn") var start_room := "res://levels/rooms/a/a_01.tscn"
 @export var start_entrance: StringName = &"start"
-## 部屋 ID（シーンのパス）→ {"store": Store, "branch": String, "snapshot": Dictionary}。
-## snapshot は退室時の部屋の状態（未コミットの変更を含む。作業ツリーに当たる）。
-## 退室しても消さない（仕様 項目12）。今いる部屋の分は store / current_branch が持ち、退室時に書き戻す
-var rooms := {}
+## 全部屋の状態の作業ツリー（仕様 項目12・14）。キーは "obj:<部屋のパス>:<ノードのパス>"。
+## 今いる部屋のノードの状態は退室時・コミット時にここへ書き込む。未コミットの変更も残る。
+## コミット履歴（store）はワールドで 1 つ。部屋ごとには持たない
+var world_state := {}
 ## 今いる部屋
 var room: Room
 ## 出口に触れてから部屋を入れ替えるまでの間 true（同じフレームの二重遷移を防ぐ）
@@ -99,38 +99,35 @@ func _ready() -> void:
 	animated_sprite.material = branch_mat
 	enter_room(start_room, start_entrance)
 
-## 部屋に入る。今の部屋の履歴を保存してから入れ替え、プレイヤーを entrance に立たせる。
-## 初めての部屋なら最初のコミットを作る（部屋ごとの git init）。
-## 再入室なら保存した履歴に戻す。立ち位置は未コミットの変更として扱う
+## 部屋に入る。履歴はワールドで 1 つなので、部屋を入れ替えて入口に立つだけ。入室時にはコミットしない（仕様 項目12）。
+## 立ち位置は未コミットの変更になる。ゲーム開始時だけ最初のコミット（git init）を作る
 func enter_room(path: String, entrance: StringName) -> void:
-	if room:
-		rooms[room.scene_file_path] = {"store": store, "branch": current_branch, "snapshot": _room_state()}
-		room_container.remove_child(room)
-		room.queue_free()
-	room = (load(path) as PackedScene).instantiate()
-	room_container.add_child(room)
-	room.exit_reached.connect(_on_exit_reached)
+	_load_room(path, true)
 	player.position = room.entrance_position(entrance)
 	player.velocity = Vector2.ZERO
 	# 入口は石の中に置かない約束なので、前の部屋の「石の中」は持ち越さない
 	player.in_stone = false
 	_stone_hint.visible = false
 	_close_stone_dialogue()
-	for m in ["ruby", "sapphire", AMETHYST]:
-		clear_marker(m)
-	if rooms.has(path):
-		store = rooms[path].store
-		current_branch = rooms[path].branch
-		_restore_markers()
-		# 部屋の状態は退室時のまま（未コミットの変更も残る）。R で HEAD に戻る（仕様 項目12）
-		_apply_room_snapshot(rooms[path].snapshot)
-	else:
-		store = Store.new()
-		current_branch = AMETHYST
+	if store.commits.is_empty():
 		first_commit(AMETHYST)
+	_restore_markers()
 	_refresh_lca_links()
 	_apply_branch_color(false)
 	_changing_room = false
+
+## 部屋のシーンを入れ替え、作業ツリーにある状態を戻す（プレイヤーは動かさない）。
+## keep_current なら今の部屋の状態を作業ツリーに書き込んでから入れ替える
+func _load_room(path: String, keep_current: bool) -> void:
+	if room:
+		if keep_current:
+			_save_live_room_state()
+		room_container.remove_child(room)
+		room.queue_free()
+	room = (load(path) as PackedScene).instantiate()
+	room_container.add_child(room)
+	room.exit_reached.connect(_on_exit_reached)
+	_apply_live_room_state()
 
 func _on_exit_reached(target_room: String, target_entrance: StringName) -> void:
 	if _changing_room:
@@ -139,12 +136,17 @@ func _on_exit_reached(target_room: String, target_entrance: StringName) -> void:
 	# 物理処理（body_entered）の最中に部屋を消さないよう、フレームの終わりに入れ替える
 	enter_room.call_deferred(target_room, target_entrance)
 
-## 再入室したとき、各ブランチの先頭の位置にゴーストを置き直す（画像は立ちポーズの 1 枚目）
+## 部屋が変わったとき、ゴーストを置き直す。ゴーストはワールドに 1 体ずつなので、
+## 先頭のコミットが今の部屋にあるブランチだけ出す（画像は立ちポーズの 1 枚目）
 func _restore_markers() -> void:
 	var tex: Texture2D = animated_sprite.sprite_frames.get_frame_texture("idle", 0)
 	var stage := $SubViewportContainer/SubViewport/Stage
+	for m in ["ruby", "sapphire", AMETHYST]:
+		clear_marker(m)
 	var branches := store.list_branches()
 	for b in branches:
+		if not _commit_in_room(branches[b]):
+			continue
 		var node: Sprite2D = stage.get_node(b)
 		BranchFx.stop_pop(node)
 		node.texture = tex
@@ -243,11 +245,20 @@ func _refresh_lca_links() -> void:
 		lca_to_ruby.visible = false
 		lca_to_sapphire.visible = false
 		return
+	# 別の部屋にあるものは出さない
+	if not _commit_in_room(lca_id):
+		lca.visible = false
+		lca_to_ruby.visible = false
+		lca_to_sapphire.visible = false
+		return
 	var lca_pos := _commit_position(lca_id)
 	lca.position = lca_pos
 	lca.visible = true
-	_update_lca_link(lca_to_ruby, lca_pos, _commit_position(branches["ruby"]))
-	_update_lca_link(lca_to_sapphire, lca_pos, _commit_position(branches["sapphire"]))
+	for pair in [[lca_to_ruby, "ruby"], [lca_to_sapphire, "sapphire"]]:
+		if _commit_in_room(branches[pair[1]]):
+			_update_lca_link(pair[0], lca_pos, _commit_position(branches[pair[1]]))
+		else:
+			pair[0].visible = false
 
 ## LCA の菱形とエネルギー線を 0.2 秒で消す（マージで 1 本に戻ったとき）
 func _fade_lca_links() -> void:
@@ -262,9 +273,26 @@ func _fade_lca_links() -> void:
 			n.visible = false
 			n.modulate.a = 1.0)
 
+## コミットに記録されたプレイヤー位置を、今の部屋のローカル座標で返す
+## （記録はワールド座標 = ローカル座標 + 部屋の world_offset）
 func _commit_position(cid: int) -> Vector2:
 	var pm: Variant = store.checkout_commit(cid).value
-	return Vector2(pm["player_pos_x"], pm["player_pos_y"])
+	return Vector2(pm["player_pos_x"], pm["player_pos_y"]) - room.world_offset
+
+## コミットが今の部屋で作られたか
+func _commit_in_room(cid: int) -> bool:
+	return store.checkout_commit(cid).value.get_value("room", "") == room.scene_file_path
+
+## コミットのプレイヤー位置（今の部屋のローカル座標）。別の部屋のコミットなら null（ポーズメニューが使う）
+func commit_local_position(cid: int) -> Variant:
+	if not _commit_in_room(cid):
+		return null
+	return _commit_position(cid)
+
+## コミットに記録するプレイヤー位置（ワールド座標）と部屋
+func _player_record() -> Dictionary:
+	var w: Vector2 = player.position + room.world_offset
+	return {"player_pos_x": w.x, "player_pos_y": w.y, "room": room.scene_file_path}
 
 func _update_lca_link(line: Node2D, lca_pos: Vector2, head_pos: Vector2) -> void:
 	var dx := head_pos.x != lca_pos.x
@@ -278,10 +306,7 @@ func _update_lca_link(line: Node2D, lca_pos: Vector2, head_pos: Vector2) -> void
 
 func first_commit(branch:String) -> int:
 	refresh_marker(branch)
-	var data := {
-		"player_pos_x": player.position.x,
-		"player_pos_y": player.position.y,
-		}
+	var data := _player_record()
 	data.merge(_room_state())
 	var id :int = store.add_commit(data, [], "First commit")
 	store.create_branch(branch, id)
@@ -300,14 +325,14 @@ func quick_save(branch:String)->int:
 ## コミットに記録する座標。もう一方のブランチとの LCA との差が POS_TOLERANCE 以内の軸は
 ## LCA の値に揃える（キャラ自体は動かさない）
 func _commit_pos(branch: String, head: int) -> Dictionary:
-	var pos := {"player_pos_x": player.position.x, "player_pos_y": player.position.y}
+	var pos := _player_record()
 	var other := _other_branch(branch)
 	var branches := store.list_branches()
 	if other in branches:
 		var lca_id: int = Merge.find_lca(store, head, branches[other])
 		if lca_id >= 0:
 			var lca_pm: Variant = store.checkout_commit(lca_id).value
-			for key in pos:
+			for key in ["player_pos_x", "player_pos_y"]:
 				if absf(pos[key] - lca_pm[key]) <= POS_TOLERANCE:
 					pos[key] = lca_pm[key]
 	pos.merge(_room_state())
@@ -323,25 +348,44 @@ func _versioned_nodes() -> Array[Node]:
 			out.append(node)
 	return out
 
+func _state_key(node: Node) -> String:
+	return ROOM_STATE_PREFIX + room.scene_file_path + ":" + str(room.get_path_to(node))
+
+## コミットに記録する部屋の状態。全部屋ぶん（まだ訪れていない部屋は含まない）
 func _room_state() -> Dictionary:
-	var d := {}
-	for node in _versioned_nodes():
-		d[ROOM_STATE_PREFIX + str(room.get_path_to(node))] = node.save_state()
-	return d
+	_save_live_room_state()
+	return world_state.duplicate()
 
-## 退室時に取った部屋のスナップショットを戻す
-func _apply_room_snapshot(snapshot: Dictionary) -> void:
+## 今の部屋のノードの状態を作業ツリーへ書き込む
+func _save_live_room_state() -> void:
 	for node in _versioned_nodes():
-		var key := ROOM_STATE_PREFIX + str(room.get_path_to(node))
-		if snapshot.has(key):
-			node.load_state(snapshot[key])
+		world_state[_state_key(node)] = node.save_state()
 
-## コミットに記録された部屋の状態を戻す。記録の無いノードはそのまま
-func _apply_room_state(pm: Variant) -> void:
+## 作業ツリーにある状態を今の部屋のノードへ戻す。記録の無いノード（初めての部屋）は初期状態のまま
+func _apply_live_room_state() -> void:
 	for node in _versioned_nodes():
-		var key := ROOM_STATE_PREFIX + str(room.get_path_to(node))
-		if pm.has(key):
-			node.load_state(pm.get_value(key))
+		var key := _state_key(node)
+		if world_state.has(key):
+			node.load_state(world_state[key])
+
+## コミットの状態に戻す：全部屋の状態とプレイヤーの位置。別の部屋のコミットならその部屋へ移る
+func _checkout(pm: Variant) -> void:
+	world_state = {}
+	for key in pm.keys():
+		if String(key).begins_with(ROOM_STATE_PREFIX):
+			world_state[key] = pm.get_value(key)
+	var path: String = pm.get_value("room", room.scene_file_path)
+	var moved := path != room.scene_file_path
+	if moved:
+		_load_room(path, false)
+	else:
+		_apply_live_room_state()
+	player.position = Vector2(pm["player_pos_x"], pm["player_pos_y"]) - room.world_offset
+	player.velocity = Vector2.ZERO
+	if moved:
+		_restore_markers()
+		_refresh_lca_links()
+	update_stone()
 
 func quick_load(branch:String) -> void:
 	rewind_effect()
@@ -349,11 +393,7 @@ func quick_load(branch:String) -> void:
 
 ## branch の先頭の位置へプレイヤーを移す（演出なし）
 func _load_position(branch: String) -> void:
-	var pm :Variant= store.checkout(branch).value
-	player.position.x = pm["player_pos_x"]
-	player.position.y = pm["player_pos_y"]
-	_apply_room_state(pm)
-	update_stone()
+	_checkout(store.checkout(branch).value)
 
 ## 現在のブランチの先頭を cid へ移し、その状態に戻る（コミットグラフから呼ばれる）
 func reset_to(cid: int) -> void:
@@ -363,11 +403,7 @@ func reset_to(cid: int) -> void:
 		return
 	store.update_branch(current_branch, cid)
 	rewind_effect()
-	var pm: Variant = res.value
-	player.position.x = pm["player_pos_x"]
-	player.position.y = pm["player_pos_y"]
-	_apply_room_state(pm)
-	update_stone()
+	_checkout(res.value)
 	refresh_marker(current_branch)
 	_refresh_lca_links()
 
@@ -437,13 +473,19 @@ func switch_branch() -> void:
 		var own_ghost: Sprite2D = level.get_node(current_branch)
 		var target_ghost: Sprite2D = level.get_node(another_branch)
 		var from: Vector2 = animated_sprite.global_position
-		if from.distance_to(own_ghost.global_position) > POS_TOLERANCE:
+		# ゴーストは先頭のコミットがある部屋にしかいない。別の部屋なら引き戻し・光の筋は出さない
+		var branches := store.list_branches()
+		var own_here := _commit_in_room(branches[current_branch])
+		var target_here := _commit_in_room(branches[another_branch])
+		if own_here and from.distance_to(own_ghost.global_position) > POS_TOLERANCE:
 			var tex: Texture2D = animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation, animated_sprite.frame)
 			fx.snap_back(tex, from, own_ghost.global_position, own_ghost.scale, own_ghost.rotation, FX_COLORS[current_branch])
 		# 意識が移る：今の自分の位置 → 移動先のゴーストへ光が走る（巻き戻しの演出は R 専用）
 		var to: Vector2 = target_ghost.global_position
+		var trail_from: Vector2 = own_ghost.global_position if own_here else from
 		_load_position(another_branch)
-		fx.trail(own_ghost.global_position, to, FX_COLORS[another_branch])
+		if target_here:
+			fx.trail(trail_from, to, FX_COLORS[another_branch])
 		switch_sound.pitch_scale = SWITCH_PITCH[another_branch]
 		switch_sound.play()
 		message.appear(player.position, "SWITCHED!", FX_COLORS[another_branch])
@@ -481,9 +523,7 @@ func merge_branch() -> void:
 	if res.ok:
 		var pm:Variant = res.value
 		# 式どおりに移動する（押し出しも拒否もしない）
-		player.position.x = pm["player_pos_x"]
-		player.position.y = pm["player_pos_y"]
-		_apply_room_state(pm)
+		_checkout(pm)
 		store.update_branch(current_branch, pm.commit_id)
 		refresh_marker(current_branch)
 		var absorbed: Sprite2D = $SubViewportContainer/SubViewport/Stage.get_node(another_branch)

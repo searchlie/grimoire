@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://sxay65it8ta4"]
 
 [ext_resource type="PackedScene" path="res://levels/objects/crystal_ball.tscn" id="5_xb8j5"]
-[ext_resource type="Script" uid="uid://dhtsb2o6oqloi" path="res://levels/objects/crystal_ball.gd" id="6_8jnxa"]
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
 [ext_resource type="PackedScene" uid="uid://ub74q0l1fysa" path="res://levels/objects/breakable_floor_right.tscn" id="breakable"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
@@ -22,7 +21,7 @@ position = Vector2(63, -493)
 position = Vector2(570, -53)
 
 [node name="Exit" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="0" unique_id=2006528086 instance=ExtResource("exit")]
-position = Vector2(632, -64)
+position = Vector2(648, -64)
 target_room = "res://levels/rooms/a/a_02.tscn"
 target_entrance = &"left"
 
@@ -32,6 +31,5 @@ position = Vector2(867, -158)
 [node name="BreakableFloorRight" parent="." index="5" unique_id=96994142 instance=ExtResource("breakable")]
 position = Vector2(400, -176)
 
-[node name="CrystalBall" type="Area2D" parent="." index="6" unique_id=892693562 instance=ExtResource("5_xb8j5")]
+[node name="CrystalBall" parent="." index="6" unique_id=892693562 instance=ExtResource("5_xb8j5")]
 position = Vector2(423, -31)
-script = ExtResource("6_8jnxa")

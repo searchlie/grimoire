@@ -14,12 +14,20 @@ tile_map_data = PackedByteArray("AAD///b/AAACAAIAAAD///f/AAACAAIAAAD///j/AAACAAI
 tile_map_data = PackedByteArray("AAAFAPz/AgAFAAIAAAAKAPz/AgAFAAIAAAAPAPz/AgAFAAIAAAAHAPX/AgACAAMAAAAHAPb/AgACAAQAAAAIAPX/AgADAAMAAAAIAPb/AgADAAQAAAAMAPX/AgAEAAMAAAAMAPb/AgAEAAQAAAANAPX/AgAFAAMAAAANAPb/AgAFAAQAAAABAPr/AgAFAAIAAAASAP3/AgAFAAIAAAA=")
 
 [node name="left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=2027160382]
-position = Vector2(70, -53)
+position = Vector2(35, -53)
 
-[node name="Exit" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="0" unique_id=1153336411 instance=ExtResource("exit")]
-position = Vector2(8, -64)
+[node name="right" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="1" unique_id=1330790007]
+position = Vector2(615, -281)
+
+[node name="LeftExit" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="0" unique_id=1153336411 instance=ExtResource("exit")]
+position = Vector2(-8, -64)
 target_room = "res://levels/rooms/a/a_01.tscn"
 target_entrance = &"right"
+
+[node name="RightExit" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="1" unique_id=34667695 instance=ExtResource("exit")]
+position = Vector2(640, -288)
+target_room = "uid://cs6mydcro3s20"
+target_entrance = &"left"
 
 [node name="BreakableFloorSingle" parent="." index="4" unique_id=665290890 instance=ExtResource("3_1ms5f")]
 position = Vector2(176, -208)

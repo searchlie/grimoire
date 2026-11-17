@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dwm6kp4nsm2yd"
+path="res://.godot/imported/crystal_ball.dialogue-251d5b0ae80374e492efbb5b38d9d7b2.tres"
+
+[deps]
+
+source_file="res://dialogues/crystal_ball.dialogue"
+dest_files=["res://.godot/imported/crystal_ball.dialogue-251d5b0ae80374e492efbb5b38d9d7b2.tres"]
+
+[params]
+
+defaults=true

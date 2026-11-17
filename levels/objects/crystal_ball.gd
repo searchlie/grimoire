@@ -1,0 +1,110 @@
+class_name CrystalBall extends Area2D
+## 学院長と話せる水晶玉。近くで ↑（move_up）を押すと会話が始まる。任意のヒント用（issue #21）。
+## 部屋の状態を持たないので git 管理（versioned）には入れない。
+
+@export var dialogue: DialogueResource = preload("res://dialogues/crystal_ball.dialogue")
+## 会話の開始タイトル（部屋ごとに変える）
+@export var title: String = "start"
+
+## 小さめの balloon をベースに、サイズと位置を調整して使う（main.gd の「いしのなかにいる」と同じ方式）
+const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
+const BALLOON_FONT_SIZE := 16
+## 本文の折り返し幅（画面 px）
+const BALLOON_TEXT_WIDTH := 320.0
+## プレイヤースプライト（32x40, 中心原点）の半分の高さ（SubViewport 内 px）
+const PLAYER_HALF_HEIGHT := 20.0
+## プレイヤーと balloon の間の余白（画面 px）
+const BALLOON_GAP := 4.0
+
+## どれかの水晶玉で会話中なら true。会話中は C / R / Shift / M / ポーズなどの操作を止める（main.gd・pause_menu.gd が参照）
+static var talking := false
+
+var _player: CharacterBody2D
+var _talking := false
+var _balloon: Node
+
+@onready var _hint: Polygon2D = $Hint
+
+func _ready() -> void:
+	$AnimatedSprite2D.play("idle")
+	_hint.visible = false
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		_player = body
+		_hint.visible = not _talking
+
+func _on_body_exited(body: Node2D) -> void:
+	if body == _player:
+		_player = null
+		_hint.visible = false
+
+# SubViewport の中にあるため、_unhandled_input ではなくプレイヤーと同じく Input をポーリングする
+func _physics_process(_delta: float) -> void:
+	if _player == null or _talking:
+		return
+	if Input.is_action_just_pressed("move_up"):
+		_start_talk()
+
+func _start_talk() -> void:
+	_talking = true
+	talking = true
+	_hint.visible = false
+	# 会話中はプレイヤーを止める（会話送りの Space がジャンプにならないように）
+	_player.velocity = Vector2.ZERO
+	_player.set_physics_process(false)
+	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, title)
+	var balloon: Control = _balloon.get_node("Balloon")
+	balloon.theme = balloon.theme.duplicate()
+	balloon.theme.default_font_size = BALLOON_FONT_SIZE
+	var label: RichTextLabel = _balloon.get_node("%DialogueLabel")
+	label.custom_minimum_size.x = BALLOON_TEXT_WIDTH
+	var box: Control = balloon.get_node("MarginContainer")
+	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	# 配置が決まるまで隠す（既定位置＝画面下に一瞬出るのを防ぐ）
+	box.modulate.a = 0.0
+
+## 会話中は毎フレーム、balloon をプレイヤーと重ならない位置（上、入らなければ下）に置く。
+## 行ごとに本文の高さが変わるので、そのたびに置き直す
+func _process(_delta: float) -> void:
+	if not is_instance_valid(_balloon):
+		return
+	var box: Control = _balloon.get_node("Balloon/MarginContainer")
+	box.size = Vector2.ZERO
+	var box_size := box.get_combined_minimum_size()
+	box.size = box_size
+	var screen := get_viewport_rect().size
+	var container := get_viewport().get_parent() as SubViewportContainer
+	var shrink := 1.0
+	var p := _player.get_global_transform_with_canvas().origin
+	if container:
+		shrink = container.stretch_shrink
+		screen = container.get_viewport_rect().size
+		p = container.get_global_transform_with_canvas() * (p * shrink)
+	var half_h := PLAYER_HALF_HEIGHT * shrink
+	var x := clampf(p.x - box_size.x / 2.0, 0.0, screen.x - box_size.x)
+	var y := p.y - half_h - BALLOON_GAP - box_size.y
+	if y < 0.0:
+		y = p.y + half_h + BALLOON_GAP
+	box.position = Vector2(x, y)
+	box.modulate.a = 1.0
+
+func _on_dialogue_ended(resource: DialogueResource) -> void:
+	if not _talking or resource != dialogue:
+		return
+	# 会話を閉じた Space がそのままジャンプにならないよう、1 物理フレーム待ってから動けるようにする
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_talking = false
+	talking = false
+	if is_instance_valid(_player):
+		_player.set_physics_process(true)
+		_hint.visible = true
+
+func _exit_tree() -> void:
+	# 会話中に部屋ごと消えても、操作が止まったままにならないようにする
+	if _talking:
+		talking = false

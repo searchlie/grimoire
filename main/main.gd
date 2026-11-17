@@ -408,6 +408,9 @@ func reset_to(cid: int) -> void:
 	_refresh_lca_links()
 
 func _input(event: InputEvent)->void:
+	# 水晶玉で会話中は、会話送り以外の操作を受けない
+	if CrystalBall.talking:
+		return
 	# リセット・切替は石の中でも効く（詰み回避の要）。プレイヤーの物理処理の外で受ける
 	if event.is_action_pressed("quick_save"):
 		try_commit()

@@ -21,6 +21,8 @@ func _process(delta: float) -> void:
 
 
 func _input(event):
+	if CrystalBall.talking:
+		return
 	if event.is_action_pressed("pause"):
 		if ui_enabled:
 			disableUI()

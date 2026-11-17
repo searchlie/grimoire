@@ -394,7 +394,7 @@ func _checkout(pm: Variant) -> void:
 	if moved:
 		_restore_markers()
 		_refresh_lca_links()
-	update_stone()
+	_update_stone_after_checkout()
 
 func quick_load(branch:String) -> void:
 	rewind_effect()
@@ -580,6 +580,17 @@ func is_player_in_stone() -> bool:
 	params.exclude = [player.get_rid()]
 	var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
 	return not space.intersect_shape(params, 1).is_empty()
+
+## チェックアウト直後の「石の中」判定。戻した床・シャッターなどの当たり判定は、
+## 物理が 1 フレーム進むまで問い合わせに反映されない（古い世界のまま見える）。
+## 石の外と出たときだけすぐ反映し（R で石から出る操作の手応えを保つ）、
+## 石の中と出たときは物理を 1 フレーム待って確かめ直す
+func _update_stone_after_checkout() -> void:
+	if not is_player_in_stone():
+		update_stone()
+	await get_tree().physics_frame
+	if is_instance_valid(player):
+		update_stone()
 
 ## 石の中かどうかを判定し直し、表示を切り替える
 func update_stone() -> void:

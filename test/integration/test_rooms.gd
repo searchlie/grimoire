@@ -1,5 +1,5 @@
 extends GutTest
-## 部屋とコミット履歴（仕様 項目12）：履歴はワールドで 1 つ。入室時に強制コミットする。
+## 部屋とコミット履歴（仕様 項目12）：履歴はワールドで 1 つ。入室時にはコミットしない。
 ## 部屋ごとの world_offset により、部屋をまたぐマージはコンフリクトになる
 
 const A01 := "res://levels/rooms/a/a_01.tscn"
@@ -39,32 +39,35 @@ func test_starts_in_first_room_with_one_commit():
 	assert_eq(_commit_count(), 1)
 	assert_eq(_head_room("amethyst"), A01)
 
-func test_entering_room_commits_into_shared_history():
+func test_entering_room_does_not_commit():
 	var store = main.store
 	main.enter_room(A02, &"left")
 	assert_eq(main.room.scene_file_path, A02)
 	assert_eq(main.store, store, "リポジトリはワールドで 1 つ")
-	assert_eq(_commit_count(), 2, "入室時に強制コミットする")
-	assert_eq(_head_room("amethyst"), A02)
+	assert_eq(_commit_count(), 1, "入室時にはコミットしない")
+	assert_eq(_head_room("amethyst"), A01)
 	assert_eq(main.player.position, main.room.entrance_position(&"left"))
 
 func test_commit_records_world_position():
 	main.enter_room(A02, &"left")
+	main.quick_save("amethyst")
 	var pm: Variant = main.store.checkout("amethyst").value
 	var w: Vector2 = main.room.entrance_position(&"left") + main.room.world_offset
 	assert_eq(Vector2(pm["player_pos_x"], pm["player_pos_y"]), w)
 
-func test_quick_load_after_entering_returns_to_entrance():
+func test_quick_load_after_entering_returns_to_previous_room():
+	var head_pos: Vector2 = main._commit_position(main.store.list_branches()["amethyst"])
 	main.enter_room(A02, &"left")
-	main.player.position += Vector2(100, 0)
 	main.quick_load(main.current_branch)
-	assert_eq(main.room.scene_file_path, A02)
-	assert_eq(main.player.position, main.room.entrance_position(&"left"))
+	assert_eq(main.room.scene_file_path, A01, "HEAD のある前の部屋へ戻る")
+	assert_eq(main.player.position, head_pos)
 
 func test_ghost_of_branch_in_other_room_is_hidden():
 	_branch_in_a01()
 	assert_gt(_ghost_alpha("ruby"), 0.0, "同じ部屋なら見える")
 	main.enter_room(A02, &"left")
+	assert_eq(_ghost_alpha("sapphire"), 0.0, "未コミットなら自分のゴーストも前の部屋にある")
+	main.quick_save("sapphire")
 	assert_eq(_head_room("sapphire"), A02)
 	assert_eq(_head_room("ruby"), A01)
 	assert_eq(_ghost_alpha("ruby"), 0.0, "別の部屋のゴーストは出さない")
@@ -89,6 +92,7 @@ func test_reset_to_first_commit_returns_to_first_room():
 func test_merge_across_rooms_conflicts():
 	_branch_in_a01()  # ruby は a_01 で x を変えた
 	main.enter_room(A02, &"left")  # sapphire は a_02 へ（x・y とも変わる）
+	main.quick_save("sapphire")
 	main.merge_branch()
 	assert_eq(main.store.list_branches().size(), 2, "コンフリクトでマージされない")
 	assert_eq(main.room.scene_file_path, A02)
@@ -96,6 +100,7 @@ func test_merge_across_rooms_conflicts():
 func test_merge_with_unmoved_branch_in_other_room_takes_its_position():
 	main.switch_branch()  # ruby は分岐点のまま（動かない）
 	main.enter_room(A02, &"left")  # sapphire は a_02 へ
+	main.quick_save("sapphire")
 	var sapphire_pos: Vector2 = main.player.position
 	main.switch_branch()  # ruby へ（a_01 に戻る）
 	assert_eq(main.room.scene_file_path, A01)

@@ -99,8 +99,8 @@ func _ready() -> void:
 	animated_sprite.material = branch_mat
 	enter_room(start_room, start_entrance)
 
-## 部屋に入る。履歴はワールドで 1 つなので、部屋を入れ替えて入口に立ち、強制コミットする（仕様 項目12）。
-## 最初の部屋では最初のコミット（git init）になる
+## 部屋に入る。履歴はワールドで 1 つなので、部屋を入れ替えて入口に立つだけ。入室時にはコミットしない（仕様 項目12）。
+## 立ち位置は未コミットの変更になる。ゲーム開始時だけ最初のコミット（git init）を作る
 func enter_room(path: String, entrance: StringName) -> void:
 	_load_room(path, true)
 	player.position = room.entrance_position(entrance)
@@ -111,8 +111,6 @@ func enter_room(path: String, entrance: StringName) -> void:
 	_close_stone_dialogue()
 	if store.commits.is_empty():
 		first_commit(AMETHYST)
-	else:
-		quick_save(current_branch, false)
 	_restore_markers()
 	_refresh_lca_links()
 	_apply_branch_color(false)
@@ -314,10 +312,8 @@ func first_commit(branch:String) -> int:
 	store.create_branch(branch, id)
 	return id
 
-## effect が false なら演出なし（入室時の強制コミット）
-func quick_save(branch:String, effect := true)->int:
-	if effect:
-		flash_effect()
+func quick_save(branch:String)->int:
+	flash_effect()
 	refresh_marker(branch)
 	var head: int = store.list_branches()[branch]
 	var id :int = store.add_commit(_commit_pos(branch, head),
@@ -477,13 +473,19 @@ func switch_branch() -> void:
 		var own_ghost: Sprite2D = level.get_node(current_branch)
 		var target_ghost: Sprite2D = level.get_node(another_branch)
 		var from: Vector2 = animated_sprite.global_position
-		if from.distance_to(own_ghost.global_position) > POS_TOLERANCE:
+		# ゴーストは先頭のコミットがある部屋にしかいない。別の部屋なら引き戻し・光の筋は出さない
+		var branches := store.list_branches()
+		var own_here := _commit_in_room(branches[current_branch])
+		var target_here := _commit_in_room(branches[another_branch])
+		if own_here and from.distance_to(own_ghost.global_position) > POS_TOLERANCE:
 			var tex: Texture2D = animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation, animated_sprite.frame)
 			fx.snap_back(tex, from, own_ghost.global_position, own_ghost.scale, own_ghost.rotation, FX_COLORS[current_branch])
 		# 意識が移る：今の自分の位置 → 移動先のゴーストへ光が走る（巻き戻しの演出は R 専用）
 		var to: Vector2 = target_ghost.global_position
+		var trail_from: Vector2 = own_ghost.global_position if own_here else from
 		_load_position(another_branch)
-		fx.trail(own_ghost.global_position, to, FX_COLORS[another_branch])
+		if target_here:
+			fx.trail(trail_from, to, FX_COLORS[another_branch])
 		switch_sound.pitch_scale = SWITCH_PITCH[another_branch]
 		switch_sound.play()
 		message.appear(player.position, "SWITCHED!", FX_COLORS[another_branch])

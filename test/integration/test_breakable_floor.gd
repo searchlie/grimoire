@@ -52,9 +52,7 @@ func test_reentry_keeps_uncommitted_room_state():
 	var reentered: BreakableFloor = main.room.get_node("BreakableFloor")
 	assert_true(reentered.broken, "再入室では退室時の部屋の状態（未コミットの変更を含む）に戻る")
 	main.quick_load(main.current_branch)
-	assert_true(reentered.broken, "入室時の強制コミットに壊れた状態が記録されているので、R でも壊れたまま")
-	main.reset_to(0)
-	assert_false(main.room.get_node("BreakableFloor").broken, "最初のコミットへ戻せば壊れる前に戻る")
+	assert_false(reentered.broken, "R で HEAD の状態（壊れる前）に戻る")
 
 func test_other_room_state_is_restored_by_reset():
 	await _step_on_floor()

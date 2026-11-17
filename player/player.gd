@@ -49,8 +49,16 @@ var in_stone: bool = false:
 		else:
 			animated_sprite_2d.play()
 
+## 残りこのフレーム数だけ物理処理を止める。チェックアウト直後、戻した床・シャッターの当たり判定が
+## 物理に反映されるまでの間、古い（戻す前の）壁に押し出されて本物の壁にめり込まないようにする
+var hold_physics_frames: int = 0
+
 # 物理処理のメインループ
 func _physics_process(delta: float) -> void:
+	if hold_physics_frames > 0:
+		hold_physics_frames -= 1
+		velocity = Vector2.ZERO
+		return
 	if in_stone:
 		velocity = Vector2.ZERO
 		return

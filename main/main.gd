@@ -57,6 +57,9 @@ var _lca_fade_tween: Tween
 ## 今いる部屋のノードの状態は退室時・コミット時にここへ書き込む。未コミットの変更も残る。
 ## コミット履歴（store）はワールドで 1 つ。部屋ごとには持たない
 var world_state := {}
+## チェックアウト直後にプレイヤーの物理を止めるフレーム数。戻した床・シャッターの当たり判定は
+## 物理が 1〜2 歩進むまで反映されず、その間に古い壁へ押し出されてしまうため（3 面のシャッターで発生）
+const CHECKOUT_HOLD_FRAMES := 3
 ## 今いる部屋
 var room: Room
 ## 出口に触れてから、部屋を入れ替えて物理が落ち着くまでの間 true。
@@ -391,6 +394,7 @@ func _checkout(pm: Variant) -> void:
 		_apply_live_room_state()
 	player.position = Vector2(pm["player_pos_x"], pm["player_pos_y"]) - room.world_offset
 	player.velocity = Vector2.ZERO
+	player.hold_physics_frames = CHECKOUT_HOLD_FRAMES
 	if moved:
 		_restore_markers()
 		_refresh_lca_links()
@@ -584,12 +588,20 @@ func is_player_in_stone() -> bool:
 ## チェックアウト直後の「石の中」判定。戻した床・シャッターなどの当たり判定は、
 ## 物理が 1 フレーム進むまで問い合わせに反映されない（古い世界のまま見える）。
 ## 石の外と出たときだけすぐ反映し（R で石から出る操作の手応えを保つ）、
-## 石の中と出たときは物理を 1 フレーム待って確かめ直す
+## 石の中と出たときは物理が 1 歩進んでから確かめ直す。
+## physics_frame は物理が進む「前」に来るので、2 回待ってはじめて 1 歩進んだあとになる
 func _update_stone_after_checkout() -> void:
 	if not is_player_in_stone():
 		update_stone()
 	await get_tree().physics_frame
+	await get_tree().physics_frame
 	if is_instance_valid(player):
+		update_stone()
+
+## 石の中にいる間は毎フレーム確かめ直す。重なっていた床・シャッターなどが消えたら、
+## その場で石の外に戻す（判定が古い世界を見ていた場合の保険も兼ねる）
+func _physics_process(_delta: float) -> void:
+	if player.in_stone and not is_player_in_stone():
 		update_stone()
 
 ## 石の中かどうかを判定し直し、表示を切り替える

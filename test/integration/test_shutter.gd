@@ -32,6 +32,25 @@ func test_quick_load_under_open_shutter_is_not_in_stone():
 	assert_true(main.is_player_in_stone(), "下りたシャッターと重なっている")
 	main.quick_load(main.current_branch)
 	assert_false(main._state().dialogue_open, "戻した直後に「いしのなかにいる」を出さない")
-	await wait_physics_frames(2)
+	# 確かめ直しが終わるまで、どのフレームでも出さない（1 フレームだけ待つ版ではここで出ていた）
+	for i in 4:
+		await wait_physics_frames(1)
+		assert_false(main._state().dialogue_open, "%d フレーム後も「いしのなかにいる」を出さない" % (i + 1))
 	assert_false(shutter.closed, "R で開いた状態に戻る")
 	assert_false(main.player.in_stone, "開いたシャッターの下なので石の中ではない")
+
+## 物理を動かした状態でも、R の直後に古い（下りた）シャッターへ押し出されて
+## 開いたシャッターの出っ張りにめり込まない（実際のプレイで起きた不具合の再現）
+func test_quick_load_does_not_push_player_into_open_shutter():
+	main.player.set_physics_process(true)
+	main.player.position = UNDER_SHUTTER
+	await wait_physics_frames(5)
+	main.try_commit()
+	var committed_y: float = main.player.position.y
+	shutter.close()
+	await wait_seconds(shutter.duration + 0.1)
+	main.quick_load(main.current_branch)
+	await wait_physics_frames(8)
+	assert_almost_eq(main.player.position.y, committed_y, 2.0, "押し出されずにコミットした高さのまま")
+	assert_false(main.player.in_stone, "石の中ではない")
+	assert_false(main._state().dialogue_open, "「いしのなかにいる」を出さない")

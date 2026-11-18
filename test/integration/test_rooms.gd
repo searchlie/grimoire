@@ -153,6 +153,13 @@ func test_room_offsets_are_far_apart():
 			assert_true(d.x >= Room.ROOM_OFFSET_MIN_GAP and d.y >= Room.ROOM_OFFSET_MIN_GAP,
 				"%s と %s の world_offset が近い: %s / %s" % [paths[i], paths[j], offsets[paths[i]], offsets[paths[j]]])
 
+## world_offset はファイル名から決まる（既存のセーブと同じ値になる）
+func test_room_offset_from_file_name():
+	assert_eq(Room.offset_for_path("res://levels/rooms/a/a_01.tscn"), Vector2(0, 0))
+	assert_eq(Room.offset_for_path("res://levels/rooms/a/a_02.tscn"), Vector2(10000, 10000))
+	assert_eq(Room.offset_for_path("res://levels/rooms/a/a_06.tscn"), Vector2(50000, 50000))
+	assert_eq(Room.offset_for_path("res://levels/rooms/b/b_01.tscn"), Vector2(1000000, 1000000))
+
 func _collect_rooms(dir: String, out: Array[String]) -> void:
 	for f in DirAccess.get_files_at(dir):
 		if f.ends_with(".tscn"):

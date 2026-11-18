@@ -44,3 +44,30 @@ func test_single_branch_records_raw_value():
 	main.player.position = p
 	main.quick_save("amethyst")
 	assert_eq(_head_pos("amethyst"), p)
+
+## 両ブランチを同じ Δx だけ動かす（sapphire 側に許容内のずれ jitter を足す）
+func _move_both_by(dx: float, jitter: float) -> Vector2:
+	var lca := _branch_at_lca()  # 現在 sapphire
+	main.player.position = lca + Vector2(dx, 0)
+	main.quick_save("ruby")
+	main.player.position = lca + Vector2(dx + jitter, 0)
+	main.quick_save("sapphire")
+	return lca
+
+func test_merge_succeeds_when_both_moved_same_dx():
+	var lca := _move_both_by(40.0, 0.4)
+	main.merge_branch()
+	assert_eq(main.store.list_branches().keys(), ["amethyst"], "同じ Δx ならマージできる")
+	assert_eq(_head_pos("amethyst"), lca + Vector2(40.4, 0), "現在のブランチ（sapphire）の値を採る")
+
+func test_merge_succeeds_when_both_moved_within_tolerance_of_each_other():
+	_move_both_by(40.0, main.POS_TOLERANCE)
+	main.merge_branch()
+	assert_eq(main.store.list_branches().keys(), ["amethyst"])
+
+func test_merge_conflicts_when_both_moved_differently():
+	_move_both_by(40.0, main.POS_TOLERANCE + 0.5)
+	var commits_before: int = main.store.commits.size()
+	main.merge_branch()
+	assert_eq(main.store.list_branches().size(), 2, "許容外のずれはコンフリクト")
+	assert_eq(main.store.commits.size(), commits_before, "失敗時に孤立コミットを作らない")

@@ -224,7 +224,7 @@ func _add_branch_labels() -> void:
 			var label := Label.new()
 			label.text = name
 			label.add_theme_color_override("font_color", CLASS_COLORS.get(name, PLAIN_COLOR))
-			label.add_theme_font_size_override("font_size", 12)
+			label.add_theme_font_size_override("font_size", 16)
 			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			row.add_child(label)
 		_canvas.add_child(row)

@@ -93,6 +93,14 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 - `export_presets.cfg` は commit する（書き出し設定の再現用）。`.godot/` と書き出し成果物は commit しない。
 - 画像（スプライト・タイル等）の作成・編集は Aseprite で行う（AI も Aseprite MCP 経由で編集し、Python などで PNG を直接書き換えない）。元ファイル `.aseprite` を `assets/sprites/` に置き、そこから PNG を書き出して使う（例: `crystal_ball`, `lever_door`）。
 
+### フォント
+
+- 文字はすべて **DotGothic16**（`assets/fonts/dot_gothic_16_regular.ttf`）の **16px** で表示する。16px のマスに合わせて作られたフォントなので、12px や 14px にすると線が崩れる。
+- プロジェクト設定 `gui/theme/custom_font` にこのフォントを入れてあるので、フォントを指定しない Label や Dialogue Manager の吹き出しも DotGothic16 になる。Dialogue Manager の `small_example_balloon.tscn` はフォントを指定していないので、この設定がないと Godot 標準のフォントで表示される。
+- 読み込み設定は **アンチエイリアスなし（`antialiasing=0`）、ヒンティングは Light のまま**。
+- **ヒンティングを切らない（`HINTING_NONE` にしない）。** 線が太って、「魔」「術」「書」のような画数の多い字が潰れる。
+- 描き方の設定を変えるときは、`sandbox/opening_layout/font_test.tscn` で設定ごとの見た目を並べて比べる。
+
 ### 効果音の作り方
 
 - 自作の効果音は `tools/gen_sfx.py`（標準ライブラリのみ）で合成し、`assets/sfx/` に `.wav` で書き出す。1 音 = 1 関数。調整は定数を変えて `python tools/gen_sfx.py` を再実行する（乱数は固定シードなので、他の音は変わらない）。

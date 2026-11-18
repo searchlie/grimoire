@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/dot_gothic_16_regular.ttf-84023144717c3f6ca74
 [params]
 
 Rendering=null
-antialiasing=1
+antialiasing=0
 generate_mipmaps=false
 disable_embedded_bitmaps=true
 multichannel_signed_distance_field=false

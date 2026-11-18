@@ -28,6 +28,8 @@ const SWITCH_SOUND := preload("res://assets/sfx/switch.wav")
 const MERGE_SOUND := preload("res://assets/sfx/merge.wav")
 ## 捻じれた部屋の遷移の音（tools/gen_sfx.py で合成。長さは遷移演出に合わせてある）
 const TWIST_SOUND := preload("res://assets/sfx/twist.wav")
+const GLASS_SHATTER_SOUND := preload("res://assets/sfx/glass_shatter.wav")
+const DELETE_BUZZ_SOUND := preload("res://assets/sfx/delete_buzz.wav")
 ## 切替音の高さ（ruby 行きは低め、sapphire 行きは高め）
 const SWITCH_PITCH := {"ruby": 0.84, "sapphire": 1.12}
 var fx: BranchFx
@@ -35,6 +37,8 @@ var branch_sound: AudioStreamPlayer
 var switch_sound: AudioStreamPlayer
 var merge_sound: AudioStreamPlayer
 var twist_sound: AudioStreamPlayer
+var glass_shatter_sound: AudioStreamPlayer
+var delete_buzz_sound: AudioStreamPlayer
 ## LCA の菱形とエネルギー線をマージ時にフェードさせる Tween
 var _lca_fade_tween: Tween
 @onready var white_rect := $CanvasLayer/ColorRect
@@ -79,7 +83,7 @@ const IN_STONE_DIALOGUE := preload("res://dialogues/in_stone.dialogue")
 const STONE_BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 ## balloon の本文（in_stone.dialogue と同じ文。幅の計算に使う）
 const STONE_TEXT := "いしのなかにいる"
-const STONE_BALLOON_FONT_SIZE := 12
+const STONE_BALLOON_FONT_SIZE := 16
 ## プレイヤーの見た目の高さ（32x32, 原点は足元）
 const PLAYER_HEIGHT := 32.0
 ## 足元から見た目の中心へのずれ
@@ -106,6 +110,8 @@ func _ready() -> void:
 	switch_sound = _make_sound(SWITCH_SOUND)
 	merge_sound = _make_sound(MERGE_SOUND)
 	twist_sound = _make_sound(TWIST_SOUND)
+	glass_shatter_sound = _make_sound(GLASS_SHATTER_SOUND)
+	delete_buzz_sound = _make_sound(DELETE_BUZZ_SOUND)
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
@@ -242,8 +248,51 @@ func _make_sound(stream: AudioStream) -> AudioStreamPlayer:
 	return p
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _process(delta: float) -> void:
+	_update_delete_hold(delta)
+
+## Delete 長押しでもう一方のブランチを消す。押している間、消えるゴーストが震える（offset だけ揺らす）
+const DELETE_HOLD_TIME := 1.0
+var _delete_hold := 0.0
+var _delete_shaking: Sprite2D
+var _delete_shaking_offset := Vector2.ZERO
+
+func _update_delete_hold(delta: float) -> void:
+	if not Input.is_action_pressed("delete_branch"):
+		_cancel_delete_hold()
+		return
+	if _delete_hold < 0.0:
+		return  # 消した後、キーを離すまでは再発動しない
+	if CrystalBall.talking or _transitioning or store.list_branches().size() < 2:
+		_cancel_delete_hold()
+		return
+	if _delete_hold == 0.0:
+		delete_buzz_sound.play()  # 長さは DELETE_HOLD_TIME と揃えてある
+	_delete_hold += delta
+	var ghost: Sprite2D = $SubViewportContainer/SubViewport/Stage.get_node_or_null(_other_branch(current_branch))
+	if ghost != _delete_shaking:
+		_stop_delete_shake()
+		_delete_shaking = ghost
+		if ghost:
+			_delete_shaking_offset = ghost.offset
+	if ghost:
+		var amp := 2.0 * _delete_hold / DELETE_HOLD_TIME
+		ghost.offset = _delete_shaking_offset + Vector2(randf_range(-amp, amp), randf_range(-amp, amp))
+	if _delete_hold >= DELETE_HOLD_TIME:
+		_stop_delete_shake()
+		_delete_hold = -1.0
+		delete_other_branch()
+
+## 長押しをやめた・中断された：溜めも音も揺れも戻す
+func _cancel_delete_hold() -> void:
+	_delete_hold = 0.0
+	delete_buzz_sound.stop()
+	_stop_delete_shake()
+
+func _stop_delete_shake() -> void:
+	if is_instance_valid(_delete_shaking):
+		_delete_shaking.offset = _delete_shaking_offset
+	_delete_shaking = null
 
 func flash_effect()->void:
 	# シャッター音を鳴らす
@@ -647,9 +696,23 @@ func delete_other_branch() -> void:
 			amethyst_ghost.modulate = Color(c, amethyst_ghost.modulate.a)
 		set_rgb.call(old_ghost_color)
 		amethyst_ghost.create_tween().tween_method(set_rgb, old_ghost_color, purple, 0.25).set_delay(arrive)
-	merge_sound.pitch_scale = 0.7
-	merge_sound.play()
+	# 音は震え（溜め）が終わって砕ける瞬間に鳴らす
+	get_tree().create_timer(BranchFx.SHATTER_SHAKE).timeout.connect(glass_shatter_sound.play)
 	message.appear(player.position + animated_sprite.position, "DELETED!", FX_COLORS[another_branch])
+
+## 座標キーの両側変更が互いに POS_TOLERANCE 以内なら同じ移動とみなし、現在のブランチの値を採ってマージする。
+## まず resolver なしで試し、残った衝突がすべて許容内の座標のときだけ resolver 付きでやり直す
+## （resolver の中では「解決できない」を返せず、失敗時に孤立コミットも作りたくないため）
+func _merge_with_pos_tolerance(ours: Variant, theirs: Variant) -> Variant:
+	var res = ours.merge(theirs)
+	if res.ok or not (res.details is Dictionary):
+		return res
+	for key in res.details:
+		var info: Array = res.details[key]  # [ancestor, ours, theirs]
+		if not key in ["player_pos_x", "player_pos_y"] or info[1] == null or info[2] == null \
+				or absf(info[1] - info[2]) > POS_TOLERANCE:
+			return res
+	return ours.merge(theirs, func(_k, _anc, our, _their): return our)
 
 func merge_branch() -> void:
 	if player.in_stone:
@@ -661,7 +724,7 @@ func merge_branch() -> void:
 	var another_branch := _other_branch(current_branch)
 	var current_commit :Variant= store.checkout(current_branch).value
 	var another_commit :Variant= store.checkout(another_branch).value
-	var res = current_commit.merge(another_commit)
+	var res = _merge_with_pos_tolerance(current_commit, another_commit)
 	if res.ok:
 		merge_sound.pitch_scale = 1.0
 		var pm:Variant = res.value
@@ -796,7 +859,7 @@ func _close_stone_dialogue() -> void:
 func _create_stone_hint() -> void:
 	_stone_hint = Label.new()
 	_stone_hint.text = "Pキー：ポーズ → グラフで過去のコミットへ"
-	_stone_hint.add_theme_font_size_override("font_size", 14)
+	_stone_hint.add_theme_font_size_override("font_size", 16)
 	_stone_hint.add_theme_color_override("font_outline_color", Color.BLACK)
 	_stone_hint.add_theme_constant_override("outline_size", 4)
 	# 最下段の床ブロック 1 列（画面下端から 32px）に重ねて表示する

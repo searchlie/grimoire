@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://2f5yb06ajnrv"]
 
 [ext_resource type="Script" uid="uid://di4mu4uf0vldy" path="res://player/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://c2282sd6kus6l" path="res://player/sprites/everetta/witch_spritesheet_192x160_c.png" id="2_rkbax"]
+[ext_resource type="Texture2D" uid="uid://dxon75ehdux4r" path="res://player/sprites/everetta/witch_spritesheet_448x40.png" id="2_rkbax"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1dw6"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(96, 80, 32, 40)
+region = Rect2(192, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yw30f"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(128, 80, 32, 40)
+region = Rect2(224, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjkh3"]
 atlas = ExtResource("2_rkbax")
@@ -23,45 +23,41 @@ region = Rect2(32, 0, 32, 40)
 atlas = ExtResource("2_rkbax")
 region = Rect2(64, 0, 32, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
 atlas = ExtResource("2_rkbax")
 region = Rect2(96, 0, 32, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
-atlas = ExtResource("2_rkbax")
-region = Rect2(0, 80, 32, 40)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(32, 80, 32, 40)
+region = Rect2(128, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ieo8"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(64, 80, 32, 40)
+region = Rect2(160, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ebec5"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(0, 120, 32, 40)
+region = Rect2(256, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yllr7"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(32, 120, 32, 40)
+region = Rect2(288, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kb6p2"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(64, 120, 32, 40)
+region = Rect2(320, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wodsf"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(96, 120, 32, 40)
+region = Rect2(352, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_32hag"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(128, 120, 32, 40)
+region = Rect2(384, 0, 32, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tqiix"]
 atlas = ExtResource("2_rkbax")
-region = Rect2(160, 120, 32, 40)
+region = Rect2(416, 0, 32, 40)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nubpm"]
 animations = [{
@@ -72,12 +68,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yw30f")
 }],
-"loop": true,
+"loop": false,
 "name": &"fall",
 "speed": 3.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_qjkh3")
 }, {
 "duration": 1.0,
@@ -85,13 +81,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_boad6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rgyib")
 }],
 "loop": true,
 "name": &"idle",
-"speed": 3.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -128,7 +121,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"run",
-"speed": 9.0
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fulsm"]
@@ -138,10 +131,10 @@ size = Vector2(13, 25)
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=854018956]
-sprite_frames = SubResource("SpriteFrames_nubpm")
 position = Vector2(0, -20)
-animation = &"run"
-frame_progress = 0.8727248
+sprite_frames = SubResource("SpriteFrames_nubpm")
+animation = &"idle"
+frame_progress = 0.48050153
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589095777]
 position = Vector2(0.5, -13.5)

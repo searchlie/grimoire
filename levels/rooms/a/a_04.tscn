@@ -64,4 +64,4 @@ target_entrance = &"left-down"
 position = Vector2(-8, 273)
 scale = Vector2(1.071, 1.5)
 target_room = "uid://d36tv4mck7s7f"
-target_entrance = &"right-down"
+target_entrance = &"right"

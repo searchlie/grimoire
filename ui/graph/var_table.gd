@@ -38,9 +38,19 @@ func show_vars(pm: Variant) -> void:
 		grid.add_child(name_label)
 		var value_label := Label.new()
 		var value: Variant = pm.get_value(keys[i])
-		# 部屋はパスが長いのでファイル名だけ出す
-		value_label.text = String(value).get_file() if keys[i] == "room" else str(value)
+		# 部屋はパスが長いので拡張子なしのファイル名だけ出す（"a_03"）
+		value_label.text = String(value).get_file().get_basename() if keys[i] == "room" else format_value(value)
 		grid.add_child(value_label)
+
+
+## 小数は表示だけ第 1 位までに丸める（記録は元の精度のまま）
+static func format_value(value: Variant) -> String:
+	match typeof(value):
+		TYPE_FLOAT:
+			return "%.1f" % value
+		TYPE_VECTOR2:
+			return "(%.1f, %.1f)" % [value.x, value.y]
+	return str(value)
 
 
 ## プレイヤー系を先に、部屋の状態はキー順で後ろに並べる

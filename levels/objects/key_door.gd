@@ -3,6 +3,7 @@ class_name KeyDoor extends Area2D
 ## 鍵は扉の鍵穴へ飛んでいって消え、扉は開きっぱなしになる（閉め直すにはコミットを戻す）。
 ## レバーで開く LeverDoor とは別クラスなので、レバーに勝手に操作されない。
 ## 状態はコミットに記録する（"versioned"）。スプライトはフレーム 0 = 閉（正面）、1 = 開（細い側面）。
+## 枠は左＋上辺がプレイヤーの奥（FrameBack）、右がプレイヤーの手前（FrameFront, z_index 1）。鍵（z_index 2）はさらに手前
 
 ## 開いたときの「ガチャッ」（tools/gen_sfx.py で合成）
 const UNLOCK_SOUND := preload("res://assets/sfx/key_unlock.wav")

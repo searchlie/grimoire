@@ -1,5 +1,5 @@
 class_name Shutter extends Node2D
-## 下りて左右の部屋を仕切る柱（3 面）。どちらかの部屋の足場に乗ったら下りる。
+## 下りて左右の部屋を仕切る柱（3 面）。柱の出っ張りに乗ったら下りる。
 ## 状態はコミットに記録するので、R・Shift などで戻すと開いた状態にも戻る（壊れる床と同じ、仕様 項目14）。
 ## main はグループ "versioned" のノードの save_state / load_state を使う。
 
@@ -22,7 +22,7 @@ func _ready() -> void:
 	_sound.stream = CLOSE_SOUND
 	add_child(_sound)
 
-## 部屋の中の足場に立ったら下りる（床から跳んだだけでは下りない）
+## 柱の出っ張り（左右）に立ったら下りる。トリガーは出っ張りの上の薄い範囲（跳んで通り過ぎただけでは下りない）
 func _physics_process(_delta: float) -> void:
 	if closed:
 		return

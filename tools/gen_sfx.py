@@ -104,9 +104,67 @@ def twist():
 	return buf
 
 
+# 重いもの（3 面の柱）が落ちた音「ドシーン⋯⋯」。太鼓のように聞こえないよう、音程のある音は短い下支えだけにし、
+# 主役は音程のない衝撃（こもったノイズ）にする。そのあと地響きと、石くずがパラパラ落ちる音
+def thud():
+	import random
+	rnd = random.Random(3)
+	d = 1.0
+	n = int(RATE * d)
+	buf = [0.0] * n
+
+	# 衝撃：ノイズを 2 段のローパスでこもらせた「ドスッ」。最初の一瞬は明るく、すぐ暗くなる
+	lp1 = lp2 = 0.0
+	for i in range(int(0.4 * RATE)):
+		t = i / RATE
+		a = 0.03 + 0.25 * math.exp(-t / 0.015)
+		lp1 += a * (rnd.uniform(-1, 1) - lp1)
+		lp2 += a * (lp1 - lp2)
+		buf[i] += lp2 * min(t / 0.002, 1.0) * math.exp(-t / 0.08) * 5.0
+
+	# 下支え：ごく短い低音（音程がはっきりしないよう、すぐ消す）
+	phase = 0.0
+	for i in range(int(0.2 * RATE)):
+		t = i / RATE
+		phase += 2 * math.pi * (45 + 40 * math.exp(-t / 0.02)) / RATE
+		buf[i] += math.sin(phase) * min(t / 0.003, 1.0) * math.exp(-t / 0.06) * 0.5
+
+	# 地響き：ごく低いノイズがゆらぎながら消えていく
+	lp1 = lp2 = 0.0
+	for i in range(n):
+		t = i / RATE
+		lp1 += 0.02 * (rnd.uniform(-1, 1) - lp1)
+		lp2 += 0.02 * (lp1 - lp2)
+		wobble = 1.0 + 0.3 * math.sin(2 * math.pi * 7 * t)
+		env = min(t / 0.02, 1.0) * math.exp(-t / 0.22)
+		buf[i] += lp2 * env * wobble * 6.0
+
+	# 石くず：衝撃のあとに小さな粒がまばらに落ちる（だんだん小さく・まばらに）
+	for _ in range(14):
+		t0 = 0.05 + rnd.expovariate(1 / 0.15)
+		if t0 > d - 0.1:
+			continue
+		start = int(t0 * RATE)
+		vol = 0.25 * math.exp(-t0 / 0.25) * rnd.uniform(0.5, 1.0)
+		lp = 0.0
+		for j in range(int(0.02 * RATE)):
+			lp += 0.4 * (rnd.uniform(-1, 1) - lp)
+			if start + j < n:
+				buf[start + j] += lp * math.exp(-j / RATE / 0.004) * vol
+
+	# 軽く歪ませて（tanh）音圧を上げる
+	buf = [math.tanh(v * 1.8) for v in buf]
+	# 余韻の終わりを 0 に寄せて、ぷつっと切れないようにする
+	fade = int(0.2 * RATE)
+	for i in range(fade):
+		buf[n - fade + i] *= 1.0 - i / fade
+	return buf
+
+
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())
 	write("switch.wav", switch())
 	write("merge.wav", merge())
 	write("twist.wav", twist())
+	write("thud.wav", thud())

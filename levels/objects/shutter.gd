@@ -3,7 +3,8 @@ class_name Shutter extends Node2D
 ## 状態はコミットに記録するので、R・Shift などで戻すと開いた状態にも戻る（壊れる床と同じ、仕様 項目14）。
 ## main はグループ "versioned" のノードの save_state / load_state を使う。
 
-const CLOSE_SOUND := preload("res://assets/sfx/crack.wav")
+## 下りきって床に当たったときの「ドシーン⋯⋯」（tools/gen_sfx.py で合成）
+const CLOSE_SOUND := preload("res://assets/sfx/thud.wav")
 ## 下りる距離（px）。柱の下の隙間（1 タイル）をふさぐ
 @export var drop := 32.0
 ## 下りきるまでの時間（秒）
@@ -38,7 +39,8 @@ func close() -> void:
 	_tween = create_tween()
 	_tween.tween_property(_body, "position:y", drop, duration) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_sound.play()
+	# 下りきって床に当たった瞬間に鳴らす
+	_tween.tween_callback(_sound.play)
 
 func save_state() -> Variant:
 	return closed

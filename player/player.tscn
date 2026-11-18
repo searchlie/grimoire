@@ -139,9 +139,10 @@ script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=854018956]
 sprite_frames = SubResource("SpriteFrames_nubpm")
+position = Vector2(0, -20)
 animation = &"run"
 frame_progress = 0.8727248
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589095777]
-position = Vector2(0.5, 6.5)
+position = Vector2(0.5, -13.5)
 shape = SubResource("RectangleShape2D_fulsm")

@@ -23,13 +23,13 @@ tile_map_data = PackedByteArray("AAD//wEAAAACAAIAAAD//wIAAAACAAIAAAD//wMAAAACAAI
 tile_map_data = PackedByteArray("AAAEAAcA//////////8IAAUA//////////8EAAQA//////////8PAAcA//////////8LAAUA//////////8PAAQA//////////8IAAIA//////////8LAAIA//////////8=")
 
 [node name="left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=2027160382]
-position = Vector2(21, 298)
+position = Vector2(21, 318)
 
 [node name="up-left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="1"]
-position = Vector2(240, 22)
+position = Vector2(240, 42)
 
 [node name="up-right" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="2"]
-position = Vector2(400, 22)
+position = Vector2(400, 42)
 
 [node name="Exit" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="0" unique_id=1153336411 instance=ExtResource("2_daim7")]
 position = Vector2(-9, 287)

@@ -11,8 +11,8 @@ const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_exam
 const BALLOON_FONT_SIZE := 16
 ## 本文の折り返し幅（画面 px）
 const BALLOON_TEXT_WIDTH := 320.0
-## プレイヤースプライト（32x40, 中心原点）の半分の高さ（SubViewport 内 px）
-const PLAYER_HALF_HEIGHT := 20.0
+## プレイヤーの見た目の高さ（32x32, 原点は足元。SubViewport 内 px）
+const PLAYER_HEIGHT := 32.0
 ## プレイヤーと balloon の間の余白（画面 px）
 const BALLOON_GAP := 4.0
 
@@ -84,11 +84,11 @@ func _process(_delta: float) -> void:
 		shrink = container.stretch_shrink
 		screen = container.get_viewport_rect().size
 		p = container.get_global_transform_with_canvas() * (p * shrink)
-	var half_h := PLAYER_HALF_HEIGHT * shrink
+	var h := PLAYER_HEIGHT * shrink
 	var x := clampf(p.x - box_size.x / 2.0, 0.0, screen.x - box_size.x)
-	var y := p.y - half_h - BALLOON_GAP - box_size.y
+	var y := p.y - h - BALLOON_GAP - box_size.y
 	if y < 0.0:
-		y = p.y + half_h + BALLOON_GAP
+		y = p.y + BALLOON_GAP
 	box.position = Vector2(x, y)
 	box.modulate.a = 1.0
 

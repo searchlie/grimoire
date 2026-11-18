@@ -100,7 +100,7 @@ func test_fall_then_reset_and_clear():
 	assert_true(floor_node.broken, "中心まで来て壊れた")
 	await _land()
 	_trace("fell")
-	assert_gt(player.position.y, 252.0, "下の床まで落ちた")
+	assert_gt(player.position.y, 272.0, "下の床まで落ちた")
 
 	# 下の床からは出口へ行けない（右へ走りながら跳び続けても a_01 のまま）
 	Input.action_press("move_right")

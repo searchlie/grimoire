@@ -112,11 +112,16 @@ func test_merge_with_unmoved_branch_in_other_room_takes_its_position():
 
 func test_walking_into_exit_changes_room():
 	main.player.set_physics_process(true)
-	main.player.position = Vector2(600, 319)
+	# 右上の入口（出口の手前の壁の上）から右へ歩いて出口に入る
+	main.player.position = main.room.entrance_position(&"right")
 	main.player.velocity = Vector2.ZERO
 	await wait_physics_frames(2)
-	main.player.position = Vector2(630, 319)
-	await wait_physics_frames(4)
+	Input.action_press("move_right")
+	for i in 120:
+		if main.room.scene_file_path == A02:
+			break
+		await wait_physics_frames(1)
+	Input.action_release("move_right")
 	assert_eq(main.room.scene_file_path, A02)
 	# 着いたあとは重力で少し動くので、入口の近くにいればよい
 	assert_almost_eq(main.player.position, main.room.entrance_position(&"left"), Vector2(4, 4))

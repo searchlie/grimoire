@@ -13,7 +13,7 @@ func before_each():
 	main.start_entrance = &"start"
 	add_child_autofree(main)
 	await wait_physics_frames(2)
-	floor_node = main.room.get_node("BreakableFloor")
+	floor_node = main.room.get_node("BreakableFloorRight")
 
 ## 床の真上に落として踏ませる
 func _step_on_floor() -> void:
@@ -49,7 +49,7 @@ func test_reentry_keeps_uncommitted_room_state():
 	await _step_on_floor()  # コミットせずに壊す
 	main.enter_room(A02, &"left")
 	main.enter_room("res://levels/rooms/a/a_01.tscn", &"right")
-	var reentered: BreakableFloor = main.room.get_node("BreakableFloor")
+	var reentered: BreakableFloor = main.room.get_node("BreakableFloorRight")
 	assert_true(reentered.broken, "再入室では退室時の部屋の状態（未コミットの変更を含む）に戻る")
 	main.quick_load(main.current_branch)
 	assert_false(reentered.broken, "R で HEAD の状態（壊れる前）に戻る")
@@ -60,7 +60,7 @@ func test_other_room_state_is_restored_by_reset():
 	main.enter_room(A02, &"left")
 	main.reset_to(0)  # a_01 の最初のコミットへ（部屋も戻る）
 	assert_eq(main.room.scene_file_path, "res://levels/rooms/a/a_01.tscn")
-	assert_false(main.room.get_node("BreakableFloor").broken, "全部屋の状態が記録時点に戻る")
+	assert_false(main.room.get_node("BreakableFloorRight").broken, "全部屋の状態が記録時点に戻る")
 
 func test_edge_does_not_break_until_center():
 	# 右端に乗るだけでは壊れない

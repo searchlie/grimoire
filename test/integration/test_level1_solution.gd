@@ -1,7 +1,7 @@
 extends GutTest
 ## レベル1（a_01）の解法スクリプト。出口から a_02 へ移ればクリア（ゴールのオブジェクトは無い）。
 ## 地形：左上の縦穴から落ちて足場1に着く。足場は 1-2 / 6-7 / 11・壊れる床(12) / 16（セル x）。
-## 足場16から壁(17)を越えて右の縦穴(18)へ落ち、出口へ。下の床に落ちると戻れない高さ。
+## 足場16から右上の出口へ跳ぶ。下の床に落ちると戻れない高さ。
 
 const A02 := "res://levels/rooms/a/a_02.tscn"
 
@@ -57,7 +57,7 @@ func _hop_right(edge: float) -> void:
 	Input.action_release("move_right")
 	await wait_physics_frames(2)
 
-## 足場16の上から壁を越えて右の縦穴へ落ち、出口まで進む
+## 足場16の上から右上の出口まで進む
 func _exit_over_wall() -> void:
 	Input.action_press("move_right")
 	Input.action_press("jump")
@@ -70,7 +70,7 @@ func _exit_over_wall() -> void:
 
 ## 正解手順：壊れる床の中心を踏まずに、足場を跳んで出口へ（C・R は使わない）
 func test_clean_route_reaches_exit():
-	var floor_node: BreakableFloor = main.room.get_node("BreakableFloor")
+	var floor_node: BreakableFloor = main.room.get_node("BreakableFloorRight")
 	await _land()
 	await _hop_right(90)    # 足場1 → 足場6-7
 	await _hop_right(250)   # 足場6-7 → 足場11
@@ -88,7 +88,7 @@ func test_fall_then_reset_and_clear():
 	await _hop_right(250)
 	await _press(&"quick_save")  # C
 	var saved := player.position
-	var floor_node: BreakableFloor = main.room.get_node("BreakableFloor")
+	var floor_node: BreakableFloor = main.room.get_node("BreakableFloorRight")
 
 	# 壊れる床の中心へ歩く
 	Input.action_press("move_right")

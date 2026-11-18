@@ -356,8 +356,14 @@ func _fade_lca_links() -> void:
 ## コミットに記録されたプレイヤー位置を、今の部屋のローカル座標で返す
 ## （記録はワールド座標 = ローカル座標 + 部屋の world_offset）
 func _commit_position(cid: int) -> Vector2:
-	var pm: Variant = store.checkout_commit(cid).value
-	return Vector2(pm["player_pos_x"], pm["player_pos_y"]) - room.world_offset
+	return _to_local(store.checkout_commit(cid).value)
+
+## コミットの位置（ワールド座標）を今の部屋のローカル座標へ。
+## Vector2 は単精度なので、world_offset が大きいと 1/256px 単位に丸められ、床に接して立った位置が
+## 床にめり込んで「いしのなかにいる」になる。x・y を倍精度の float で引いてから Vector2 にする
+func _to_local(pm: Variant) -> Vector2:
+	return Vector2(float(pm["player_pos_x"]) - room.world_offset.x,
+		float(pm["player_pos_y"]) - room.world_offset.y)
 
 ## コミットが今の部屋で作られたか
 func _commit_in_room(cid: int) -> bool:
@@ -371,8 +377,10 @@ func commit_local_position(cid: int) -> Variant:
 
 ## コミットに記録するプレイヤー位置（ワールド座標）と部屋
 func _player_record() -> Dictionary:
-	var w: Vector2 = player.position + room.world_offset
-	return {"player_pos_x": w.x, "player_pos_y": w.y, "room": room.scene_file_path}
+	# 倍精度の float で足す（_to_local と同じ理由で Vector2 のまま足さない）
+	return {"player_pos_x": float(player.position.x) + room.world_offset.x,
+		"player_pos_y": float(player.position.y) + room.world_offset.y,
+		"room": room.scene_file_path}
 
 func _update_lca_link(line: Node2D, lca_pos: Vector2, head_pos: Vector2) -> void:
 	var dx := head_pos.x != lca_pos.x
@@ -460,7 +468,7 @@ func _checkout(pm: Variant) -> void:
 		_load_room(path, false)
 	else:
 		_apply_live_room_state()
-	player.position = Vector2(pm["player_pos_x"], pm["player_pos_y"]) - room.world_offset
+	player.position = _to_local(pm)
 	player.velocity = Vector2.ZERO
 	player.hold_physics_frames = CHECKOUT_HOLD_FRAMES
 	if moved:

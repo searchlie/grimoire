@@ -133,7 +133,8 @@ func test_exit_does_not_chain_into_overlapping_exit_of_next_room():
 	main.player.set_physics_process(true)
 	await wait_physics_frames(2)
 	main.player.position = Vector2(-9, 307)
-	await wait_physics_frames(8)
+	# 暗転の演出が終わるまで待つ（その間に 2 つ先の部屋へ連鎖していないこと）
+	await wait_seconds(0.6)
 	assert_eq(main.room.scene_file_path, A02)
 
 ## 部屋をまたぐマージを必ずコンフリクトにするため、world_offset は x・y とも十分離す

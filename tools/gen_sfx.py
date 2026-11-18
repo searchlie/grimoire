@@ -77,8 +77,36 @@ def merge():
 	return mix(hi, lo, ring, offsets=[0.0, 0.0, 0.2])
 
 
+# 捻じれた部屋の遷移（渦巻き＋裏返し）。前半 0.45 秒は音程が上がりながら揺れが速くなる（巻き込まれる）、
+# 後半は逆に下がりながら揺れが遅くなる（ほどける）
+TWIST_HALF = 0.45
+
+
+def twist():
+	d = TWIST_HALF * 2
+	n = int(RATE * d)
+	buf = [0.0] * n
+
+	# 渦の音：少しずらした 2 つの音。音程と揺れ（ビブラート）の速さが中央で最大になる
+	for detune in (1.0, 1.007):
+		phase = 0.0
+		for i in range(n):
+			t = i / RATE
+			k = 1.0 - abs(t - TWIST_HALF) / TWIST_HALF  # 0 → 1（中央）→ 0
+			k = max(k, 0.0)
+			freq = (300 + 900 * k ** 1.5) * detune
+			vib_rate = 4 + 18 * k
+			freq *= 1.0 + 0.04 * math.sin(2 * math.pi * vib_rate * t)
+			phase += 2 * math.pi * freq / RATE
+			env = min(t / 0.05, 1.0) * (k ** 0.7 if t < TWIST_HALF else max(k, 0.0) ** 1.2)
+			buf[i] += (math.sin(phase) + 0.3 * math.sin(phase * 2)) * env * 0.12
+
+	return buf
+
+
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())
 	write("switch.wav", switch())
 	write("merge.wav", merge())
+	write("twist.wav", twist())

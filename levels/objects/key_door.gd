@@ -21,6 +21,7 @@ var _sound: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("versioned")
+	add_to_group("key_doors")
 	_sound = AudioStreamPlayer.new()
 	_sound.stream = UNLOCK_SOUND
 	add_child(_sound)
@@ -43,8 +44,11 @@ func _physics_process(_delta: float) -> void:
 		_unlock()
 
 func _can_unlock() -> bool:
-	return not opened and not _unlocking and _player != null \
-		and not Key.held_keys(get_tree()).is_empty()
+	return is_waiting_for_key() and not Key.held_keys(get_tree()).is_empty()
+
+## 閉じていて、プレイヤーが前にいる（鍵があれば開けられる）。持っている鍵を光らせるのに使う
+func is_waiting_for_key() -> bool:
+	return not opened and not _unlocking and _player != null
 
 func _unlock() -> void:
 	var key: Key = Key.held_keys(get_tree())[0]

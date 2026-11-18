@@ -69,6 +69,9 @@ func _ready() -> void:
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.follow_focus = false  # 自前で滑らかに追う
 	_scroll.gui_input.connect(_on_scroll_gui_input)
+	# スクロールバーがキーボードフォーカスを奪わないようにする（移動はノード間だけ）
+	_scroll.get_h_scroll_bar().focus_mode = Control.FOCUS_NONE
+	_scroll.get_v_scroll_bar().focus_mode = Control.FOCUS_NONE
 	vbox.add_child(_scroll)
 
 	_canvas = Control.new()

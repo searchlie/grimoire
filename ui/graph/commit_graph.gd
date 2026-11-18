@@ -41,7 +41,6 @@ const CLASS_COLORS := {
 var _scroll: ScrollContainer
 var _canvas: Control
 var _detail: Label
-var _load_button: Button
 var _confirm_gc: ConfirmationDialog
 var _delete_button: Button
 var _confirm_delete: ConfirmationDialog
@@ -81,19 +80,11 @@ func _ready() -> void:
 	_detail = Label.new()
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(_detail)
-	_load_button = Button.new()
-	_load_button.text = "ロード"
-	_load_button.focus_mode = Control.FOCUS_NONE  # 押してもノードのフォーカス（＝選択）を奪わない
-	_load_button.disabled = true
-	_load_button.pressed.connect(_load_focused)
-	bottom.add_child(_load_button)
 	var gc_button := Button.new()
 	gc_button.text = "GC"
-	gc_button.focus_mode = Control.FOCUS_NONE
 	gc_button.pressed.connect(func() -> void: _confirm_gc.popup_centered())
 	bottom.add_child(gc_button)
 	_delete_button = Button.new()
-	_delete_button.focus_mode = Control.FOCUS_NONE
 	_delete_button.pressed.connect(func() -> void: _confirm_delete.popup_centered())
 	bottom.add_child(_delete_button)
 
@@ -119,7 +110,6 @@ func refresh(store: Store, current_branch: String) -> void:
 	_buttons.clear()
 	_dots.clear()
 	_focused_cid = -1
-	_load_button.disabled = true
 
 	var max_cell := Vector2i.ZERO
 	for cid: int in _layout:
@@ -301,7 +291,6 @@ func _on_node_focused(cid: int) -> void:
 	_set_selected_style(_buttons[cid], true)
 	_focused_cid = cid
 	_focus_frame = Engine.get_process_frames()
-	_load_button.disabled = false
 	commit_focused.emit(cid)
 	var commit = _store.commits[cid]
 	var heads: Array[String] = []

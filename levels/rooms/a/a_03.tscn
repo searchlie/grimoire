@@ -25,10 +25,36 @@ tile_map_data = PackedByteArray("AAAEAPz///////////8IAPr///////////8EAPn////////
 [node name="left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=2027160382]
 position = Vector2(21, -54)
 
+[node name="up-left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="1"]
+position = Vector2(240, -330)
+
+[node name="up-right" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="2"]
+position = Vector2(400, -330)
+
 [node name="Exit" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="0" unique_id=1153336411 instance=ExtResource("2_daim7")]
 position = Vector2(-9, -65)
 target_room = "uid://byhihokjkvnqe"
 target_entrance = &"right"
+
+[node name="ExitUpLeft" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="1" instance=ExtResource("2_daim7")]
+position = Vector2(240, -392)
+rotation = 1.5707964
+scale = Vector2(1, 1.5)
+target_room = "uid://ndnp4suqnydv"
+target_entrance = &"down-left"
+dead_end_group = &"a03_top"
+dead_end_entrance = &"down-right"
+back_entrance = &"up-left"
+
+[node name="ExitUpRight" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="2" instance=ExtResource("2_daim7")]
+position = Vector2(400, -392)
+rotation = 1.5707964
+scale = Vector2(1, 1.5)
+target_room = "uid://ndnp4suqnydv"
+target_entrance = &"down-left"
+dead_end_group = &"a03_top"
+dead_end_entrance = &"down-right"
+back_entrance = &"up-right"
 
 [node name="Shutter" type="Node2D" parent="." index="4" unique_id=2021079533]
 script = ExtResource("3_daim7")

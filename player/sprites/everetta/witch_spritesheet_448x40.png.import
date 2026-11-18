@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2282sd6kus6l"
-path="res://.godot/imported/witch_spritesheet_192x160_c.png-a08684ad8fbfe467d8ac653753341f44.ctex"
+uid="uid://dxon75ehdux4r"
+path="res://.godot/imported/witch_spritesheet_448x40.png-481ff2f759da145a23baa385acfc06e2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/sprites/everetta/witch_spritesheet_192x160_c.png"
-dest_files=["res://.godot/imported/witch_spritesheet_192x160_c.png-a08684ad8fbfe467d8ac653753341f44.ctex"]
+source_file="res://player/sprites/everetta/witch_spritesheet_448x40.png"
+dest_files=["res://.godot/imported/witch_spritesheet_448x40.png-481ff2f759da145a23baa385acfc06e2.ctex"]
 
 [params]
 

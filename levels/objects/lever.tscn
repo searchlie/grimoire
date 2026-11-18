@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dci3btmavg6el"]
 
+[ext_resource type="PackedScene" path="res://levels/objects/hint.tscn" id="hint_scene"]
 [ext_resource type="Script" path="res://levels/objects/lever.gd" id="1_lever"]
 
 [ext_resource type="Texture2D" uid="uid://5y1yucse47ii" path="res://assets/tilesets/caves_tile_v2.png" id="2_hvgvk"]
@@ -31,6 +32,7 @@ size = Vector2(16, 16)
 
 [node name="Lever" type="Area2D" unique_id=1993957146]
 script = ExtResource("1_lever")
+z_index = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=910909216]
 texture_filter = 1
@@ -42,7 +44,5 @@ animation = &"idle"
 position = Vector2(0, -8)
 shape = SubResource("talk_shape")
 
-[node name="Hint" type="Polygon2D" parent="." unique_id=1597708499]
+[node name="Hint" parent="." instance=ExtResource("hint_scene")]
 position = Vector2(0, -18)
-color = Color(0.94, 0.88, 1, 1)
-polygon = PackedVector2Array(-3, 2, 3, 2, 0, -2)

@@ -9,7 +9,7 @@ var pulled := false
 var _player: CharacterBody2D
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var _hint: Polygon2D = $Hint
+@onready var _hint: Hint = $Hint
 
 func _ready() -> void:
 	add_to_group("versioned")

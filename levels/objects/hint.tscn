@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c8wpo5s0cclh0"]
+
+[ext_resource type="Script" uid="uid://dlbroy0hf1v7s" path="res://levels/objects/hint.gd" id="1_hint"]
+
+[node name="Hint" type="Node2D" unique_id=1369571685]
+z_index = 1
+script = ExtResource("1_hint")
+
+[node name="Body" type="Node2D" parent="." unique_id=1059868213]
+
+[node name="Outline" type="Polygon2D" parent="Body" unique_id=747003789]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-5, 3, 5, 3, 0, -3)
+
+[node name="Fill" type="Polygon2D" parent="Body" unique_id=780999802]
+color = Color(0.94, 0.88, 1, 1)
+polygon = PackedVector2Array(-3, 2, 3, 2, 0, -2)

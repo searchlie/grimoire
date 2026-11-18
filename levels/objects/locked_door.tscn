@@ -1,25 +1,24 @@
 [gd_scene format=3 uid="uid://ck2y78bysibsq"]
 
-[ext_resource type="Script" path="res://levels/objects/locked_door.gd" id="1_door"]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/locked_door.png" id="2_i01ty"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_17cqx"]
-atlas = ExtResource("2_i01ty")
-region = Rect2(0, 0, 16, 32)
+[ext_resource type="Script" uid="uid://4nnvkosfn4i1" path="res://levels/objects/locked_door.gd" id="1_door"]
+[ext_resource type="Texture2D" uid="uid://cg8l5i5pikbmq" path="res://assets/sprites/locked_door.png" id="2_i01ty"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k4r85"]
 atlas = ExtResource("2_i01ty")
 region = Rect2(16, 0, 16, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_17cqx"]
+atlas = ExtResource("2_i01ty")
+region = Rect2(0, 0, 16, 32)
+
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_17cqx")
+"texture": SubResource("AtlasTexture_k4r85")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k4r85")
+"texture": SubResource("AtlasTexture_17cqx")
 }],
 "loop": true,
 "name": &"idle",
@@ -43,8 +42,8 @@ frame_progress = 0.6013836
 position = Vector2(0, -16)
 shape = SubResource("talk_shape")
 
-[node name="Blocker" type="StaticBody2D" parent="."]
+[node name="Blocker" type="StaticBody2D" parent="." unique_id=1756881244]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=1735046257]
 position = Vector2(0, -16)
 shape = SubResource("talk_shape")

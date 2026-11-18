@@ -23,7 +23,7 @@ var _player: CharacterBody2D
 var _talking := false
 var _balloon: Node
 
-@onready var _hint: Polygon2D = $Hint
+@onready var _hint: Hint = $Hint
 
 func _ready() -> void:
 	$AnimatedSprite2D.play("idle")

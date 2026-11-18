@@ -21,7 +21,8 @@ shader_parameter/time_offset = 0.0
 
 [node name="Main" type="Node2D" unique_id=514992048]
 script = ExtResource("1_85g3d")
-start_room = "uid://sxay65it8ta4"
+start_room = "uid://ndnp4suqnydv"
+start_entrance = &"right-down"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1571735494]
 material = SubResource("ShaderMaterial_85g3d")

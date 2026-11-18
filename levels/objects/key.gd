@@ -1,5 +1,6 @@
 class_name Key extends Area2D
-## 床に置いてある鍵。近くで ↑（move_up）を押すと拾い、プレイヤーの頭上に浮かんでついてくる。
+## 床に置いてある鍵。光る（2 枚のアニメ）のは床にあるときと、所持中に開けられる KeyDoor の前にいるときだけ。
+## 近くで ↑（move_up）を押すと拾い、プレイヤーの頭上に浮かんでついてくる。
 ## 拾った鍵は KeyDoor の前で ↑ を押すと使われ、扉へ飛んでいって消える。どの鍵でもどの KeyDoor でも開く。
 ## 状態（床 / 所持中 / 使用済み）はコミットに記録する（"versioned"）。戻すと床の元の位置に戻る。
 
@@ -66,6 +67,7 @@ func _physics_process(_delta: float) -> void:
 		pick_up(_near)
 
 func _process(delta: float) -> void:
+	_update_glow()
 	if state != State.HELD or _holder == null or _tween:
 		return
 	var keys := held_keys(get_tree())
@@ -77,6 +79,20 @@ func _process(delta: float) -> void:
 	global_position = global_position.lerp(target, 1.0 - exp(-FOLLOW_SPEED * delta))
 	# ピクセルアートなので見た目は整数 px に丸める
 	_sprite.global_position = (global_position + Vector2(0, -8)).round()
+
+## 光るのは「何かできる」ときだけ：床にある（拾える）か、所持中で開けられる KeyDoor の前にいる（使える）
+func _update_glow() -> void:
+	var glow := state == State.FLOOR
+	if state == State.HELD and not _tween:
+		for door in get_tree().get_nodes_in_group("key_doors"):
+			if door.is_waiting_for_key():
+				glow = true
+				break
+	if glow and not _sprite.is_playing():
+		_sprite.play()
+	elif not glow and _sprite.is_playing():
+		_sprite.stop()
+		_sprite.frame = 0
 
 func pick_up(player: CharacterBody2D) -> void:
 	_holder = player

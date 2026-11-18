@@ -2,15 +2,15 @@
 
 [ext_resource type="Script" path="res://levels/objects/locked_door.gd" id="1_door"]
 
-[ext_resource type="Texture2D" uid="uid://bi7h73k7so183" path="res://assets/tilesets/dungeon_tileset.png" id="2_i01ty"]
+[ext_resource type="Texture2D" path="res://assets/sprites/locked_door.png" id="2_i01ty"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_17cqx"]
 atlas = ExtResource("2_i01ty")
-region = Rect2(208, 160, 16, 32)
+region = Rect2(0, 0, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k4r85"]
 atlas = ExtResource("2_i01ty")
-region = Rect2(192, 160, 16, 32)
+region = Rect2(16, 0, 16, 32)
 
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [{

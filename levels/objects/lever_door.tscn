@@ -3,13 +3,16 @@
 [ext_resource type="Script" uid="uid://4nnvkosfn4i1" path="res://levels/objects/lever_door.gd" id="1_door"]
 [ext_resource type="Texture2D" uid="uid://cg8l5i5pikbmq" path="res://assets/sprites/lever_door.png" id="2_i01ty"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/door_frame_back.png" id="4_fback"]
+[ext_resource type="Texture2D" path="res://assets/sprites/door_frame_front.png" id="5_ffront"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_k4r85"]
 atlas = ExtResource("2_i01ty")
-region = Rect2(16, 0, 16, 32)
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_17cqx"]
 atlas = ExtResource("2_i01ty")
-region = Rect2(0, 0, 16, 32)
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [{
@@ -31,12 +34,23 @@ size = Vector2(16, 32)
 [node name="LeverDoor" type="Area2D" unique_id=1433305855]
 script = ExtResource("1_door")
 
+[node name="FrameBack" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("4_fback")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=774962444]
 texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("frames")
 animation = &"idle"
 frame_progress = 0.6013836
+
+[node name="FrameFront" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("5_ffront")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734858571]
 position = Vector2(0, -16)

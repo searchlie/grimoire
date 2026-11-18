@@ -121,15 +121,17 @@ func _apply() -> void:
 	if state == State.FLOOR:
 		global_position = _home
 
+## 状態は名前（"FLOOR" / "HELD" / "USED"）で記録する。変数表でそのまま読め、enum の並びを変えても壊れない
 func save_state() -> Variant:
-	return state
+	return State.keys()[state]
 
 ## コミットから戻すときは演出なしで切り替える。所持中ならプレイヤーの頭上へすぐ移る
 func load_state(v: Variant) -> void:
 	if _tween:
 		_tween.kill()
 		_tween = null
-	state = int(v) as State
+	# 以前のセーブは数値で記録していたので、それも読めるようにしておく
+	state = State[v] if v is String else int(v) as State
 	if state == State.HELD:
 		_holder = _find_player()
 		if _holder:

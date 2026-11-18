@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cfiayq058ul5v" path="res://levels/objects/key.gd" id="1_ogy1r"]
 [ext_resource type="Texture2D" uid="uid://5y1yucse47ii" path="res://assets/tilesets/caves_tile_v2.png" id="2_6m5gv"]
-[ext_resource type="PackedScene" uid="uid://c8wpo5s0cclh0" path="res://levels/objects/hint.tscn" id="3_vf1ye"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p7j1y"]
 atlas = ExtResource("2_6m5gv")
@@ -43,6 +42,3 @@ frame_progress = 0.33686587
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=9760568]
 position = Vector2(0, -8)
 shape = SubResource("talk_shape")
-
-[node name="Hint" parent="." unique_id=579179133 instance=ExtResource("3_vf1ye")]
-position = Vector2(0, -18)

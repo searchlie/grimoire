@@ -1,6 +1,6 @@
 class_name Key extends Area2D
 ## 床に置いてある鍵。光る（2 枚のアニメ）のは床にあるときと、所持中に開けられる KeyDoor の前にいるときだけ。
-## 近くで ↑（move_up）を押すと拾い、プレイヤーの頭上に浮かんでついてくる。
+## プレイヤーが触れると拾い、プレイヤーの頭上に浮かんでついてくる。
 ## 拾った鍵は KeyDoor の前で ↑ を押すと使われ、扉へ飛んでいって消える。どの鍵でもどの KeyDoor でも開く。
 ## 状態（床 / 所持中 / 使用済み）はコミットに記録する（"versioned"）。戻すと床の元の位置に戻る。
 
@@ -59,12 +59,12 @@ func _on_body_exited(body: Node2D) -> void:
 		_near = null
 		_apply()
 
-# SubViewport 内なので水晶玉と同じく Input をポーリングする
+# 触れたら拾う。会話中は待ち、終わった時点でまだ重なっていれば拾う
+# （コミットから戻して床に置き直したときに重なっていた場合もここで拾う）
 func _physics_process(_delta: float) -> void:
 	if state != State.FLOOR or _near == null or CrystalBall.talking:
 		return
-	if Input.is_action_just_pressed("move_up"):
-		pick_up(_near)
+	pick_up(_near)
 
 func _process(delta: float) -> void:
 	_update_glow()
@@ -127,7 +127,6 @@ func _apply() -> void:
 	# 飛行中にプレイヤーと重なる／離れると body_entered/exited から _apply が呼ばれるため
 	_sprite.visible = state != State.USED or _tween != null
 	_sprite.position = Vector2(0, -8)
-	_hint.visible = state == State.FLOOR and _near != null
 	if state == State.FLOOR:
 		global_position = _home
 

@@ -102,20 +102,30 @@ func pick_up(player: CharacterBody2D) -> void:
 	_apply()
 
 ## KeyDoor から呼ばれる。target（扉の鍵穴）へ飛んでいって消え、着いたら on_arrived を呼ぶ
+## 鍵が錠前に着いてから消えるまでの間（秒）
+const USE_HOLD_TIME := 0.2
+## 鍵穴に対する鍵の中心の位置。鍵の先（左端）が鍵穴に刺さるよう右にずらす
+const INSERT_OFFSET := Vector2(6, 0)
+
 func use(target: Vector2, on_arrived: Callable) -> void:
 	state = State.USED
 	_apply()
 	_sprite.visible = true
 	_tween = create_tween()
-	_tween.tween_property(self, "global_position", target, 0.25) \
+	# スプライトはノードより上に描かれるので、絵そのものが target に重なるところまで飛ばす
+	_tween.tween_property(self, "global_position", target + INSERT_OFFSET - _sprite.position, 0.25) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	# 錠前に当たった姿を一瞬見せてから消す（着いた瞬間に消すと当たったように見えない）
+	_tween.tween_interval(USE_HOLD_TIME)
 	_tween.tween_callback(func():
 		_tween = null
 		_apply()
 		on_arrived.call())
 
 func _apply() -> void:
-	_sprite.visible = state != State.USED
+	# 使用済みでも、鍵穴へ飛んでいる途中（_tween あり）は見せる。
+	# 飛行中にプレイヤーと重なる／離れると body_entered/exited から _apply が呼ばれるため
+	_sprite.visible = state != State.USED or _tween != null
 	_sprite.position = Vector2(0, -8)
 	_hint.visible = state == State.FLOOR and _near != null
 	if state == State.FLOOR:

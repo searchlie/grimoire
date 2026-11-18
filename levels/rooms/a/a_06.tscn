@@ -41,8 +41,9 @@ target_entrance = &"left-down"
 [node name="CrystalBall" parent="." index="4" unique_id=1576950924 instance=ExtResource("3_7ec4b")]
 position = Vector2(227, 321)
 
-[node name="KeyDoor" parent="." index="5" instance=ExtResource("5_pisip")]
+[node name="KeyDoor" parent="." index="5" unique_id=1961482623 instance=ExtResource("5_pisip")]
 position = Vector2(297, 320)
+hinge_right = true
 
 [node name="Key" parent="." index="6" unique_id=1235471177 instance=ExtResource("6_gqmgc")]
 position = Vector2(429, 319)

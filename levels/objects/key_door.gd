@@ -8,7 +8,10 @@ class_name KeyDoor extends Area2D
 ## 開いたときの「ガチャッ」（tools/gen_sfx.py で合成）
 const UNLOCK_SOUND := preload("res://assets/sfx/key_unlock.wav")
 ## 鍵が飛んでいく先（扉の足元からの位置。錠前の位置に合わせる）
-const KEYHOLE_OFFSET := Vector2(2, -12)
+const KEYHOLE_OFFSET := Vector2(0, -12)
+
+## 蝶番を右にする（開いた扉が右端に寄り、枠の奥・手前も左右反転する）
+@export var hinge_right := false
 
 var opened := false
 var _player: CharacterBody2D
@@ -22,6 +25,8 @@ var _sound: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("versioned")
+	for s in [_sprite, $FrameBack, $FrameFront]:
+		s.flip_h = hinge_right
 	add_to_group("key_doors")
 	_sound = AudioStreamPlayer.new()
 	_sound.stream = UNLOCK_SOUND

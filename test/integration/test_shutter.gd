@@ -3,7 +3,7 @@ extends GutTest
 
 const A03 := "res://levels/rooms/a/a_03.tscn"
 ## 柱の下の隙間（開いているときに通れる所）。下りるとシャッターの中になる
-const UNDER_SHUTTER := Vector2(320, 299)
+const UNDER_SHUTTER := Vector2(320, 319)
 
 var main: Node
 var shutter: Shutter

@@ -77,8 +77,10 @@ const STONE_BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/smal
 ## balloon の本文（in_stone.dialogue と同じ文。幅の計算に使う）
 const STONE_TEXT := "いしのなかにいる"
 const STONE_BALLOON_FONT_SIZE := 12
-## プレイヤースプライト（32x40, 中心原点）の半分の高さ
-const PLAYER_HALF_HEIGHT := 20.0
+## プレイヤーの見た目の高さ（32x32, 原点は足元）
+const PLAYER_HEIGHT := 32.0
+## 足元から見た目の中心へのずれ
+const PLAYER_CENTER := Vector2(0, -PLAYER_HEIGHT / 2.0)
 ## プレイヤーと balloon の間の余白
 const STONE_BALLOON_GAP := 4.0
 ## 石の中にいる間ずっと出すチュートリアル風のヒント（ウィンドウなし）
@@ -263,12 +265,12 @@ func _refresh_lca_links() -> void:
 		lca_to_ruby.visible = false
 		lca_to_sapphire.visible = false
 		return
-	var lca_pos := _commit_position(lca_id)
+	var lca_pos := _commit_position(lca_id) + PLAYER_CENTER
 	lca.position = lca_pos
 	lca.visible = true
 	for pair in [[lca_to_ruby, "ruby"], [lca_to_sapphire, "sapphire"]]:
 		if _commit_in_room(branches[pair[1]]):
-			_update_lca_link(pair[0], lca_pos, _commit_position(branches[pair[1]]))
+			_update_lca_link(pair[0], lca_pos, _commit_position(branches[pair[1]]) + PLAYER_CENTER)
 		else:
 			pair[0].visible = false
 
@@ -480,7 +482,7 @@ func switch_branch() -> void:
 			FX_COLORS["ruby"], FX_COLORS["sapphire"])
 		fx.pop_in(ruby_ghost)
 		branch_sound.play()
-		message.appear(player.position, "BRANCHED!", FX_COLORS["sapphire"])
+		message.appear(player.position + animated_sprite.position, "BRANCHED!", FX_COLORS["sapphire"])
 		current_branch = "sapphire"
 	else:
 		var another_branch := _other_branch(current_branch)
@@ -504,7 +506,7 @@ func switch_branch() -> void:
 			fx.trail(trail_from, to, FX_COLORS[another_branch])
 		switch_sound.pitch_scale = SWITCH_PITCH[another_branch]
 		switch_sound.play()
-		message.appear(player.position, "SWITCHED!", FX_COLORS[another_branch])
+		message.appear(player.position + animated_sprite.position, "SWITCHED!", FX_COLORS[another_branch])
 		current_branch = another_branch
 	_apply_branch_color(true)
 
@@ -530,7 +532,7 @@ func merge_branch() -> void:
 		_show_stone_dialogue()
 		return
 	if len(store.list_branches())<2:
-		message.appear(player.position, "NO OTHER BRANCH!", Color(1,0,0))
+		message.appear(player.position + animated_sprite.position, "NO OTHER BRANCH!", Color(1,0,0))
 		return
 	var another_branch := _other_branch(current_branch)
 	var current_commit :Variant= store.checkout(current_branch).value
@@ -562,7 +564,7 @@ func merge_branch() -> void:
 			FX_COLORS[another_branch], ring)
 		if not player.in_stone:
 			merge_sound.play()
-			message.appear(player.position, "MERGED!", FX_COLORS[AMETHYST])
+			message.appear(player.position + animated_sprite.position, "MERGED!", FX_COLORS[AMETHYST])
 	else:
 		beep_sound.play()
 		message.appear(lca.position, "CONFLICT!", Color(1,0,0))
@@ -650,9 +652,9 @@ func _layout_stone_balloon(balloon_root: Node) -> void:
 	var screen := get_viewport().get_visible_rect().size
 	var p := _player_screen_position()
 	var x := clampf(p.x - box_size.x / 2.0, 0.0, screen.x - box_size.x)
-	var y := p.y - PLAYER_HALF_HEIGHT - STONE_BALLOON_GAP - box_size.y
+	var y := p.y - PLAYER_HEIGHT - STONE_BALLOON_GAP - box_size.y
 	if y < 0.0:
-		y = p.y + PLAYER_HALF_HEIGHT + STONE_BALLOON_GAP
+		y = p.y + STONE_BALLOON_GAP
 	box.position = Vector2(x, y)
 	balloon.modulate.a = 1.0
 

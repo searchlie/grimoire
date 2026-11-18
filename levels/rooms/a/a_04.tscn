@@ -15,28 +15,28 @@ tile_map_data = PackedByteArray("AAD//wEAAAACAAcAAAD//wIAAAACAAgAAAD//wMAAAACAAk
 tile_map_data = PackedByteArray("AAAIAAEAAgAFAAEAAAALAAEAAgAFAAEAAAAIAAoAAgAFAAEAAAALAAoAAgAFAAEAAAA=")
 
 [node name="up-left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=2027160382]
-position = Vector2(271, 4)
+position = Vector2(271, 24)
 
 [node name="up-right" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="1" unique_id=1869681286]
-position = Vector2(370, 3)
+position = Vector2(370, 23)
 
 [node name="down-left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="2" unique_id=1771380852]
-position = Vector2(272, 284)
+position = Vector2(272, 304)
 
 [node name="down-right" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="3" unique_id=1725535393]
-position = Vector2(371, 288)
+position = Vector2(371, 308)
 
 [node name="left-up" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="4" unique_id=502244802]
-position = Vector2(37, 78)
+position = Vector2(37, 98)
 
 [node name="left-down" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="5" unique_id=301081553]
-position = Vector2(36, 277)
+position = Vector2(36, 297)
 
 [node name="right-up" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="6" unique_id=1609610109]
-position = Vector2(606, 77)
+position = Vector2(606, 97)
 
 [node name="right-down" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="7" unique_id=2071430800]
-position = Vector2(608, 274)
+position = Vector2(608, 294)
 
 [node name="ExitDownLeft" parent="Exits" parent_id_path=PackedInt32Array(1105152942) instance=ExtResource("3_exit")]
 position = Vector2(240, 432)

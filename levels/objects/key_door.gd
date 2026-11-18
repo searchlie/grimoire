@@ -7,7 +7,7 @@ class_name KeyDoor extends Area2D
 ## 開いたときの「ガチャッ」（tools/gen_sfx.py で合成）
 const UNLOCK_SOUND := preload("res://assets/sfx/key_unlock.wav")
 ## 鍵が飛んでいく先（扉の足元からの位置。錠前の位置に合わせる）
-const KEYHOLE_OFFSET := Vector2(3, -12)
+const KEYHOLE_OFFSET := Vector2(2, -12)
 
 var opened := false
 var _player: CharacterBody2D

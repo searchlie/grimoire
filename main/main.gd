@@ -511,7 +511,8 @@ func switch_branch() -> void:
 	_apply_branch_color(true)
 
 ## プレイヤーの服の色を現在のブランチの色にする。animate なら色相をなめらかに回す
-func _apply_branch_color(animate: bool) -> void:
+## delay 秒待ってから色を変え始める（それまでは今の色のまま）
+func _apply_branch_color(animate: bool, delay := 0.0) -> void:
 	var mat := animated_sprite.material as ShaderMaterial
 	var c: Dictionary = BRANCH_COLORS[current_branch]
 	if _branch_color_tween:
@@ -525,7 +526,56 @@ func _apply_branch_color(animate: bool) -> void:
 	for key in [["target_hue", c.hue], ["sat_scale", c.sat], ["value_boost", c.val]]:
 		var param: String = key[0]
 		var from: float = mat.get_shader_parameter(param)
-		_branch_color_tween.tween_method(func(v): mat.set_shader_parameter(param, v), from, key[1], 0.25)
+		_branch_color_tween.tween_method(func(v): mat.set_shader_parameter(param, v), from, key[1], 0.25).set_delay(delay)
+
+## もう一方のブランチを消す（ポーズメニューから）。位置もコミットも変えず、残った側が amethyst に戻る。
+## 消えたブランチのコミットはどこからも辿れなくなり、GC まではグラフに残る。
+## 演出：消えるゴーストが砕け、その色の粒子がプレイヤーと残るゴーストへ飛び、届いたものから紫になる
+func delete_other_branch() -> void:
+	var branches := store.list_branches()
+	if branches.size() < 2:
+		return
+	var another_branch := _other_branch(current_branch)
+	var level := $SubViewportContainer/SubViewport/Stage
+	var doomed: Sprite2D = level.get_node(another_branch)
+	var own_ghost: Sprite2D = level.get_node(current_branch)
+	var doomed_here := _commit_in_room(branches[another_branch])
+	var own_here := _commit_in_room(branches[current_branch])
+	var doomed_texture := doomed.texture
+	var doomed_from := doomed.global_position
+	var doomed_scale := doomed.scale
+	var doomed_rotation := doomed.rotation
+	var old_ghost_color: Color = own_ghost.modulate
+
+	clear_marker(another_branch)
+	store.delete_branch(another_branch)
+	store.rename_branch(current_branch, AMETHYST)
+	_rename_marker(current_branch, AMETHYST)
+	current_branch = AMETHYST
+	_fade_lca_links()
+
+	if not doomed_here:
+		# 消えるゴーストが別の部屋にいる：その場で紫に戻るだけ
+		_apply_branch_color(true)
+		return
+	var targets: Array[Node2D] = [animated_sprite]
+	if own_here:
+		targets.append(level.get_node(AMETHYST))
+	var arrive := fx.shatter(doomed_texture, doomed_from, doomed_scale, doomed_rotation,
+		FX_COLORS[another_branch], targets, FX_COLORS[AMETHYST])
+	_apply_branch_color(true, arrive)
+	if own_here:
+		# 残るゴーストも、粒子が届くまでは元の色のまま
+		var amethyst_ghost: Sprite2D = level.get_node(AMETHYST)
+		# 透明度は他の処理（部屋の移動でゴーストを消すなど）が触るので、色だけを動かす
+		var purple: Color = amethyst_ghost.modulate
+		var set_rgb := func(c: Color) -> void:
+			amethyst_ghost.modulate = Color(c, amethyst_ghost.modulate.a)
+		set_rgb.call(old_ghost_color)
+		amethyst_ghost.create_tween().tween_method(set_rgb, old_ghost_color, purple, 0.25).set_delay(arrive)
+	merge_sound.pitch_scale = 0.7
+	merge_sound.play()
+	message.appear(player.position + animated_sprite.position, "DELETED!", FX_COLORS[another_branch])
 
 func merge_branch() -> void:
 	if player.in_stone:
@@ -539,6 +589,7 @@ func merge_branch() -> void:
 	var another_commit :Variant= store.checkout(another_branch).value
 	var res = current_commit.merge(another_commit)
 	if res.ok:
+		merge_sound.pitch_scale = 1.0
 		var pm:Variant = res.value
 		# 式どおりに移動する（押し出しも拒否もしない）
 		_checkout(pm)

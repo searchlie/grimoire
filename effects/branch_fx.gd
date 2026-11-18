@@ -118,3 +118,85 @@ func _sprite(texture: Texture2D, pos: Vector2, sprite_scale: Vector2, sprite_rot
 	s.z_index = Z
 	add_child(s)
 	return s
+
+
+## 削除の溜め（震える）・飛び散る・飛ぶ、それぞれの長さ
+const SHATTER_SHAKE := 0.18
+const SHATTER_BURST := 0.15
+const SHATTER_FLY := 0.55
+## 粒子ごとの飛び立ちのばらつき
+const SHATTER_STAGGER := 0.1
+## 1 粒子にまとめる元画像のピクセル数（一辺）
+const SHATTER_BLOCK := 2
+
+## 削除：ゴースト（の複製）が from で震えて砕け、color の粒子が targets（のノード）へ分かれて飛ぶ。
+## 飛ぶ先は毎フレーム読み直すので、演出中にプレイヤーが動いても追いかける。
+## 各 target に届いたところで ring_color のリングを出す。最後の粒子が届くまでの秒数を返す
+func shatter(texture: Texture2D, from: Vector2, sprite_scale: Vector2, sprite_rotation: float,
+		color: Color, targets: Array[Node2D], ring_color: Color) -> float:
+	var arrive := SHATTER_SHAKE + SHATTER_BURST + SHATTER_STAGGER + SHATTER_FLY
+	# 溜め：複製が小刻みに震える
+	var s := _sprite(texture, from, sprite_scale, sprite_rotation, Color(color, 0.7))
+	var shake := s.create_tween()
+	for i in 6:
+		var off := Vector2(randf_range(-1.5, 1.5), randf_range(-1.5, 1.5))
+		shake.tween_property(s, "position", from + off, SHATTER_SHAKE / 6.0)
+	shake.tween_callback(s.queue_free)
+	shake.tween_callback(_burst.bind(texture, from, sprite_scale, sprite_rotation, color, targets))
+	for to in targets:
+		get_tree().create_timer(arrive, false).timeout.connect(func():
+			if is_instance_valid(to):
+				_ring(to.global_position, ring_color, 28.0, 0.3))
+	return arrive
+
+
+## 画像の不透明なピクセルを SHATTER_BLOCK 四方ごとに 1 粒子にし、外へ散らしてから targets へ飛ばす
+func _burst(texture: Texture2D, from: Vector2, sprite_scale: Vector2, sprite_rotation: float,
+		color: Color, targets: Array[Node2D]) -> void:
+	var img := texture.get_image()
+	if img == null or targets.is_empty():
+		return
+	var xf := Transform2D(sprite_rotation, sprite_scale, 0.0, from)
+	var half := Vector2(img.get_width(), img.get_height()) / 2.0
+	var parts: Array[Dictionary] = []
+	for y in range(0, img.get_height(), SHATTER_BLOCK):
+		for x in range(0, img.get_width(), SHATTER_BLOCK):
+			if img.get_pixel(x, y).a < 0.5:
+				continue
+			var p0 := xf * (Vector2(x, y) + Vector2.ONE * SHATTER_BLOCK / 2.0 - half)
+			var dir := (p0 - from).normalized() if p0 != from else Vector2.UP
+			parts.append({
+				"p0": p0,
+				"p1": p0 + dir.rotated(randf_range(-0.6, 0.6)) * randf_range(4.0, 12.0),
+				"to": targets[parts.size() % targets.size()],
+				"start": randf() * SHATTER_STAGGER,
+			})
+	var size := SHATTER_BLOCK * absf(sprite_scale.x) * 1.5
+	var node := Node2D.new()
+	node.z_index = Z
+	node.set_meta("t", 0.0)
+	node.draw.connect(func():
+		var t: float = node.get_meta("t")
+		for p in parts:
+			var pos: Vector2
+			var k := 1.0
+			if t < SHATTER_BURST:
+				var u := ease(t / SHATTER_BURST, 0.4)  # 速く飛び出して減速
+				pos = (p.p0 as Vector2).lerp(p.p1, u)
+			else:
+				var u := clampf((t - SHATTER_BURST - p.start) / SHATTER_FLY, 0.0, 1.0)
+				u = u * u * u  # 加速しながら吸い込まれる
+				var to: Node2D = p.to
+				if not is_instance_valid(to):
+					continue
+				pos = (p.p1 as Vector2).lerp(to.global_position, u)
+				k = 1.0 - 0.6 * u
+			var sz := size * k
+			node.draw_rect(Rect2(pos - Vector2.ONE * sz / 2.0, Vector2.ONE * sz), Color(color.lerp(Color.WHITE, 0.2), 1.0)))
+	add_child(node)
+	var total := SHATTER_BURST + SHATTER_STAGGER + SHATTER_FLY
+	var t := node.create_tween()
+	t.tween_method(func(v: float):
+		node.set_meta("t", v)
+		node.queue_redraw(), 0.0, total, total)
+	t.tween_callback(node.queue_free)

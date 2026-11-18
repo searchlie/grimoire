@@ -81,6 +81,20 @@ Pixel art style.  Scene featuring a tall, narrow, crooked stone fortress standin
 - 腕が3本になったのは、プロンプトが手に3つ以上の役目を同時に求めていたため（壁にもたれる、指を口元に、もう片方の手で物を浮かせる）。**手と足には1つずつ役目を割り当て**、左右を明記すると直った。「exactly two arms」のような指定は効かない。
 - 「指を口元に当てる」は、口に物をくわえた絵になりやすいので外した。
 
+### 例：スチル4
+
+下敷きは使わず、プロンプトだけで生成した。シード401を採用した。
+
+詰め方は、**3つのプロンプト × 3つのシード（401、12、77）の9枚を並べて比べ、選んだ1枚のプロンプトをもとに、次の9枚で別の点を直す**、を繰り返した。シードだけを変えても絵の方向は変わらないので、プロンプトを変える。減色は、採用する絵が決まってからにする。
+
+1. 構図を4通り試し、学院長の肩越しに2つの台座を見る構図に決めた。顔は見えなくてよい。
+2. 鎖を強調するため、「何重にも巻いた鎖と大きな南京錠」と書いた。鎖は出たが、本が大きく、学院長が小さくなった。
+3. 本を「小さく薄い本、台座の上面よりずっと小さい」と書き、学院長を「画面の右3分の1を上から下まで占める、帽子の先が画面の上で切れる」と書いた。これで大きさの釣り合いが取れた。見上げる構図にすると、かえって引きの絵になり、人物が小さくなった。
+
+```
+Pixel art style.  Scene featuring a secret vault deep beneath a magic academy. In the middle distance, two ornate stone altars stand side by side on a raised dais, small in the frame. The left altar is empty: a clean rectangular outline in the dust shows where a book once lay, and torn seal paper and snapped chains hang from its edges. On the right altar lies a small, slim old book with a little golden clock on its cover, much smaller than the altar top, tightly wrapped again and again by heavy iron chains crossing over it, with an iron padlock hanging at the front, a soft blue-white light leaking between the links. In the right foreground, very close to the camera, stands a tall, thin old witch with a dark navy wizard hat with an extremely wide brim and a bent tip, round silver glasses, long straight white hair down to her waist and a floor-length dark navy robe with silver trim, holding a tall silver staff with a ring-shaped tip in her right hand, seen from behind. She is large in the frame, filling the right third of the picture from the top edge to the bottom edge, her hat tip cut off by the top of the frame. Her left hand is raised to her chin as she stares at the empty altar. The camera is over her shoulder. The mood is quiet and ominous, lit only by the cold glow of the sealed book, with long shadows on gray stone.
+```
+
 ## 減色
 
 [tools/stills/quantize_keep_colors.py](../tools/stills/quantize_keep_colors.py) を使う。
@@ -120,4 +134,4 @@ ComfyUI 同梱の Python（`E:\ComfyUI_windows_portable\python_embeded\python.ex
 ## 未決事項
 
 - 人物が複数いるスチル（2、5、6）で、[characters.md](characters.md) の設定画に似せられるか。エヴェレッタ1人のスチル7は、プロンプトだけで足りた。
-- スチル4、5、6。
+- スチル5、6。

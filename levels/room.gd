@@ -4,10 +4,31 @@ class_name Room extends Node2D
 
 ## ワールド座標でのこの部屋の原点。コミットにはローカル座標 + world_offset を記録する。
 ## 実際の配置と対応させる必要はない。部屋をまたぐマージを必ずコンフリクトにするため、
-## 部屋どうしで x・y とも ROOM_OFFSET_MIN_GAP 以上離すこと（test_room_offsets で検査）
-@export var world_offset := Vector2.ZERO
+## 部屋どうしで x・y とも ROOM_OFFSET_MIN_GAP 以上離す（test_room_offsets で検査）。
+## 手入力はせず、ファイル名（<エリア>_<番号>.tscn）から offset_for_path で決める
+var world_offset: Vector2:
+	get:
+		return offset_for_path(scene_file_path)
 ## world_offset の部屋どうしの最小の差（x・y それぞれ）。部屋の大きさ（640×352）より大きくする
 const ROOM_OFFSET_MIN_GAP := 1000.0
+## 同じエリアの部屋 1 つぶんの間隔
+const ROOM_OFFSET_STEP := 10000.0
+## エリア 1 つぶんの間隔（1 エリア 99 部屋まで）
+const AREA_OFFSET_STEP := 1000000.0
+
+## ファイル名から world_offset を決める。a_01 = (0, 0)、a_06 = (50000, 50000)、b_01 = (1000000, 1000000)。
+## 部屋を足しても既存の部屋の値は変わらない（コミットに残ったワールド座標がずれない）。
+## ファイル名を変えると値も変わるので、部屋の改名は避ける
+static func offset_for_path(path: String) -> Vector2:
+	var re := RegEx.create_from_string("^([a-z])_([0-9]{2})$")
+	var m := re.search(path.get_file().get_basename())
+	if m == null:
+		push_error("部屋のファイル名が <エリア>_<番号> になっていない: %s" % path)
+		return Vector2.ZERO
+	var area := m.get_string(1).unicode_at(0) - "a".unicode_at(0)
+	var n := m.get_string(2).to_int()
+	var v := area * AREA_OFFSET_STEP + (n - 1) * ROOM_OFFSET_STEP
+	return Vector2(v, v)
 
 ## プレイヤーが出口に触れた。main が受けて部屋を入れ替える
 signal exit_reached(target_room: String, target_entrance: StringName, twisted: bool)

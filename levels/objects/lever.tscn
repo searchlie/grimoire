@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://dci3btmavg6el"]
 
-[ext_resource type="PackedScene" path="res://levels/objects/hint.tscn" id="hint_scene"]
-[ext_resource type="Script" path="res://levels/objects/lever.gd" id="1_lever"]
-
+[ext_resource type="Script" uid="uid://1hfmwpxdaowr" path="res://levels/objects/lever.gd" id="1_lever"]
 [ext_resource type="Texture2D" uid="uid://5y1yucse47ii" path="res://assets/tilesets/caves_tile_v2.png" id="2_hvgvk"]
+[ext_resource type="PackedScene" uid="uid://c8wpo5s0cclh0" path="res://levels/objects/hint.tscn" id="hint_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1a8qf"]
 atlas = ExtResource("2_hvgvk")
@@ -31,10 +30,10 @@ animations = [{
 size = Vector2(16, 16)
 
 [node name="Lever" type="Area2D" unique_id=1993957146]
-script = ExtResource("1_lever")
 z_index = 1
+script = ExtResource("1_lever")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=910909216]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1888692195]
 texture_filter = 1
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_p7j1y")
@@ -44,5 +43,5 @@ animation = &"idle"
 position = Vector2(0, -8)
 shape = SubResource("talk_shape")
 
-[node name="Hint" parent="." instance=ExtResource("hint_scene")]
+[node name="Hint" parent="." unique_id=2112034963 instance=ExtResource("hint_scene")]
 position = Vector2(0, -18)

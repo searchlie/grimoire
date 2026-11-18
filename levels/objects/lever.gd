@@ -1,9 +1,9 @@
 class_name Lever extends Area2D
-## 近くで ↑（move_up）を押すたびに倒す／戻すを切り替え、door に指定した LockedDoor を開け閉めする。
-## door 未指定なら、同じ親の中でいちばん近い LockedDoor を使う。
+## 近くで ↑（move_up）を押すたびに倒す／戻すを切り替え、door に指定した LeverDoor を開け閉めする。
+## door 未指定なら、同じ親の中でいちばん近い LeverDoor を使う。
 ## 状態はコミットに記録する（"versioned"）。スプライトはフレーム 0 = 戻した状態、1 = 倒した状態。
 
-@export var door: LockedDoor
+@export var door: LeverDoor
 
 var pulled := false
 var _player: CharacterBody2D
@@ -19,10 +19,10 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	_apply()
 
-func _find_nearest_door() -> LockedDoor:
-	var best: LockedDoor = null
+func _find_nearest_door() -> LeverDoor:
+	var best: LeverDoor = null
 	for n in get_parent().get_children():
-		if n is LockedDoor and (best == null \
+		if n is LeverDoor and (best == null \
 				or global_position.distance_to(n.global_position) < global_position.distance_to(best.global_position)):
 			best = n
 	return best

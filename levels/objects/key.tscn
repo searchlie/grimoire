@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://0146j7s7psli"]
+
+[ext_resource type="Script" path="res://levels/objects/key.gd" id="1_ogy1r"]
+[ext_resource type="Texture2D" uid="uid://5y1yucse47ii" path="res://assets/tilesets/caves_tile_v2.png" id="2_6m5gv"]
+[ext_resource type="PackedScene" uid="uid://c8wpo5s0cclh0" path="res://levels/objects/hint.tscn" id="3_vf1ye"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7j1y"]
+atlas = ExtResource("2_6m5gv")
+region = Rect2(144, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lahn6"]
+atlas = ExtResource("2_6m5gv")
+region = Rect2(128, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ogy1r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7j1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lahn6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="talk_shape"]
+size = Vector2(16, 16)
+
+[node name="Key" type="Area2D" unique_id=1993957146]
+z_index = 1
+script = ExtResource("1_ogy1r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1934826153]
+texture_filter = 1
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_ogy1r")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=9760568]
+position = Vector2(0, -8)
+shape = SubResource("talk_shape")
+
+[node name="Hint" parent="." unique_id=579179133 instance=ExtResource("3_vf1ye")]
+position = Vector2(0, -18)

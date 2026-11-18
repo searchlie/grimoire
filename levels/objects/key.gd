@@ -1,0 +1,129 @@
+class_name Key extends Area2D
+## 床に置いてある鍵。近くで ↑（move_up）を押すと拾い、プレイヤーの頭上に浮かんでついてくる。
+## 拾った鍵は KeyDoor の前で ↑ を押すと使われ、扉へ飛んでいって消える。どの鍵でもどの KeyDoor でも開く。
+## 状態（床 / 所持中 / 使用済み）はコミットに記録する（"versioned"）。戻すと床の元の位置に戻る。
+
+enum State { FLOOR, HELD, USED }
+
+## 拾ったときの「チャリン」（tools/gen_sfx.py で合成）
+const PICKUP_SOUND := preload("res://assets/sfx/key_pickup.wav")
+## 頭上での位置（プレイヤーの足元からの距離）
+const HOLD_OFFSET := Vector2(0, -30)
+## 複数持っているときの横の間隔（px）
+const HOLD_SPACING := 10.0
+## 追いかける速さ（大きいほどすぐ追いつく）
+const FOLLOW_SPEED := 10.0
+## ふわふわの揺れ幅（px）と 1 往復の秒数
+const BOB_AMPLITUDE := 1.5
+const BOB_PERIOD := 0.9
+
+var state := State.FLOOR
+var _home: Vector2
+var _near: CharacterBody2D
+## 拾ったプレイヤー（ついていく相手）
+var _holder: CharacterBody2D
+var _t := 0.0
+var _sound: AudioStreamPlayer
+var _tween: Tween
+
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _hint: Hint = $Hint
+
+func _ready() -> void:
+	add_to_group("versioned")
+	add_to_group("keys")
+	_home = global_position
+	_sound = AudioStreamPlayer.new()
+	_sound.stream = PICKUP_SOUND
+	add_child(_sound)
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+	_apply()
+
+## 部屋の中で所持中の鍵（並び順は部屋に置いた順）
+static func held_keys(tree: SceneTree) -> Array[Key]:
+	var out: Array[Key] = []
+	for n in tree.get_nodes_in_group("keys"):
+		if n is Key and n.state == State.HELD:
+			out.append(n)
+	return out
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		_near = body
+		_apply()
+
+func _on_body_exited(body: Node2D) -> void:
+	if body == _near:
+		_near = null
+		_apply()
+
+# SubViewport 内なので水晶玉と同じく Input をポーリングする
+func _physics_process(_delta: float) -> void:
+	if state != State.FLOOR or _near == null or CrystalBall.talking:
+		return
+	if Input.is_action_just_pressed("move_up"):
+		pick_up(_near)
+
+func _process(delta: float) -> void:
+	if state != State.HELD or _holder == null or _tween:
+		return
+	var keys := held_keys(get_tree())
+	var i := keys.find(self)
+	var x := (i - (keys.size() - 1) / 2.0) * HOLD_SPACING
+	_t += delta
+	var bob := sin(_t * TAU / BOB_PERIOD) * BOB_AMPLITUDE
+	var target := _holder.global_position + HOLD_OFFSET + Vector2(x, bob)
+	global_position = global_position.lerp(target, 1.0 - exp(-FOLLOW_SPEED * delta))
+	# ピクセルアートなので見た目は整数 px に丸める
+	_sprite.global_position = (global_position + Vector2(0, -8)).round()
+
+func pick_up(player: CharacterBody2D) -> void:
+	_holder = player
+	state = State.HELD
+	_t = 0.0
+	_sound.play()
+	_apply()
+
+## KeyDoor から呼ばれる。target（扉の鍵穴）へ飛んでいって消え、着いたら on_arrived を呼ぶ
+func use(target: Vector2, on_arrived: Callable) -> void:
+	state = State.USED
+	_apply()
+	_sprite.visible = true
+	_tween = create_tween()
+	_tween.tween_property(self, "global_position", target, 0.25) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_tween.tween_callback(func():
+		_tween = null
+		_apply()
+		on_arrived.call())
+
+func _apply() -> void:
+	_sprite.visible = state != State.USED
+	_sprite.position = Vector2(0, -8)
+	_hint.visible = state == State.FLOOR and _near != null
+	if state == State.FLOOR:
+		global_position = _home
+
+func save_state() -> Variant:
+	return state
+
+## コミットから戻すときは演出なしで切り替える。所持中ならプレイヤーの頭上へすぐ移る
+func load_state(v: Variant) -> void:
+	if _tween:
+		_tween.kill()
+		_tween = null
+	state = int(v) as State
+	if state == State.HELD:
+		_holder = _find_player()
+		if _holder:
+			global_position = _holder.global_position + HOLD_OFFSET
+	_apply()
+
+func _find_player() -> CharacterBody2D:
+	if _holder:
+		return _holder
+	for n in get_tree().get_nodes_in_group("player"):
+		if n is CharacterBody2D:
+			return n
+	return null

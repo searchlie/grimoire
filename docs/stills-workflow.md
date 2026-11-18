@@ -95,6 +95,19 @@ Pixel art style.  Scene featuring a tall, narrow, crooked stone fortress standin
 Pixel art style.  Scene featuring a secret vault deep beneath a magic academy. In the middle distance, two ornate stone altars stand side by side on a raised dais, small in the frame. The left altar is empty: a clean rectangular outline in the dust shows where a book once lay, and torn seal paper and snapped chains hang from its edges. On the right altar lies a small, slim old book with a little golden clock on its cover, much smaller than the altar top, tightly wrapped again and again by heavy iron chains crossing over it, with an iron padlock hanging at the front, a soft blue-white light leaking between the links. In the right foreground, very close to the camera, stands a tall, thin old witch with a dark navy wizard hat with an extremely wide brim and a bent tip, round silver glasses, long straight white hair down to her waist and a floor-length dark navy robe with silver trim, holding a tall silver staff with a ring-shaped tip in her right hand, seen from behind. She is large in the frame, filling the right third of the picture from the top edge to the bottom edge, her hat tip cut off by the top of the frame. Her left hand is raised to her chin as she stares at the empty altar. The camera is over her shoulder. The mood is quiet and ominous, lit only by the cold glow of the sealed book, with long shadows on gray stone.
 ```
 
+### 例：スチル5
+
+スチル4と同じ詰め方（3プロンプト×3シード）で、プロンプトだけで生成した。シード401を採用した。
+
+1. 構図を3通り試し、床に魔法陣のある円形の広間を高い位置から見下ろす構図に決めた。
+2. 台座をなくし（`There is no pedestal and no altar.`）、本を宙に浮かせた。
+3. 倒れた魔女が円陣の周りに放射状に並び、対称すぎて不自然だった。「円形にも等間隔にも並ばない」と書くだけでは、シードによって放射状に戻る（シード77は、どのプロンプトでも円形に並んだ）。**1人ずつ違う状態**（壁へ這って逃げる、座り込んで頭を抱える、うつ伏せ、仰向けで大の字）を書くと、並びが崩れた。
+4. 「吐く」「痙攣する」「目を回す」は、どう書いても絵にほとんど出なかった。
+
+```
+Pixel art style.  Scene featuring a round underground hall beneath a magic academy with a large magic circle carved into the floor, seen from a high angle looking down. There is no pedestal and no altar. In the center of the circle, an ancient book with a golden clock on its cover floats open in mid-air, high above the floor, its pages fluttering, blazing with a strong blue-white light; broken chains and a padlock lie on the floor beneath it. Young witches in pointed hats and dark academy robes are in disorder all over the floor, each in a different state: one crawls on her hands and knees away from the light toward the wall, one sits on the floor holding her dizzy head, one lies face down with her hat squashed beside her, one has fainted sprawled on her back with her arms flung wide. They are at random places and odd angles, some close together and some far apart. At the edge of the circle stands a tall, thin old witch with a dark navy wizard hat with an extremely wide brim and a bent tip, round silver glasses, long straight white hair down to her waist and a floor-length dark navy robe with silver trim, holding a tall silver staff with a ring-shaped tip in her right hand, looking down at them with a puzzled face, one hand raised to her cheek. The camera is high, looking down at the whole circle. The mood is eerie and confused, dark blue stone and a blinding blue-white light at the center.
+```
+
 ## 減色
 
 [tools/stills/quantize_keep_colors.py](../tools/stills/quantize_keep_colors.py) を使う。
@@ -134,4 +147,4 @@ ComfyUI 同梱の Python（`E:\ComfyUI_windows_portable\python_embeded\python.ex
 ## 未決事項
 
 - 人物が複数いるスチル（2、5、6）で、[characters.md](characters.md) の設定画に似せられるか。エヴェレッタ1人のスチル7は、プロンプトだけで足りた。
-- スチル5、6。
+- スチル6。

@@ -1,7 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://enw0r0dqg6tv"]
 
-[ext_resource type="Script" path="res://levels/objects/crystal_ball.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/crystal_ball.png" id="tex"]
+[ext_resource type="PackedScene" path="res://levels/objects/hint.tscn" id="hint_scene"]
+[ext_resource type="Script" uid="uid://dhtsb2o6oqloi" path="res://levels/objects/crystal_ball.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://cv7fe2t2psbq7" path="res://assets/sprites/crystal_ball.png" id="tex"]
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("tex")
@@ -35,26 +36,53 @@ region = Rect2(192, 0, 32, 32)
 atlas = ExtResource("tex")
 region = Rect2(224, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="frames"]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("f0")}, {"duration": 1.0, "texture": SubResource("f1")}, {"duration": 1.0, "texture": SubResource("f2")}, {"duration": 1.0, "texture": SubResource("f3")}, {"duration": 1.0, "texture": SubResource("f4")}, {"duration": 1.0, "texture": SubResource("f5")}, {"duration": 1.0, "texture": SubResource("f6")}, {"duration": 1.0, "texture": SubResource("f7")}], "loop": true, "name": &"idle", "speed": 7.0}]
+[sub_resource type="SpriteFrames" id="SpriteFrames_5bwox"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}]
 
 [sub_resource type="RectangleShape2D" id="talk_shape"]
-size = Vector2(40, 32)
+size = Vector2(32, 32)
 
-[node name="CrystalBall" type="Area2D"]
+[node name="CrystalBall" type="Area2D" unique_id=1576950924]
 script = ExtResource("script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=65416108]
 texture_filter = 1
 position = Vector2(0, -16)
-sprite_frames = SubResource("frames")
+sprite_frames = SubResource("SpriteFrames_5bwox")
 animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=459186223]
 position = Vector2(0, -16)
 shape = SubResource("talk_shape")
 
-[node name="Hint" type="Polygon2D" parent="."]
-position = Vector2(0, -38)
-color = Color(0.94, 0.88, 1, 1)
-polygon = PackedVector2Array(-3, 2, 3, 2, 0, -2)
+[node name="Hint" parent="." instance=ExtResource("hint_scene")]
+position = Vector2(0, -27)

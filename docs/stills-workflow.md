@@ -108,6 +108,24 @@ Pixel art style.  Scene featuring a secret vault deep beneath a magic academy. I
 Pixel art style.  Scene featuring a round underground hall beneath a magic academy with a large magic circle carved into the floor, seen from a high angle looking down. There is no pedestal and no altar. In the center of the circle, an ancient book with a golden clock on its cover floats open in mid-air, high above the floor, its pages fluttering, blazing with a strong blue-white light; broken chains and a padlock lie on the floor beneath it. Young witches in pointed hats and dark academy robes are in disorder all over the floor, each in a different state: one crawls on her hands and knees away from the light toward the wall, one sits on the floor holding her dizzy head, one lies face down with her hat squashed beside her, one has fainted sprawled on her back with her arms flung wide. They are at random places and odd angles, some close together and some far apart. At the edge of the circle stands a tall, thin old witch with a dark navy wizard hat with an extremely wide brim and a bent tip, round silver glasses, long straight white hair down to her waist and a floor-length dark navy robe with silver trim, holding a tall silver staff with a ring-shaped tip in her right hand, looking down at them with a puzzled face, one hand raised to her cheek. The camera is high, looking down at the whole circle. The mood is eerie and confused, dark blue stone and a blinding blue-white light at the center.
 ```
 
+### 例：スチル6
+
+3プロンプト×3シードで詰め、最後に同じプロンプトでシードを9つ試した。シード89を採用した。人物が2人いても、設定画の特徴を書くだけでかなり似た。
+
+1. 窓の外の歪んだ砦は、何度書いても普通のお城になったので諦めた。窓は小さくし、朝の太陽と町並みにした。
+2. 成績簿を教卓に置くと、他の机にもノートが出て違和感があった。エヴェレッタの机だけに置き、**「他の机には何もない」と明記**すると、他の机に物が出なくなった。
+3. 学院長の杖が宙に浮いて不自然だったので外した。**「杖を持たない」とも書かず、杖という語を一切使わない**ようにした。
+4. エヴェレッタの髪が、シードによって学院長と同じ白っぽい色になった。「明るい金色の髪、老魔女の白い髪とはっきり違う色」と書くと、金髪で安定した。
+5. 学院長を少女の方に向けるには、「机の横から身をかがめて、寝顔をのぞき込む」と動きで書くのが効いた。
+
+減色では、ノートの赤い×が茶色にぼけたので、`--keep 235,79,70 --keep-radius 20` で赤を予約した。半径を広げると、机の木の色が予約された。
+
+朝の明るい色にすると、絵柄がドット絵からアニメ調に寄る。夕方の版のほうがドット絵らしかった。
+
+```
+Pixel art style.  Scene featuring a classroom in an old magic academy after lessons, with rows of wooden desks, a blackboard covered in chalk magic circles, shelves of books and bright morning light. In the middle of the room sits a small young witch girl with an oversized purple pointed hat with a very wide brim, a bent tip and a gold buckle, long bright golden-yellow blonde hair down to her waist, and a purple dress with puffy long sleeves and a big collar. She is fast asleep, slumped forward over her desk with her head resting on her folded arms, her hat tilted crooked. Behind her stands a tall, thin old witch with a dark navy wizard hat with an extremely wide brim and a bent tip, round silver glasses, long straight white hair down to her waist and a floor-length dark navy robe with silver trim. Standing right beside the girl's desk and facing her, she bends forward at the waist to peer down at the sleeping girl's face from close up, both arms crossed behind her back, with a puzzled, curious face. Under her folded arms, on her own desk, lies an open notebook whose pages are covered with big red X marks. All the other desks in the room are completely bare and empty, with nothing on them. In the back wall, a small window, only a little wider than a person, shows a bright morning sky with a rising sun and the red tiled rooftops of a peaceful town. The camera is at eye level, a wide shot from the side. The mood is quiet and gently funny, soft bright morning sunlight and pale shadows.
+```
+
 ## 減色
 
 [tools/stills/quantize_keep_colors.py](../tools/stills/quantize_keep_colors.py) を使う。
@@ -146,5 +164,4 @@ ComfyUI 同梱の Python（`E:\ComfyUI_windows_portable\python_embeded\python.ex
 
 ## 未決事項
 
-- 人物が複数いるスチル（2、5、6）で、[characters.md](characters.md) の設定画に似せられるか。エヴェレッタ1人のスチル7は、プロンプトだけで足りた。
-- スチル6。
+- なし。スチル1〜7はすべて確定した。人物が複数いるスチル（2、5、6）も、[characters.md](characters.md) の設定画の特徴をプロンプトに書くだけで足りた。

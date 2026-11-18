@@ -197,6 +197,69 @@ def key_unlock():
 	return buf
 
 
+# ゴーストが砕ける「パリーン」：高い音域だけのノイズの破裂（割れる瞬間）＋ガラス片のチリチリ。
+# 破片は音程を整数倍からずらした短い高音で、最初に密集し、だんだんまばらに・小さくなる
+def glass_shatter():
+	import random
+	rnd = random.Random(11)
+	d = 0.7
+	n = int(RATE * d)
+	buf = [0.0] * n
+
+	# 割れる瞬間：ノイズから低域を引いて（1 次ハイパス）高い成分だけにした短い破裂
+	lp = 0.0
+	for i in range(int(0.12 * RATE)):
+		t = i / RATE
+		x = rnd.uniform(-1, 1)
+		lp += 0.15 * (x - lp)
+		buf[i] += (x - lp) * min(t / 0.001, 1.0) * math.exp(-t / 0.025) * 0.9
+
+	# ガラス片：2〜7kHz の短い響き。倍音は 2.76 倍（鈴寄り）
+	for k in range(40):
+		t0 = rnd.expovariate(1 / 0.09) if k else 0.0
+		if t0 > d - 0.15:
+			continue
+		f = rnd.uniform(2000, 7000)
+		dec = rnd.uniform(0.02, 0.06)
+		vol = 0.18 * math.exp(-t0 / 0.25) * rnd.uniform(0.4, 1.0)
+		start = int(t0 * RATE)
+		for j in range(int(dec * 5 * RATE)):
+			t = j / RATE
+			if start + j >= n:
+				break
+			env = min(t / 0.0005, 1.0) * math.exp(-t / dec)
+			buf[start + j] += (math.sin(2 * math.pi * f * t) + 0.3 * math.sin(2 * math.pi * f * 2.76 * t)) * env * vol
+
+	fade = int(0.15 * RATE)
+	for i in range(fade):
+		buf[n - fade + i] *= 1.0 - i / fade
+	return buf
+
+
+# 削除の溜め（Delete 長押し中にゴーストが震える）「ヴヴヴ⋯」。長さはゲーム側の DELETE_HOLD_TIME（1 秒）と揃える。
+# 低いうなり（倍音の多いノコギリ波を tanh で歪ませ、小さいスピーカーでも聞こえるようにする）を
+# 速い強弱の揺れで刻み、だんだん大きく・高く・揺れが速くなる
+BUZZ_DUR = 1.0
+
+
+def delete_buzz():
+	d = BUZZ_DUR
+	n = int(RATE * d)
+	buf = [0.0] * n
+	phase = 0.0
+	for i in range(n):
+		t = i / RATE
+		k = t / d  # 0 → 1
+		freq = 70 + 40 * k
+		phase += freq / RATE
+		saw = 2.0 * (phase % 1.0) - 1.0
+		trem_rate = 14 + 16 * k
+		trem = 0.55 + 0.45 * math.sin(2 * math.pi * trem_rate * t)
+		env = min(t / 0.05, 1.0) * (0.35 + 0.65 * k ** 1.5)
+		buf[i] = math.tanh(saw * 2.0) * trem * env * 0.5
+	return buf
+
+
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())
@@ -206,3 +269,5 @@ if __name__ == "__main__":
 	write("thud.wav", thud())
 	write("key_pickup.wav", key_pickup())
 	write("key_unlock.wav", key_unlock())
+	write("glass_shatter.wav", glass_shatter())
+	write("delete_buzz.wav", delete_buzz())

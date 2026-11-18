@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
 [ext_resource type="PackedScene" uid="uid://ub74q0l1fysa" path="res://levels/objects/breakable_floor_right.tscn" id="breakable"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
-[ext_resource type="PackedScene" uid="uid://cuhxrx2mna5fb" path="res://levels/objects/needle_ceiling.tscn" id="needle"]
 
 [node name="A01" unique_id=987486484 instance=ExtResource("base")]
 
@@ -25,11 +24,8 @@ position = Vector2(648, 64)
 target_room = "res://levels/rooms/a/a_02.tscn"
 target_entrance = &"left"
 
-[node name="NeedleCeiling" parent="." index="4" unique_id=1610078727 instance=ExtResource("needle")]
-position = Vector2(867, 194)
-
-[node name="BreakableFloorRight" parent="." index="5" unique_id=96994142 instance=ExtResource("breakable")]
+[node name="BreakableFloorRight" parent="." index="4" unique_id=96994142 instance=ExtResource("breakable")]
 position = Vector2(400, 176)
 
-[node name="CrystalBall" parent="." index="6" unique_id=892693562 instance=ExtResource("5_xb8j5")]
+[node name="CrystalBall" parent="." index="5" unique_id=892693562 instance=ExtResource("5_xb8j5")]
 position = Vector2(423, 321)

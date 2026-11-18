@@ -10,6 +10,7 @@ func _ready() -> void:
 	self.process_mode = Node.PROCESS_MODE_ALWAYS
 	$CommitGraph.commit_selected.connect(_on_commit_selected)
 	$CommitGraph.gc_requested.connect(_on_gc_requested)
+	$CommitGraph.delete_branch_requested.connect(_on_delete_branch_requested)
 	$CommitGraph.commit_focused.connect(_on_commit_focused)
 	disableUI()
 
@@ -93,3 +94,9 @@ func _level_to_local(main: Node, level_pos: Vector2) -> Vector2:
 func _on_gc_requested() -> void:
 	get_tree().current_scene.store.gc()
 	_refresh_graph()
+
+
+## もう一方のブランチを消す：演出を見せるためメニューを閉じてから消す
+func _on_delete_branch_requested() -> void:
+	disableUI()
+	get_tree().current_scene.delete_other_branch()

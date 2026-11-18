@@ -1,12 +1,14 @@
 ## ポーズメニューのコミットグラフ。仕様: docs/commit_graph.md
 ##
 ## 表示と選択だけを担当し、Store は操作しない。
-## 戻る先が決まったら commit_selected、gc が確定したら gc_requested を出す。
+## 戻る先が決まったら commit_selected、gc が確定したら gc_requested、
+## もう一方のブランチの削除が確定したら delete_branch_requested を出す。
 class_name CommitGraph
 extends Control
 
 signal commit_selected(cid: int)
 signal gc_requested
+signal delete_branch_requested
 ## フォーカス（＝選択）が cid に移った
 signal commit_focused(cid: int)
 
@@ -41,6 +43,8 @@ var _canvas: Control
 var _detail: Label
 var _load_button: Button
 var _confirm_gc: ConfirmationDialog
+var _delete_button: Button
+var _confirm_delete: ConfirmationDialog
 
 var _store: Store
 var _current_branch := ""
@@ -88,11 +92,19 @@ func _ready() -> void:
 	gc_button.focus_mode = Control.FOCUS_NONE
 	gc_button.pressed.connect(func() -> void: _confirm_gc.popup_centered())
 	bottom.add_child(gc_button)
+	_delete_button = Button.new()
+	_delete_button.focus_mode = Control.FOCUS_NONE
+	_delete_button.pressed.connect(func() -> void: _confirm_delete.popup_centered())
+	bottom.add_child(_delete_button)
 
 	_confirm_gc = ConfirmationDialog.new()
 	_confirm_gc.dialog_text = "置き去りのコミットを削除しますか？\n（元に戻せません）"
 	_confirm_gc.confirmed.connect(func() -> void: gc_requested.emit())
 	add_child(_confirm_gc)
+
+	_confirm_delete = ConfirmationDialog.new()
+	_confirm_delete.confirmed.connect(func() -> void: delete_branch_requested.emit())
+	add_child(_confirm_delete)
 
 
 ## Store の内容でグラフを作り直し、現在のブランチの先頭を中央に表示する。
@@ -120,12 +132,27 @@ func refresh(store: Store, current_branch: String) -> void:
 
 	_add_branch_labels()
 	_canvas.queue_redraw()
+	_update_delete_button(store.list_branches())
 
 	var branches := store.list_branches()
 	if branches.has(current_branch):
 		var head_cid: int = branches[current_branch]
 		_start_blink(_dots[head_cid])
 		_buttons[head_cid].grab_focus.call_deferred()
+
+
+## 分岐しているときだけ、もう一方のブランチの削除を出す
+func _update_delete_button(branches: Dictionary) -> void:
+	var other := ""
+	for name: String in branches:
+		if name != _current_branch:
+			other = name
+	_delete_button.visible = branches.size() == 2 and other != ""
+	if not _delete_button.visible:
+		return
+	_delete_button.text = other + " を削除"
+	_confirm_delete.dialog_text = other + " のブランチを削除しますか？
+（そのコミットは GC までは残ります）"
 
 
 func _make_node_button(cid: int) -> Button:

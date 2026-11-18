@@ -40,3 +40,42 @@ func test_branch_again_after_merge():
 	main.switch_branch()
 	assert_eq(main.current_branch, "sapphire")
 	assert_true(main.store.list_branches().has("ruby"))
+
+## もう一方のブランチを消す（ポーズメニューから）。残った側が amethyst になり、位置もコミットもそのまま
+func test_delete_other_branch_returns_to_amethyst():
+	main.switch_branch()
+	# ruby にだけコミットを足してから sapphire に戻る
+	main.switch_branch()
+	main.try_commit()
+	main.switch_branch()
+	var head: int = main.store.list_branches()["sapphire"]
+	var ruby_head: int = main.store.list_branches()["ruby"]
+	assert_ne(ruby_head, head)
+	var pos: Vector2 = main.player.position
+	main.delete_other_branch()
+	assert_eq(main.current_branch, "amethyst")
+	assert_eq(main.store.list_branches(), {"amethyst": head})
+	assert_eq(main.player.position, pos)
+	# 消したブランチのコミットは GC までは残る
+	assert_true(main.store.commits.has(ruby_head))
+
+func test_delete_other_branch_from_ruby():
+	main.switch_branch()
+	main.switch_branch()
+	var head: int = main.store.list_branches()["ruby"]
+	main.delete_other_branch()
+	assert_eq(main.current_branch, "amethyst")
+	assert_eq(main.store.list_branches(), {"amethyst": head})
+
+func test_delete_other_branch_does_nothing_with_one_branch():
+	var before: Dictionary = main.store.list_branches()
+	main.delete_other_branch()
+	assert_eq(main.current_branch, "amethyst")
+	assert_eq(main.store.list_branches(), before)
+
+func test_branch_again_after_delete():
+	main.switch_branch()
+	main.delete_other_branch()
+	main.switch_branch()
+	assert_eq(main.current_branch, "sapphire")
+	assert_true(main.store.list_branches().has("ruby"))

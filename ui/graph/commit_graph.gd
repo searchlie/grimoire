@@ -41,6 +41,7 @@ const CLASS_COLORS := {
 var _scroll: ScrollContainer
 var _canvas: Control
 var _detail: Label
+var _var_table: VarTable
 var _confirm_gc: ConfirmationDialog
 var _delete_button: Button
 var _confirm_delete: ConfirmationDialog
@@ -74,6 +75,11 @@ func _ready() -> void:
 	_canvas.mouse_filter = Control.MOUSE_FILTER_PASS
 	_canvas.draw.connect(_draw_edges)
 	_scroll.add_child(_canvas)
+
+	# 下半分：選択中のコミットの変数表
+	_var_table = VarTable.new()
+	_var_table.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vbox.add_child(_var_table)
 
 	var bottom := HBoxContainer.new()
 	vbox.add_child(bottom)
@@ -110,6 +116,7 @@ func refresh(store: Store, current_branch: String) -> void:
 	_buttons.clear()
 	_dots.clear()
 	_focused_cid = -1
+	_var_table.show_vars(null)
 
 	var max_cell := Vector2i.ZERO
 	for cid: int in _layout:
@@ -300,6 +307,7 @@ func _on_node_focused(cid: int) -> void:
 			heads.append(name)
 	_detail.text = "#%d  %s%s" % [cid, commit.message,
 		("   [%s]" % ", ".join(heads)) if not heads.is_empty() else ""]
+	_var_table.show_vars(_store.checkout_commit(cid).value)
 	_scroll_to_center(_buttons[cid])
 
 

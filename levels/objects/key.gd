@@ -28,7 +28,6 @@ var _sound: AudioStreamPlayer
 var _tween: Tween
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var _hint: Hint = $Hint
 
 func _ready() -> void:
 	add_to_group("versioned")

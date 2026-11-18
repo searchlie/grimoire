@@ -26,12 +26,15 @@ const FX_COLORS := {
 const BRANCH_SOUND := preload("res://assets/sfx/branch.wav")
 const SWITCH_SOUND := preload("res://assets/sfx/switch.wav")
 const MERGE_SOUND := preload("res://assets/sfx/merge.wav")
+## 捻じれた部屋の遷移の音（tools/gen_sfx.py で合成。長さは遷移演出に合わせてある）
+const TWIST_SOUND := preload("res://assets/sfx/twist.wav")
 ## 切替音の高さ（ruby 行きは低め、sapphire 行きは高め）
 const SWITCH_PITCH := {"ruby": 0.84, "sapphire": 1.12}
 var fx: BranchFx
 var branch_sound: AudioStreamPlayer
 var switch_sound: AudioStreamPlayer
 var merge_sound: AudioStreamPlayer
+var twist_sound: AudioStreamPlayer
 ## LCA の菱形とエネルギー線をマージ時にフェードさせる Tween
 var _lca_fade_tween: Tween
 @onready var white_rect := $CanvasLayer/ColorRect
@@ -96,11 +99,13 @@ func _ready() -> void:
 	var mat = container.material as ShaderMaterial
 	mat.set_shader_parameter("intensity", 0)
 	_create_stone_hint()
-	fx = BranchFx.new()
+	_create_transition_rect()
+	fx =BranchFx.new()
 	$SubViewportContainer/SubViewport/Stage.add_child(fx)
 	branch_sound = _make_sound(BRANCH_SOUND)
 	switch_sound = _make_sound(SWITCH_SOUND)
 	merge_sound = _make_sound(MERGE_SOUND)
+	twist_sound = _make_sound(TWIST_SOUND)
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
@@ -143,12 +148,73 @@ func _unlock_room_change() -> void:
 	await get_tree().physics_frame
 	_changing_room = false
 
-func _on_exit_reached(target_room: String, target_entrance: StringName) -> void:
+func _on_exit_reached(target_room: String, target_entrance: StringName, twisted: bool) -> void:
 	if _changing_room:
 		return
 	_changing_room = true
-	# 物理処理（body_entered）の最中に部屋を消さないよう、フレームの終わりに入れ替える
-	enter_room.call_deferred(target_room, target_entrance)
+	_room_transition(target_room, target_entrance, twisted)
+
+## 部屋の遷移演出の長さ（秒）。通常は暗転、捻じれた遷移は渦巻き＋裏返し
+const FADE_OUT_TIME := 0.15
+const FADE_IN_TIME := 0.2
+const TWIST_OUT_TIME := 0.45
+const TWIST_IN_TIME := 0.45
+## 渦巻きの最大のねじれ角（ラジアン、中心で）
+const TWIST_MAX := 10.0
+const ROOM_TRANSITION_SHADER := preload("res://effects/room_transition.gdshader")
+## 遷移演出を描く画面全体の板（演出中だけ表示）
+var _transition_rect: ColorRect
+## 遷移演出の最中は true。プレイヤーを止め、コミットなどの操作も受けない
+var _transitioning := false
+
+func _create_transition_rect() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 1
+	add_child(layer)
+	_transition_rect = ColorRect.new()
+	_transition_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_transition_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = ROOM_TRANSITION_SHADER
+	mat.set_shader_parameter("tint", FX_COLORS[AMETHYST])
+	_transition_rect.material = mat
+	_transition_rect.visible = false
+	layer.add_child(_transition_rect)
+
+func _set_transition_param(value: float, param: String) -> void:
+	(_transition_rect.material as ShaderMaterial).set_shader_parameter(param, value)
+
+## 隠す → 部屋を入れ替える → 見せる。
+## twisted なら、渦を巻きながら画面が縦の線まで潰れ（裏返り）、逆回りにほどけながら開く
+func _room_transition(path: String, entrance: StringName, twisted: bool) -> void:
+	_transitioning = true
+	player.set_physics_process(false)
+	_transition_rect.visible = true
+	var out := create_tween().set_parallel()
+	if twisted:
+		twist_sound.play()
+		out.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		out.tween_method(_set_transition_param.bind("twist"), 0.0, TWIST_MAX, TWIST_OUT_TIME)
+		out.tween_method(_set_transition_param.bind("squash"), 1.0, 0.0, TWIST_OUT_TIME)
+		out.tween_method(_set_transition_param.bind("tint_amount"), 0.0, 1.0, TWIST_OUT_TIME)
+	else:
+		out.tween_method(_set_transition_param.bind("darkness"), 0.0, 1.0, FADE_OUT_TIME)
+	await out.finished
+	enter_room(path, entrance)
+	var back := create_tween().set_parallel()
+	if twisted:
+		back.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		back.tween_method(_set_transition_param.bind("twist"), -TWIST_MAX, 0.0, TWIST_IN_TIME)
+		back.tween_method(_set_transition_param.bind("squash"), 0.0, 1.0, TWIST_IN_TIME)
+		back.tween_method(_set_transition_param.bind("tint_amount"), 1.0, 0.0, TWIST_IN_TIME)
+	else:
+		back.tween_method(_set_transition_param.bind("darkness"), 1.0, 0.0, FADE_IN_TIME)
+	await back.finished
+	for p in [["twist", 0.0], ["squash", 1.0], ["tint_amount", 0.0], ["darkness", 0.0]]:
+		_set_transition_param(p[1], p[0])
+	_transition_rect.visible = false
+	player.set_physics_process(true)
+	_transitioning = false
 
 ## 部屋が変わったとき、ゴーストを置き直す。ゴーストはワールドに 1 体ずつなので、
 ## 先頭のコミットが今の部屋にあるブランチだけ出す（画像は立ちポーズの 1 枚目）
@@ -424,7 +490,7 @@ func reset_to(cid: int) -> void:
 
 func _input(event: InputEvent)->void:
 	# 水晶玉で会話中は、会話送り以外の操作を受けない
-	if CrystalBall.talking:
+	if CrystalBall.talking or _transitioning:
 		return
 	# リセット・切替は石の中でも効く（詰み回避の要）。プレイヤーの物理処理の外で受ける
 	if event.is_action_pressed("quick_save"):

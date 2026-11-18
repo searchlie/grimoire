@@ -10,11 +10,12 @@ class_name Room extends Node2D
 const ROOM_OFFSET_MIN_GAP := 1000.0
 
 ## プレイヤーが出口に触れた。main が受けて部屋を入れ替える
-signal exit_reached(target_room: String, target_entrance: StringName)
+signal exit_reached(target_room: String, target_entrance: StringName, twisted: bool)
 
 func _ready() -> void:
 	for exit in get_node("Exits").get_children():
-		exit.reached.connect(func(room: String, entrance: StringName): exit_reached.emit(room, entrance))
+		exit.reached.connect(func(room: String, entrance: StringName, twisted: bool):
+			exit_reached.emit(room, entrance, twisted))
 
 ## 入口の位置（Entrances の子の Marker2D を名前で引く）
 func entrance_position(entrance_name: StringName) -> Vector2:

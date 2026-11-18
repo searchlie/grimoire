@@ -161,6 +161,42 @@ def thud():
 	return buf
 
 
+# 鍵を拾う「チャリン」：金属っぽい高い音を 2 つ、ほんの少しずらして重ねる（倍音は整数倍からずらして鈴寄りに）
+def key_pickup():
+	d = 0.35
+	a = tone(lambda t: 1760, d, attack=0.002, release=d, vol=0.2, harmonics=(1.0, 0.0, 0.0))
+	a2 = tone(lambda t: 1760 * 2.76, d * 0.6, attack=0.002, release=d * 0.6, vol=0.08, harmonics=(1.0, 0.0, 0.0))
+	b = tone(lambda t: 2349, d, attack=0.002, release=d, vol=0.2, harmonics=(1.0, 0.0, 0.0))
+	b2 = tone(lambda t: 2349 * 2.76, d * 0.6, attack=0.002, release=d * 0.6, vol=0.08, harmonics=(1.0, 0.0, 0.0))
+	return mix(a, a2, b, b2, offsets=[0.0, 0.0, 0.07, 0.07])
+
+
+# 鍵を開ける「ガチャッ」：短いノイズのクリック 2 発（差し込む「カチ」→ 回る「ガチャ」）＋ごく短い金属の響き
+def key_unlock():
+	import random
+	rnd = random.Random(5)
+	d = 0.3
+	n = int(RATE * d)
+	buf = [0.0] * n
+
+	def click(t0, dur, vol, bright):
+		start = int(t0 * RATE)
+		lp = 0.0
+		for j in range(int(dur * RATE)):
+			lp += bright * (rnd.uniform(-1, 1) - lp)
+			if start + j < n:
+				buf[start + j] += lp * math.exp(-j / RATE / (dur / 4)) * vol
+
+	click(0.0, 0.03, 0.5, 0.6)
+	click(0.09, 0.06, 0.9, 0.35)
+	ring = tone(lambda t: 1320, 0.18, attack=0.002, release=0.18, vol=0.06, harmonics=(1.0, 0.0, 0.3))
+	start = int(0.09 * RATE)
+	for i, v in enumerate(ring):
+		if start + i < n:
+			buf[start + i] += v
+	return buf
+
+
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())
@@ -168,3 +204,5 @@ if __name__ == "__main__":
 	write("merge.wav", merge())
 	write("twist.wav", twist())
 	write("thud.wav", thud())
+	write("key_pickup.wav", key_pickup())
+	write("key_unlock.wav", key_unlock())

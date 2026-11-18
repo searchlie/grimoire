@@ -91,7 +91,7 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 - レンダラーは Compatibility（Web書き出しの必須条件）。
 - `export_presets.cfg` は commit する（書き出し設定の再現用）。`.godot/` と書き出し成果物は commit しない。
-- 画像（スプライト・タイル等）の作成・編集は Aseprite で行う（AI も Aseprite MCP 経由で編集し、Python などで PNG を直接書き換えない）。元ファイル `.aseprite` を `assets/sprites/` に置き、そこから PNG を書き出して使う（例: `crystal_ball`, `locked_door`）。
+- 画像（スプライト・タイル等）の作成・編集は Aseprite で行う（AI も Aseprite MCP 経由で編集し、Python などで PNG を直接書き換えない）。元ファイル `.aseprite` を `assets/sprites/` に置き、そこから PNG を書き出して使う（例: `crystal_ball`, `lever_door`）。
 
 ### 効果音の作り方
 

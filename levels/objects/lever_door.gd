@@ -1,4 +1,4 @@
-class_name LockedDoor extends Area2D
+class_name LeverDoor extends Area2D
 ## レバーで開く扉（1x2 タイル）。閉じている間は StaticBody2D でプレイヤーを通さない。
 ## 状態はコミットに記録する（シャッターと同じく "versioned" グループで save_state / load_state）。
 ## スプライトはフレーム 0 = 閉、1 = 開。

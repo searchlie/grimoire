@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://ck2y78bysibsq"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://4nnvkosfn4i1" path="res://levels/objects/locked_door.gd" id="1_door"]
-[ext_resource type="Texture2D" uid="uid://cg8l5i5pikbmq" path="res://assets/sprites/locked_door.png" id="2_i01ty"]
+[ext_resource type="Script" path="res://levels/objects/key_door.gd" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://c8wpo5s0cclh0" path="res://levels/objects/hint.tscn" id="3_hint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/key_door.png" id="2_i01ty"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k4r85"]
 atlas = ExtResource("2_i01ty")
@@ -28,22 +29,27 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="talk_shape"]
 size = Vector2(16, 32)
 
-[node name="LockerDoor" type="Area2D" unique_id=1433305855]
+[sub_resource type="RectangleShape2D" id="detect_shape"]
+size = Vector2(40, 32)
+
+[node name="KeyDoor" type="Area2D"]
 script = ExtResource("1_door")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=774962444]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("frames")
 animation = &"idle"
-frame_progress = 0.6013836
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734858571]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("detect_shape")
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
 position = Vector2(0, -16)
 shape = SubResource("talk_shape")
 
-[node name="Blocker" type="StaticBody2D" parent="." unique_id=1756881244]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=1735046257]
-position = Vector2(0, -16)
-shape = SubResource("talk_shape")
+[node name="Hint" parent="." instance=ExtResource("3_hint")]
+position = Vector2(0, -38)

@@ -1,0 +1,38 @@
+class_name LockedDoor extends Area2D
+## レバーで開く扉（1x2 タイル）。閉じている間は StaticBody2D でプレイヤーを通さない。
+## 状態はコミットに記録する（シャッターと同じく "versioned" グループで save_state / load_state）。
+## スプライトはフレーム 0 = 閉、1 = 開。
+
+var opened := false
+
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _blocker: CollisionShape2D = $Blocker/CollisionShape2D
+
+func _ready() -> void:
+	add_to_group("versioned")
+	_apply()
+
+func open() -> void:
+	set_opened(true)
+
+func close() -> void:
+	set_opened(false)
+
+func set_opened(v: bool) -> void:
+	if opened == v:
+		return
+	opened = v
+	_apply()
+
+func _apply() -> void:
+	_sprite.stop()
+	_sprite.frame = 1 if opened else 0
+	# 物理コールバック中に呼ばれても安全なように遅延で切り替える
+	_blocker.set_deferred("disabled", opened)
+
+func save_state() -> Variant:
+	return opened
+
+func load_state(v: Variant) -> void:
+	opened = bool(v)
+	_apply()

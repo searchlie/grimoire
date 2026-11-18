@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ck2y78bysibsq"]
+
+[ext_resource type="Script" path="res://levels/objects/locked_door.gd" id="1_door"]
+
+[ext_resource type="Texture2D" uid="uid://bi7h73k7so183" path="res://assets/tilesets/dungeon_tileset.png" id="2_i01ty"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17cqx"]
+atlas = ExtResource("2_i01ty")
+region = Rect2(208, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4r85"]
+atlas = ExtResource("2_i01ty")
+region = Rect2(192, 160, 16, 32)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17cqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4r85")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="talk_shape"]
+size = Vector2(16, 32)
+
+[node name="LockerDoor" type="Area2D" unique_id=1433305855]
+script = ExtResource("1_door")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=774962444]
+texture_filter = 1
+position = Vector2(0, -16)
+sprite_frames = SubResource("frames")
+animation = &"idle"
+frame_progress = 0.6013836
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734858571]
+position = Vector2(0, -16)
+shape = SubResource("talk_shape")
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+position = Vector2(0, -16)
+shape = SubResource("talk_shape")

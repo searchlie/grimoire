@@ -131,7 +131,6 @@ ui/graph/commit_graph.gd    — コミット履歴グラフ（自作 Control）�
 ui/graph/commit_graph_layout.gd — 純粋関数：コミット群 → 各コミットの（列、レーン）
 ui/graph/commit_graph_classify.gd — 純粋関数：コミットの色分類（ruby の先頭 / sapphire の先頭 / 両方の先頭 / 到達可能 / 置き去り）
 docs/commit_graph.md        — コミットグラフの仕様書
-sandbox/save_load_pmap.gd   — main.gd の save/load 処理の旧コピー（未使用）
 sandbox/commit_graph_preview.tscn — グラフ見た目確認用シーン（サンプル履歴を表示）
 dialogues/                  — Dialogue Manager アドオン用の会話データ
 test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge / test_commit_graph_layout / test_commit_graph_classify）

@@ -13,7 +13,7 @@ config_version=5
 config/name="G.I.T. — Grimoire of Interwoven Timelines"
 config/description="1画面パズルプラットフォーマー。 テーマは SHIFT。git風のブランチ／マージが核の仕組み。"
 config/tags=PackedStringArray("filesystem")
-run/main_scene="uid://bme724s77hr8h"
+run/main_scene="res://ui/title/title_screen.tscn"
 config/features=PackedStringArray("4.6")
 
 [autoload]

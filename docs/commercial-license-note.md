@@ -43,6 +43,7 @@ No license is granted to reuse, modify, or redistribute the code or assets in th
 | Jump and Run Tileset 24x24 | https://opengameart.org/node/76971 | 未確認 | 未確認 | 未確認 | 候補として挙がっただけ。現行では未使用 |
 | SIDE-SCROLLER STARTER TILESET（$5） | https://sakpix.itch.io/side-scroller-starter-tileset | 未確認 | 未確認 | 未確認 | 候補として挙がっただけ。現行では未使用 |
 | フォント | 未定 | — | — | — | 決まったら行を追加 |
+| タイトルロゴ「G.I.T.」の字形（丸文字のアルファベット画像。G・I・T を切り出して縮小・加工、`assets/title/title_logo.png`） | https://ja.pngtree.com/freepng/cotton-candy-english-alphabet-art-font_4426641.html （元画像は `assets/title/src/logo_alphabet_src.jpg`） | 未確認（ページには「英語のアルファベットフォント」とだけある。pngtree は自動取得を 403 で拒否） | 未確認 | 未確認 | **要確認**。pngtree の無料版は作者表記や商用の制限があることがある。ロゴへの利用・改変・商用（Steam）を、ダウンロード時の規約で確かめる |
 | 音楽 / 効果音 | 未定 | — | — | — | 決まったら行を追加 |
 | 自作スプライト（ComfyUI 実験分を含む） | 自作 | 自作 | ○（自作分） | ○ | 生成に使ったモデルの規約は別途確認（使うモデルが決まったら） |
 

@@ -80,3 +80,36 @@ func test_reset_to_past_commit_recovers_from_stone():
 	assert_false(s.in_stone)
 	assert_false(s.dialogue_open, "石から出たらウィンドウは自動で閉じる")
 	assert_false(main._stone_hint.visible)
+
+## 一方通行床（タイルの one_way）に重なっていても石とみなさない
+func test_one_way_tile_is_not_stone():
+	var layer: TileMapLayer = main.room.get_node("DecorationLayer")
+	var cell := Vector2i(-9999, -9999)
+	for c in layer.get_used_cells():
+		var td := layer.get_cell_tile_data(c)
+		if td and td.get_collision_polygons_count(0) > 0 and td.is_collision_polygon_one_way(0, 0):
+			cell = c
+			break
+	assert_ne(cell, Vector2i(-9999, -9999), "a_01 に一方通行床がない")
+	main.player.position = layer.to_global(layer.map_to_local(cell))
+	assert_false(main.is_player_in_stone())
+
+## 壊れる一方通行床（one_way_collision）に重なっていても石とみなさない
+func test_one_way_body_is_not_stone():
+	main.player.set_physics_process(false)  # 床から押し出されないように止める
+	var floor := StaticBody2D.new()
+	var cs := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(64, 64)
+	cs.shape = rect
+	cs.one_way_collision = true
+	floor.add_child(cs)
+	floor.collision_layer = main.player.collision_mask
+	main.room.add_child(floor)
+	floor.global_position = main.player.get_node("CollisionShape2D").global_position
+	await wait_physics_frames(2)
+	assert_false(main.is_player_in_stone())
+	cs.one_way_collision = false
+	await wait_physics_frames(2)
+	assert_true(main.is_player_in_stone(), "一方通行でなければ石")
+	floor.queue_free()

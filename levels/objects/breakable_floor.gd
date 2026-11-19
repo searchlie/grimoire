@@ -39,13 +39,24 @@ func _physics_process(_delta: float) -> void:
 		if not body is CharacterBody2D:
 			continue
 		var cb := body as CharacterBody2D
-		if cb.velocity.y < 0.0:
+		# この床の上に着地しているときだけ。下から跳び上がって頂点で床に重なっただけでは壊れない
+		if not _is_standing_on(cb):
 			continue
 		if absf(cb.global_position.x - global_position.x) > break_half_width:
 			continue
 		broken = true
 		_play_break()
 		return
+
+## 直前の move_and_slide でこの床に床として接したか
+func _is_standing_on(cb: CharacterBody2D) -> bool:
+	if not cb.is_on_floor():
+		return false
+	for i in cb.get_slide_collision_count():
+		var c := cb.get_slide_collision(i)
+		if c.get_collider() == self and c.get_normal().dot(cb.up_direction) > 0.7:
+			return true
+	return false
 
 func save_state() -> Variant:
 	return broken

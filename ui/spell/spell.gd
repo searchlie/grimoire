@@ -12,8 +12,8 @@ const REVEAL_STEP := 0.018
 ## 全部読めるようになってから消え始めるまで（秒）
 const HOLD_TIME := 0.7
 const FADE_TIME := 0.35
-## プレイヤーの足元からの高さ。頭上に出る BRANCHED! などの文字（50px 浮かぶ）と重ならない高さ
-const HEAD_OFFSET := 72.0
+## プレイヤーの足元からの高さ（頭の少し上）
+const HEAD_OFFSET := 44.0
 
 var _tween: Tween
 var _command := ""

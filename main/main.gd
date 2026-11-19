@@ -781,8 +781,10 @@ func merge_branch() -> void:
 		if not player.in_stone:
 			merge_sound.play()
 	else:
-		beep_sound.play()
-		message.appear(lca.position, "CONFLICT!", Color(1,0,0))
+		# 詠唱が崩れる瞬間にブザー
+		var t := spell.fizzle("git merge " + another_branch, "CONFLICT (content): Merge conflict",
+			player.position, FX_COLORS[current_branch])
+		get_tree().create_timer(t).timeout.connect(beep_sound.play)
 		clock.position = lca.position
 		to_ruby.position = lca.position
 		to_ruby.look_at($SubViewportContainer/SubViewport/Stage/ruby.position)

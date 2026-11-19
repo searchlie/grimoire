@@ -17,8 +17,6 @@ const FADE_TIME := 0.35
 const HEAD_OFFSET := 44.0
 ## 失敗の色
 const FAIL_COLOR := Color(1.0, 0.25, 0.25)
-## 失敗：何割まで詠唱できたところで止まるか
-const FIZZLE_AT := 0.5
 ## 失敗：止まってから割れるまでの明滅（秒）
 const FLICKER_TIME := 0.3
 ## 失敗：割れた文字が落ちて消えるまで（秒）と重力（px/s²）
@@ -58,7 +56,9 @@ func cast(command: String, feet: Vector2, color: Color) -> void:
 ## 文字が割れるまでの秒数を返す（ブザーをその瞬間に合わせるため）
 func fizzle(command: String, error: String, feet: Vector2, color: Color) -> float:
 	_start(command, feet, color)
-	var stop_at := float(int(command.length() * FIZZLE_AT))
+	# サブコマンド（merge など）までは読ませて、そこで止まる。引数があれば引数は記号のまま崩れる
+	var sub_end := command.find(" ", command.find(" ") + 1)
+	var stop_at := float(command.length() if sub_end < 0 else sub_end)
 	var reveal_time := REVEAL_STEP * stop_at
 	_tween.tween_method(_reveal, 0.0, stop_at, reveal_time)
 	# 止まって赤く明滅（記号はそのまま震える）

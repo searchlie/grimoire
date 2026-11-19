@@ -745,7 +745,10 @@ func merge_branch() -> void:
 		_show_stone_dialogue()
 		return
 	if len(store.list_branches())<2:
-		message.appear(player.position + animated_sprite.position, "NO OTHER BRANCH!", Color(1,0,0))
+		# 相手がいないので詠唱が崩れる。エラー文は本物（引数なしの git merge は
+		# "fatal: No remote for the current branch." と出る）より、何が足りないかが伝わる形に簡略化した
+		var t := spell.fizzle("git merge", "fatal: no branch to merge", player.position, FX_COLORS[current_branch])
+		get_tree().create_timer(t).timeout.connect(beep_sound.play)
 		return
 	var another_branch := _other_branch(current_branch)
 	var current_commit :Variant= store.checkout(current_branch).value

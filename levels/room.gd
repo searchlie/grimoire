@@ -30,6 +30,9 @@ static func offset_for_path(path: String) -> Vector2:
 	var v := area * AREA_OFFSET_STEP + (n - 1) * ROOM_OFFSET_STEP
 	return Vector2(v, v)
 
+## この部屋で流す曲。空なら main の DEFAULT_BGM（ステージ曲）。前の部屋と同じ曲なら途切れずに流れ続ける
+@export var bgm: AudioStream
+
 ## プレイヤーが出口に触れた。main が受けて部屋を入れ替える
 signal exit_reached(target_room: String, target_entrance: StringName, twisted: bool)
 

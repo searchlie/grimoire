@@ -166,3 +166,16 @@ func _collect_rooms(dir: String, out: Array[String]) -> void:
 			out.append(dir + "/" + f)
 	for d in DirAccess.get_directories_at(dir):
 		_collect_rooms(dir + "/" + d, out)
+
+func test_default_bgm_keeps_playing_across_rooms():
+	assert_eq(main.bgm_player.stream, main.DEFAULT_BGM, "部屋が bgm を指定しなければステージ曲")
+	assert_true(main.bgm_player.playing)
+	main.bgm_player.seek(10.0)
+	main.enter_room(A02, &"left")
+	assert_true(main.bgm_player.playing, "部屋を移っても止まらない")
+	assert_gt(main.bgm_player.get_playback_position(), 5.0, "頭から再生し直さない")
+
+func test_default_bgm_loops_after_intro():
+	var s: AudioStreamOggVorbis = main.DEFAULT_BGM
+	assert_true(s.loop, "ステージ曲はループする")
+	assert_almost_eq(s.loop_offset, 4.643991, 0.001, "イントロのあとの小節頭へ戻る")

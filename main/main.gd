@@ -30,6 +30,8 @@ const MERGE_SOUND := preload("res://assets/sfx/merge.wav")
 const TWIST_SOUND := preload("res://assets/sfx/twist.wav")
 const GLASS_SHATTER_SOUND := preload("res://assets/sfx/glass_shatter.wav")
 const DELETE_BUZZ_SOUND := preload("res://assets/sfx/delete_buzz.wav")
+## 部屋が bgm を指定しないときに流す曲
+const DEFAULT_BGM := preload("res://assets/bgm/stage.ogg")
 ## 切替音の高さ（ruby 行きは低め、sapphire 行きは高め）
 const SWITCH_PITCH := {"ruby": 0.84, "sapphire": 1.12}
 var fx: BranchFx
@@ -39,6 +41,8 @@ var merge_sound: AudioStreamPlayer
 var twist_sound: AudioStreamPlayer
 var glass_shatter_sound: AudioStreamPlayer
 var delete_buzz_sound: AudioStreamPlayer
+## BGM。main に置くので部屋を入れ替えても途切れない
+var bgm_player: AudioStreamPlayer
 ## LCA の菱形とエネルギー線をマージ時にフェードさせる Tween
 var _lca_fade_tween: Tween
 @onready var white_rect := $CanvasLayer/ColorRect
@@ -112,6 +116,7 @@ func _ready() -> void:
 	twist_sound = _make_sound(TWIST_SOUND)
 	glass_shatter_sound = _make_sound(GLASS_SHATTER_SOUND)
 	delete_buzz_sound = _make_sound(DELETE_BUZZ_SOUND)
+	bgm_player = _make_sound(null)
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
@@ -145,6 +150,7 @@ func _load_room(path: String, keep_current: bool) -> void:
 	room = (load(path) as PackedScene).instantiate()
 	room_container.add_child(room)
 	room.exit_reached.connect(_on_exit_reached)
+	_play_bgm(room.bgm if room.bgm else DEFAULT_BGM)
 	_apply_live_room_state()
 	_unlock_room_change.call_deferred()
 
@@ -240,6 +246,14 @@ func _restore_markers() -> void:
 		node.scale = Vector2.ONE
 		node.rotation = 0.0
 		node.modulate.a = 0.3
+
+## 曲を流す。同じ曲が流れているときは何もしない（部屋を移っても頭から再生し直さない）。
+## ループとループ位置は曲の .import で設定する（stage.ogg はイントロのあと loop_offset へ戻る）
+func _play_bgm(stream: AudioStream) -> void:
+	if bgm_player.stream == stream and bgm_player.playing:
+		return
+	bgm_player.stream = stream
+	bgm_player.play()
 
 func _make_sound(stream: AudioStream) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()

@@ -7,7 +7,6 @@ extends Control
 ## 2. ロゴのコミットの点（ピリオド）が左から順に光り、最後にブランチの赤い点が光る。その後はゆっくり明滅し続ける
 ## 3. 背景に蛍のような緑の光の粒が舞う
 ## 4. エヴェレッタが 2px だけゆっくり上下する（宙に浮いている感じ）
-## 5. メニューの「▶」が点滅する
 ## 演出の途中でキーを押すと、演出を飛ばしてすぐ操作できる。
 
 ## 「Start」で始めるシーン
@@ -53,7 +52,6 @@ func _process(delta: float) -> void:
 	# 浮遊はドットの大きさ（2px）単位で動かす。半端な位置だと絵がにじむ
 	var offset := sin(_time * TAU / FLOAT_PERIOD) * FLOAT_AMPLITUDE
 	_everetta.position.y = _everetta_base_y + round(offset / 2.0) * 2.0
-	_refresh_cursor_blink()
 	_glow.queue_redraw()
 
 
@@ -90,13 +88,6 @@ func _refresh() -> void:
 		var selected := i == _index
 		item.text = ("▶ " if selected else "  ") + String(item.name)
 		item.add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
-
-
-## 「▶」を点滅させる（0.5 秒ごとに消える）。文字の位置がずれないよう、消すときは空白にする
-func _refresh_cursor_blink() -> void:
-	var item := _items[_index]
-	var visible_now := not _intro_done or fmod(_time, 1.0) < 0.7
-	item.text = ("▶ " if visible_now else "  ") + String(item.name)
 
 
 func _play_intro() -> void:

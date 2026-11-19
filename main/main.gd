@@ -804,7 +804,48 @@ func is_player_in_stone() -> bool:
 	params.collision_mask = player.collision_mask
 	params.exclude = [player.get_rid()]
 	var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
-	return not space.intersect_shape(params, 1).is_empty()
+	for hit in space.intersect_shape(params, 32):
+		if _is_solid_hit(hit, shape_node):
+			return true
+	return false
+
+## 重なった相手が「石」か。一方通行床（タイルの one_way・one_way_collision の図形）は
+## move_and_slide で下から抜けられるので石とみなさない
+func _is_solid_hit(hit: Dictionary, shape_node: CollisionShape2D) -> bool:
+	var collider: Object = hit["collider"]
+	if collider is TileMapLayer:
+		return _overlaps_solid_tile(collider, shape_node)
+	if collider is CollisionObject2D:
+		var owner_id: int = collider.shape_find_owner(hit["shape"])
+		return not collider.is_shape_owner_one_way_collision_enabled(owner_id)
+	return true
+
+## プレイヤーの図形が、タイルレイヤーの一方通行でない当たり判定と重なっているか。
+## タイルは物理クアドラント単位でまとめられ、ヒットの shape 番号からセルを引けないので、
+## プレイヤーの周りのセルを 1 つずつ図形で確かめる
+func _overlaps_solid_tile(layer: TileMapLayer, shape_node: CollisionShape2D) -> bool:
+	var xf := shape_node.global_transform
+	var rect := xf * shape_node.shape.get_rect()
+	var a := layer.local_to_map(layer.to_local(rect.position))
+	var b := layer.local_to_map(layer.to_local(rect.end))
+	for x in range(mini(a.x, b.x) - 1, maxi(a.x, b.x) + 2):
+		for y in range(mini(a.y, b.y) - 1, maxi(a.y, b.y) + 2):
+			var cell := Vector2i(x, y)
+			var data := layer.get_cell_tile_data(cell)
+			if data == null:
+				continue
+			var cell_xf := layer.global_transform * Transform2D(0.0, layer.map_to_local(cell))
+			for pl in layer.tile_set.get_physics_layers_count():
+				if (layer.tile_set.get_physics_layer_collision_layer(pl) & player.collision_mask) == 0:
+					continue
+				for i in data.get_collision_polygons_count(pl):
+					if data.is_collision_polygon_one_way(pl, i):
+						continue
+					var poly := ConvexPolygonShape2D.new()
+					poly.points = data.get_collision_polygon_points(pl, i)
+					if shape_node.shape.collide(xf, poly, cell_xf):
+						return true
+	return false
 
 ## チェックアウト直後の「石の中」判定。戻した床・シャッターなどの当たり判定は、
 ## 物理が 1 フレーム進むまで問い合わせに反映されない（古い世界のまま見える）。

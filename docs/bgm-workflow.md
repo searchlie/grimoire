@@ -60,13 +60,23 @@ BPM 80 / C major / 90 秒 / `[instrumental]`。評価：「すごい良くなっ
 - **イントロは残し、Godot の `loop_offset` で A へ戻す。** `stage.ogg` は曲の出だし（0.806 秒）から B までで、`.import` に `loop=true`、`loop_offset=4.643991` を設定している。
 - **ループ長は 30 秒以上にした。** 曲の最後の 1 秒は使わない。
 
-## 決定版：タイトル画面 BGM（title v1、シード 2）
+## 決定版：タイトル画面 BGM（title v1、シード 1）
 
 ```
 chiptune, PC-98, FM synthesis, YM2608, OPNA, FM bass, FM electric piano, SSG square, FM drums, 90s Japanese computer game, instrumental, seamless loop, clean, title theme, memorable melody, fantasy, magical, whimsical, adventurous, hopeful, FM bell, FM brass, clock-like arpeggio
 ```
 
-BPM 110 / D major / 90 秒 / `[instrumental]` / シード 2。出力は `title_bgm_v1_s2_00001.flac`。初回の 3 本からシード 2 を一発採用。
+BPM 110 / D major / 90 秒 / `[instrumental]`。初回の 3 本（シード 1〜3）から、ゲームではシード 1（`title_bgm_v1_s1_00001.flac`）を採用し、`assets/bgm/title.ogg` にした（当初はシード 2 を候補にしていた）。
+
+ループはステージ曲と同じ作り方。86.07 秒で曲が終わり、頭の無音はない。候補は 3 つで、どれもステージ曲ほど波形が重ならなかった（相関 0.50〜0.61）。
+
+| A → B | ループの長さ | スペクトル類似度 | 波形相関 | 中身 |
+|---|---|---|---|---|
+| **2.70 → 78.31 秒（採用）** | 75.6 秒 | 0.833 | 0.50 | 曲のほぼ全部。終盤の盛り上がりから冒頭のテーマへ戻る |
+| 20.45 → 55.01 秒 | 34.6 秒 | 0.890 | 0.61 | 60〜80 秒の盛り上がりが鳴らない |
+| 10.75 → 45.31 秒 | 34.6 秒 | 0.895 | 0.55 | 同上 |
+
+波形の重なりが弱いので、B の直前のクロスフェードはステージ曲の 20ms より長い 40ms にした。`title.ogg` は頭から B まで、`.import` に `loop=true`、`loop_offset=2.7`。つなぎ目が耳につくようなら、下の 2 つの候補を試す。
 
 ステージ曲の PC-98 系のタグ（音色）を引き継ぎ、集中向けのタグ（minimalist, low energy, unobtrusive など）を外して、メロディと世界観のタグを足した。
 

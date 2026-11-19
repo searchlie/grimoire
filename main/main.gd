@@ -35,6 +35,9 @@ const DEFAULT_BGM := preload("res://assets/bgm/stage.ogg")
 ## 切替音の高さ（ruby 行きは低め、sapphire 行きは高め）
 const SWITCH_PITCH := {"ruby": 0.84, "sapphire": 1.12}
 var fx: BranchFx
+## 時間魔法の詠唱（対応する git コマンドを頭上に出す）
+const SpellScript := preload("res://ui/spell/spell.gd")
+var spell: SpellScript
 var branch_sound: AudioStreamPlayer
 var switch_sound: AudioStreamPlayer
 var merge_sound: AudioStreamPlayer
@@ -110,6 +113,8 @@ func _ready() -> void:
 	_create_transition_rect()
 	fx =BranchFx.new()
 	$SubViewportContainer/SubViewport/Stage.add_child(fx)
+	spell = SpellScript.new()
+	$SubViewportContainer/SubViewport/Stage.add_child(spell)
 	branch_sound = _make_sound(BRANCH_SOUND)
 	switch_sound = _make_sound(SWITCH_SOUND)
 	merge_sound = _make_sound(MERGE_SOUND)
@@ -558,6 +563,7 @@ func reset_to(cid: int) -> void:
 	_checkout(res.value)
 	refresh_marker(current_branch)
 	_refresh_lca_links()
+	_cast("git reset --hard #%d" % cid)
 
 func _input(event: InputEvent)->void:
 	# 水晶玉で会話中は、会話送り以外の操作を受けない
@@ -568,6 +574,7 @@ func _input(event: InputEvent)->void:
 		try_commit()
 	elif event.is_action_pressed("quick_load"):
 		quick_load(current_branch)
+		_cast("git reset --hard")
 	elif event.is_action_pressed("switch_branch"):
 		switch_branch()
 	elif event.is_action_pressed("merge_branch"):
@@ -579,6 +586,11 @@ func try_commit() -> void:
 		_show_stone_dialogue()
 		return
 	quick_save(current_branch)
+	_cast("git add . && git commit")
+
+## 時間魔法の詠唱。color を省くと今のブランチの色
+func _cast(command: String, branch := "") -> void:
+	spell.cast(command, player.position, FX_COLORS[branch if branch else current_branch])
 
 ## ruby ⇔ sapphire。amethyst（1 本だけ）には相手がいないので ""
 func _other_branch(branch: String) -> String:
@@ -621,6 +633,7 @@ func switch_branch() -> void:
 		branch_sound.play()
 		message.appear(player.position + animated_sprite.position, "BRANCHED!", FX_COLORS["sapphire"])
 		current_branch = "sapphire"
+		_cast("git switch -c sapphire")
 	else:
 		var another_branch := _other_branch(current_branch)
 		# 未コミットの移動は消える：今の位置の残像を自分のゴースト（＝先頭のコミット）へ引き戻す
@@ -645,6 +658,7 @@ func switch_branch() -> void:
 		switch_sound.play()
 		message.appear(player.position + animated_sprite.position, "SWITCHED!", FX_COLORS[another_branch])
 		current_branch = another_branch
+		_cast("git switch " + another_branch)
 	_apply_branch_color(true)
 
 ## プレイヤーの服の色を現在のブランチの色にする。animate なら色相をなめらかに回す
@@ -690,6 +704,7 @@ func delete_other_branch() -> void:
 	_rename_marker(current_branch, AMETHYST)
 	current_branch = AMETHYST
 	_fade_lca_links()
+	_cast("git branch -D " + another_branch)
 
 	if not doomed_here:
 		# 消えるゴーストが別の部屋にいる：その場で紫に戻るだけ
@@ -760,6 +775,8 @@ func merge_branch() -> void:
 		_apply_branch_color(true)
 		_fade_lca_links()
 		update_stone()
+		if not player.in_stone:
+			_cast("git merge " + another_branch)
 		# 取り込んだブランチのゴーストが吸い込まれて消え、紫に戻る（石の中ならリング・音・文字は出さない）
 		var ring := Color(FX_COLORS[AMETHYST], 0.0 if player.in_stone else 1.0)
 		fx.absorb(absorbed_texture, absorbed_from, animated_sprite.global_position, absorbed_scale, absorbed_rotation,

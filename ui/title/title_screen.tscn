@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" path="res://assets/title/title_chara.png" id="3_chara"]
 [ext_resource type="Texture2D" path="res://assets/title/title_logo.png" id="4_logo"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+blend_mode = 1
+
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -42,6 +45,13 @@ texture = ExtResource("4_logo")
 expand_mode = 1
 stretch_mode = 0
 
+[node name="LogoGlow" type="Control" parent="."]
+material = SubResource("CanvasItemMaterial_glow")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 352.0
+mouse_filter = 2
+
 [node name="Subtitle" type="Label" parent="."]
 layout_mode = 0
 offset_left = 24.0
@@ -75,3 +85,10 @@ theme_override_colors/font_outline_color = Color(0.106, 0.051, 0.188, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 16
 text = "  Quit"
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

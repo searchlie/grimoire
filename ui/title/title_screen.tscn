@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/title/title_bg.png" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/title/title_chara.png" id="3_chara"]
 [ext_resource type="Texture2D" path="res://assets/title/title_logo.png" id="4_logo"]
+[ext_resource type="AudioStream" path="res://assets/bgm/title.ogg" id="5_bgm"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
 blend_mode = 1
@@ -92,3 +93,7 @@ offset_right = 640.0
 offset_bottom = 352.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Bgm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_bgm")
+autoplay = true

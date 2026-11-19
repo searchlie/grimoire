@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cls0t1am1d526" path="res://main/main.gd" id="1_85g3d"]
 [ext_resource type="Shader" uid="uid://d0s07hlvauqpd" path="res://effects/vhs_effect.gdshader" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://player/player.tscn" id="2_ppgk2"]
-[ext_resource type="Script" uid="uid://788uda4oo7bn" path="res://ui/message/message.gd" id="5_2r41h"]
 [ext_resource type="Script" uid="uid://bix5804p5bjw6" path="res://levels/objects/clock.gd" id="5_ppgk2"]
 [ext_resource type="AudioStream" uid="uid://c8jqcnrmweklg" path="res://assets/sfx/camera_shutter.mp3" id="5_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://cph3d6opa2g8e" path="res://assets/sfx/beep.mp3" id="6_4dugh"]
@@ -101,16 +100,6 @@ visible = false
 scale = Vector2(0.2, 0.2)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(0, 0, 0, 8, 64, 8, 64, 0)
-
-[node name="Message" type="Label" parent="SubViewportContainer/SubViewport/Stage" unique_id=1248605591]
-modulate = Color(1, 1, 1, 0)
-offset_left = -213.0
-offset_top = -158.0
-offset_right = -132.0
-offset_bottom = -135.0
-text = "MESSAGE"
-script = ExtResource("5_2r41h")
-metadata/_edit_use_anchors_ = true
 
 [node name="ShutterSound" type="AudioStreamPlayer" parent="." unique_id=1572395370]
 stream = ExtResource("5_ya4ey")

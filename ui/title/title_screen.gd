@@ -143,14 +143,18 @@ func _draw_glow() -> void:
 			_glow.draw_circle(p, ring[0], Color(color, ring[1] * level * pulse))
 
 
-## 蛍のような光の粒。2px 四方の点が、ゆっくり上へ漂いながら明滅する
+## 蛍のような光の粒。2px の芯に十字の淡い光がついた点が、ゆっくり上へ漂いながら明滅する
 func _add_fireflies() -> void:
-	var img := Image.create(2, 2, false, Image.FORMAT_RGBA8)
-	img.fill(Color.WHITE)
+	# 6px 四方：中央 2px が芯、上下左右に 2px ずつ淡い光（ドット絵の十字の光）
+	var img := Image.create(6, 6, false, Image.FORMAT_RGBA8)
+	img.fill(Color(1, 1, 1, 0))
+	img.fill_rect(Rect2i(2, 0, 2, 6), Color(1, 1, 1, 0.35))
+	img.fill_rect(Rect2i(0, 2, 6, 2), Color(1, 1, 1, 0.35))
+	img.fill_rect(Rect2i(2, 2, 2, 2), Color.WHITE)
 	var particles := CPUParticles2D.new()
 	particles.name = "Fireflies"
 	particles.texture = ImageTexture.create_from_image(img)
-	particles.amount = 40
+	particles.amount = 32
 	particles.lifetime = 7.0
 	particles.preprocess = 7.0
 	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE

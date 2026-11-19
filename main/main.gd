@@ -631,7 +631,6 @@ func switch_branch() -> void:
 			FX_COLORS["ruby"], FX_COLORS["sapphire"])
 		fx.pop_in(ruby_ghost)
 		branch_sound.play()
-		message.appear(player.position + animated_sprite.position, "BRANCHED!", FX_COLORS["sapphire"])
 		current_branch = "sapphire"
 		_cast("git switch -c sapphire")
 	else:
@@ -656,7 +655,6 @@ func switch_branch() -> void:
 			fx.trail(trail_from, to, FX_COLORS[another_branch])
 		switch_sound.pitch_scale = SWITCH_PITCH[another_branch]
 		switch_sound.play()
-		message.appear(player.position + animated_sprite.position, "SWITCHED!", FX_COLORS[another_branch])
 		current_branch = another_branch
 		_cast("git switch " + another_branch)
 	_apply_branch_color(true)
@@ -727,7 +725,6 @@ func delete_other_branch() -> void:
 		amethyst_ghost.create_tween().tween_method(set_rgb, old_ghost_color, purple, 0.25).set_delay(arrive)
 	# 音は震え（溜め）が終わって砕ける瞬間に鳴らす
 	get_tree().create_timer(BranchFx.SHATTER_SHAKE).timeout.connect(glass_shatter_sound.play)
-	message.appear(player.position + animated_sprite.position, "DELETED!", FX_COLORS[another_branch])
 
 ## 座標キーの両側変更が互いに POS_TOLERANCE 以内なら同じ移動とみなし、現在のブランチの値を採ってマージする。
 ## まず resolver なしで試し、残った衝突がすべて許容内の座標のときだけ resolver 付きでやり直す
@@ -783,7 +780,6 @@ func merge_branch() -> void:
 			FX_COLORS[another_branch], ring)
 		if not player.in_stone:
 			merge_sound.play()
-			message.appear(player.position + animated_sprite.position, "MERGED!", FX_COLORS[AMETHYST])
 	else:
 		beep_sound.play()
 		message.appear(lca.position, "CONFLICT!", Color(1,0,0))

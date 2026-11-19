@@ -150,7 +150,7 @@ func _add_fireflies() -> void:
 	var particles := CPUParticles2D.new()
 	particles.name = "Fireflies"
 	particles.texture = ImageTexture.create_from_image(img)
-	particles.amount = 24
+	particles.amount = 40
 	particles.lifetime = 7.0
 	particles.preprocess = 7.0
 	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
@@ -164,9 +164,9 @@ func _add_fireflies() -> void:
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color(0.6, 1.0, 0.6, 0.0))
 	ramp.set_color(1, Color(0.6, 1.0, 0.6, 0.0))
-	ramp.add_point(0.3, Color(0.75, 1.0, 0.7, 0.9))
+	ramp.add_point(0.3, Color(0.8, 1.0, 0.7, 1.0))
 	ramp.add_point(0.6, Color(0.6, 1.0, 0.6, 0.3))
-	ramp.add_point(0.8, Color(0.75, 1.0, 0.7, 0.8))
+	ramp.add_point(0.8, Color(0.8, 1.0, 0.7, 1.0))
 	particles.color_ramp = ramp
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD

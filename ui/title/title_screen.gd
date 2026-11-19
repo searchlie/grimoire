@@ -103,7 +103,7 @@ func _refresh() -> void:
 	for i in _items.size():
 		var item := _items[i]
 		var selected := i == _index
-		item.text = ("▶ " if selected else "  ") + String(item.name)
+		item.text = String(item.name)
 		item.add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
 
 

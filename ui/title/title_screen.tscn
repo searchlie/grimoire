@@ -37,9 +37,9 @@ expand_mode = 1
 
 [node name="Logo" type="TextureRect" parent="." unique_id=1918230040]
 layout_mode = 0
-offset_left = 12.0
+offset_left = 20.0
 offset_top = 12.0
-offset_right = 306.0
+offset_right = 314.0
 offset_bottom = 110.0
 texture = ExtResource("4_logo")
 expand_mode = 1
@@ -53,9 +53,9 @@ mouse_filter = 2
 
 [node name="Subtitle" type="Label" parent="." unique_id=55499867]
 layout_mode = 0
-offset_left = 24.0
+offset_left = 8.0
 offset_top = 116.0
-offset_right = 324.0
+offset_right = 339.0
 offset_bottom = 136.0
 theme_override_colors/font_color = Color(0.984, 0.91, 0.69, 1)
 theme_override_colors/font_outline_color = Color(0.106, 0.051, 0.188, 1)

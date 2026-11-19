@@ -5,11 +5,11 @@
 class_name Spell
 extends Label
 
-const FONT := preload("res://assets/fonts/dot_gothic_16_regular.ttf")
-## 詠唱中の文字（DotGothic16 にある記号）
-const RUNES := "◇◆○●△▽☆★※†‡"
+const FONT := preload("res://assets/fonts/alagard.ttf")
+## 詠唱中の文字（alagard にある記号。alagard は ASCII＋¢£¥€ のみ）
+const RUNES := "#$%&*+@?~¢£¥€"
 ## 1 文字が本当の文字に変わるまでの間隔（秒）
-const REVEAL_STEP := 0.018
+const REVEAL_STEP := 0.025 #0.018
 ## 全部読めるようになってから消え始めるまで（秒）
 const HOLD_TIME := 0.7
 const FADE_TIME := 0.35

@@ -56,7 +56,6 @@ var _lca_fade_tween: Tween
 @onready var clock := $SubViewportContainer/SubViewport/Stage/Clock
 @onready var to_ruby := $SubViewportContainer/SubViewport/Stage/ToRuby
 @onready var to_sapphire := $SubViewportContainer/SubViewport/Stage/ToSapphire
-@onready var message := $SubViewportContainer/SubViewport/Stage/Message
 @onready var shutter_sound := $ShutterSound
 @onready var rewind_sound := $RewindSound
 @onready var beep_sound := $BeepSound

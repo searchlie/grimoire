@@ -72,3 +72,10 @@ func test_edge_does_not_break_until_center():
 	main.player.position.x = floor_node.position.x
 	await wait_physics_frames(3)
 	assert_true(floor_node.broken, "中心まで来たら壊れる")
+
+func test_touching_from_below_does_not_break():
+	# 下から跳び上がって頂点で床の真ん中に重なった状態（速度 0）。踏んでいないので壊れない
+	main.player.position = floor_node.position + Vector2(0, -4)
+	main.player.velocity = Vector2.ZERO
+	await wait_physics_frames(10)
+	assert_false(floor_node.broken, "下から触れただけでは壊れない")

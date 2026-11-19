@@ -50,11 +50,30 @@ BPM 80 / C major / 90 秒 / `[instrumental]`。評価：「すごい良くなっ
 - **PC-98 の FM 音源のタグ（FM bass, FM electric piano, SSG square など）は効く。** NES 系のタグ（NES, 8-bit, triangle bass, noise percussion）とは音がぶつかるので入れ替える。
 - **比べ方：** シードを 1〜3 に固定し、1 回に変えるのはなるべく 1 か所にする。版ごとに出力名を `v<番号>_s<シード>` で分ける。
 
+ゲームではシード 1（`stage_bgm_v5_s1_00001.flac`）を採用し、`assets/bgm/stage.ogg` にした。
+
+## ループの作り方
+
+- **生成した曲は最後まで鳴っているとは限らない。** v5_s1 は 80.47 秒で曲が終わり、90 秒までは無音だった（ファイルの破損ではない）。頭にも約 0.8 秒の無音がある。
+- **拍の計算だけで切ると、つなぎ目が不自然になる。** 小節の頭で切っても、その前後の音が違えば違和感が出る。
+- **曲の中の似た 2 点 A・B を探して B→A でつなぐ。** スペクトルの類似度で候補を探し、波形の相互相関でサンプル単位に合わせ、B の直前 20ms を A の直前の音へクロスフェードする。v5_s1 では A=5.45 秒、B=65.45 秒（ちょうど 20 小節）で、類似度 0.996、波形相関 0.983 だった。
+- **イントロは残し、Godot の `loop_offset` で A へ戻す。** `stage.ogg` は曲の出だし（0.806 秒）から B までで、`.import` に `loop=true`、`loop_offset=4.643991` を設定している。
+- **ループ長は 30 秒以上にした。** 曲の最後の 1 秒は使わない。
+
+## 決定版：タイトル画面 BGM（title v1、シード 2）
+
+```
+chiptune, PC-98, FM synthesis, YM2608, OPNA, FM bass, FM electric piano, SSG square, FM drums, 90s Japanese computer game, instrumental, seamless loop, clean, title theme, memorable melody, fantasy, magical, whimsical, adventurous, hopeful, FM bell, FM brass, clock-like arpeggio
+```
+
+BPM 110 / D major / 90 秒 / `[instrumental]` / シード 2。出力は `title_bgm_v1_s2_00001.flac`。初回の 3 本からシード 2 を一発採用。
+
+ステージ曲の PC-98 系のタグ（音色）を引き継ぎ、集中向けのタグ（minimalist, low energy, unobtrusive など）を外して、メロディと世界観のタグを足した。
+
 ## ほかの場面用のタグ案（未検証）
 
 上の決定版の「puzzle game 〜 gentle」の部分を入れ替える。
 
-- タイトル／学院：`fantasy, magical, whimsical, academy, bright`（120 BPM 前後）
 - 水晶玉（学院長との会話）：`mystical, slow, ambient, ethereal`（80 BPM 前後）
 - 山場（十字の部屋）：`tense, driving, energetic`（140 BPM 前後）
 

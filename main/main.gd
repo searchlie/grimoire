@@ -515,6 +515,9 @@ func _room_state() -> Dictionary:
 func _save_live_room_state() -> void:
 	for node in _versioned_nodes():
 		world_state[_state_key(node)] = node.save_state()
+	# 持ち越した鍵は、拾った部屋の記録へ書き戻す（使えば USED になる）
+	for k in _carried_keys():
+		world_state[k.carried_from] = k.save_state()
 
 ## 作業ツリーにある状態を今の部屋のノードへ戻す。記録の無いノード（初めての部屋）は初期状態のまま
 func _apply_live_room_state() -> void:
@@ -522,6 +525,38 @@ func _apply_live_room_state() -> void:
 		var key := _state_key(node)
 		if world_state.has(key):
 			node.load_state(world_state[key])
+	_sync_carried_keys()
+
+const KEY_SCENE := preload("res://levels/objects/key.tscn")
+
+## 今の部屋にいる、持ち越した鍵（別の部屋で拾った鍵の写し）
+func _carried_keys() -> Array[Key]:
+	var out: Array[Key] = []
+	for n in get_tree().get_nodes_in_group("keys"):
+		if n is Key and n.carried_from != "" and room and room.is_ancestor_of(n):
+			out.append(n)
+	return out
+
+## 別の部屋で所持中（HELD）の鍵を、今の部屋に写しとして出してプレイヤーの頭上に置く（仕様 項目12・16）。
+## 状態を "HELD" で記録するのは鍵だけ。記録は拾った部屋のキーのまま。作業ツリーが変わるたびに作り直す
+func _sync_carried_keys() -> void:
+	for k in _carried_keys():
+		k.get_parent().remove_child(k)
+		k.queue_free()
+	if room == null:
+		return
+	var here := ROOM_STATE_PREFIX + room.scene_file_path + ":"
+	var ids := world_state.keys()
+	ids.sort()
+	for id in ids:
+		var sid := String(id)
+		if sid.begins_with(here) or not (world_state[id] is String and world_state[id] == "HELD"):
+			continue
+		var k: Key = KEY_SCENE.instantiate()
+		k.carried_from = sid
+		room.add_child(k)
+		k.load_state("HELD")
+
 
 ## コミットの状態に戻す：全部屋の状態とプレイヤーの位置。別の部屋のコミットならその部屋へ移る
 func _checkout(pm: Variant) -> void:

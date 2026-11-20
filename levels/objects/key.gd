@@ -19,6 +19,9 @@ const BOB_AMPLITUDE := 1.5
 const BOB_PERIOD := 0.9
 
 var state := State.FLOOR
+## 別の部屋から持ち越した鍵の写しなら、拾った部屋での記録のキー（main が作る）。
+## 写しは部屋の記録には入れず、main が状態を元の鍵の記録へ書き戻す（仕様 項目12・16）
+var carried_from := ""
 var _home: Vector2
 var _near: CharacterBody2D
 ## 拾ったプレイヤー（ついていく相手）
@@ -30,7 +33,8 @@ var _tween: Tween
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
-	add_to_group("versioned")
+	if carried_from == "":
+		add_to_group("versioned")
 	add_to_group("keys")
 	_home = global_position
 	_sound = AudioStreamPlayer.new()
@@ -40,7 +44,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	_apply()
 
-## 部屋の中で所持中の鍵（並び順は部屋に置いた順）
+## 所持中の鍵（並び順は部屋に置いた順、持ち越した鍵はその後ろ）
 static func held_keys(tree: SceneTree) -> Array[Key]:
 	var out: Array[Key] = []
 	for n in tree.get_nodes_in_group("keys"):

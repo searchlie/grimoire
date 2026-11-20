@@ -45,6 +45,9 @@ func _on_body_exited(body: Node2D) -> void:
 
 # SubViewport 内なので水晶玉と同じく Input をポーリングする
 func _physics_process(_delta: float) -> void:
+	#_hint.visible = false
+	# 鍵を持って触れるだけで自動で使う場合
+	#if _can_unlock() and not CrystalBall.talking:
 	_hint.visible = _can_unlock()
 	if _can_unlock() and not CrystalBall.talking and Input.is_action_just_pressed("move_up"):
 		_unlock()

@@ -61,7 +61,7 @@
 - エヴェレッタは 2px 刻みで上下にふわふわ浮く（振幅 2、周期 3.2 秒）。
 - 蛍: CPUParticles2D、十字型 6×6 テクスチャ、加算合成。エヴェレッタの手前ではなく奥に置く。
 - メニューのカーソル「▶」は点滅させない（出しっぱなし）。
-- Start は `main.tscn` を作り、`start_room = a_01`・入口 `start` を指定して始める（`main.tscn` 側の開始部屋が書き換えられていても a_01 から始まる）。
+- Start はオープニング（`ui/opening/opening.tscn`）へ移る。オープニングが終わると、オープニングが `main.tscn` を作り、`start_room = a_01`・入口 `start` を指定して始める（`main.tscn` 側の開始部屋が書き換えられていても a_01 から始まる）。詳しくは [opening-screen.md](opening-screen.md)。
 
 ## BGM
 

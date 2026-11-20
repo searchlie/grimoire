@@ -11,12 +11,8 @@ extends Control
 ##
 ## BGM は assets/bgm/title.ogg（Bgm ノードで自動再生。ループは .import の loop_offset でイントロの後へ戻る）。
 
-## 「Start」で始めるシーン
-@export_file("*.tscn") var game_scene := "res://main/main.tscn"
-## 「Start」で最初に入る部屋と入口。main.tscn の start_room は確認のために書き換えられることがあるので、
-## タイトルからはここで指定した部屋で始める
-@export_file("*.tscn") var start_room := "res://levels/rooms/a/a_01.tscn"
-@export var start_entrance: StringName = &"start"
+## 「Start」で始めるシーン（オープニング）。最初の部屋は、オープニングの start_room で決める
+@export_file("*.tscn") var opening_scene := "res://ui/opening/opening.tscn"
 
 const COLOR_SELECTED := Color("#fbe8b0")
 const COLOR_NORMAL := Color(1, 1, 1, 0.6)
@@ -88,15 +84,9 @@ func _activate() -> void:
 			get_tree().quit()
 
 
-## main を作り、最初の部屋を指定してから木に入れる（main は _ready で start_room に入るため、入れる前に決める）
+## オープニングへ移る。オープニングが終わると、オープニングが main を作って最初の部屋から始める
 func _start_game() -> void:
-	var main: Node = load(game_scene).instantiate()
-	main.start_room = start_room
-	main.start_entrance = start_entrance
-	var tree := get_tree()
-	tree.root.add_child(main)
-	tree.current_scene = main
-	queue_free()
+	get_tree().change_scene_to_file(opening_scene)
 
 
 func _refresh() -> void:

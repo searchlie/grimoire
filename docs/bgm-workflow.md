@@ -100,7 +100,7 @@ BPM 80 / D minor / 90 秒 / `[instrumental]`。オープニングは暗い場面
 - 時間の魔導書のモチーフとして、タイトル曲と同じく `clock-like` を入れた。
 - 出力名は `audio/opening_bgm_<案>_s<シード>`。`b_s2` はファイルが小さく（約 2.5MB）、無音が長いと思われる。
 - `b_s3` は 83.28 秒で曲が終わり、そのあと 90 秒までは無音だった。83.3 秒で切り、最後の 2 秒をフェードアウトにして `assets/bgm/opening.ogg` にした（ffmpeg、libvorbis `-q:a 6`）。ループはさせず、1 回だけ流す。
-- `sandbox/opening_layout/opening_layout.tscn` に AudioStreamPlayer `Bgm`（autoplay）として置いた。オープニングが 83 秒より長くなる場合は、ステージ曲と同じやり方でループ点を探す。
+- `ui/opening/opening.tscn` に AudioStreamPlayer `Bgm`（autoplay）として置いた。オープニングが 83 秒より長くなる場合は、ステージ曲と同じやり方でループ点を探す。
 
 ## ほかの場面用のタグ案（未検証）
 

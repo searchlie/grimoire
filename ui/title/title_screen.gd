@@ -70,7 +70,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_index = posmod(_index + 1, _items.size())
 		_refresh()
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("jump"):
+		# Start でシーンを替えるとこのノードは木から外れ、get_viewport() が null になる。先に入力を処理済みにする
+		get_viewport().set_input_as_handled()
 		_activate()
+		return
 	else:
 		return
 	get_viewport().set_input_as_handled()

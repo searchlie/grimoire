@@ -52,9 +52,9 @@ func _physics_process(_delta: float) -> void:
 func _can_unlock() -> bool:
 	return is_waiting_for_key() and not Key.held_keys(get_tree()).is_empty()
 
-## 閉じていて、プレイヤーが前にいる（鍵があれば開けられる）。持っている鍵を光らせるのに使う
+## 閉じていて、プレイヤーが前にいて、鍵を使える状態（石の中でない）。持っている鍵を光らせるのに使う
 func is_waiting_for_key() -> bool:
-	return not opened and not _unlocking and _player != null
+	return not opened and not _unlocking and _player != null 		and (not _player.has_method("can_use_keys") or _player.can_use_keys())
 
 func _unlock() -> void:
 	var key: Key = Key.held_keys(get_tree())[0]

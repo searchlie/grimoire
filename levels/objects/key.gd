@@ -63,6 +63,9 @@ func _on_body_exited(body: Node2D) -> void:
 func _physics_process(_delta: float) -> void:
 	if state != State.FLOOR or _near == null or CrystalBall.talking:
 		return
+	# 石の中では拾えない（仕様書 項目9・16）
+	if _near.has_method("can_use_keys") and not _near.can_use_keys():
+		return
 	pick_up(_near)
 
 func _process(delta: float) -> void:

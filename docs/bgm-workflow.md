@@ -80,6 +80,28 @@ BPM 110 / D major / 90 秒 / `[instrumental]`。初回の 3 本（シード 1〜
 
 ステージ曲の PC-98 系のタグ（音色）を引き継ぎ、集中向けのタグ（minimalist, low energy, unobtrusive など）を外して、メロディと世界観のタグを足した。
 
+## 決定版：オープニング BGM（案B、シード 3）
+
+作成：2026-11-20〜21
+
+```
+chiptune, PC-98, FM synthesis, YM2608, OPNA, FM bass, FM electric piano, SSG square, FM drums, 90s Japanese computer game, instrumental, clean, story intro, cinematic, mysterious beginning, hopeful ending, gradual build-up, slow, FM bell, FM strings, clock-like arpeggio, soft, gentle
+```
+
+BPM 80 / D minor / 90 秒 / `[instrumental]`。オープニングは暗い場面（スチル1〜5）から旅立ち（スチル6〜7）へ移るので、曲も暗いところから明るくなるように狙った。`seamless loop` は外した。
+
+比べた案：
+
+| 案 | 曲調のタグ | BPM / キー | 結果 |
+|---|---|---|---|
+| **B（採用）** | 上記（mysterious beginning, hopeful ending, gradual build-up） | 80 / D minor | シード 3 が良かった |
+| C | story intro, fantasy, magical, mysterious, slow, arpeggio, minimalist, repetitive, steady pulse, FM bell, clock-like ticking, soft, gentle | 75 / C major | 不採用 |
+
+- 時間の魔導書のモチーフとして、タイトル曲と同じく `clock-like` を入れた。
+- 出力名は `audio/opening_bgm_<案>_s<シード>`。`b_s2` はファイルが小さく（約 2.5MB）、無音が長いと思われる。
+- `b_s3` は 83.28 秒で曲が終わり、そのあと 90 秒までは無音だった。83.3 秒で切り、最後の 2 秒をフェードアウトにして `assets/bgm/opening.ogg` にした（ffmpeg、libvorbis `-q:a 6`）。ループはさせず、1 回だけ流す。
+- `sandbox/opening_layout/opening_layout.tscn` に AudioStreamPlayer `Bgm`（autoplay）として置いた。オープニングが 83 秒より長くなる場合は、ステージ曲と同じやり方でループ点を探す。
+
 ## ほかの場面用のタグ案（未検証）
 
 上の決定版の「puzzle game 〜 gentle」の部分を入れ替える。

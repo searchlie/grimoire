@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgpreaoe8qpl1"
-path="res://.godot/imported/test_still.png-228645eb4bbc9ae31d2295685b326258.ctex"
+uid="uid://8ek61tbjltw6"
+path="res://.godot/imported/still6.png-c66bce75d0b512b8ba3d856ee2b85bf4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sandbox/opening_layout/test_still.png"
-dest_files=["res://.godot/imported/test_still.png-228645eb4bbc9ae31d2295685b326258.ctex"]
+source_file="res://assets/stills/still6.png"
+dest_files=["res://.godot/imported/still6.png-c66bce75d0b512b8ba3d856ee2b85bf4.ctex"]
 
 [params]
 

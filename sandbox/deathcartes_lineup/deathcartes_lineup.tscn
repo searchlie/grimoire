@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bpl72ajixoxah"]
+
+[ext_resource type="Texture2D" uid="uid://dlvbnhu1d8ha3" path="res://assets/sprites/pole_hanger.png" id="1_hanger"]
+[ext_resource type="Texture2D" uid="uid://dxon75ehdux4r" path="res://player/sprites/everetta/witch_spritesheet_448x40.png" id="2_witch"]
+[ext_resource type="Texture2D" uid="uid://b26as4p4d2cyp" path="res://assets/sprites/deathcartes_bed.png" id="3_bed"]
+
+[sub_resource type="AtlasTexture" id="bed_0"]
+atlas = ExtResource("3_bed")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="bed_1"]
+atlas = ExtResource("3_bed")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="bed_2"]
+atlas = ExtResource("3_bed")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="bed_3"]
+atlas = ExtResource("3_bed")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="bed_4"]
+atlas = ExtResource("3_bed")
+region = Rect2(192, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="bed_5"]
+atlas = ExtResource("3_bed")
+region = Rect2(240, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="bed_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bed_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bed_1")
+}, {
+"duration": 2.4,
+"texture": SubResource("bed_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("bed_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("bed_4")
+}, {
+"duration": 2.0,
+"texture": SubResource("bed_5")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 4.0
+}]
+
+[node name="DeathcartesLineup" type="Node2D" unique_id=703756683]
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1939235589]
+offset_left = -120.0
+offset_right = 120.0
+offset_bottom = 30.0
+color = Color(0.18, 0.14, 0.12, 1)
+
+[node name="PoleHanger" type="Sprite2D" parent="." unique_id=991241551]
+position = Vector2(36, -32)
+texture = ExtResource("1_hanger")
+centered = false
+
+[node name="Everetta" type="Sprite2D" parent="." unique_id=612238880]
+position = Vector2(-22, -40)
+texture = ExtResource("2_witch")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 40)
+
+[node name="Bed" type="AnimatedSprite2D" parent="." unique_id=2093340379]
+z_index = -1
+position = Vector2(-12, -32)
+sprite_frames = SubResource("bed_frames")
+animation = &"sleep"
+autoplay = "sleep"
+centered = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=822688337]
+position = Vector2(-12, -16)
+zoom = Vector2(4, 4)

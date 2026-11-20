@@ -29,6 +29,8 @@ const ERROR_HOLD := 1.0
 
 var _tween: Tween
 var _command := ""
+## 失敗で割れて落ちている文字（部屋を移ったら消すため）
+var _pieces: Array[Label] = []
 
 func _init() -> void:
 	var ls := LabelSettings.new()
@@ -115,6 +117,7 @@ func _shatter() -> void:
 		var from := Vector2(x, position.y)
 		piece.position = from
 		get_parent().add_child(piece)
+		_pieces.append(piece)
 		var v := Vector2(randf_range(-60.0, 60.0), randf_range(-140.0, -40.0))
 		var spin := randf_range(-6.0, 6.0)
 		piece.pivot_offset = Vector2(4, 8)
@@ -123,7 +126,7 @@ func _shatter() -> void:
 			piece.position = from + v * s + Vector2(0, 0.5 * GRAVITY * s * s)
 			piece.rotation = spin * s, 0.0, FALL_TIME, FALL_TIME)
 		t.tween_property(piece, "modulate:a", 0.0, FALL_TIME).set_ease(Tween.EASE_IN)
-		t.chain().tween_callback(piece.queue_free)
+		t.chain().tween_callback(func(): _pieces.erase(piece); piece.queue_free())
 	text = ""
 
 func _show_error(error: String, feet: Vector2) -> void:
@@ -147,3 +150,15 @@ func _screen_rect() -> Rect2:
 	var to_parent: Transform2D = get_parent().get_global_transform().affine_inverse() \
 		* get_viewport().get_canvas_transform().affine_inverse()
 	return to_parent * get_viewport().get_visible_rect()
+
+## 詠唱を打ち切って消す（部屋を移ったとき、前の部屋の位置に残らないように）
+func cancel() -> void:
+	if _tween:
+		_tween.kill()
+		_tween = null
+	modulate.a = 0.0
+	text = ""
+	for p in _pieces:
+		if is_instance_valid(p):
+			p.queue_free()
+	_pieces.clear()

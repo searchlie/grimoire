@@ -136,6 +136,9 @@ func enter_room(path: String, entrance: StringName) -> void:
 	player.in_stone = false
 	_stone_hint.visible = false
 	_close_stone_dialogue()
+	# 詠唱は前の部屋での立ち位置に出ているので、部屋を移ったら消す
+	if spell:
+		spell.cancel()
 	if store.commits.is_empty():
 		first_commit(AMETHYST)
 	_restore_markers()

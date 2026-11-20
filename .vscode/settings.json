@@ -1,6 +1,6 @@
 {
   // Godot LSP への接続設定
-  "godotTools.editorPath.godot4": "/mnt/c/Godot/Godot_v4.6.2-stable_win64.exe",
+  "godotTools.editorPath.godot4": "c:\\Godot\\Godot_v4.6.2-stable_win64.exe",
   "godotTools.lsp.serverPort": 6005,
 
   // WSLからWindowsのexeを直接呼ぶためにOverride Pathを設定

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dlvbnhu1d8ha3" path="res://assets/sprites/pole_hanger.png" id="1_hanger"]
 [ext_resource type="Texture2D" uid="uid://dxon75ehdux4r" path="res://player/sprites/everetta/witch_spritesheet_448x40.png" id="2_witch"]
 [ext_resource type="Texture2D" uid="uid://b26as4p4d2cyp" path="res://assets/sprites/deathcartes_bed.png" id="3_bed"]
+[ext_resource type="Texture2D" uid="uid://bm8dx57ruj470" path="res://assets/sprites/space_grimoire.png" id="4_grimoire"]
 
 [sub_resource type="AtlasTexture" id="bed_0"]
 atlas = ExtResource("3_bed")
@@ -82,6 +83,11 @@ animation = &"sleep"
 autoplay = "sleep"
 centered = false
 
+[node name="Grimoire" type="Sprite2D" parent="."]
+position = Vector2(70, -32)
+texture = ExtResource("4_grimoire")
+centered = false
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=822688337]
-position = Vector2(-12, -16)
+position = Vector2(30, -16)
 zoom = Vector2(4, 4)

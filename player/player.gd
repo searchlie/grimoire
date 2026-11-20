@@ -49,6 +49,11 @@ var in_stone: bool = false:
 		else:
 			animated_sprite_2d.play()
 
+## 鍵の取得・鍵扉の開錠を受け付けるか。石の中では受け付けない（仕様書 項目9・16）
+## 死亡状態を実装したら、ここに死亡中も加える（項目13）
+func can_use_keys() -> bool:
+	return not in_stone
+
 ## 残りこのフレーム数だけ物理処理を止める。チェックアウト直後、戻した床・シャッターの当たり判定が
 ## 物理に反映されるまでの間、古い（戻す前の）壁に押し出されて本物の壁にめり込まないようにする
 var hold_physics_frames: int = 0

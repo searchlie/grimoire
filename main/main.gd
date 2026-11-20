@@ -449,9 +449,11 @@ func _player_record() -> Dictionary:
 		"player_pos_y": float(player.position.y) + room.world_offset.y,
 		"room": room.scene_file_path}
 
+## LCA との差が POS_TOLERANCE 以内の軸は「動いていない」とみなす。保存時の吸着（_commit_pos）は
+## その時点の LCA 基準なので、後からポーズメニューの reset で LCA が変わっても、ここで今の LCA 基準に揃える
 func _update_lca_link(line: Node2D, lca_pos: Vector2, head_pos: Vector2) -> void:
-	var dx := head_pos.x != lca_pos.x
-	var dy := head_pos.y != lca_pos.y
+	var dx := absf(head_pos.x - lca_pos.x) > POS_TOLERANCE
+	var dy := absf(head_pos.y - lca_pos.y) > POS_TOLERANCE
 	if dx == dy:  # 両軸とも変えた、または何も変えていない
 		line.visible = false
 		return
@@ -760,8 +762,11 @@ func delete_other_branch() -> void:
 	# 音は震え（溜め）が終わって砕ける瞬間に鳴らす
 	get_tree().create_timer(BranchFx.SHATTER_SHAKE).timeout.connect(glass_shatter_sound.play)
 
-## 座標キーの両側変更が互いに POS_TOLERANCE 以内なら同じ移動とみなし、現在のブランチの値を採ってマージする。
-## まず resolver なしで試し、残った衝突がすべて許容内の座標のときだけ resolver 付きでやり直す
+## 座標キーの衝突を許容内で解決してマージする：
+## - 両側が互いに POS_TOLERANCE 以内なら同じ移動とみなし、現在のブランチの値を採る
+## - 片側が今の LCA から POS_TOLERANCE 以内なら、その側は動いていないとみなし、もう一方の値を採る
+##   （保存時の吸着は保存時点の LCA 基準なので、後から LCA が変わったときのため）
+## まず resolver なしで試し、残った衝突がすべて解決できる座標のときだけ resolver 付きでやり直す
 ## （resolver の中では「解決できない」を返せず、失敗時に孤立コミットも作りたくないため）
 func _merge_with_pos_tolerance(ours: Variant, theirs: Variant) -> Variant:
 	var res = ours.merge(theirs)
@@ -769,10 +774,21 @@ func _merge_with_pos_tolerance(ours: Variant, theirs: Variant) -> Variant:
 		return res
 	for key in res.details:
 		var info: Array = res.details[key]  # [ancestor, ours, theirs]
-		if not key in ["player_pos_x", "player_pos_y"] or info[1] == null or info[2] == null \
-				or absf(info[1] - info[2]) > POS_TOLERANCE:
+		if not key in ["player_pos_x", "player_pos_y"] or _resolve_pos(info[0], info[1], info[2]) == null:
 			return res
-	return ours.merge(theirs, func(_k, _anc, our, _their): return our)
+	return ours.merge(theirs, func(_k, anc, our, their): return _resolve_pos(anc, our, their))
+
+## 座標の衝突の解決値。解決できなければ null
+func _resolve_pos(anc: Variant, our: Variant, their: Variant) -> Variant:
+	if our == null or their == null:
+		return null
+	if absf(our - their) <= POS_TOLERANCE:
+		return our
+	if anc != null and absf(our - anc) <= POS_TOLERANCE:
+		return their
+	if anc != null and absf(their - anc) <= POS_TOLERANCE:
+		return our
+	return null
 
 func merge_branch() -> void:
 	if player.in_stone:

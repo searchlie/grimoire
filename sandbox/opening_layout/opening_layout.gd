@@ -11,10 +11,16 @@ const BG_COLOR := Color("0b0a12")
 const TEXT_COLOR := Color("e8e4f0")
 const FADE_SEC := 0.4
 
+## スチルはまだ仕上げ前（1024×1024 の生成画像）なので、縮小して表示する。
+## 172×172 に仕上げたら、パスを差し替えてフィルタをニアレストに戻す。
 const CUTS := [
-	"魔術学院の禁書庫から、空間を操る魔導書が盗まれた。盗んだのはデスカルテス。かつて学院に在籍しながら、禁じられた魔法に手を出し、追放された異端者だ。",
-	"彼は街を遊び場にした。盗んでも、悪戯しても、捕まりそうになったら空間ごと消える。誰も追えない。誰も捕えられない。",
-	"やがて砦を根城にされた。空間ごと折り畳まれ、階段は天井に繋がり、扉を開けば扉がある。物理的な入口が存在しない。",
+	["res://assets/stills/src/still1_v3_b401_raw.png", "魔術学院の禁書庫から、空間を操る魔導書が盗まれた。盗んだのはデスカルテス。かつて学院に在籍しながら、禁じられた魔法に手を出し、追放された異端者だ。"],
+	["res://assets/stills/src/still2_vortex_c401_raw.png", "デスカルテスにとって、壁も錠も意味をなさない。宝物庫も、屋敷も、王の寝室さえも。彼は空間を折り、欲しいものを欲しいだけ持ち去った。"],
+	["res://assets/stills/src/still3_v2_9_raw.png", "やがて砦を根城にされた。空間ごと折り畳まれ、階段は天井に繋がり、扉を開けば扉がある。物理的な入口が存在しない。"],
+	["res://assets/stills/src/still4_v2_5_raw.png", "盗まれた書と、残された書。二冊はもともと対だった。空間を貫くのは、時間しかない。"],
+	["res://assets/stills/src/still5_v2_b401_raw.png", "試したのは十三人。発狂し、吐き、気を失った。魔導書に耐えられる人間は──学院には、いない。"],
+	["res://assets/stills/src/still6_v2_b77_raw.png", "唯一、魔導書の光が過ぎ去っても平気だった少女がいた。遅刻魔。落ちこぼれ。エヴェレッタ。"],
+	["res://assets/stills/src/still7_v2_7_raw.png", "学院は、彼女に時間の魔導書を託した。エヴェレッタは、落ちこぼれのまま、敵の砦へと旅立つ。"],
 ]
 
 var _index := 0
@@ -46,9 +52,7 @@ func _ready() -> void:
 	_content.add_child(frame)
 
 	_still = TextureRect.new()
-	_still.texture = ImageTexture.create_from_image(
-		Image.load_from_file("res://assets/stills/still1.png"))
-	_still.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_still.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_still.stretch_mode = TextureRect.STRETCH_SCALE
 	_still.position = still_pos
@@ -76,7 +80,8 @@ func _ready() -> void:
 
 func _show(i: int) -> void:
 	_index = i
-	_label.text = "「%s」" % CUTS[i]
+	_still.texture = load(CUTS[i][0])
+	_label.text = "「%s」" % CUTS[i][1]
 
 
 func _unhandled_input(event: InputEvent) -> void:

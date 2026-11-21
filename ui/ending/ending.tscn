@@ -1,15 +1,17 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cijdvy80iamym"]
 
-[ext_resource type="Script" path="res://ui/ending/ending.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/bgm/ending.ogg" id="2"]
+[ext_resource type="Script" uid="uid://ch55386g0m0n4" path="res://ui/ending/ending.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://dl0xqvbvjyq43" path="res://assets/bgm/ending.ogg" id="2"]
 
-[node name="Ending" type="Control"]
+[node name="Ending" type="Control" unique_id=1529144612]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Bgm" type="AudioStreamPlayer" parent="."]
+[node name="Bgm" type="AudioStreamPlayer" parent="." unique_id=1113773677]
 stream = ExtResource("2")
 autoplay = true

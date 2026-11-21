@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://effects/vortex.gdshader" id="1"]
+[ext_resource type="Script" path="res://effects/vortex.gd" id="2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vortex"]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/dot_resolution = Vector2(32, 32)
+shader_parameter/progress = 0.0
+
+[node name="Vortex" type="ColorRect"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_vortex")
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+pivot_offset = Vector2(16, 16)
+mouse_filter = 2
+script = ExtResource("2")

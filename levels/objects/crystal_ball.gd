@@ -15,6 +15,11 @@ const BALLOON_TEXT_WIDTH := 320.0
 const PLAYER_HEIGHT := 32.0
 ## プレイヤーと balloon の間の余白（画面 px）
 const BALLOON_GAP := 4.0
+## 本文の右に出す学院長の顔グラ（64x64、等倍）。元絵は右向きなので左右反転して本文の方を向かせる
+const PORTRAIT := preload("res://assets/sprites/dean_portrait.png")
+const PORTRAIT_BG := Color("#2e4a3a")
+## 本文と顔グラの間隔（画面 px）
+const PORTRAIT_GAP := 12
 
 ## どれかの水晶玉で会話中なら true。会話中は C / R / Shift / M / ポーズなどの操作を止める（main.gd・pause_menu.gd が参照）
 static var talking := false
@@ -62,6 +67,25 @@ func _start_talk() -> void:
 	balloon.theme.default_font_size = BALLOON_FONT_SIZE
 	var label: RichTextLabel = _balloon.get_node("%DialogueLabel")
 	label.custom_minimum_size.x = BALLOON_TEXT_WIDTH
+	var portrait := TextureRect.new()
+	portrait.texture = PORTRAIT
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP
+	portrait.flip_h = true
+	# 顔グラの背景（濃い緑）。本文の高さに対して縦中央に置く
+	var frame := PanelContainer.new()
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = PORTRAIT_BG
+	frame.add_theme_stylebox_override("panel", bg)
+	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	frame.add_child(portrait)
+	# 本文（VBoxContainer）のすぐ右、送りマーク（Control）の手前に入れる
+	var text_box := label.get_parent()
+	var row: HBoxContainer = text_box.get_parent()
+	row.add_child(frame)
+	row.move_child(frame, text_box.get_index() + 1)
+	# 本文の最後の文字が顔グラに貼り付かないよう、間を空ける
+	row.add_theme_constant_override("separation", PORTRAIT_GAP)
 	var box: Control = balloon.get_node("MarginContainer")
 	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	# 配置が決まるまで隠す（既定位置＝画面下に一瞬出るのを防ぐ）

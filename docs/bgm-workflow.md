@@ -102,6 +102,19 @@ BPM 80 / D minor / 90 秒 / `[instrumental]`。オープニングは暗い場面
 - `b_s3` は 83.28 秒で曲が終わり、そのあと 90 秒までは無音だった。83.3 秒で切り、最後の 2 秒をフェードアウトにして `assets/bgm/opening.ogg` にした（ffmpeg、libvorbis `-q:a 6`）。ループはさせず、1 回だけ流す。
 - `ui/opening/opening.tscn` に AudioStreamPlayer `Bgm`（autoplay）として置いた。オープニングが 83 秒より長くなる場合は、ステージ曲と同じやり方でループ点を探す。
 
+## 決定版：エンディング BGM（案C、シード 3）
+
+作成：2026-11-21
+
+```
+chiptune, PC-98, FM synthesis, YM2608, OPNA, FM bass, FM electric piano, SSG square, FM drums, 90s Japanese computer game, instrumental, clean, ending theme, lighthearted, whimsical, cheerful, playful, bouncy, FM bell, FM marimba, steady pulse, soft, gentle
+```
+
+BPM 100 / C major / 90 秒 / `[instrumental]`。案A（`ending theme, peaceful, warm, heartfelt, nostalgic, gentle melody, memorable melody, FM bell, FM strings, clock-like arpeggio, soft, gentle`、90 / F major）と 3 本ずつ比べて、`c_s3` を採用した。
+
+- 冒頭 0〜0.5 秒にノイズと無音がある。0.52 秒から使う（0.52〜1.25 秒の音は曲の出だしなので残す。1.52 秒から切った版は出だしが欠けた）。
+- 曲は 90 秒近くまで鳴っている。最後の 2 秒をフェードアウトにして `assets/bgm/ending.ogg`（89.3 秒、libvorbis `-q:a 6`）にした。ループはさせない。
+
 ## ほかの場面用のタグ案（未検証）
 
 上の決定版の「puzzle game 〜 gentle」の部分を入れ替える。

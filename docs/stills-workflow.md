@@ -1,6 +1,6 @@
 # スチル制作の手順
 
-オープニング（[opening.md](opening.md)）のスチルを、ComfyUI でドット絵として作る手順。
+オープニング（[opening.md](opening.md)）とエンディング（[ending.md](ending.md)）のスチルを、ComfyUI でドット絵として作る手順。
 
 ## 現在の方針（2026-11-19 から）
 
@@ -42,6 +42,69 @@
 4. 0.6で描き直すとドットが細かくなり、PixelSnapper（`pixel_size` 6）で 176×187 になった。中央を 172×172 に切り抜いた（本の上端と床の先端が少し切れる）。
 
 ファイル：`assets/stills/still1.png`（完成）、元は `assets/stills/src/`（`still1_final.aseprite`、切り貼りの `still1_comp.aseprite` ほか）。
+
+### 例：エンディング1（土の中で眠るデスカルテス）
+
+当初の絵は「壁の中にいるパジャマ姿の男」。壁に埋まった絵はどの方法でも出ず、「土の中で眠る（蝉の幼虫のイメージ）」に変えて決まった。
+
+**試して採らなかった方法**
+
+1. **t2i で「壁から上半身が出ている」「石の中に埋まっている」と書く。** 18枚試したが、壁のくぼみに立つ、石の台の上で寝る、などになった。体の一部が隠れる絵は出ない（スチル1と同じ）。
+2. **人型の穴の壁を作り、穴に男をはめる。** 「人型の穴が空いた壁」を t2i で作ると、「人はいない」と書いても穴の中に人や石像が描かれた。そのうち、男が壁と同じ面にはまった1枚を使い、次の手順を試した。
+   - Aseprite で男の輪郭をなぞって、壁に穴を開ける。
+   - 穴の形だけの下敷き（Aseprite で大まかに色を置く）から、i2i で男を作る。
+   - 壁の下に重ねる。
+   - 結果: 重ねた直後は切り抜きを貼ったように見えた。全体を i2i にかけると継ぎ目は消えたが、石が体にかぶさる部分も消え、壁に貼りついた男に戻った。
+3. **男の周りに黒い隙間を作ってから i2i。** 男の形の黒い人型を一回り大きくして（Aseprite の外側の縁取りを1pxずつ15回）、男の下に敷いた。
+   - 結果: 強さ0.6〜0.86のどれでも、黒い隙間は太い輪郭線（ステッカーの縁）になった。
+   - 「わずかな隙間」「穴」「石畳に空いた穴に落ちた男」とプロンプトを変えても、強さ0.8では絵がほぼ変わらなかった。
+
+**i2i の下敷きで学んだこと**
+
+- **下敷きの色は強く残る。** 男も壁も灰色の絵を下敷きにすると、パジャマや肌の色をプロンプトに書いても、強さ0.8で灰色のままだった。色を変えたいときは、下敷きにその色を大まかに置く。
+- **下敷きの顔の向きは、体の向きに合わせる。** 横向きの体に正面の顔を描くと、そのまま正面の顔になる。
+- **強さ0.9では、下敷きの輪郭から外れる**（体が画面いっぱいに大きくなった）。輪郭を保つなら0.8〜0.85まで。
+- プロンプトで色を指定するときは、他の部分の色（「灰色の石」「灰色の光」など）とぶつからないか見直す。
+
+**採用した手順**
+
+1. t2i（3プロンプト×3シード）で、「画面いっぱいの焦げ茶の土の断面、蝉の幼虫のように土の空洞で眠るパジャマの男」を作った。空や地上の語は書かない。
+2. 根とミミズ・甲虫を足したプロンプトの、シード401（C401）を選んだ。
+3. Aseprite で、空洞のうち男より上の部分を周りの土の色で塗りつぶし、空洞を体ぎりぎりまで狭めた（体の輪郭から約15px残す）。
+4. その絵を下敷きにして i2i。強さ0.6/0.7/0.8×シード3つを比べたあと、強さ0.7でシードを9つ試し、**シード101** を採用した。塗った四角い跡は i2i で消えた。
+5. PixelSnapper（32色）。元の粒が粗く（自動設定で151）、`pixel_size` 6.5 では 157×154、6.0 でも 164×157 で 172 に届かなかった。**5.9 で 200×205** になり、中央を 172×172 に切り抜いた（四隅の根と右下の甲虫が少し切れる）。
+
+```
+Pixel art style.  The whole picture is filled edge to edge with dark brown earth. Scene featuring a close cross-section view of soil with a thin middle-aged man with warm light olive skin, messy jet-black hair and a short jet-black beard, wearing white pajamas with light blue vertical stripes, curled up on his side, fast asleep with his eyes closed and a peaceful sleeping face, sleeping in the soil like a cicada nymph, packed into a tight hollow of earth that fits his body exactly, the packed soil pressing close around him with only a thin gap. Tangled roots hang from the top of the picture, a beetle crawls through the soil nearby. The camera faces the cut soil from the side. The mood is cozy and absurd.
+```
+
+ファイル: `assets/stills/ending1.png`（完成）。元は `assets/stills/src/ending1/`。
+- `ending1_d70_s101_raw.png`: 採用した i2i の出力
+- `soil_C401_fill.aseprite`: 空洞を塗った下敷き
+- `ending1_comp.aseprite` ほか: 採らなかった壁の方法
+
+### 例：エンディング2（ケーキを食べるエヴェレッタと学院長）
+
+スチル6と同じく、人物は設定画の特徴をプロンプトに書くだけで似た。明るい室内はアニメ調になりやすいので、光は夕方・ろうそく・ランプにした。
+
+1. 場面を9通り（シード401固定）試し、エヴェレッタに寄って、肩の後ろに学院長が立つ構図（無地の背景）を選んだ。
+   - 学院長に白いひげが生えることがある（9枚中3枚）。
+   - 学院長が2人になることがある。
+2. 選んだ絵をもとに、改善点を1つずつ足した9通りを試した。
+   - 「フォークで食べる」は効いた。
+   - **拍手は、「palms apart in mid-clap」と書いても、9枚とも手を合わせた形になった。**
+   - 「頬に少しクリーム」を足した版（シード401）を採用した。
+3. PixelSnapper（`pixel_size` 6.5、32色）で 177×178 になり、中央を 172×172 に切り抜いた。
+
+```
+Pixel art style.  Scene featuring a close medium shot of a small young witch girl with an oversized purple pointed hat with a very wide brim, a bent tip and a gold buckle, long bright golden-yellow blonde hair down to her waist, clearly different from the old witch's white hair, and a purple dress with puffy long sleeves and a big collar, sitting at a table and eating a big round strawberry shortcake with white cream with a fork, eyes closed in bliss. Just behind her shoulder stands a tall, thin old witch with a dark navy wizard hat with an extremely wide brim and a bent tip, round silver glasses, long straight white hair down to her waist and a floor-length dark navy robe with silver trim, clapping her hands together with her palms apart in mid-clap, a proud, gentle smile. A tiny bit of white cream is on the girl's cheek. The camera is at eye level. The mood is sweet and funny, soft warm lamplight.
+```
+
+ファイル: `assets/stills/ending2.png`（完成）。元は `assets/stills/src/ending2/ending2_E401_raw.png`。
+
+### 仕上げの手直し
+
+PixelSnapper 後の細部（顔、手など）の手直しは、ユーザーが Aseprite で行う。
 
 ### 旧方針から変わること
 

@@ -66,8 +66,8 @@ target_entrance = &"down"
 position = Vector2(400, -8)
 rotation = 1.5707964
 scale = Vector2(1, 1.5)
-target_room = "res://levels/rooms/a/a_03.tscn"
-target_entrance = &"up-right"
+target_room = "uid://kxlsv0qs476v"
+target_entrance = &"down"
 
 [node name="ExitRightDown" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="4" unique_id=1599812079 instance=ExtResource("3_exit")]
 position = Vector2(649, 271)
@@ -78,8 +78,8 @@ target_entrance = &"left-down"
 [node name="ExitRightUp" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="5" unique_id=1581086231 instance=ExtResource("3_exit")]
 position = Vector2(649.00006, 79)
 scale = Vector2(1.071, 1.5)
-target_room = "uid://da61bjpaoos1o"
-target_entrance = &"left-down"
+target_room = "uid://dm88qt1e8iyi"
+target_entrance = &"left"
 
 [node name="ExitLeftDown" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="6" unique_id=1581646730 instance=ExtResource("3_exit")]
 position = Vector2(-8, 273)

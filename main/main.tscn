@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cfu60boabltbf" path="res://ui/pause_menu/pause_menu.tscn" id="6_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://badkrp3f0m0rf" path="res://assets/sfx/rewind_short.mp3" id="7_trceg"]
 [ext_resource type="Script" uid="uid://bgxhqxdf5lrmu" path="res://levels/objects/energy_line.gd" id="8_energy"]
+[ext_resource type="Texture2D" uid="uid://c0kktgsygomr7" path="res://assets/sprites/lca_gem.png" id="9_lcagem"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_85g3d"]
 shader = ExtResource("1_tipki")
@@ -18,9 +19,60 @@ shader_parameter/raster_strength = 0.01
 shader_parameter/aberration_strength = 0.005
 shader_parameter/time_offset = 0.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem0"]
+atlas = ExtResource("9_lcagem")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem1"]
+atlas = ExtResource("9_lcagem")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem2"]
+atlas = ExtResource("9_lcagem")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem3"]
+atlas = ExtResource("9_lcagem")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem4"]
+atlas = ExtResource("9_lcagem")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem5"]
+atlas = ExtResource("9_lcagem")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gem"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem5")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 10.0
+}]
+
 [node name="Main" type="Node2D" unique_id=514992048]
 script = ExtResource("1_85g3d")
-start_room = "uid://sxay65it8ta4"
+start_room = "uid://ndnp4suqnydv"
+start_entrance = &"left-down"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1571735494]
 material = SubResource("ShaderMaterial_85g3d")
@@ -54,25 +106,23 @@ visible = false
 script = ExtResource("8_energy")
 color = Color(0.25, 0.45, 1, 0.6)
 
-[node name="LCA" type="Polygon2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=1211783285]
+[node name="LCA" type="AnimatedSprite2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=1211783285]
 visible = false
-color = Color(0.68, 0.3, 0.95, 0.9)
-polygon = PackedVector2Array(0, -6, 5, 0, 0, 6, -5, 0)
+sprite_frames = SubResource("SpriteFrames_gem")
+animation = &"spin"
+autoplay = "spin"
 
 [node name="ruby" type="Sprite2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=1695087351]
 modulate = Color(3.2944162, 0, 0, 0.39215687)
 position = Vector2(-238, -57)
-scale = Vector2(4, 4)
 
 [node name="sapphire" type="Sprite2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=976378263]
 modulate = Color(0, 0, 3.2944162, 0.39215687)
 position = Vector2(-157, -56)
-scale = Vector2(4, 4)
 
 [node name="amethyst" type="Sprite2D" parent="SubViewportContainer/SubViewport/Stage" unique_id=1336420290]
 modulate = Color(1.8, 0, 3.2944162, 0.39215687)
 position = Vector2(-310, -56)
-scale = Vector2(4, 4)
 
 [node name="Player" parent="SubViewportContainer/SubViewport/Stage" unique_id=1518520198 instance=ExtResource("2_ppgk2")]
 position = Vector2(62, 299)

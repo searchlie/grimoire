@@ -87,31 +87,31 @@ animation = &"sleep"
 autoplay = "sleep"
 centered = false
 
-[node name="Grimoire" type="Sprite2D" parent="."]
+[node name="Grimoire" type="Sprite2D" parent="." unique_id=568537610]
 position = Vector2(70, -32)
 texture = ExtResource("4_grimoire")
 centered = false
 hframes = 3
 
-[node name="TreasureChest" type="Sprite2D" parent="."]
+[node name="TreasureChest" type="Sprite2D" parent="." unique_id=1257160137]
 position = Vector2(104, -32)
 texture = ExtResource("5_chest")
 centered = false
 hframes = 2
 
-[node name="CoinPile" type="Sprite2D" parent="."]
-position = Vector2(130, -16)
+[node name="CoinPile" type="Sprite2D" parent="." unique_id=178998787]
+position = Vector2(130, -15)
 texture = ExtResource("7_coins")
 centered = false
 hframes = 5
 frame = 4
 
-[node name="GemPile" type="Sprite2D" parent="."]
+[node name="GemPile" type="Sprite2D" parent="." unique_id=1234765664]
 position = Vector2(146, -16)
 texture = ExtResource("8_gems")
 centered = false
 
-[node name="CrownPedestal" type="Sprite2D" parent="."]
+[node name="CrownPedestal" type="Sprite2D" parent="." unique_id=1815535586]
 position = Vector2(160, -32)
 texture = ExtResource("6_crown")
 centered = false

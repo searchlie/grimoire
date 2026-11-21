@@ -87,6 +87,7 @@ centered = false
 position = Vector2(70, -32)
 texture = ExtResource("4_grimoire")
 centered = false
+hframes = 3
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=822688337]
 position = Vector2(30, -16)

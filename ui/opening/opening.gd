@@ -16,6 +16,8 @@ const FRAME_COLOR := Color("1a1626")
 const BG_COLOR := Color("0b0a12")
 const TEXT_COLOR := Color("e8e4f0")
 const FADE_SEC := 0.4
+## 一文字を出す間隔（秒）
+const CHAR_SEC := 0.05
 
 const CUTS := [
 	["res://assets/stills/still1.png", "魔術学院の禁書庫から、空間を操る魔導書が盗まれた。盗んだのはデスカルテス。かつて学院に在籍しながら、禁じられた魔法に手を出し、追放された異端者だ。"],
@@ -33,6 +35,9 @@ var _busy := false
 var _still: TextureRect
 var _label: Label
 var _content: Control
+## 文字送り中か。経過時間から表示文字数を決める
+var _typing := false
+var _type_time := 0.0
 
 
 func _ready() -> void:
@@ -77,6 +82,8 @@ func _ready() -> void:
 	_label.add_theme_constant_override("line_spacing", 8)
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# 文字送り中も全文の配置のまま隠す（行が増えるたびに上下へずれないように）
+	_label.visible_characters_behavior = TextServer.VC_GLYPHS_LTR
 	_label.position = Vector2(text_x, still_pos.y)
 	_label.size = Vector2(view.x - text_x - MARGIN, still_px.y)
 	_content.add_child(_label)
@@ -88,6 +95,26 @@ func _show(i: int) -> void:
 	_index = i
 	_still.texture = load(CUTS[i][0])
 	_label.text = "「%s」" % CUTS[i][1]
+	# 折り返しは全文で決まったまま、見える文字数だけ増やす
+	_label.visible_characters = 0
+	_type_time = 0.0
+	_typing = true
+
+
+func _process(delta: float) -> void:
+	if not _typing or _busy:
+		return
+	_type_time += delta
+	var n := int(_type_time / CHAR_SEC)
+	if n >= _label.get_total_character_count():
+		_finish_typing()
+	else:
+		_label.visible_characters = n
+
+
+func _finish_typing() -> void:
+	_typing = false
+	_label.visible_characters = -1
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -95,6 +122,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
+		# 文字送り中なら、まず全文を出すだけ
+		if _typing:
+			_finish_typing()
+			return
 		_busy = true
 		var tw := create_tween()
 		tw.tween_property(_content, "modulate:a", 0.0, FADE_SEC)

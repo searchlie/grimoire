@@ -51,6 +51,15 @@ func test_key_is_carried_to_next_room():
 	assert_eq(held.size(), 1, "次の部屋でも 1 本持っている")
 	assert_true(held[0].visible and held[0].get_node("AnimatedSprite2D").visible, "頭上に見えている")
 
+## 部屋に入った瞬間から頭上にいる（前の部屋の位置から飛んでくるように見えない）
+func test_carried_key_starts_above_player():
+	_pick_key_a()
+	main.enter_room(A01, &"start")
+	var held := Key.held_keys(get_tree())
+	assert_eq(held.size(), 1)
+	var d: Vector2 = held[0].global_position - (main.player.global_position + Key.HOLD_OFFSET)
+	assert_lt(d.length(), Key.BOB_AMPLITUDE + 0.01, "入った直後から頭上にある: %s" % d)
+
 func test_carried_key_opens_door():
 	_pick_key_a()
 	await _go(A01, &"start")

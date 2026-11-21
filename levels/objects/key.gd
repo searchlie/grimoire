@@ -76,14 +76,27 @@ func _process(delta: float) -> void:
 	_update_glow()
 	if state != State.HELD or _holder == null or _tween:
 		return
+	_t += delta
+	global_position = global_position.lerp(_hold_target(), 1.0 - exp(-FOLLOW_SPEED * delta))
+	# ピクセルアートなので見た目は整数 px に丸める
+	_sprite.global_position = (global_position + Vector2(0, -8)).round()
+
+## 所持中に収まる位置（頭上、並び順で横にずらし、ふわふわ揺らす）
+func _hold_target() -> Vector2:
 	var keys := held_keys(get_tree())
 	var i := keys.find(self)
 	var x := (i - (keys.size() - 1) / 2.0) * HOLD_SPACING
-	_t += delta
 	var bob := sin(_t * TAU / BOB_PERIOD) * BOB_AMPLITUDE
-	var target := _holder.global_position + HOLD_OFFSET + Vector2(x, bob)
-	global_position = global_position.lerp(target, 1.0 - exp(-FOLLOW_SPEED * delta))
-	# ピクセルアートなので見た目は整数 px に丸める
+	return _holder.global_position + HOLD_OFFSET + Vector2(x, bob)
+
+## 追いかけずに今すぐ頭上の定位置へ置く（部屋に入った直後など、飛んでくるように見せたくないとき）
+func snap_to_holder() -> void:
+	if state != State.HELD or _tween:
+		return
+	_holder = _find_player()
+	if _holder == null:
+		return
+	global_position = _hold_target()
 	_sprite.global_position = (global_position + Vector2(0, -8)).round()
 
 ## 光るのは「何かできる」ときだけ：床にある（拾える）か、所持中で開けられる KeyDoor の前にいる（使える）
@@ -152,6 +165,7 @@ func load_state(v: Variant) -> void:
 		if _holder:
 			global_position = _holder.global_position + HOLD_OFFSET
 	_apply()
+	snap_to_holder()
 
 func _find_player() -> CharacterBody2D:
 	if _holder:

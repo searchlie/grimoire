@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dxon75ehdux4r" path="res://player/sprites/everetta/witch_spritesheet_448x40.png" id="2_witch"]
 [ext_resource type="Texture2D" uid="uid://b26as4p4d2cyp" path="res://assets/sprites/deathcartes_bed.png" id="3_bed"]
 [ext_resource type="Texture2D" uid="uid://bm8dx57ruj470" path="res://assets/sprites/space_grimoire.png" id="4_grimoire"]
+[ext_resource type="Texture2D" uid="uid://5r333syeokcr" path="res://assets/sprites/treasure_chest.png" id="5_chest"]
+[ext_resource type="Texture2D" uid="uid://dgsj34h8omm5q" path="res://assets/sprites/crown_pedestal.png" id="6_crown"]
+[ext_resource type="Texture2D" uid="uid://cyv6ity0pj0q0" path="res://assets/sprites/coin_piles.png" id="7_coins"]
+[ext_resource type="Texture2D" uid="uid://c6xmll6dp67j4" path="res://assets/sprites/gem_pile.png" id="8_gems"]
 
 [sub_resource type="AtlasTexture" id="bed_0"]
 atlas = ExtResource("3_bed")
@@ -59,7 +63,7 @@ animations = [{
 
 [node name="Floor" type="ColorRect" parent="." unique_id=1939235589]
 offset_left = -120.0
-offset_right = 120.0
+offset_right = 200.0
 offset_bottom = 30.0
 color = Color(0.18, 0.14, 0.12, 1)
 
@@ -89,6 +93,29 @@ texture = ExtResource("4_grimoire")
 centered = false
 hframes = 3
 
+[node name="TreasureChest" type="Sprite2D" parent="."]
+position = Vector2(104, -32)
+texture = ExtResource("5_chest")
+centered = false
+hframes = 2
+
+[node name="CoinPile" type="Sprite2D" parent="."]
+position = Vector2(130, -16)
+texture = ExtResource("7_coins")
+centered = false
+hframes = 5
+frame = 4
+
+[node name="GemPile" type="Sprite2D" parent="."]
+position = Vector2(146, -16)
+texture = ExtResource("8_gems")
+centered = false
+
+[node name="CrownPedestal" type="Sprite2D" parent="."]
+position = Vector2(160, -32)
+texture = ExtResource("6_crown")
+centered = false
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=822688337]
-position = Vector2(30, -16)
-zoom = Vector2(4, 4)
+position = Vector2(85, -20)
+zoom = Vector2(3, 3)

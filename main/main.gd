@@ -329,11 +329,11 @@ func _stop_delete_shake() -> void:
 func flash_effect()->void:
 	# シャッター音を鳴らす
 	shutter_sound.play()
-	
+
 	# フラッシュ
 	if _flash_tween:
 		_flash_tween.kill()
-	
+
 	white_rect.modulate.a = 1.0  # 即座に白く
 	# ポーズ中もフェードを止めない（直後にポーズすると白いまま固まるため）
 	_flash_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -361,11 +361,11 @@ func rewind_effect()->void:
 func refresh_marker(marker:String)->void:
 # 1. 現在再生中のスプライトフレームから、現在のフレームのテクスチャを取得
 	var current_scale = player.scale
-	var current_rotation = player.rotation	
+	var current_rotation = player.rotation
 	var current_sprite_frames: SpriteFrames = animated_sprite.sprite_frames
 	var current_animation: StringName = animated_sprite.animation
-	var current_frame_index: int = animated_sprite.frame	
-	var current_texture: Texture2D = current_sprite_frames.get_frame_texture(current_animation, current_frame_index)	
+	var current_frame_index: int = animated_sprite.frame
+	var current_texture: Texture2D = current_sprite_frames.get_frame_texture(current_animation, current_frame_index)
 
 	var marker_node := $SubViewportContainer/SubViewport/Stage.get_node(marker)
 	BranchFx.stop_pop(marker_node)
@@ -382,9 +382,9 @@ func refresh_marker(marker:String)->void:
 func clear_marker(marker:String)->void:
 	var marker_node := $SubViewportContainer/SubViewport/Stage.get_node(marker)
 	BranchFx.stop_pop(marker_node)
-	marker_node.modulate.a = 0 
+	marker_node.modulate.a = 0
 #	marker_node.position.y = -100
-	
+
 ## LCA の菱形と、LCA → 各ゴーストのエネルギー線を更新する。
 ## 線は LCA の座標だけを使い、真横（x だけ変えた）か真縦（y だけ変えた）のときだけ出す。
 ## 両軸とも変えたブランチ・何も変えていないブランチには線を出さない

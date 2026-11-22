@@ -30,6 +30,20 @@ static func offset_for_path(path: String) -> Vector2:
 	var v := area * AREA_OFFSET_STEP + (n - 1) * ROOM_OFFSET_STEP
 	return Vector2(v, v)
 
+## 部屋の名前（入室時と画面左上に「A03  渦の書庫」のように出す）。空なら番号だけ
+@export var room_name := ""
+
+## ファイル名から部屋番号の表記を作る。"res://levels/rooms/a/a_03.tscn" → "A03"
+static func id_for_path(path: String) -> String:
+	if path.is_empty():
+		return "?"
+	return path.get_file().get_basename().replace("_", "").to_upper()
+
+## 画面に出す表記（番号＋名前）
+func display_title() -> String:
+	var id := id_for_path(scene_file_path)
+	return id if room_name.is_empty() else "%s  %s" % [id, room_name]
+
 ## この部屋で流す曲。空なら main の DEFAULT_BGM（ステージ曲）。前の部屋と同じ曲なら途切れずに流れ続ける
 @export var bgm: AudioStream
 

@@ -258,7 +258,7 @@ func _compute_room_bands() -> Array[Dictionary]:
 	var by_col := {}  # 列 → 部屋の表示名
 	for cid: int in _layout:
 		var room_path: String = _store.checkout_commit(cid).value.get_value("room", "")
-		by_col[_layout[cid].x] = room_label(room_path)
+		by_col[_layout[cid].x] = Room.id_for_path(room_path)
 	var bands: Array[Dictionary] = []
 	var cols: Array = by_col.keys()
 	cols.sort()
@@ -270,11 +270,6 @@ func _compute_room_bands() -> Array[Dictionary]:
 	return bands
 
 
-## "res://levels/rooms/a/a_01.tscn" → "A01"
-static func room_label(room_path: String) -> String:
-	if room_path.is_empty():
-		return "?"
-	return room_path.get_file().get_basename().replace("_", "").to_upper()
 
 
 func _band_rect(band: Dictionary) -> Rect2:

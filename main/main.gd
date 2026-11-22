@@ -102,9 +102,15 @@ var _stone_hint: Label
 const HINT_ROW_HEIGHT := 32.0
 ## 表示中の「いしのなかにいる」balloon（無ければ null）
 var _stone_balloon: Node
+## 部屋の番号と名前の表示
+const RoomTitleScript := preload("res://ui/room_title.gd")
+var _room_title: Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_room_title = RoomTitleScript.new()
+	$CanvasLayer2.add_child(_room_title)
+	$CanvasLayer2.move_child(_room_title, 0)  # ポーズメニューより下
 	white_rect.modulate.a = 0.0
 	var mat = container.material as ShaderMaterial
 	mat.set_shader_parameter("intensity", 0)
@@ -159,6 +165,7 @@ func _load_room(path: String, keep_current: bool) -> void:
 	room.exit_reached.connect(_on_exit_reached)
 	_play_bgm(room.bgm if room.bgm else DEFAULT_BGM)
 	_apply_live_room_state()
+	_room_title.announce(room.display_title())
 	_unlock_room_change.call_deferred()
 
 ## 部屋を入れ替えてから物理フレームを 2 つ待って、出口を再び受け付ける

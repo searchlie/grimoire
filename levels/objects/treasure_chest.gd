@@ -15,6 +15,8 @@ const POP_TIME := 0.45
 const SPARKLE_TIME := 0.5
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16
+## 品が飛び出すときの音（鍵の入手と同じ）
+const PICKUP_SOUND := preload("res://assets/sfx/key_pickup.wav")
 
 ## 記録する状態の文字列。開けたら "OPEN:<品名>"、まだなら "CLOSED"
 const STATE_CLOSED := "CLOSED"
@@ -100,6 +102,11 @@ func _open() -> void:
 	item.position = Vector2(0, -12)
 	item.z_index = 1
 	add_child(item)
+	var sound := AudioStreamPlayer.new()
+	sound.stream = PICKUP_SOUND
+	sound.finished.connect(sound.queue_free)
+	add_child(sound)
+	sound.play()
 	var tw := create_tween()
 	tw.tween_property(item, "position:y", -12.0 - POP_HEIGHT, POP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tw.finished

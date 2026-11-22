@@ -3,8 +3,14 @@ class_name NightSky extends Polygon2D
 ## 子（星・月・雲）をその形で切り抜く（clip_children）。
 ## 壁タイル（TerrainLayer）の上・DecorationLayer の下に置くので、窓枠は夜空の手前に描かれる。
 
-## 窓タイル（2×2）の左上の、decorations_32.png 上のアトラス座標
-const WINDOW_ATLAS_ORIGINS: Array[Vector2i] = [Vector2i(2, 3), Vector2i(4, 3)]
+## 窓タイル（2×2）の左上の、decorations_32.png 上のアトラス座標 → その窓に出すもの。
+## 見た目の窓枠は 4 つとも同じなので、TileMap で置くときはこの座標で選ぶ。星はどの窓にも出る
+const WINDOW_VARIANTS := {
+	Vector2i(2, 3): {"moon": true, "clouds": true},
+	Vector2i(4, 3): {"moon": false, "clouds": true},
+	Vector2i(2, 6): {"moon": true, "clouds": false},
+	Vector2i(4, 6): {"moon": false, "clouds": false},
+}
 ## 窓タイルのガラス部分の輪郭（窓の左上からのピクセル座標。上がアーチ状）
 const GLASS_OUTLINE: Array[Vector2] = [
 	Vector2(20, 14), Vector2(33, 14), Vector2(33, 15), Vector2(35, 15),
@@ -27,17 +33,20 @@ var _clouds: Array = []
 ## decoration に窓が無ければ null を返す（部屋に何も足さない）
 static func create_for(decoration: TileMapLayer) -> NightSky:
 	var origins: Array[Vector2] = []
+	var variants: Array[Dictionary] = []
 	for cell in decoration.get_used_cells():
-		if decoration.get_cell_atlas_coords(cell) in WINDOW_ATLAS_ORIGINS:
+		var atlas := decoration.get_cell_atlas_coords(cell)
+		if WINDOW_VARIANTS.has(atlas):
 			origins.append(decoration.position + Vector2(cell) * 32.0)
+			variants.append(WINDOW_VARIANTS[atlas])
 	if origins.is_empty():
 		return null
 	var sky := NightSky.new()
 	sky.name = "NightSky"
-	sky._build(origins)
+	sky._build(origins, variants)
 	return sky
 
-func _build(origins: Array[Vector2]) -> void:
+func _build(origins: Array[Vector2], variants: Array[Dictionary]) -> void:
 	color = SKY_COLOR
 	clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -65,15 +74,20 @@ func _build(origins: Array[Vector2]) -> void:
 	stars.region_rect = Rect2(bounds.position, bounds.size)
 	add_child(stars)
 
-	# 月は最初の窓の右上寄りに
-	var moon := Sprite2D.new()
-	moon.texture = MOON
-	moon.centered = false
-	moon.position = origins[0] + GLASS_RECT.position + Vector2(5, 2)
-	add_child(moon)
+	# 月はガラスの右上寄りに（雲より先に足して、雲が月の手前を通るようにする）
+	for i in origins.size():
+		if not variants[i].moon:
+			continue
+		var moon := Sprite2D.new()
+		moon.texture = MOON
+		moon.centered = false
+		moon.position = origins[i] + GLASS_RECT.position + Vector2(5, 2)
+		add_child(moon)
 
 	# 雲は窓ごとに 2 つ、ガラスの幅を横切ってゆっくり右へ流れ、左から戻ってくる
 	for i in origins.size():
+		if not variants[i].clouds:
+			continue
 		var glass := Rect2(origins[i] + GLASS_RECT.position, GLASS_RECT.size)
 		var left := glass.position.x - CLOUD_SIZE.x
 		var span := glass.size.x + CLOUD_SIZE.x

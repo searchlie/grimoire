@@ -81,6 +81,12 @@ func test_reset_to_past_commit_recovers_from_stone():
 	assert_false(s.dialogue_open, "石から出たらウィンドウは自動で閉じる")
 	assert_false(main._stone_hint.visible)
 
+func test_bgm_pauses_in_stone_and_resumes_after_reset():
+	await _enter_stone()
+	assert_true(main.bgm_player.stream_paused, "石の中では BGM が止まる")
+	main.reset_to(_before_merge)
+	assert_false(main.bgm_player.stream_paused, "石から出たら BGM が再開する")
+
 ## 一方通行床（タイルの one_way）に重なっていても石とみなさない
 func test_one_way_tile_is_not_stone():
 	var layer: TileMapLayer = main.room.get_node("DecorationLayer")

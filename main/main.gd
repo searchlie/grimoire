@@ -138,8 +138,12 @@ func enter_room(path: String, entrance: StringName) -> void:
 	_load_room(path, true)
 	player.position = room.entrance_position(entrance)
 	player.velocity = Vector2.ZERO
+	# 持っている鍵は入口に立ったプレイヤーの頭上へすぐ置く（前の部屋の位置から飛んでこないように）
+	for k in Key.held_keys(get_tree()):
+		k.snap_to_holder()
 	# 入口は石の中に置かない約束なので、前の部屋の「石の中」は持ち越さない
 	player.in_stone = false
+	bgm_player.stream_paused = false
 	_stone_hint.visible = false
 	_close_stone_dialogue()
 	# 詠唱は前の部屋での立ち位置に出ているので、部屋を移ったら消す
@@ -931,6 +935,8 @@ func _physics_process(_delta: float) -> void:
 func update_stone() -> void:
 	var was_in := bool(player.in_stone)
 	player.in_stone = is_player_in_stone()
+	# 石の中では BGM を止めて悲壮感を出す。出たら止めた位置から再開する
+	bgm_player.stream_paused = player.in_stone
 	if player.in_stone:
 		player.velocity = Vector2.ZERO
 		_stone_hint.visible = true

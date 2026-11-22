@@ -48,6 +48,7 @@ var _detail: Label
 var _var_table: VarTable
 var _confirm_gc: ConfirmationDialog
 var _delete_button: Button
+var _show_button: Button  # 変数表の開閉。状態はメニューを閉じても保持する
 var _confirm_delete: ConfirmationDialog
 
 var _store: Store
@@ -87,6 +88,7 @@ func _ready() -> void:
 	# 下半分：選択中のコミットの変数表
 	_var_table = VarTable.new()
 	_var_table.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_var_table.visible = false  # 普段はグラフを画面いっぱいに見せる
 	vbox.add_child(_var_table)
 
 	var bottom := HBoxContainer.new()
@@ -94,6 +96,10 @@ func _ready() -> void:
 	_detail = Label.new()
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(_detail)
+	_show_button = Button.new()
+	_show_button.text = "show"
+	_show_button.pressed.connect(_toggle_var_table)
+	bottom.add_child(_show_button)
 	var gc_button := Button.new()
 	gc_button.text = "GC"
 	gc_button.pressed.connect(func() -> void: _confirm_gc.popup_centered())
@@ -146,6 +152,18 @@ func refresh(store: Store, current_branch: String) -> void:
 		var head_cid: int = branches[current_branch]
 		_start_blink(_dots[head_cid])
 		_buttons[head_cid].grab_focus.call_deferred()
+
+
+## 変数表を開閉する。グラフの高さが変わるので、フォーカス中のノードを中央に戻す
+func _toggle_var_table() -> void:
+	_var_table.visible = not _var_table.visible
+	_show_button.text = "hide" if _var_table.visible else "show"
+	if not _buttons.has(_focused_cid):
+		return
+	var node: Control = _buttons[_focused_cid]
+	node.grab_focus()  # ボタンに移ったフォーカスをグラフへ戻す
+	await get_tree().process_frame  # レイアウト更新後の _scroll.size で計算する
+	_scroll_to_center(node)
 
 
 ## 分岐しているときだけ、もう一方のブランチの削除を出す

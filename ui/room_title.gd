@@ -35,19 +35,24 @@ func announce(title: String) -> void:
 	var big_pos := Vector2((size.x - big_size.x) / 2.0, BIG_TOP)
 	_label.position = big_pos
 	_label.modulate.a = 0.0
-	# 縮めるときはフォントサイズではなく scale を動かす（なめらかにするため）。最後に小さいフォントへ差し替える
-	var ratio := float(SMALL_SIZE) / BIG_SIZE
+	# 縮めるときは scale ではなくフォントサイズを 1 ずつ変える。毎フレームその大きさで描き直すので、
+	# 縮み終わりと _settle_small の見た目が一致する（scale だと最後の差し替えで 1px ほどずれる）
 	_tween = create_tween()
 	_tween.tween_property(_label, "modulate:a", 1.0, 0.25)
 	_tween.tween_interval(HOLD_TIME)
 	_tween.set_parallel()
-	_tween.tween_property(_label, "position", SMALL_POS, SHRINK_TIME) \
-		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	_tween.tween_property(_label, "scale", Vector2.ONE * ratio, SHRINK_TIME) \
+	_tween.tween_method(_shrink_step.bind(big_pos), 0.0, 1.0, SHRINK_TIME) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_tween.tween_property(_label, "modulate:a", SMALL_ALPHA, SHRINK_TIME)
 	_tween.set_parallel(false)
 	_tween.tween_callback(_settle_small)
+
+
+## 縮める途中の 1 フレーム。t = 0（大）→ 1（小）。位置は整数ピクセルにそろえる
+func _shrink_step(t: float, big_pos: Vector2) -> void:
+	_label.add_theme_font_size_override("font_size", roundi(lerpf(BIG_SIZE, SMALL_SIZE, t)))
+	_label.size = Vector2.ZERO
+	_label.position = big_pos.lerp(SMALL_POS, t).round()
 
 
 ## 演出なしで左上に小さく出す（チェックアウトで部屋が変わったときなど）

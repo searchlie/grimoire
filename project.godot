@@ -13,7 +13,7 @@ config_version=5
 config/name="G.I.T. — Grimoire of Interwoven Timelines"
 config/description="1画面パズルプラットフォーマー。 テーマは SHIFT。git風のブランチ／マージが核の仕組み。"
 config/tags=PackedStringArray("filesystem")
-run/main_scene="res://ui/title/title_screen.tscn"
+run/main_scene="uid://bficpxg4bwy4j"
 config/features=PackedStringArray("4.6")
 
 [autoload]
@@ -39,8 +39,8 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://add
 
 [gui]
 
-theme/custom_font="res://assets/fonts/dot_gothic_16_regular.ttf"
 fonts/dynamic_fonts/use_oversampling=false
+theme/custom_font="res://assets/fonts/dot_gothic_16_regular.ttf"
 
 [input]
 

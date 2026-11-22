@@ -89,7 +89,19 @@ func _activate() -> void:
 
 ## オープニングへ移る。オープニングが終わると、オープニングが main を作って最初の部屋から始める
 func _start_game() -> void:
+	_reset_game_font_cache()
 	get_tree().change_scene_to_file(opening_scene)
+
+
+## 本編のフォント（DotGothic16）の 16px の文字キャッシュを捨てる。
+## タイトル画面を出すと、このキャッシュにタイトルの英字（Righteous で表示している文字）が混ざって登録され、
+## その後に足した文字がキャッシュ画像の中で重なって描き込まれる。すると部屋名などの文字の外に
+## 隣の文字の断片が出る。タイトルで DotGothic が使われる原因は突き止められていない（Godot 側の不具合の疑い）。
+## 捨てた時点で表示中の文字は描き直されずに消えることがあるので、DotGothic の文字がまだ画面にない今捨てる
+func _reset_game_font_cache() -> void:
+	var font := ThemeDB.fallback_font as FontFile
+	if font:
+		font.remove_size_cache(0, Vector2i(16, 0))
 
 
 func _refresh() -> void:

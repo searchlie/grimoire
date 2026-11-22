@@ -40,6 +40,7 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://add
 [gui]
 
 theme/custom_font="res://assets/fonts/dot_gothic_16_regular.ttf"
+fonts/dynamic_fonts/use_oversampling=false
 
 [input]
 

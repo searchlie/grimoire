@@ -1,11 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cfudl5qxhkmip"]
 
-[ext_resource type="Script" path="res://levels/objects/key_door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://chx5kipigmk3c" path="res://levels/objects/key_door.gd" id="1_door"]
+[ext_resource type="Texture2D" uid="uid://diysfofwvd76v" path="res://assets/sprites/key_door.png" id="2_i01ty"]
 [ext_resource type="PackedScene" uid="uid://c8wpo5s0cclh0" path="res://levels/objects/hint.tscn" id="3_hint"]
-[ext_resource type="Texture2D" path="res://assets/sprites/key_door.png" id="2_i01ty"]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/door_frame_back.png" id="4_fback"]
-[ext_resource type="Texture2D" path="res://assets/sprites/door_frame_front.png" id="5_ffront"]
+[ext_resource type="Texture2D" uid="uid://eufk1oiqn324" path="res://assets/sprites/door_frame_back.png" id="4_fback"]
+[ext_resource type="Texture2D" uid="uid://ce7a1b2gmsmhc" path="res://assets/sprites/door_frame_front.png" id="5_ffront"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k4r85"]
 atlas = ExtResource("2_i01ty")
@@ -29,41 +28,42 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="RectangleShape2D" id="talk_shape"]
-size = Vector2(16, 32)
-
 [sub_resource type="RectangleShape2D" id="detect_shape"]
 size = Vector2(40, 32)
 
-[node name="KeyDoor" type="Area2D"]
+[sub_resource type="RectangleShape2D" id="talk_shape"]
+size = Vector2(24, 32)
+
+[node name="KeyDoor" type="Area2D" unique_id=339606315]
 script = ExtResource("1_door")
 
-[node name="FrameBack" type="Sprite2D" parent="."]
+[node name="FrameBack" type="Sprite2D" parent="." unique_id=95578449]
 texture_filter = 1
 position = Vector2(0, -16)
 texture = ExtResource("4_fback")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=38677976]
 texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("frames")
 animation = &"idle"
 
-[node name="FrameFront" type="Sprite2D" parent="."]
+[node name="FrameFront" type="Sprite2D" parent="." unique_id=1612171128]
 z_index = 1
 texture_filter = 1
 position = Vector2(0, -16)
 texture = ExtResource("5_ffront")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1362562100]
+visible = false
 position = Vector2(0, -16)
 shape = SubResource("detect_shape")
 
-[node name="Blocker" type="StaticBody2D" parent="."]
+[node name="Blocker" type="StaticBody2D" parent="." unique_id=377901568]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=1315905164]
 position = Vector2(0, -16)
 shape = SubResource("talk_shape")
 
-[node name="Hint" parent="." instance=ExtResource("3_hint")]
+[node name="Hint" parent="." unique_id=1294210352 instance=ExtResource("3_hint")]
 position = Vector2(0, -38)

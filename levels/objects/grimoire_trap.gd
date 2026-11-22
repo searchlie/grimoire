@@ -1,15 +1,26 @@
 class_name GrimoireTrap extends Area2D
-## 魔法の罠つきの魔導書（a_11 デスカルテスの部屋）。近くで ↑（move_up）を押すと、
-## エヴェレッタの背後に渦（effects/vortex.tscn）が開いて吸い込み、暗転して target_room の target_entrance へ飛ぶ。
+## 魔法の罠つきの魔導書（a_11 デスカルテスの部屋）。近くで ↑（move_up）を押すと、エヴェレッタの背後に渦（effects/vortex.tscn）が開く。
+## ・鏡の指輪なし：エヴェレッタが吸い込まれる → ベッドのデスカルテスの鼻提灯が割れて起き上がり、ひとこと言う
+##   → 暗転して target_room の target_entrance へ飛ぶ
+## ・鏡の指輪あり：罠が跳ね返り、パジャマ姿のデスカルテスがベッドから飛び出して渦に吸われる → 一拍おいてエンディング
 ## 行き先の指定と遷移は RoomExit と同じ。部屋の Exits の子に置くと、Room が reached を拾って main が遷移する。
 ## 見た目（魔導書のスプライト）は持たない。部屋に置いた魔導書の絵に重ねて置く。
 
 signal reached(target_room: String, target_entrance: StringName, twisted: bool)
+## 鏡の指輪で罠を跳ね返し、デスカルテスが渦に消えた
+signal deathcartes_trapped
 
 @export_file("*.tscn") var target_room: String
 @export var target_entrance: StringName
+## ベッドのデスカルテス（AnimatedSprite2D。アニメ sleep / pop / sit / empty）
+@export var bed: AnimatedSprite2D
 
 const VORTEX_SCENE := preload("res://effects/vortex.tscn")
+const PAJAMA_TEXTURE := preload("res://assets/sprites/deathcartes_pajama.png")
+const MIRROR_RING := "鏡の指輪"
+const LINE_WITHOUT_RING := "デスカルテス: またネズミが魔法の罠にかかったか…"
+const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
+const BALLOON_FONT_SIZE := 16
 ## 渦の中心の、プレイヤーの足元からの位置。x は魔導書と反対側（背後）にずらす量
 const VORTEX_OFFSET := Vector2(10, -16)
 ## 渦が開ききってから吸い込みを始めるまで（秒）
@@ -17,6 +28,22 @@ const SUCK_DELAY := 0.3
 ## 吸い込みの長さ（秒）と、その間の回転（ラジアン）
 const SUCK_TIME := 0.7
 const SUCK_SPIN := TAU * 2.0
+## 鼻提灯が割れてから起き上がるまで、起き上がってからセリフまで（秒）
+const POP_TIME := 0.4
+const SIT_TIME := 0.4
+## パジャマ姿：ベッド左上からの飛び出し位置（足元）、飛ぶ時間と山の高さ
+const PAJAMA_START := Vector2(34, 20)
+const LEAP_TIME := 0.5
+const LEAP_HEIGHT := 24.0
+## パジャマ姿（32x40）の高さの半分。足元から体の中央まで
+const PAJAMA_HALF_HEIGHT := 20.0
+
+## デスカルテスが渦に消えてからエンディングに入るまで（秒）
+const ENDING_DELAY := 1.2
+const ENDING_SCENE := "res://ui/ending/ending.tscn"
+
+## デスカルテスが渦に消えたか（部屋に入り直してもベッドは空のまま）。コミットには入れない
+static var deathcartes_gone := false
 
 var _player: CharacterBody2D
 var _busy := false
@@ -25,6 +52,9 @@ var _busy := false
 
 func _ready() -> void:
 	_hint.visible = false
+	# ベッドは自分の _ready で autoplay（sleep）するので、その後に切り替える
+	if bed and deathcartes_gone:
+		bed.play.call_deferred(&"empty")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
@@ -53,8 +83,6 @@ func _spring() -> void:
 	var player := _player
 	player.velocity = Vector2.ZERO
 	player.set_physics_process(false)
-	var sprite: AnimatedSprite2D = player.animated_sprite_2d
-	sprite.pause()
 
 	# 背後＝魔導書と反対側。渦は部屋に足すので、部屋より後に描かれるプレイヤーの後ろに出る
 	var side := signf(player.global_position.x - global_position.x)
@@ -67,11 +95,19 @@ func _spring() -> void:
 	vortex.open()
 	await get_tree().create_timer(vortex.open_time + SUCK_DELAY).timeout
 
+	if TreasureChest.has_item(get_tree(), MIRROR_RING) and bed and not deathcartes_gone:
+		await _reflect(player, vortex, center, side)
+	else:
+		await _suck_player(player, vortex, center, side)
+
+## 指輪なし：エヴェレッタが吸われ、デスカルテスが起きてひとこと → 暗転して target へ
+func _suck_player(player: CharacterBody2D, vortex: ColorRect, center: Vector2, side: float) -> void:
+	var sprite: AnimatedSprite2D = player.animated_sprite_2d
+	sprite.pause()
 	# 吸い込み：渦の中心へ寄りながら回って縮む
 	var start_pos := sprite.position
-	var target := center - player.global_position
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(sprite, "position", target, SUCK_TIME)
+	tw.tween_property(sprite, "position", center - player.global_position, SUCK_TIME)
 	tw.tween_property(sprite, "rotation", SUCK_SPIN * -side, SUCK_TIME)
 	tw.tween_property(sprite, "scale", Vector2.ZERO, SUCK_TIME)
 	await tw.finished
@@ -81,6 +117,13 @@ func _spring() -> void:
 	sprite.scale = Vector2.ONE
 	sprite.play()
 	await vortex.close()
+
+	if bed and not deathcartes_gone:
+		bed.play(&"pop")
+		await get_tree().create_timer(POP_TIME).timeout
+		bed.play(&"sit")
+		await get_tree().create_timer(SIT_TIME).timeout
+		await _say(LINE_WITHOUT_RING)
 
 	# 暗転・移動は main に任せる（物理処理の再開も main の遷移が行う）。
 	# 部屋ごとこのノードは消えるので、プレイヤーの再表示は暗転明けに合わせてツリーのタイマーで行う
@@ -92,6 +135,64 @@ func _spring() -> void:
 	if main.has_method("update_stone"):
 		get_tree().create_timer(0.2).timeout.connect(main.update_stone)
 	reached.emit(target_room, target_entrance, false)
+
+## 指輪あり：指輪がキラリと光って罠が跳ね返り、デスカルテスがベッドから飛び出して渦に吸われる
+func _reflect(player: CharacterBody2D, vortex: ColorRect, center: Vector2, side: float) -> void:
+	var sparkle := TreasureChest.Sparkle.new()
+	sparkle.position = Vector2(0, -16)
+	sparkle.z_index = 2
+	player.add_child(sparkle)
+	await get_tree().create_timer(0.4).timeout
+	sparkle.queue_free()
+
+	bed.play(&"pop")
+	await get_tree().create_timer(POP_TIME).timeout
+	bed.play(&"empty")
+	var pj := Sprite2D.new()
+	pj.texture = PAJAMA_TEXTURE
+	pj.hframes = 2
+	pj.frame = 0
+	pj.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# 原点は体の中央（回転・縮小の中心）。渦より後・プレイヤーより前のツリー順なので、渦の手前・エヴェレッタの後ろに描かれる
+	vortex.get_parent().add_child(pj)
+	var from := bed.global_position + PAJAMA_START + Vector2(0, -PAJAMA_HALF_HEIGHT)
+	pj.global_position = from
+	# 飛び出し：放物線で渦の中心へ
+	var to := center
+	var leap := create_tween()
+	leap.tween_method(func(t: float):
+		pj.global_position = from.lerp(to, t) + Vector2(0, -LEAP_HEIGHT * 4.0 * t * (1.0 - t)), 0.0, 1.0, LEAP_TIME)
+	await leap.finished
+	# 吸い込み：手足をばたつかせながら回って縮む
+	pj.frame = 1
+	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(pj, "global_position", center, SUCK_TIME)
+	tw.tween_property(pj, "rotation", SUCK_SPIN * side, SUCK_TIME)
+	tw.tween_property(pj, "scale", Vector2.ZERO, SUCK_TIME)
+	await tw.finished
+	pj.queue_free()
+	await vortex.close()
+
+	deathcartes_gone = true
+	deathcartes_trapped.emit()
+	# 一拍おいてエンディングへ。操作は止めたまま（CrystalBall.talking も戻さない）
+	await get_tree().create_timer(ENDING_DELAY).timeout
+	CrystalBall.talking = false
+	get_tree().change_scene_to_file(ENDING_SCENE)
+
+## 画面下の吹き出しで 1 行しゃべらせ、閉じるまで待つ
+func _say(line: String) -> void:
+	var res := DialogueManager.create_resource_from_text("~ start
+%s
+=> END" % line)
+	var balloon_root := DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, res, "start")
+	var balloon: Control = balloon_root.get_node("Balloon")
+	balloon.theme = balloon.theme.duplicate()
+	balloon.theme.default_font_size = BALLOON_FONT_SIZE
+	await DialogueManager.dialogue_ended
+	# 閉じた Space がジャンプにならないよう、少し待つ
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 
 func _exit_tree() -> void:
 	if _busy:

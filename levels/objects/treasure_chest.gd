@@ -1,6 +1,6 @@
 class_name TreasureChest extends Area2D
 ## 宝箱。近くで ↑（move_up）を押すと開き、中の品（item_texture）が飛び出してキラリと光り、
-## 「<item_name>を手に入れた！」と出す。一度開けたら開いたまま（static で覚える。コミットには入れない）。
+## 「<item_name>を手に入れた！」と出す。開けたかどうか（＝品を持っているか）はコミットに記録する（"versioned"）。
 ## 原点は足元（床の高さ）。
 
 signal item_obtained(item_name: String)
@@ -16,8 +16,26 @@ const SPARKLE_TIME := 0.5
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16
 
-## 開けた宝箱（部屋のパス + ノードパス）
-static var opened := {}
+## 記録する状態の文字列。開けたら "OPEN:<品名>"、まだなら "CLOSED"
+const STATE_CLOSED := "CLOSED"
+const STATE_OPEN_PREFIX := "OPEN:"
+
+## 開けたか（＝中の品を持っているか）。コミットに記録する（"versioned"）
+var opened := false
+
+## 品を持っているか。開けた宝箱の記録（main.world_state。別の部屋の宝箱も含む）と、今の部屋の宝箱を見る。
+## コミットを戻すと記録ごと戻るので、持っていない状態に戻る
+static func has_item(tree: SceneTree, name: String) -> bool:
+	var want := STATE_OPEN_PREFIX + name
+	for n in tree.get_nodes_in_group("treasure_chests"):
+		if n.opened and n.item_name == name:
+			return true
+	var main := tree.current_scene
+	if main and "world_state" in main:
+		for v in main.world_state.values():
+			if v is String and v == want:
+				return true
+	return false
 
 var _player: CharacterBody2D
 var _busy := false
@@ -27,21 +45,30 @@ var _dialogue: DialogueResource
 @onready var _hint: Hint = $Hint
 
 func _ready() -> void:
+	add_to_group("versioned")
+	add_to_group("treasure_chests")
 	_hint.visible = false
-	_sprite.frame = 1 if _is_opened() else 0
+	_apply()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
-func _key() -> String:
-	return owner.scene_file_path + ":" + String(owner.get_path_to(self)) if owner else String(get_path())
+func _apply() -> void:
+	_sprite.frame = 1 if opened else 0
+	if _hint:
+		_hint.visible = _player != null and not _busy and not opened
 
-func _is_opened() -> bool:
-	return opened.has(_key())
+func save_state() -> Variant:
+	return STATE_OPEN_PREFIX + item_name if opened else STATE_CLOSED
+
+## コミットから戻すときは演出なしで切り替える
+func load_state(v: Variant) -> void:
+	opened = v is String and String(v).begins_with(STATE_OPEN_PREFIX)
+	_apply()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		_player = body
-		_hint.visible = not _busy and not _is_opened()
+		_hint.visible = not _busy and not opened
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == _player:
@@ -50,14 +77,14 @@ func _on_body_exited(body: Node2D) -> void:
 
 # SubViewport の中にあるため Input をポーリングする（crystal_ball.gd と同じ）
 func _physics_process(_delta: float) -> void:
-	if _player == null or _busy or _is_opened() or _player.in_stone:
+	if _player == null or _busy or opened or _player.in_stone:
 		return
 	if Input.is_action_just_pressed("move_up"):
 		_open()
 
 func _open() -> void:
 	_busy = true
-	opened[_key()] = true
+	opened = true
 	# 演出中は C / R / Shift / ポーズなどを止める（水晶玉の会話中フラグを借りる）
 	CrystalBall.talking = true
 	_hint.visible = false

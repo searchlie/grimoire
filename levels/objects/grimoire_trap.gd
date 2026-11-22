@@ -18,7 +18,7 @@ signal deathcartes_trapped
 const VORTEX_SCENE := preload("res://effects/vortex.tscn")
 const PAJAMA_TEXTURE := preload("res://assets/sprites/deathcartes_pajama.png")
 const MIRROR_RING := "鏡の指輪"
-const LINE_WITHOUT_RING := "デスカルテス: またネズミが魔法の罠にかかったか…"
+const LINE_WITHOUT_RING := "デスカルテス: またネズミが罠にかかったか…"
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16
 ## 渦の中心の、プレイヤーの足元からの位置。x は魔導書と反対側（背後）にずらす量
@@ -106,6 +106,7 @@ func _suck_player(player: CharacterBody2D, vortex: ColorRect, center: Vector2, s
 	sprite.pause()
 	# 吸い込み：渦の中心へ寄りながら回って縮む
 	var start_pos := sprite.position
+	_play_twist_sound()
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_property(sprite, "position", center - player.global_position, SUCK_TIME)
 	tw.tween_property(sprite, "rotation", SUCK_SPIN * -side, SUCK_TIME)
@@ -165,6 +166,7 @@ func _reflect(player: CharacterBody2D, vortex: ColorRect, center: Vector2, side:
 	await leap.finished
 	# 吸い込み：手足をばたつかせながら回って縮む
 	pj.frame = 1
+	_play_twist_sound()
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_property(pj, "global_position", center, SUCK_TIME)
 	tw.tween_property(pj, "rotation", SUCK_SPIN * side, SUCK_TIME)
@@ -179,6 +181,12 @@ func _reflect(player: CharacterBody2D, vortex: ColorRect, center: Vector2, side:
 	await get_tree().create_timer(ENDING_DELAY).timeout
 	CrystalBall.talking = false
 	get_tree().change_scene_to_file(ENDING_SCENE)
+
+## 渦に吸い込まれる音（main の twist_sound を借りる）
+func _play_twist_sound() -> void:
+	var main := get_tree().current_scene
+	if main and "twist_sound" in main and main.twist_sound:
+		main.twist_sound.play()
 
 ## 画面下の吹き出しで 1 行しゃべらせ、閉じるまで待つ
 func _say(line: String) -> void:

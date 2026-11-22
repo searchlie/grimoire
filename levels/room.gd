@@ -51,6 +51,13 @@ func display_title() -> String:
 signal exit_reached(target_room: String, target_entrance: StringName, twisted: bool)
 
 func _ready() -> void:
+	# 窓の外の夜空。壁（TerrainLayer）の上、窓枠（DecorationLayer）の下に差し込む
+	var decoration := get_node_or_null("DecorationLayer") as TileMapLayer
+	if decoration != null:
+		var sky := NightSky.create_for(decoration)
+		if sky != null:
+			add_child(sky)
+			move_child(sky, decoration.get_index())
 	for exit in get_node("Exits").get_children():
 		exit.reached.connect(func(room: String, entrance: StringName, twisted: bool):
 			exit_reached.emit(room, entrance, twisted))

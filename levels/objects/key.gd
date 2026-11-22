@@ -120,19 +120,22 @@ func pick_up(player: CharacterBody2D) -> void:
 	_sound.play()
 	_apply()
 
-## KeyDoor から呼ばれる。target（扉の鍵穴）へ飛んでいって消え、着いたら on_arrived を呼ぶ
+## KeyDoor から呼ばれる。target（扉の鍵穴）へ飛んでいって消え、着いたら on_arrived を呼ぶ。
+## from_left なら絵を左右反転し、錠前の左から差し込む（蝶番が右の扉用）
 ## 鍵が錠前に着いてから消えるまでの間（秒）
 const USE_HOLD_TIME := 0.2
-## 鍵穴に対する鍵の中心の位置。鍵の先（左端）が鍵穴に刺さるよう右にずらす
+## 鍵穴に対する鍵の中心の位置。鍵の先（左端）が鍵穴に刺さるよう右にずらす（from_left では左右逆）
 const INSERT_OFFSET := Vector2(6, 0)
 
-func use(target: Vector2, on_arrived: Callable) -> void:
+func use(target: Vector2, on_arrived: Callable, from_right := false) -> void:
 	state = State.USED
 	_apply()
 	_sprite.visible = true
+	_sprite.flip_h = not from_right
+	var insert := Vector2(-INSERT_OFFSET.x, INSERT_OFFSET.y) if not from_right else INSERT_OFFSET
 	_tween = create_tween()
 	# スプライトはノードより上に描かれるので、絵そのものが target に重なるところまで飛ばす
-	_tween.tween_property(self, "global_position", target + INSERT_OFFSET - _sprite.position, 0.25) \
+	_tween.tween_property(self, "global_position", target + insert - _sprite.position, 0.25) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	# 錠前に当たった姿を一瞬見せてから消す（着いた瞬間に消すと当たったように見えない）
 	_tween.tween_interval(USE_HOLD_TIME)
@@ -146,6 +149,8 @@ func _apply() -> void:
 	# 飛行中にプレイヤーと重なる／離れると body_entered/exited から _apply が呼ばれるため
 	_sprite.visible = state != State.USED or _tween != null
 	_sprite.position = Vector2(0, -8)
+	if _tween == null:
+		_sprite.flip_h = false
 	if state == State.FLOOR:
 		global_position = _home
 

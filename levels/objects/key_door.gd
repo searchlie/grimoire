@@ -71,7 +71,7 @@ func _unlock() -> void:
 			return  # 飛んでいる間にコミットから戻された
 		_unlocking = false
 		_sound.play()
-		_apply())
+		_apply(), hinge_right)
 
 func set_opened(v: bool) -> void:
 	if opened == v:

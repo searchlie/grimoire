@@ -21,6 +21,10 @@ const ARROW_HALF_W := 5.0
 const EDGE_W := 3.0
 const SCROLL_TIME := 0.2
 const WHEEL_STEP := 60.0
+const ROOM_HEADER_H := 24.0  ## 部屋の見出しの帯の高さ
+const ROOM_BAND_COLORS: Array[Color] = [Color(1, 1, 1, 0.14), Color(0, 0, 0, 0.25)]
+const ROOM_HEADER_COLOR := Color(1, 1, 1, 0.85)
+const ROOM_BORDER_COLOR := Color(1, 1, 1, 0.35)
 
 const RUBY_COLOR := Color(1.0, 0.3, 0.3)
 const SAPPHIRE_COLOR := Color(0.35, 0.5, 1.0)
@@ -52,6 +56,7 @@ var _layout := {}   # cid → Vector2i(列, レーン)
 var _classes := {}  # cid → 分類
 var _buttons := {}  # cid → Button
 var _dots := {}     # cid → ノードの丸を描く Control（点滅対象）
+var _room_bands: Array[Dictionary] = []  # {from_col, to_col, label} 同じ部屋が続く列の範囲
 var _focused_cid := -1
 var _focus_frame := -1  # フォーカスが移ったフレーム（クリック1回目を見分ける）
 var _press_armed := false  # このボタン押下がロードとして有効か
@@ -130,6 +135,8 @@ func refresh(store: Store, current_branch: String) -> void:
 		_buttons[cid] = button
 	_canvas.custom_minimum_size = _cell_pos(max_cell) + MARGIN
 
+	_room_bands = _compute_room_bands()
+	_add_room_headers()
 	_add_branch_labels()
 	_canvas.queue_redraw()
 	_update_delete_button(store.list_branches())
@@ -241,12 +248,63 @@ func _add_branch_labels() -> void:
 
 
 func _cell_pos(cell: Vector2i) -> Vector2:
-	return MARGIN + Vector2(cell.x * COL_W, cell.y * LANE_H)
+	return MARGIN + Vector2(cell.x * COL_W, ROOM_HEADER_H + cell.y * LANE_H)
+
+
+# --- 部屋の見出しと背景 -------------------------------------------------------
+
+## 列の順に見て、同じ部屋のコミットが続く範囲をまとめる
+func _compute_room_bands() -> Array[Dictionary]:
+	var by_col := {}  # 列 → 部屋の表示名
+	for cid: int in _layout:
+		var room_path: String = _store.checkout_commit(cid).value.get_value("room", "")
+		by_col[_layout[cid].x] = room_label(room_path)
+	var bands: Array[Dictionary] = []
+	var cols: Array = by_col.keys()
+	cols.sort()
+	for col: int in cols:
+		if not bands.is_empty() and bands[-1].label == by_col[col] and bands[-1].to_col == col - 1:
+			bands[-1].to_col = col
+		else:
+			bands.append({"from_col": col, "to_col": col, "label": by_col[col]})
+	return bands
+
+
+## "res://levels/rooms/a/a_01.tscn" → "A01"
+static func room_label(room_path: String) -> String:
+	if room_path.is_empty():
+		return "?"
+	return room_path.get_file().get_basename().replace("_", "").to_upper()
+
+
+func _band_rect(band: Dictionary) -> Rect2:
+	var left := _cell_pos(Vector2i(band.from_col, 0)).x - COL_W / 2.0
+	var right := _cell_pos(Vector2i(band.to_col, 0)).x + COL_W / 2.0
+	return Rect2(left, 0, right - left, maxf(_canvas.size.y, _canvas.custom_minimum_size.y))
+
+
+func _add_room_headers() -> void:
+	for band: Dictionary in _room_bands:
+		var rect := _band_rect(band)
+		var label := Label.new()
+		label.text = band.label
+		label.add_theme_color_override("font_color", ROOM_HEADER_COLOR)
+		label.add_theme_font_size_override("font_size", 14)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.clip_text = true
+		label.position = Vector2(rect.position.x + 4, 2)
+		label.size = Vector2(rect.size.x - 4, ROOM_HEADER_H)
+		_canvas.add_child(label)
 
 
 # --- 矢印の描画 ---------------------------------------------------------------
 
 func _draw_edges() -> void:
+	for i in _room_bands.size():
+		var rect := _band_rect(_room_bands[i])
+		_canvas.draw_rect(rect, ROOM_BAND_COLORS[i % ROOM_BAND_COLORS.size()])
+		if i > 0:  # 部屋の境目の縦線
+			_canvas.draw_line(rect.position, rect.position + Vector2(0, rect.size.y), ROOM_BORDER_COLOR, 1.0)
 	for cid: int in _layout:
 		var parents: Array = _store.commits[cid].parents
 		# 線は置き去りならグレー、それ以外は白（ブランチの色は先頭ノードだけ）

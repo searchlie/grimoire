@@ -2,12 +2,12 @@
 extends Control
 
 const BIG_SIZE := 32
-const SMALL_SIZE := 14
-const BIG_TOP := 48.0
+const SMALL_SIZE := 16
+const BIG_TOP := 128.0
 const SMALL_POS := Vector2(6, 4)
 const HOLD_TIME := 1.2
 const SHRINK_TIME := 0.4
-const SMALL_ALPHA := 0.7
+const SMALL_ALPHA := 1.0#0.7
 
 var _label: Label
 var _tween: Tween
@@ -19,7 +19,7 @@ func _ready() -> void:
 	_label = Label.new()
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_label.add_theme_constant_override("outline_size", 6)
+	_label.add_theme_constant_override("outline_size", 0)#6
 	add_child(_label)
 
 

@@ -837,6 +837,7 @@ func merge_branch() -> void:
 		current_branch = AMETHYST
 		_apply_branch_color(true)
 		_fade_lca_links()
+		_push_out_of_shallow_wall()
 		update_stone()
 		if not player.in_stone:
 			_cast("git merge " + another_branch)
@@ -879,10 +880,14 @@ func _show_criss_cross() -> void:
 
 ## プレイヤーの現在位置が衝突物と重なっているか（自分自身は除く）
 func is_player_in_stone() -> bool:
+	return _in_stone_at(Vector2.ZERO)
+
+## プレイヤーを offset だけずらした位置が衝突物と重なっているか（自分自身は除く）
+func _in_stone_at(offset: Vector2) -> bool:
 	var shape_node: CollisionShape2D = player.get_node("CollisionShape2D")
 	var params := PhysicsShapeQueryParameters2D.new()
 	params.shape = shape_node.shape
-	params.transform = shape_node.global_transform
+	params.transform = shape_node.global_transform.translated(offset)
 	params.collision_mask = player.collision_mask
 	params.exclude = [player.get_rid()]
 	var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
@@ -935,12 +940,48 @@ func _overlaps_solid_tile(layer: TileMapLayer, shape_node: CollisionShape2D) -> 
 ## 石の中と出たときは物理が 1 歩進んでから確かめ直す。
 ## physics_frame は物理が進む「前」に来るので、2 回待ってはじめて 1 歩進んだあとになる
 func _update_stone_after_checkout() -> void:
+	_push_out_of_shallow_wall()
 	if not is_player_in_stone():
 		update_stone()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	if is_instance_valid(player):
+		_push_out_of_shallow_wall()
 		update_stone()
+
+## 押し出しで試すずらし方（整数 px、近い順）。壁にぴったり接した位置も重なりと判定されるので、
+## POS_TOLERANCE に接触の余白 1px を足した範囲まで探す
+var _push_offsets: Array[Vector2] = []
+
+## 戻した位置（reset・R・切替・マージ）が壁に浅く埋まっていたら、いちばん近い空いた位置へずらす。
+## コミットの吸着やマージの許容で、軸が POS_TOLERANCE だけずれて壁に入ることがあるため。
+## 空いた位置がなければ動かさない（深く埋まっていれば「いしのなかにいる」）。
+func _push_out_of_shallow_wall() -> void:
+	if not is_player_in_stone():
+		return
+	if _push_offsets.is_empty():
+		var reach := POS_TOLERANCE + 1.0
+		var r := int(ceil(reach))
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var o := Vector2(dx, dy)
+				if o != Vector2.ZERO and o.length() <= reach:
+					_push_offsets.append(o)
+		_push_offsets.sort_custom(func(a: Vector2, b: Vector2): return a.length() < b.length())
+	for o in _push_offsets:
+		if _in_stone_at(o):
+			continue
+		# 同じ向きで、空いている最小のずらし方まで詰める（壁ぎりぎりに置く）
+		var lo := maxf(o.length() - 1.0, 0.0) / o.length()
+		var hi := 1.0
+		for i in 12:
+			var mid := (lo + hi) / 2.0
+			if _in_stone_at(o * mid):
+				lo = mid
+			else:
+				hi = mid
+		player.position += o * hi
+		return
 
 ## 石の中にいる間は毎フレーム確かめ直す。重なっていた床・シャッターなどが消えたら、
 ## その場で石の外に戻す（判定が古い世界を見ていた場合の保険も兼ねる）

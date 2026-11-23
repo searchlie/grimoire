@@ -25,6 +25,11 @@ func test_floor_breaks_when_stepped_on():
 	assert_false(floor_node.broken)
 	await _step_on_floor()
 	assert_true(floor_node.broken, "上から乗ると壊れる")
+	# 壊れた直後は落ち始めたばかりなので、床より下に出るまで待つ（固定フレームだと境目でぶれる）
+	for i in 60:
+		if main.player.position.y > floor_node.position.y:
+			break
+		await wait_physics_frames(1)
 	assert_gt(main.player.position.y, floor_node.position.y, "床を抜けて下へ落ちる")
 
 func test_quick_load_restores_floor():

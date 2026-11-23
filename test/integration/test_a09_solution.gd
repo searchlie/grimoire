@@ -16,7 +16,7 @@ extends GutTest
 ##      もう一方は広間の右端 (500,192)。マージ → (500,≈125) で P へ。着地して分岐（=mp）。
 ##   3. 一方を sA へ reset し、広間の右端 (500,192) へ歩いてコミット。mp とマージすると
 ##      LCA は sA なので → (500,192)。「P の子孫で広間にいる」コミットになる。
-##   4. そこで分岐し、一方を d へ reset して、広間の側からマージ。LCA は s1 なので → (500,320)＝岩の中（=y）。
+##   4. そこで分岐し、一方を d へ reset してマージ。LCA は s1 なので → (500,320)＝岩の中（=y）。
 ##   5. mp へ reset し、P を右端 (560,128) まで歩いて分岐。一方を y へ reset し、もう一方へ切り替えて
 ##      マージ。LCA は mp なので → (560,320)＝G。下の出口へ落ちる。
 
@@ -247,11 +247,6 @@ func test_five_merges_reach_lower_right():
 	await _reset(d)
 	_trace("reset d")
 	assert_almost_eq(player.position.y, Q_Y, 2.0, "d（Q の底）に戻った")
-	# 広間の側（ruby）からマージする。マージのコミットの親が [広間の側, d] の順になり、
-	# マージ 5 の LCA を探すとき（相手の先頭から幅優先で最初に見つかった共通の祖先）に
-	# d 側の s1 より先に mp が見つかる。sapphire（d）からマージすると LCA が s1 になってコンフリクトする
-	await _press(&"switch_branch")
-	assert_eq(main.current_branch, "ruby")
 	await _press(&"merge_branch")  # マージ 4
 	assert_eq(main.current_branch, "amethyst", "マージ 4")
 	_trace("in stone")

@@ -118,3 +118,58 @@ func test_three_way_merge_only_one_side_changes():
 	for item in Hamt.hamt_iter(commit.root):
 		d[item[0]] = item[1]
 	assert_eq(d["b"], 99)
+
+## 古い共通祖先へ近道があっても、新しい方（Git の merge-base と同じ）を返す
+## s1 → mp → x、mp → c1 → c2 → y、s1 → d → y
+func test_find_lca_prefers_newest_over_shortcut():
+	var store = Store.new()
+	var s1 = store.add_commit({"a": 0}, [])
+	var mp = store.add_commit({"a": 1}, [s1])
+	var x = store.add_commit({"a": 2}, [mp])
+	var c1 = store.add_commit({"a": 3}, [mp])
+	var c2 = store.add_commit({"a": 4}, [c1])
+	var d = store.add_commit({"a": 5}, [s1])
+	var y = store.add_commit({"a": 6}, [d, c2])
+	assert_eq(Merge.find_lca(store, x, y), mp)
+	assert_eq(Merge.find_lca(store, y, x), mp)
+
+## マージの親の順で LCA が変わらない
+func test_find_lca_independent_of_parent_order():
+	var store = Store.new()
+	var s1 = store.add_commit({"a": 0}, [])
+	var mp = store.add_commit({"a": 1}, [s1])
+	var x = store.add_commit({"a": 2}, [mp])
+	var c = store.add_commit({"a": 3}, [mp])
+	var m1 = store.add_commit({"a": 4}, [s1])
+	var d = store.add_commit({"a": 5}, [m1])
+	var c2 = store.add_commit({"a": 6}, [c])
+	var y1 = store.add_commit({"a": 7}, [d, c2])
+	var y2 = store.add_commit({"a": 7}, [c2, d])
+	assert_eq(Merge.find_lca(store, x, y1), mp)
+	assert_eq(Merge.find_lca(store, x, y2), mp)
+
+## criss-cross：互いをマージし合い、最良の共通祖先が 2 つある
+## base → a1, base → b1, m_a = merge(a1, b1), m_b = merge(b1, a1)
+func _criss_cross_store() -> Array:
+	var store = Store.new()
+	var base = store.add_commit({"k": 0}, [])
+	var a1 = store.add_commit({"k": 1}, [base])
+	var b1 = store.add_commit({"k": 2}, [base])
+	var m_a = store.add_commit({"k": 1}, [a1, b1])
+	var m_b = store.add_commit({"k": 2}, [b1, a1])
+	var a2 = store.add_commit({"k": 3}, [m_a])
+	var b2 = store.add_commit({"k": 4}, [m_b])
+	return [store, a1, b1, a2, b2]
+
+func test_find_merge_bases_criss_cross():
+	var t = _criss_cross_store()
+	var bases = Merge.find_merge_bases(t[0], t[3], t[4])
+	bases.sort()
+	assert_eq(bases, [t[1], t[2]])
+	assert_eq(Merge.find_lca(t[0], t[3], t[4]), Merge.CRISS_CROSS)
+
+func test_three_way_merge_criss_cross_fails():
+	var t = _criss_cross_store()
+	var res = Merge.three_way_merge(t[0], t[3], t[4])
+	assert_false(res.ok)
+	assert_eq(res.error, Merge.CRISS_CROSS_ERROR)

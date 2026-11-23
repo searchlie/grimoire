@@ -1,7 +1,8 @@
 ## 3-way マージと LCA（最近共通祖先）探索の GDScript 移植。
 ##
 ## マージの基本アルゴリズム:
-##     1. BFS で ours と theirs の LCA を探す。
+##     1. ours と theirs の LCA（Git の merge-base と同じ最良の共通祖先）を探す。
+##        最良の共通祖先が 2 つ以上ある（criss-cross）場合はマージしない。
 ##     2. LCA が ours または theirs と一致する場合は fast-forward（新コミット不要）。
 ##     3. 3-way マージ: 各キーについて ancestor/ours/theirs の3値を比較し、
 ##        変更を自動解決するかコンフリクトとして報告する。
@@ -40,43 +41,69 @@ static func _value_equals(a: Variant, b: Variant) -> bool:
 	return a == b
 
 
-## 2つのコミット ID の最近共通祖先（LCA）を BFS で探索して返す。
+## find_lca の返り値：最良の共通祖先が 2 つ以上ある（criss-cross）
+const CRISS_CROSS := -2
+## three_way_merge が criss-cross で失敗したときの error
+const CRISS_CROSS_ERROR := "criss-cross merge"
+
+
+## id とその祖先すべての集合（id → true）
+static func _ancestors(store, id: int) -> Dictionary:
+	var out: Dictionary = {}
+	var queue: Array[int] = [id]
+	while queue.size() > 0:
+		var cid: int = queue.pop_front()
+		if out.has(cid):
+			continue
+		out[cid] = true
+		var cres = store.get_commit(cid)
+		if cres.ok:
+			for pid in cres.value.parents:
+				queue.append(pid)
+	return out
+
+
+## 2つのコミットの最良の共通祖先（Git の merge-base --all と同じ）を返す。
+## 共通祖先のうち、ほかの共通祖先の祖先になっていないもの。手数や親の順には左右されない。
 ##
-## コミットグラフは DAG（有向非巡回グラフ）であることを前提とする。
-## a の全祖先を先に収集し、次に b 側を BFS しながら a の祖先集合と照合する。
-## b 側の BFS で最初に見つかったものが LCA。
+## @return: コミット ID の配列（昇順）。共通祖先がなければ空。
+static func find_merge_bases(store, a: int, b: int) -> Array[int]:
+	var anc_a := _ancestors(store, a)
+	var anc_b := _ancestors(store, b)
+	var common: Array[int] = []
+	for cid in anc_a:
+		if anc_b.has(cid):
+			common.append(cid)
+	# ほかの共通祖先の（真の）祖先を除く
+	var dominated: Dictionary = {}
+	for cid in common:
+		if dominated.has(cid):
+			continue
+		for anc in _ancestors(store, cid):
+			if anc != cid:
+				dominated[anc] = true
+	var bases: Array[int] = []
+	for cid in common:
+		if not dominated.has(cid):
+			bases.append(cid)
+	bases.sort()
+	return bases
+
+
+## 2つのコミット ID の最近共通祖先（LCA）を返す（Git の merge-base と同じ）。
 ##
 ## @param store: コミットグラフを保持する Store。
 ## @param a: 一方のコミット ID（int）。
 ## @param b: 他方のコミット ID（int）。
-## @return: LCA のコミット ID（int）。共通祖先が存在しない場合は -1。
+## @return: LCA のコミット ID（int）。共通祖先が存在しない場合は -1、
+##          最良の共通祖先が 2 つ以上ある（criss-cross）場合は CRISS_CROSS。
 static func find_lca(store, a: int, b: int) -> int:
-	var ancestors_a: Dictionary = {}
-	var queue: Array[int] = [a]
-	while queue.size() > 0:
-		var cid = queue.pop_front()
-		if ancestors_a.has(cid):
-			continue
-		ancestors_a[cid] = true
-		var cres = store.get_commit(cid)
-		if cres.ok:
-			for pid in cres.value.parents:
-				queue.append(pid)
-
-	queue = [b]
-	var visited: Dictionary = {}
-	while queue.size() > 0:
-		var cid = queue.pop_front()
-		if visited.has(cid):
-			continue
-		visited[cid] = true
-		if ancestors_a.has(cid):
-			return cid
-		var cres = store.get_commit(cid)
-		if cres.ok:
-			for pid in cres.value.parents:
-				queue.append(pid)
-	return -1
+	var bases := find_merge_bases(store, a, b)
+	if bases.is_empty():
+		return -1
+	if bases.size() > 1:
+		return CRISS_CROSS
+	return bases[0]
 
 
 ## 3-way マージを実行し、マージ結果のコミット ID を含む Result を返す。
@@ -105,6 +132,8 @@ static func three_way_merge(store, ours_id: int, theirs_id: int, resolver: Calla
 		return PMapResult.new(true, ours_id)
 
 	var lca_id = find_lca(store, ours_id, theirs_id)
+	if lca_id == CRISS_CROSS:
+		return PMapResult.new(false, null, CRISS_CROSS_ERROR, {})
 
 	# fast-forward
 	if lca_id == ours_id:

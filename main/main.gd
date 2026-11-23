@@ -53,9 +53,6 @@ var _lca_fade_tween: Tween
 @onready var lca := $SubViewportContainer/SubViewport/Stage/LCA
 @onready var lca_to_ruby := $SubViewportContainer/SubViewport/Stage/LcaToRuby
 @onready var lca_to_sapphire := $SubViewportContainer/SubViewport/Stage/LcaToSapphire
-@onready var clock := $SubViewportContainer/SubViewport/Stage/Clock
-@onready var to_ruby := $SubViewportContainer/SubViewport/Stage/ToRuby
-@onready var to_sapphire := $SubViewportContainer/SubViewport/Stage/ToSapphire
 @onready var shutter_sound := $ShutterSound
 @onready var rewind_sound := $RewindSound
 @onready var beep_sound := $BeepSound
@@ -852,11 +849,6 @@ func merge_branch() -> void:
 		var t := spell.fizzle("git merge " + another_branch, "CONFLICT (content): Merge conflict",
 			player.position, FX_COLORS[current_branch])
 		get_tree().create_timer(t).timeout.connect(beep_sound.play)
-		clock.position = lca.position
-		to_ruby.position = lca.position
-		to_ruby.look_at($SubViewportContainer/SubViewport/Stage/ruby.position)
-		to_sapphire.position = lca.position
-		to_sapphire.look_at($SubViewportContainer/SubViewport/Stage/sapphire.position)
 
 # ---- いしのなかにいる ----
 

@@ -42,32 +42,39 @@ func after_each():
 	get_tree().current_scene = null
 	await wait_physics_frames(2)
 
+func _accept() -> void:
+	var ev := InputEventAction.new()
+	ev.action = &"ui_accept"
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await wait_physics_frames(2)
+	ev = ev.duplicate()
+	ev.pressed = false
+	Input.parse_input_event(ev)
+	await wait_physics_frames(2)
+
 ## 吹き出しを閉じるまで決定キーを送る
 func _close_dialogue() -> void:
 	for i in 20:
 		await s.frames(30)
 		if not CrystalBall.talking:
 			break
-		var ev := InputEventAction.new()
-		ev.action = &"ui_accept"
-		ev.pressed = true
-		Input.parse_input_event(ev)
-		await s.frames(2)
-		ev = ev.duplicate()
-		ev.pressed = false
-		Input.parse_input_event(ev)
+		await _accept()
 	await s.frames(10)
 
 ## a_11・a_12 は同じ形：左下から入り、左右の足場を登って y=192 の通路へ、右へ歩いて鍵付き扉を開ける
 func _climb_and_unlock() -> void:
-	await s.land()
-	await s.walk(1, 110.0)  # 縦穴の中へ（左の通路の天井の下では跳べない）
-	await s.hop(262.0, 80.0)  # 左の足場
-	await s.hop(198.0, 150.0)  # 右の足場 → 通路
+	await _climb_to_corridor()
 	await s.walk(1, 262.0)  # 扉の前（扉に当たって止まる）
 	await s.press(&"move_up")
 	await s.frames(90)
 	assert_true(main.room.get_node("KeyDoor").opened, "%s の扉を開けた" % main.room.scene_file_path.get_file())
+
+func _climb_to_corridor() -> void:
+	await s.land()
+	await s.walk(1, 110.0)  # 縦穴の中へ（左の通路の天井の下では跳べない）
+	await s.hop(262.0, 80.0)  # 左の足場
+	await s.hop(198.0, 150.0)  # 右の足場 → 通路
 
 ## a_04 の右上の足場から真上に跳んで a_11 へ
 func _a04_to_a11() -> void:
@@ -84,7 +91,7 @@ func _a04_to_a11() -> void:
 ##   3. sapphire（K のまま）：足場から真上に跳んで a_11 へ。足場を登って寝室の扉を開け、コミット。
 ##   4. マージ。LCA は K。位置は sapphire の a_11、鍵は両方「使用済み」で同じ、扉 2 つと宝箱は片方ずつの変更
 ##      → 指輪を持って寝室の扉の内側にいる。
-##   5. 書見台の魔導書を調べる → 罠が跳ね返り、エンディングへ。
+##   5. 書見台の魔導書を調べ、「魔導書を取り返しますか？」に「はい」→ 罠が跳ね返り、エンディングへ。
 func test_reach_ending():
 	# --- 1. 鍵を拾って K ---
 	await s.land()
@@ -140,10 +147,44 @@ func test_reach_ending():
 	await s.walk(1, 519.0)
 	s.trace("grimoire")
 	await s.press(&"move_up")
-	for i in 600:
+	# 「魔導書を取り返しますか？」→ 先頭の「はい」を選ぶ（決定キーで文字送り → 選択）
+	for i in 40:
 		var cur := get_tree().current_scene
 		if cur and cur.scene_file_path == ENDING:
 			break
-		await s.frames(1)
+		if is_instance_valid(main) and main.get_tree() and not GrimoireTrap.deathcartes_gone:
+			await _accept()
+		await s.frames(30)
 	assert_true(GrimoireTrap.deathcartes_gone, "デスカルテスが渦に消えた")
 	assert_eq(get_tree().current_scene.scene_file_path, ENDING, "エンディングに入った")
+
+## 魔導書を調べると選択肢が出る。「いいえ」なら何も起きず、もう一度調べられる
+func test_grimoire_no():
+	main.enter_room(A11, &"down")
+	await s.wait_transition(A04)
+	main.room.get_node("KeyDoor").set_opened(true)
+	await _climb_to_corridor()
+	await s.walk(1, 519.0)
+	await s.press(&"move_up")
+	await s.frames(30)
+	assert_true(CrystalBall.talking, "問いが出た")
+	await s.frames(60)  # 文字送りが終わり、選択肢が出るまで待つ
+	var down := InputEventAction.new()
+	down.action = &"ui_down"
+	down.pressed = true
+	Input.parse_input_event(down)
+	await s.frames(2)
+	down = down.duplicate()
+	down.pressed = false
+	Input.parse_input_event(down)
+	await s.frames(10)
+	await _accept()  # 「いいえ」
+	await _close_dialogue()
+	assert_false(CrystalBall.talking, "会話が閉じた")
+	assert_eq(main.room.scene_file_path, A11, "罠は動かない（部屋は a_11 のまま）")
+	assert_true(main.player.visible, "エヴェレッタは吸い込まれていない")
+	assert_false(GrimoireTrap.deathcartes_gone)
+	await s.press(&"move_up")
+	await s.frames(30)
+	assert_true(CrystalBall.talking, "もう一度調べられる")
+	await _close_dialogue()

@@ -1,5 +1,6 @@
 class_name GrimoireTrap extends Area2D
-## 魔法の罠つきの魔導書（a_11 デスカルテスの部屋）。近くで ↑（move_up）を押すと、エヴェレッタの背後に渦（effects/vortex.tscn）が開く。
+## 魔法の罠つきの魔導書（a_11 デスカルテスの部屋）。近くで ↑（move_up）を押すと「魔導書を取り返しますか？」と聞く。
+## 「はい」でエヴェレッタの背後に渦（effects/vortex.tscn）が開く。「いいえ」なら何も起きない。
 ## ・鏡の指輪なし：エヴェレッタが吸い込まれる → ベッドのデスカルテスの鼻提灯が割れて起き上がり、ひとこと言う
 ##   → 暗転して target_room の target_entrance へ飛ぶ
 ## ・鏡の指輪あり：罠が跳ね返り、パジャマ姿のデスカルテスがベッドから飛び出して渦に吸われる → 一拍おいてエンディング
@@ -19,6 +20,14 @@ const VORTEX_SCENE := preload("res://effects/vortex.tscn")
 const PAJAMA_TEXTURE := preload("res://assets/sprites/deathcartes_pajama.png")
 const MIRROR_RING := "鏡の指輪"
 const LINE_WITHOUT_RING := "デスカルテス: またネズミが罠にかかったか…"
+## 調べたときの問い。「はい」を選ぶと answer_yes が true になる（Dialogue Manager の選択肢。self はこのノード）
+const QUESTION := "~ start
+魔導書を取り返しますか？
+- はい
+	set answer_yes = true
+- いいえ
+	エヴェレッタ: …やめておこう。
+=> END"
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16
 ## 渦の中心の、プレイヤーの足元からの位置。x は魔導書と反対側（背後）にずらす量
@@ -47,6 +56,8 @@ static var deathcartes_gone := false
 
 var _player: CharacterBody2D
 var _busy := false
+## 問いで「はい」を選んだか
+var answer_yes := false
 
 @onready var _hint: Hint = $Hint
 
@@ -77,12 +88,22 @@ func _physics_process(_delta: float) -> void:
 
 func _spring() -> void:
 	_busy = true
-	# 演出中は C / R / Shift / ポーズなどを止める（会話中と同じフラグを借りる）
+	# 問い・演出中は C / R / Shift / ポーズなどを止める（会話中と同じフラグを借りる）
 	CrystalBall.talking = true
 	_hint.visible = false
 	var player := _player
 	player.velocity = Vector2.ZERO
 	player.set_physics_process(false)
+
+	answer_yes = false
+	await _say_text(QUESTION)
+	if not answer_yes:
+		CrystalBall.talking = false
+		_busy = false
+		_hint.visible = _player != null
+		if is_instance_valid(player):
+			player.set_physics_process(true)
+		return
 
 	# 背後＝魔導書と反対側。渦は部屋に足すので、部屋より後に描かれるプレイヤーの後ろに出る
 	var side := signf(player.global_position.x - global_position.x)
@@ -190,10 +211,14 @@ func _play_twist_sound() -> void:
 
 ## 画面下の吹き出しで 1 行しゃべらせ、閉じるまで待つ
 func _say(line: String) -> void:
-	var res := DialogueManager.create_resource_from_text("~ start
+	await _say_text("~ start
 %s
 => END" % line)
-	var balloon_root := DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, res, "start")
+
+## Dialogue Manager の台本（~ start から）を吹き出しで出し、閉じるまで待つ。台本の中の self はこのノード
+func _say_text(text: String) -> void:
+	var res := DialogueManager.create_resource_from_text(text)
+	var balloon_root := DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, res, "start", [self])
 	var balloon: Control = balloon_root.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()
 	balloon.theme.default_font_size = BALLOON_FONT_SIZE

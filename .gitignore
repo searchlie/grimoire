@@ -5,3 +5,5 @@ addons/*
 *.tmp
 export/
 even-terminal*
+# 解法マップの中間ファイル（tools/solution_map.py が PNG と一緒に書き出す）
+docs/solutions/*.html

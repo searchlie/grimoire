@@ -218,6 +218,19 @@ LLM がエディタ経由でゲームを操作するときのコツ:
 - 歩くと 1 フレームに約 4.67px 進む。踏み切る位置は 1px 単位で詰め、届くかどうかは実測で確かめる（`player.is_on_floor()` と位置を、踏み切ったフレームで記録する）。
 - コヨーテタイムを使う手順を書くのは、床の上から届かないことを実測で確かめたときだけにする。その場合は実測値をコメントに残す。
 
+#### 解法マップの作り方
+
+部屋ごとに、解法の経路をスクリーンショットに描き込んだ図を `docs/solutions/<部屋>.png` に置く（例：`docs/solutions/a_09.png`）。解法スクリプトの手順を人が一目で追えるようにするため。
+
+1. **部屋のスクリーンショットを撮る。** Open Godot MCP で `main/main.tscn` を起動し、`godot_exec` で `get_tree().current_scene.enter_room("res://levels/rooms/a/a_09.tscn", &"left")` と `current_scene.player.visible = false`（プレイヤーを消す）を実行してから、`godot_screenshot game` で撮る。640×352 の画面がそのまま部屋の座標になる。`docs/solutions/<部屋>_room.png` として保存する。
+2. **点と線を JSON に書く。** `docs/solutions/<部屋>.json` に、解法スクリプトを実行したときの座標（`_trace` の出力）を使って書く。書き方は `docs/solutions/a_09.json` を手本にする。
+   - `elements` の `line`：`pts` の点を順に結ぶ矢印。`kind` は `walk`（歩く・跳ぶ・落ちる、実線）、`merge`（マージ。2 本の先頭から結果へ、破線）、`reset`（グラフで reset、点線）。
+   - `elements` の `point`：`at` の位置に点、`label` があれば文字。`offset` で文字の位置をずらし、`anchor`（`start` / `middle` / `end`）で揃え方を変える。
+   - `stage`：色分けに使う段階の番号。0 はスタートからの移動や準備（白）。1 以降は何回目のマージのための動きか。
+   - `steps`：図の下に並べる説明。`[段階, 見出し, 説明]` の配列。
+3. **書き出す。** `python tools/solution_map.py docs/solutions/<部屋>.json` で、同じ名前の `.html` と `.png` ができる（PNG は Chrome のヘッドレスモードで撮る）。
+4. **PNG を見て直す。** ラベルどうしや線との重なり、文字の切れがないか確かめ、`offset` を調整して 3 に戻る。
+
 ## 主な規約と注意点
 
 - **GDScript のインデント**：タブ、スペース不可（`.vscode/settings.json`）

@@ -8,8 +8,11 @@ extends GutTest
 ##   どこからも歩いて行けない区画が 3 つ：右上 P（x 480〜576, 床 y=128）、
 ##   左下 Q（x 128〜160 の底 y=320 ほか）、右下 G（x 512〜608, 下の出口へ抜ける）。
 ##
+##   ほかに 1 マスの小部屋が 2 つ：右上 R（x 544〜576, 床 y=64）、左下 L（x 64〜96, 床 y=320）。
+##
 ## マージの規則：軸ごとに、片側が LCA から動いていなければもう一方の値を採る。
-## 正解（座標は x, y）：
+## 想定の解法（壁の中に入らない）は test_intended_solution の上に書いた。
+## 別解（岩の中を経由する。座標は x, y）：
 ##   1. 穴の右の縁 (220,192) で分岐。一方は穴を跳び越えて (144,192)=s1、もう一方は穴の底 (220,256)。
 ##      マージ → (144,256) で Q へ。底に落ちて (144,320)=d をコミット。
 ##   2. s1 へ reset。くぼみの下 (432,192) で分岐。一方は跳んだ頂点 (432,≈125)=sA、
@@ -145,8 +148,8 @@ func _step_off(dir: float) -> void:
 		await wait_physics_frames(1)
 	await _land()
 
-## 正解手順
-func test_five_merges_reach_lower_right():
+## 別解：岩の中を経由する
+func test_five_merges_via_stone():
 	await _land()
 	_trace("start")
 	assert_almost_eq(player.position.y, CORRIDOR_Y, 2.0, "上の通路にいる")
@@ -275,6 +278,163 @@ func test_five_merges_reach_lower_right():
 	assert_almost_eq(player.position.x, GOAL_X, main.POS_TOLERANCE, "G の上にいる")
 
 	# G を落ちて下の出口から出る
+	for i in 120:
+		if main.room.scene_file_path != A09:
+			break
+		await wait_physics_frames(1)
+	_trace("goal")
+	assert_ne(main.room.scene_file_path, A09, "右下の下の出口から出た")
+
+## 右上 P の床から真上の縦穴（x 480〜512）で跳び、頂点が R の高さに入るのを待つ。R に収まる足元の y
+const R_Y := 64.0
+## 上の通路で最初に分岐する x（穴の右の縁から降りた x≈217.5 と 8px 以内）
+const CORRIDOR_BRANCH_X := 214.0
+## 左下の小部屋 L の x（x 64〜96）
+const L_X := 80.0
+## Q の左の段（x 64〜128, 床 y=256）の右端。半幅 6.5px ぶん x=134.5 まで立っていられる
+## 寄せる目標はその手前。底へ落ちると x≈137 になるので、差を POS_TOLERANCE（8px）以内に収める
+const Q_LEDGE_X := 133.5
+
+## 想定の解法（座標は x, y）：
+##   0. 上の通路の (80,64)=b でコミットしておく（最後のマージの LCA になる）。
+##   1. 通路 (214,64) で分岐。一方は通路を (132,64)、もう一方は縦穴から広間へ降り、
+##      穴の右の縁から底 (217,256) へ。マージ → (132,256) で Q の左の段の右端に立つ。
+##   2. 右上の小部屋への行き方を 180 度回したもの：段の右端で分岐し、一方は右へ一歩出て
+##      縦の通り道の底 (135,320) へ落ち（y だけ）、もう一方は段を左 (80,256) へ歩く（x だけ）。
+##      マージ → (80,320)＝左下の小部屋 L（=l）。
+##   3. b へ reset。縦穴から広間へ降り、くぼみの下 (432,192) で分岐。一方は跳んだ頂点 (432,≈125)、
+##      もう一方は広間の右端 (500,192)。マージ → (500,≈125) で P へ。
+##   4. P の床 (500,128) で分岐。一方は真上の縦穴で跳んだ頂点 (500,≈60)（y だけ）、もう一方は P の右
+##      (560,128)（x だけ）。マージ → (560,≈60)＝右上の小部屋 R（=r）。
+##   5. r で分岐し、一方を l へ reset。もう一方へ切り替えてマージ。LCA は b なので → (560,320)＝G。
+func test_intended_solution():
+	await _land()
+	_trace("start")
+
+	# --- 0. 最後のマージの LCA ---
+	await _walk(1, L_X)
+	_trace("b")
+	await _press(&"quick_save")
+	var b := _head("amethyst")
+
+	# --- 1. Q の左の段の右端へ ---
+	await _walk(1, CORRIDOR_BRANCH_X)
+	_trace("corridor branch")
+	assert_almost_eq(player.position.y, CORRIDOR_Y, 2.0, "上の通路にいる")
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "sapphire")
+	await _walk(-1, Q_LEDGE_X + 8.0)
+	await _nudge(-1, Q_LEDGE_X)
+	_trace("c")
+	await _press(&"quick_save")
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "ruby")
+	await _walk(1, SHAFT_X)
+	await _land()
+	await _walk(-1, PIT_EDGE_X + 20.0)
+	await _nudge(-1, PIT_EDGE_X)
+	await _step_off(-1)
+	_trace("pit bottom")
+	assert_almost_eq(player.position.y, PIT_Y, 2.0, "穴の底にいる")
+	assert_almost_eq(player.position.x, CORRIDOR_BRANCH_X, main.POS_TOLERANCE, "分岐位置の真下")
+	await _press(&"quick_save")
+	await _press(&"merge_branch")  # マージ 1
+	assert_eq(main.current_branch, "amethyst", "マージ 1")
+	await _land()
+	_trace("Q ledge")
+	assert_almost_eq(player.position.y, PIT_Y, 2.0, "Q の左の段に立っている")
+	assert_lt(player.position.x, 134.5, "段の右端（縦の通り道に落ちない位置）")
+
+	# --- 2. 左下の小部屋 L へ（右上の小部屋への行き方を 180 度回したもの）---
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "sapphire")
+	var ledge_x := player.position.x
+	await _step_off(1)  # 右へ一歩出て、縦の通り道の底へ（y だけ変える）
+	_trace("Q bottom")
+	assert_almost_eq(player.position.y, Q_Y, 2.0, "縦の通り道の底にいる")
+	assert_almost_eq(player.position.x, ledge_x, main.POS_TOLERANCE, "段の右端の真下")
+	await _press(&"quick_save")
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "ruby")
+	await _walk(-1, L_X)  # 段を左へ（x だけ変える）
+	_trace("left step")
+	assert_almost_eq(player.position.y, PIT_Y, 2.0, "段の上にいる")
+	await _press(&"quick_save")
+	await _press(&"merge_branch")  # マージ 2
+	assert_eq(main.current_branch, "amethyst", "マージ 2")
+	assert_false(player.in_stone, "石の中に入っていない")
+	await _land()
+	_trace("L")
+	assert_almost_eq(player.position.y, Q_Y, 2.0, "左下の小部屋の床にいる")
+	assert_between(player.position.x, 70.5, 89.5, "左下の小部屋（x 64〜96）にいる")
+	var l := _head("amethyst")
+
+	# --- 3. 右上 P へ ---
+	await _reset(b)
+	await _land()
+	_trace("reset b")
+	await _walk(1, SHAFT_X)
+	await _land()
+	await _walk(1, NOOK_X)
+	_trace("under nook")
+	await _press(&"switch_branch")
+	Input.action_press("jump")
+	for i in 60:
+		if player.position.y <= P_Y:
+			break
+		await wait_physics_frames(1)
+	await _press(&"quick_save")
+	_trace("nook apex")
+	await _land()
+	Input.action_release("jump")
+	await _press(&"switch_branch")
+	await _walk(1, EAST_X)
+	await _press(&"quick_save")
+	await _press(&"merge_branch")  # マージ 3
+	assert_eq(main.current_branch, "amethyst", "マージ 3")
+	assert_false(player.in_stone)
+	await _land()
+	_trace("P")
+	assert_almost_eq(player.position.y, P_Y, 2.0, "P の床にいる")
+
+	# --- 4. 右上の小部屋 R へ ---
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "sapphire")
+	Input.action_press("jump")
+	for i in 60:
+		if player.position.y <= R_Y:
+			break
+		await wait_physics_frames(1)
+	await _press(&"quick_save")
+	var r_apex_y: float = main.store.checkout_commit(_head("sapphire")).value["player_pos_y"] - main.room.world_offset.y
+	_trace("P shaft apex y=%s" % r_apex_y)
+	assert_between(r_apex_y, R_Y - 7.0, R_Y, "頂点は R の床の高さ（体が R の 1 マスに収まる）")
+	await _land()
+	Input.action_release("jump")
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "ruby")
+	await _walk(1, GOAL_X)
+	_trace("P right")
+	await _press(&"quick_save")
+	await _press(&"merge_branch")  # マージ 4
+	assert_eq(main.current_branch, "amethyst", "マージ 4")
+	assert_false(player.in_stone, "石の中に入っていない")
+	await _land()
+	_trace("R")
+	assert_almost_eq(player.position.y, R_Y, 2.0, "右上の小部屋の床にいる")
+
+	# --- 5. G へ ---
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "sapphire")
+	await _reset(l)
+	_trace("reset l")
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "ruby")
+	await _press(&"merge_branch")  # マージ 5
+	assert_eq(main.current_branch, "amethyst", "マージ 5")
+	_trace("merged")
+	assert_false(player.in_stone, "石の中に入っていない")
+	assert_almost_eq(player.position.x, GOAL_X, main.POS_TOLERANCE, "G の上にいる")
 	for i in 120:
 		if main.room.scene_file_path != A09:
 			break

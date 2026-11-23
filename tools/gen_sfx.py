@@ -260,6 +260,39 @@ def delete_buzz():
 	return buf
 
 
+# criss-cross のマージの失敗「シャラララーン⋯」：ハープのグリッサンドのように上がるきらきらした音の連なり
+# （ペンタトニックで 2 オクターブ半）→ 最後に長く伸びる和音（ベル寄りの倍音＋細かい揺れ）。
+# 長さは画面のチェック柄（流れ込み 0.35 秒＋留め 0.8 秒＋消える 0.5 秒）と揃える
+SPARKLE_STEP = 0.045
+SPARKLE_NOTES = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637]
+CHORD = [1047, 1319, 1568, 2093, 2637]
+CHORD_DUR = 1.6
+
+
+def criss_cross():
+	tracks, offsets = [], []
+	for i, f in enumerate(SPARKLE_NOTES):
+		d = 0.5
+		tracks.append(tone(lambda t, f=f: f, d, attack=0.002, release=d, vol=0.12, harmonics=(1.0, 0.0, 0.0)))
+		offsets.append(i * SPARKLE_STEP)
+		# 鈴寄りの倍音（2.76 倍）を少し
+		tracks.append(tone(lambda t, f=f: f * 2.76, d * 0.4, attack=0.002, release=d * 0.4, vol=0.03, harmonics=(1.0, 0.0, 0.0)))
+		offsets.append(i * SPARKLE_STEP)
+	top = len(SPARKLE_NOTES) * SPARKLE_STEP
+	for k, f in enumerate(CHORD):
+		# 少しずつ音程をずらして重ね、ゆっくり揺れるきらめきにする
+		for det in (-1.5, 1.5):
+			tracks.append(tone(lambda t, f=f, det=det: f + det + 2.0 * math.sin(2 * math.pi * 5.5 * t),
+				CHORD_DUR, attack=0.01, release=CHORD_DUR, vol=0.07, harmonics=(1.0, 0.0, 0.15)))
+			offsets.append(top + k * 0.012)
+	buf = mix(*tracks, offsets=offsets)
+	fade = int(0.2 * RATE)
+	n = len(buf)
+	for i in range(fade):
+		buf[n - fade + i] *= 1.0 - i / fade
+	return buf
+
+
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())
@@ -271,3 +304,4 @@ if __name__ == "__main__":
 	write("key_unlock.wav", key_unlock())
 	write("glass_shatter.wav", glass_shatter())
 	write("delete_buzz.wav", delete_buzz())
+	write("criss_cross.wav", criss_cross())

@@ -31,6 +31,8 @@ var _tween: Tween
 var _command := ""
 ## 失敗で割れて落ちている文字（部屋を移ったら消すため）
 var _pieces: Array[Label] = []
+## 1 文字ずつ色を変えたエラー文の文字（子の Label）
+var _colored: Array[Label] = []
 
 func _init() -> void:
 	var ls := LabelSettings.new()
@@ -56,7 +58,8 @@ func cast(command: String, feet: Vector2, color: Color) -> void:
 
 ## 詠唱の失敗。error は崩れた跡に出す本物の git のエラー文。
 ## 文字が割れるまでの秒数を返す（ブザーをその瞬間に合わせるため）
-func fizzle(command: String, error: String, feet: Vector2, color: Color) -> float:
+## error_colors を渡すと、エラー文を 1 文字ずつその色で順に塗る（空白は数えない。criss-cross の赤・青交互）
+func fizzle(command: String, error: String, feet: Vector2, color: Color, error_colors: Array = []) -> float:
 	_start(command, feet, color)
 	# サブコマンド（merge など）までは読ませて、そこで止まる。引数があれば引数は記号のまま崩れる
 	var sub_end := command.find(" ", command.find(" ") + 1)
@@ -71,7 +74,7 @@ func fizzle(command: String, error: String, feet: Vector2, color: Color) -> floa
 	_tween.tween_callback(_shatter)
 	# 破片が少し散ってから、跡に本物のエラー文
 	_tween.tween_interval(ERROR_DELAY)
-	_tween.tween_callback(_show_error.bind(error, feet))
+	_tween.tween_callback(_show_error.bind(error, feet, error_colors))
 	_tween.tween_interval(ERROR_HOLD)
 	_tween.tween_property(self, "modulate:a", 0.0, FADE_TIME)
 	return reveal_time + FLICKER_TIME
@@ -81,6 +84,7 @@ func _start(command: String, feet: Vector2, color: Color) -> void:
 	if _tween:
 		_tween.kill()
 	_command = command
+	_clear_colored()
 	label_settings.font_color = Color.WHITE
 	label_settings.outline_color = color.darkened(0.6)
 	label_settings.shadow_color = Color(color, 0.55)
@@ -129,12 +133,46 @@ func _shatter() -> void:
 		t.chain().tween_callback(func(): _pieces.erase(piece); piece.queue_free())
 	text = ""
 
-func _show_error(error: String, feet: Vector2) -> void:
+func _show_error(error: String, feet: Vector2, colors: Array = []) -> void:
 	label_settings.font_color = FAIL_COLOR
 	label_settings.outline_color = FAIL_COLOR.darkened(0.7)
 	label_settings.shadow_color = Color(FAIL_COLOR, 0.4)
 	modulate = Color.WHITE
 	_place(error, feet)
+	if colors.is_empty():
+		return
+	# 1 文字ずつ子の Label にして色を変える。自分は大きさと位置だけ受け持ち、文字は透明にする
+	# （子なので、最後の modulate のフェードで一緒に消える）
+	label_settings.font_color = Color.TRANSPARENT
+	label_settings.outline_color = Color.TRANSPARENT
+	label_settings.shadow_color = Color.TRANSPARENT
+	var font_size := label_settings.font_size
+	var full_w := FONT.get_string_size(error, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var left := (size.x - full_w) / 2.0
+	var k := 0
+	for i in error.length():
+		var c := error[i]
+		if c == " ":
+			continue
+		var col: Color = colors[k % colors.size()]
+		k += 1
+		var piece := Label.new()
+		var ls: LabelSettings = label_settings.duplicate()
+		ls.font_color = col
+		ls.outline_color = col.darkened(0.7)
+		ls.shadow_color = Color(col, 0.4)
+		piece.label_settings = ls
+		piece.text = c
+		piece.position = Vector2(left + FONT.get_string_size(error.substr(0, i), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x, 0)
+		add_child(piece)
+		_colored.append(piece)
+
+## 1 文字ずつ色を変えたエラー文の子 Label を消す
+func _clear_colored() -> void:
+	for p in _colored:
+		if is_instance_valid(p):
+			p.queue_free()
+	_colored.clear()
 
 ## 左から n 文字は本当の文字、残りは記号（空白はそのまま）
 func _reveal(n: float) -> void:
@@ -158,6 +196,7 @@ func cancel() -> void:
 		_tween = null
 	modulate.a = 0.0
 	text = ""
+	_clear_colored()
 	for p in _pieces:
 		if is_instance_valid(p):
 			p.queue_free()

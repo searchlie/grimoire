@@ -115,7 +115,8 @@ const CROSS_GROW := 0.3
 const CROSS_HOLD := 0.7
 const CROSS_FADE := 0.4
 
-func criss_cross(bases: Array, heads: Array) -> void:
+func criss_cross(bases: Array, heads: Array, ruby_color: Color, sapphire_color: Color) -> void:
+	_criss_cross_pattern(ruby_color, sapphire_color)
 	for i in bases.size():
 		var base: Vector2 = bases[i]
 		var go := func():
@@ -127,9 +128,46 @@ func criss_cross(bases: Array, heads: Array) -> void:
 		else:
 			get_tree().create_timer(CROSS_STAGGER * i).timeout.connect(go)
 
+const CRISS_CROSS_SHADER := preload("res://effects/criss_cross.gdshader")
+## 画面全体の柄の重なり順：部屋とプレイヤーより上、光の筋と詠唱（z 20）より下
+const CROSS_PATTERN_Z := 10
+const CROSS_LINE_Z := 15
+const CROSS_SWEEP := 0.35
+const CROSS_PATTERN_HOLD := 0.8
+const CROSS_PATTERN_FADE := 0.5
+## 画面（640×352）全体
+const SCREEN_SIZE := Vector2(640, 352)
+
+## 画面全体に、2 色の斜めの縞が反対側から流れ込んで交差するチェック柄を出し、少し留めて消す
+func _criss_cross_pattern(ruby_color: Color, sapphire_color: Color) -> void:
+	var rect := ColorRect.new()
+	rect.z_index = CROSS_PATTERN_Z
+	rect.size = SCREEN_SIZE
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = CRISS_CROSS_SHADER
+	mat.set_shader_parameter("ruby_color", ruby_color)
+	mat.set_shader_parameter("sapphire_color", sapphire_color)
+	mat.set_shader_parameter("size", SCREEN_SIZE)
+	mat.set_shader_parameter("reveal_ruby", 0.0)
+	mat.set_shader_parameter("reveal_sapphire", 0.0)
+	mat.set_shader_parameter("alpha", 0.6)
+	rect.material = mat
+	add_child(rect)
+	# カメラが動く部屋でも画面に重ねる
+	var cam := get_viewport().get_camera_2d()
+	if cam:
+		rect.global_position = cam.get_screen_center_position() - SCREEN_SIZE / 2.0
+	var t := rect.create_tween()
+	t.tween_method(func(v: float): mat.set_shader_parameter("reveal_ruby", v), 0.0, 1.0, CROSS_SWEEP) 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	t.parallel().tween_method(func(v: float): mat.set_shader_parameter("reveal_sapphire", v), 0.0, 1.0, CROSS_SWEEP) 		.set_delay(CROSS_STAGGER).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	t.tween_interval(CROSS_PATTERN_HOLD)
+	t.tween_method(func(v: float): mat.set_shader_parameter("alpha", v), 0.6, 0.0, CROSS_PATTERN_FADE)
+	t.tween_callback(rect.queue_free)
+
 func _cross_line(from: Vector2, to: Vector2, color: Color) -> void:
 	var line := Line2D.new()
-	line.z_index = Z
+	line.z_index = CROSS_LINE_Z
 	line.width = 3.0
 	line.default_color = Color(color.lerp(Color.WHITE, 0.35), 0.95)
 	line.begin_cap_mode = Line2D.LINE_CAP_ROUND

@@ -873,7 +873,7 @@ func _show_criss_cross() -> void:
 	for b in ["ruby", "sapphire"]:
 		if _commit_in_room(branches[b]):
 			heads.append([_commit_position(branches[b]) + PLAYER_CENTER, FX_COLORS[b]])
-	fx.criss_cross(bases, heads)
+	fx.criss_cross(bases, heads, FX_COLORS["ruby"], FX_COLORS["sapphire"])
 
 # ---- いしのなかにいる ----
 

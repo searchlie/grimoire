@@ -33,6 +33,8 @@ const DELETE_BUZZ_SOUND := preload("res://assets/sfx/delete_buzz.wav")
 ## 部屋が bgm を指定しないときに流す曲
 const DEFAULT_BGM := preload("res://assets/bgm/stage.ogg")
 ## 切替音の高さ（ruby 行きは低め、sapphire 行きは高め）
+## criss-cross（最良の共通祖先が 2 つ以上）でマージできないときのエラー文
+const CRISS_CROSS_ERROR_TEXT := "CRISS-CROSS: 2 merge bases"
 const SWITCH_PITCH := {"ruby": 0.84, "sapphire": 1.12}
 var fx: BranchFx
 ## 時間魔法の詠唱（対応する git コマンドを頭上に出す）
@@ -844,11 +846,34 @@ func merge_branch() -> void:
 			FX_COLORS[another_branch], ring)
 		if not player.in_stone:
 			merge_sound.play()
+	elif res.error == Merge.CRISS_CROSS_ERROR:
+		_fail_criss_cross(another_branch)
 	else:
 		# 詠唱が崩れる瞬間にブザー
 		var t := spell.fizzle("git merge " + another_branch, "CONFLICT (content): Merge conflict",
 			player.position, FX_COLORS[current_branch])
 		get_tree().create_timer(t).timeout.connect(beep_sound.play)
+
+## criss-cross のマージの失敗：詠唱が崩れる瞬間にブザーと、2 つの共通祖先から両方の先頭へ交差する光の筋
+func _fail_criss_cross(another_branch: String) -> void:
+	var t := spell.fizzle("git merge " + another_branch, CRISS_CROSS_ERROR_TEXT,
+		player.position, FX_COLORS[current_branch])
+	get_tree().create_timer(t).timeout.connect(beep_sound.play)
+	get_tree().create_timer(t).timeout.connect(_show_criss_cross)
+
+func _show_criss_cross() -> void:
+	var branches := store.list_branches()
+	if not (branches.has("ruby") and branches.has("sapphire")):
+		return
+	var bases: Array = []
+	for cid in Merge.find_merge_bases(store, branches["ruby"], branches["sapphire"]):
+		if _commit_in_room(cid):
+			bases.append(_commit_position(cid) + PLAYER_CENTER)
+	var heads: Array = []
+	for b in ["ruby", "sapphire"]:
+		if _commit_in_room(branches[b]):
+			heads.append([_commit_position(branches[b]) + PLAYER_CENTER, FX_COLORS[b]])
+	fx.criss_cross(bases, heads)
 
 # ---- いしのなかにいる ----
 

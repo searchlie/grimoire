@@ -107,6 +107,43 @@ func _ring(pos: Vector2, color: Color, radius: float, duration: float) -> void:
 	t.chain().tween_callback(ring.queue_free)
 
 
+## criss-cross：最良の共通祖先それぞれから、両方のブランチの先頭へ光の筋を伸ばす。
+## 筋は伸びきったあと少し留まり（祖先が 2 つあることを読ませる）、それから消える。
+## bases は祖先の位置、heads は [位置, 色] の組。祖先ごとに少しずつずらして走らせる
+const CROSS_STAGGER := 0.15
+const CROSS_GROW := 0.3
+const CROSS_HOLD := 0.7
+const CROSS_FADE := 0.4
+
+func criss_cross(bases: Array, heads: Array) -> void:
+	for i in bases.size():
+		var base: Vector2 = bases[i]
+		var go := func():
+			_ring(base, Color.WHITE, 30.0, 0.5)
+			for head in heads:
+				_cross_line(base, head[0], head[1])
+		if i == 0:
+			go.call()
+		else:
+			get_tree().create_timer(CROSS_STAGGER * i).timeout.connect(go)
+
+func _cross_line(from: Vector2, to: Vector2, color: Color) -> void:
+	var line := Line2D.new()
+	line.z_index = Z
+	line.width = 3.0
+	line.default_color = Color(color.lerp(Color.WHITE, 0.35), 0.95)
+	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	line.points = PackedVector2Array([from, from])
+	add_child(line)
+	var t := line.create_tween()
+	t.tween_method(func(v: float): line.set_point_position(1, from.lerp(to, v)), 0.0, 1.0, CROSS_GROW) 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	t.tween_callback(_ring.bind(to, color, 22.0, 0.3))
+	t.tween_interval(CROSS_HOLD)
+	t.tween_property(line, "modulate:a", 0.0, CROSS_FADE)
+	t.tween_callback(line.queue_free)
+
+
 ## 左向きは scale.y = -1 と rotation = PI の組み合わせで表すので、scale と rotation は必ず両方渡す
 func _sprite(texture: Texture2D, pos: Vector2, sprite_scale: Vector2, sprite_rotation: float, color: Color) -> Sprite2D:
 	var s := Sprite2D.new()

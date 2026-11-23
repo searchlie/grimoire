@@ -29,6 +29,11 @@ var _holder: CharacterBody2D
 var _t := 0.0
 var _sound: AudioStreamPlayer
 var _tween: Tween
+## コミットから戻した直後に拾うのを待つ物理フレーム数。所持中の鍵はプレイヤーの頭上で当たり判定が
+## 重なっているので、床へ戻した直後は「離れた」通知（body_exited）がまだ来ておらず、_near が残っている。
+## 重なりが更新されるまで待ち、本当に重なっているときだけ拾う
+const SETTLE_FRAMES := 2
+var _settle := 0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -63,8 +68,11 @@ func _on_body_exited(body: Node2D) -> void:
 		_apply()
 
 # 触れたら拾う。会話中は待ち、終わった時点でまだ重なっていれば拾う
-# （コミットから戻して床に置き直したときに重なっていた場合もここで拾う）
+# （コミットから戻して床に置き直したときに重なっていた場合も、_settle を待ってからここで拾う）
 func _physics_process(_delta: float) -> void:
+	if _settle > 0:
+		_settle -= 1
+		return
 	if state != State.FLOOR or _near == null or CrystalBall.talking:
 		return
 	# 石の中では拾えない（仕様書 項目9・16）
@@ -167,6 +175,7 @@ func load_state(v: Variant) -> void:
 		_tween = null
 	# 以前のセーブは数値で記録していたので、それも読めるようにしておく
 	state = State[v] if v is String else int(v) as State
+	_settle = SETTLE_FRAMES
 	if state == State.HELD:
 		_holder = _find_player()
 		if _holder:

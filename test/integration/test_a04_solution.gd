@@ -108,3 +108,75 @@ func test_reach_upper_right():
 	assert_almost_eq(s.player.position.x, r_x, main.POS_TOLERANCE, "右下と同じ x")
 	assert_gt(s.player.position.x, 352.0, "右上の区画（x）")
 	assert_almost_eq(s.player.position.y, UPPER_Y, 2.0, "右上の区画（上の区画の床）")
+
+## 別解：a_03 の行き止まり（a_04 の右下）を使う。マージ 3 回（a_06 の中の 1 回を含む）
+##   1. a_03：左の床 B (240,320)（左の上の出口の真下）で分岐。片方は右側を登って行き止まり＝a_04 の右下へ。
+##      r (371,320) でコミット。切り替えて B へ戻り、左側を登って a_04 の左下へ。L (272,320) でコミット。
+##   2. 右下側のブランチを削除。a_06 → a_07 の下の通路 → a_04 の左上。L の真上 U (274,128) でコミット。
+##   3. 分岐し、片方を L へ reset。左下の穴に落ちて a_03 の左側の上へ出て、真下の B の位置に落ちてコミット（=X）。
+##      もう片方を r へ reset してマージ。LCA は B で、X は B から動いていないので、位置は r のまま（=m）。
+##      こうして「右下にいて L を祖先に持つ」コミットができる。
+##   4. m で分岐し、片方を U へ reset してマージ。LCA は L なので → 右上。
+const B_X := 240.0
+
+func test_alt_via_a03_dead_end():
+	# --- 1. a_03 ---
+	await s.land()
+	await s.walk(1, B_X)
+	await s.press(&"switch_branch")  # 分岐点 B
+	await s.a03_climb(1)  # 右側：先に通った出口は行き止まり＝a_04 の右下
+	s.trace("r")
+	assert_eq(main.room.scene_file_path, A04, "a_04 に着いた")
+	assert_gt(s.player.position.x, 352.0, "右下の区画")
+	await s.press(&"quick_save")
+	var r: int = s.head("sapphire")
+	var r_x: float = s.player.position.x
+	await s.press(&"switch_branch")  # B へ戻る（シャッターも開く）
+	await s.wait_transition(A04)
+	await s.frames(30)
+	assert_false(main.room.get_node("Shutter").closed, "シャッターは開いている")
+	await s.a03_climb(-1)  # 左側：a_04 の左下へ
+	s.trace("L")
+	assert_lt(s.player.position.x, 288.0, "左下の区画")
+	await s.press(&"quick_save")
+	var l: int = s.head("ruby")
+	var l_x: float = s.player.position.x
+
+	# --- 2. 左上へ ---
+	await s.delete_other_branch()
+	await _lower_left_to_a06()
+	await s.solve_a06()
+	await s.a07_to_a04()
+	await s.walk(1, l_x)
+	s.trace("U")
+	assert_almost_eq(s.player.position.y, UPPER_Y, 2.0, "上の区画の床")
+	await s.press(&"quick_save")
+	var u: int = s.head("amethyst")
+
+	# --- 3. 右下にいて L を祖先に持つコミットを作る ---
+	await s.press(&"switch_branch")
+	await s.reset(l)
+	await s.land()
+	await s.walk(-1, 240.0)  # 足場から左の穴へ落ちる
+	await s.wait_transition(A04)
+	await s.land()
+	s.trace("X")
+	assert_eq(main.room.scene_file_path, RoomSteps.A03, "a_03 の左側へ出た")
+	assert_almost_eq(s.player.position.x, B_X, main.POS_TOLERANCE, "B の真上から落ちてきた")
+	await s.press(&"quick_save")
+	await s.press(&"switch_branch")
+	await s.wait_transition(RoomSteps.A03)
+	await s.reset(r)
+	s.trace("reset r")
+	await s.merge("a_04 マージ 2")
+	assert_almost_eq(s.player.position.x, r_x, main.POS_TOLERANCE, "位置は r のまま")
+
+	# --- 4. 右上へ ---
+	await s.press(&"switch_branch")
+	await s.reset(u)
+	await s.merge("a_04 マージ 3")
+	await s.land()
+	s.trace("goal")
+	assert_eq(main.room.scene_file_path, A04, "a_04 にいる")
+	assert_gt(s.player.position.x, 352.0, "右上の区画（x）")
+	assert_almost_eq(s.player.position.y, UPPER_Y, 2.0, "右上の区画（上の区画の床）")

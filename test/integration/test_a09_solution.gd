@@ -369,10 +369,15 @@ func test_intended_solution():
 	assert_between(player.position.x, 70.5, 89.5, "左下の小部屋（x 64〜96）にいる")
 	var l := _head("amethyst")
 
+	await _upper_right_then_goal(b, l)
+
+## 3〜5（想定の解法と、左下の小部屋への別の行き方で共通）：base へ reset して右上 P → 右上の小部屋 R へ行き、
+## 左下の小部屋のコミット l とマージしてゴールへ。base は最後のマージの LCA（上の通路の x=80 のコミット）
+func _upper_right_then_goal(base: int, l: int) -> void:
 	# --- 3. 右上 P へ ---
-	await _reset(b)
+	await _reset(base)
 	await _land()
-	_trace("reset b")
+	_trace("reset base")
 	await _walk(1, SHAFT_X)
 	await _land()
 	await _walk(1, NOOK_X)
@@ -441,3 +446,47 @@ func test_intended_solution():
 		await wait_physics_frames(1)
 	_trace("goal")
 	assert_ne(main.room.scene_file_path, A09, "右下の下の出口から出た")
+
+## 別解：左下の小部屋 L へ、上の通路から入る（想定の解法の 1・2 の代わり。3〜5 は同じ）
+##   1. 通路 (214,64) で分岐。一方は通路を (144,64)=c、もう一方は縦穴から広間へ降り、穴の底 (217,256) へ。
+##      マージ → (144,256) で Q へ。底 (144,320) に落ちる。
+##   2. そこで分岐し、一方を c へ reset して通路を (80,64)=e まで歩く。マージすると LCA は c なので
+##      → (80,320)＝左下の小部屋 L。e が最後のマージの LCA になる。
+func test_alt_left_room_via_corridor():
+	await _land()
+	await _walk(1, CORRIDOR_BRANCH_X)
+	await _press(&"switch_branch")
+	assert_eq(main.current_branch, "sapphire")
+	await _walk(-1, Q_X)
+	_trace("c")
+	await _press(&"quick_save")
+	var c := _head("sapphire")
+	await _press(&"switch_branch")
+	await _walk(1, SHAFT_X)
+	await _land()
+	await _walk(-1, PIT_EDGE_X + 20.0)
+	await _nudge(-1, PIT_EDGE_X)
+	await _step_off(-1)
+	_trace("pit bottom")
+	assert_almost_eq(player.position.x, CORRIDOR_BRANCH_X, main.POS_TOLERANCE, "分岐位置の真下")
+	await _press(&"quick_save")
+	await _press(&"merge_branch")  # マージ 1
+	assert_eq(main.current_branch, "amethyst", "マージ 1")
+	await _land()
+	_trace("Q")
+	assert_almost_eq(player.position.y, Q_Y, 2.0, "Q の底にいる")
+	await _press(&"switch_branch")
+	await _reset(c)
+	_trace("reset c")
+	assert_almost_eq(player.position.y, CORRIDOR_Y, 2.0, "c（通路）に戻った")
+	await _walk(-1, L_X)
+	await _press(&"quick_save")
+	var e := _head("sapphire")
+	await _press(&"merge_branch")  # マージ 2
+	assert_eq(main.current_branch, "amethyst", "マージ 2")
+	assert_false(player.in_stone, "石の中に入っていない")
+	await _land()
+	_trace("L")
+	assert_between(player.position.x, 70.5, 89.5, "左下の小部屋（x 64〜96）にいる")
+	assert_almost_eq(player.position.y, Q_Y, 2.0, "左下の小部屋の床にいる")
+	await _upper_right_then_goal(e, _head("amethyst"))

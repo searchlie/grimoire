@@ -65,6 +65,11 @@ func _press(action: StringName) -> void:
 func _head(branch: String) -> int:
 	return main.store.list_branches()[branch]
 
+## ポーズメニューのグラフで cid を選んで戻るのと同じ
+func _reset(cid: int) -> void:
+	main.reset_to(cid)
+	await wait_physics_frames(2)
+
 func _land(frames := 180) -> void:
 	await wait_physics_frames(2)
 	for i in frames:
@@ -212,6 +217,87 @@ func test_route_to_exit():
 	Input.action_release("move_up")
 	await wait_physics_frames(90)
 	_trace("door")
+	assert_true(main.room.get_node("KeyDoor").opened, "扉が開いた")
+	Input.action_press("move_right")
+	for i in 300:
+		if main.room.scene_file_path != A10:
+			break
+		await wait_physics_frames(1)
+	Input.action_release("move_right")
+	_trace("goal")
+	assert_ne(main.room.scene_file_path, A10, "右の出口から出た")
+
+## 別解：穴の底のコミット q へ reset して、下の通路から鍵を持ち込む
+##   0. 上の通路に乗り、そのまま穴の底 (217,160) へ落ちてコミット（=q）。ブランチが 1 本のうちのコミットなので、
+##      LCA への吸着が働かず穴の中の位置のまま記録される。
+##   1. 穴を右へ抜けて右の縁で分岐し、マージで鍵の小部屋へ。鍵を取る（=k）。
+##   2. k で分岐し、一方を q へ reset。穴を左へ抜けて左の縦穴を落ち、下の通路を q の真下 (217,320) まで歩く
+##      （y だけ）。k とマージすると LCA は q なので → (333,320)、鍵を持ったまま下の通路へ。
+func test_alt_reset_to_pit_bottom():
+	Input.action_press("move_right")
+	for i in 120:
+		if player.is_on_floor() and i > 3:
+			break
+		await wait_physics_frames(1)
+	Input.action_release("move_right")
+	# --- 0. 穴の底でコミット ---
+	Input.action_press("move_right")
+	for i in 300:
+		if player.position.y > CORRIDOR_Y + 30.0 and player.is_on_floor():
+			break
+		await wait_physics_frames(1)
+	Input.action_release("move_right")
+	await _land()
+	_trace("q")
+	assert_almost_eq(player.position.y, PIT_Y, 2.0, "穴の底にいる")
+	await _press(&"quick_save")
+	var q := _head("amethyst")
+	var q_x := player.position.x
+	# --- 1. 鍵の小部屋へ ---
+	await _cross_pit(1)
+	await _nudge(-1, PIT_EDGE_X)
+	await _press(&"switch_branch")
+	await _walk(1, ABOVE_KEY_ROOM_X)
+	await _press(&"quick_save")
+	await _press(&"switch_branch")
+	await _step_off(-1)
+	await _press(&"quick_save")
+	await _press(&"merge_branch")  # マージ 1
+	assert_eq(main.current_branch, "amethyst", "マージ 1")
+	await _land()
+	await _walk(1, KEY_X)
+	await wait_physics_frames(30)
+	_trace("k")
+	assert_eq(Key.held_keys(get_tree()).size(), 1, "鍵を持っている")
+	# --- 2. q へ戻って下の通路へ ---
+	await _press(&"switch_branch")
+	await _reset(q)
+	await wait_physics_frames(10)
+	_trace("reset q")
+	assert_false(player.in_stone, "石の中に入っていない")
+	assert_eq(Key.held_keys(get_tree()).size(), 0, "q では鍵を持っていない")
+	await _cross_pit(-1)
+	await _walk(-1, SHAFT_X)
+	await _land()
+	assert_almost_eq(player.position.y, BOTTOM_Y, 2.0, "下の通路に着いた")
+	await _walk(1, q_x)
+	_trace("under q")
+	await _press(&"quick_save")
+	await _press(&"switch_branch")
+	await _press(&"merge_branch")  # マージ 2
+	assert_eq(main.current_branch, "amethyst", "マージ 2")
+	assert_false(player.in_stone, "石の中に入っていない")
+	await _land()
+	await wait_physics_frames(30)
+	_trace("bottom with key")
+	assert_almost_eq(player.position.y, BOTTOM_Y, 2.0, "下の通路にいる")
+	assert_eq(Key.held_keys(get_tree()).size(), 1, "鍵を持ったまま")
+	# --- 3. 扉を開けて右の出口へ ---
+	await _walk(1, DOOR_X)
+	Input.action_press("move_up")
+	await wait_physics_frames(5)
+	Input.action_release("move_up")
+	await wait_physics_frames(90)
 	assert_true(main.room.get_node("KeyDoor").opened, "扉が開いた")
 	Input.action_press("move_right")
 	for i in 300:

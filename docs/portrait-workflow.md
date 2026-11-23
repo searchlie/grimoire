@@ -39,6 +39,33 @@ Pixel art style. Character portrait, head and shoulders of a beautiful young wom
 - 閉じた目と眼鏡の縁が 64px で一体化しやすい。睫毛を長く（`Long eyelashes`）、縁を明るく細く（`thin bright silver rims that stand out against her skin`）書くと、縮めても別々に読める。
 - 唇は、`natural pink lips` などと書くと色が乗る。化粧っぽさを抑えるなら、唇には触れずに顔全体を `natural` と書く。
 
+## 第2版：Qwen AIO + Pixel Portrait LoRA（t2i、2026-11-23）
+
+スチルを使わず、テキストだけで顔グラを作る方法。i2i 用の下ごしらえ（切り抜き、Aseprite での描き足し）が要らない。
+
+- **ワークフロー：** [tools/portraits/qwen_aio_pixel_portrait_dean.json](../tools/portraits/qwen_aio_pixel_portrait_dean.json)（API 形式）
+  - `Qwen-Rapid-AIO-NSFW-v23.safetensors`（チェックポイント）＋ [pixel_portrait_lora_v1](https://huggingface.co/svntax-dev/pixel_portrait_lora_v1-lora)（強さ 1.0）
+  - ModelSamplingAuraFlow shift 3.1、512×512、4 ステップ、euler / simple、cfg 1.0
+  - 512 の生出力と、nearest で 64×64 に縮めたものを両方保存する（LoRA は 512 で学習され、1/8 に縮めると粒が揃う）
+- **採用：** シード 7 → [tools/portraits/dean_t2i_s7_512.png](../tools/portraits/dean_t2i_s7_512.png)。nearest で 64×64 に縮めた出力を Aseprite で開き、パレット抽出（22色）→ snap → 四隅と帽子の内側からの fill で背景を透明にして、`dean_portrait.aseprite` / `.png` を差し替えた。仕上げは手で修正する。
+  - 鼻は (44,32) あたりで、仕様の「中央 (32,32)」からずれている。左へ寄せると帽子の先が欠けるので、手直しのときに決める。
+- 速度：初回はモデル読み込みで数分かかる。
+
+### プロンプト（採用）
+
+LoRA が勧める「A portrait of [人物] with [特徴]」の形にし、要素は最低限にする。
+
+```
+A portrait of a young headmistress of a magic academy with long silver hair, round silver glasses, a navy pointed witch hat and a black high-collared robe. She is facing right with closed eyes and a calm smile.
+```
+
+### 試したこと
+
+- **9通りのプロンプト比較（シード 42）：** 閉じ目は `closed eyes` と書いても出ないことが多い。今回の採用プロンプトのほか、背景指定を入れた案（`Plain gray background`）でも出た。`young` を外したり `neutral expression` にすると年配に寄る。背景は書かないと白やベージュになる。
+- **主線を消す：** `Lineless pixel art, shapes defined only by color and shading.` で黒い主線は消えるが、主線ありの方が良かったので不採用。
+- **髪型（耳を隠す、七三分け）：** `hair covering her ears` / `ears hidden` で耳は隠れる。`hanging over her ears` では隠れない。七三（`parted seventy-thirty` など）は効かず、帽子のつばで分け目も隠れる。結果が元のプロンプトより良くならなかったので、手で直す方針にした。
+- **シード 1〜9 の比較：** シード 7 を採用。眼鏡が光って目が見えなくなるシードがある。
+
 ## うまくいかなかったこと
 
 | 方法 | 結果 |

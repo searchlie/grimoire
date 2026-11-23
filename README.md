@@ -228,6 +228,7 @@ LLM がエディタ経由でゲームを操作するときのコツ:
    - `elements` の `point`：`at` の位置に点、`label` があれば文字。`offset` で文字の位置をずらし、`anchor`（`start` / `middle` / `end`）で揃え方を変える。
    - `stage`：色分けに使う段階の番号。0 はスタートからの移動や準備（白）。1 以降は何回目のマージのための動きか。
    - `steps`：図の下に並べる説明。`[段階, 見出し, 説明]` の配列。
+   - 複数の部屋にまたがる解法は、`room_png` の代わりに `rooms`（`[{png, at, label}]`、`at` は図の中で部屋の左上を置く位置）に部屋を並べ、各要素の `room`（`rooms` の番号）でどの部屋の座標かを指定する。手本は `docs/solutions/a_11.json`（最終レベル）。
 3. **書き出す。** `python tools/solution_map.py docs/solutions/<部屋>.json` で、同じ名前の `.html` と `.png` ができる（PNG は Chrome のヘッドレスモードで撮る）。
 4. **PNG を見て直す。** ラベルどうしや線との重なり、文字の切れがないか確かめ、`offset` を調整して 3 に戻る。
 

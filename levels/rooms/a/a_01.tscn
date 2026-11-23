@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
 [ext_resource type="PackedScene" uid="uid://ub74q0l1fysa" path="res://levels/objects/breakable_floor_right.tscn" id="breakable"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://levels/objects/no_return.tscn" id="no_return"]
 
 [node name="A01" unique_id=987486484 instance=ExtResource("base")]
 room_name = "時間よ戻れ"
@@ -30,3 +31,6 @@ position = Vector2(400, 176)
 
 [node name="CrystalBall" parent="." index="5" unique_id=892693562 instance=ExtResource("5_xb8j5")]
 position = Vector2(423, 321)
+
+[node name="NoReturn" parent="." index="6" instance=ExtResource("no_return")]
+position = Vector2(-16, 128)

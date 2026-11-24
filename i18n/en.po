@@ -176,12 +176,12 @@ msgid "さて、その魔導書に載っている最後の魔法について教�
 msgstr "Now, let me teach you the last spell in that grimoire. Listen carefully."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Enterキーを押すことで、二つのブランチを融合（マージ）する[/color]ことができます"
-msgstr "[color=#ffd866]Press Enter to fuse (merge) the two branches[/color]."
+msgid "[color=#ffd866]Enterキーを押すことで、二つの並行世界を融合（マージ）する[/color]ことができます"
+msgstr "[color=#ffd866]Press Enter to fuse (merge) the two parallel worlds[/color]."
 
 msgctxt "dialogue"
-msgid "例えば、別のブランチでしか手に入らなかったアイテムを、労せず手に入れることができます"
-msgstr "For example, an item you could only get on the other branch becomes yours without effort."
+msgid "例えば、別の並行世界でしか手に入らなかったアイテムを、労せず手に入れることができます"
+msgstr "For example, an item you could only get in the other parallel world becomes yours without effort."
 
 msgctxt "dialogue"
 msgid "これぞ時間魔法の奥義。そして、その魔導書の正式な名前……[color=#ffd866]綾なす時の魔導書（GIT）[/color]の由来です。"

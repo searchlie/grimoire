@@ -130,7 +130,7 @@ msgstr "Purple before you branch; red and blue after."
 
 msgctxt "dialogue"
 msgid "アメジスト、ルビー、サファイア……魔導書のインクに溶けた宝石の魔力が、あなたの衣にも影響を与えるのです。"
-msgstr "Amethyst, Ruby, Sapphire... The magic of the gems dissolved in the grimoire's ink colors your robe as well."
+msgstr "Amethyst, Ruby, Sapphire... The mana of the gems dissolved in the grimoire's ink colors your robe as well."
 
 # --- a05 ---
 msgctxt "dialogue"
@@ -217,7 +217,7 @@ msgstr "An amethyst appears at the branch point."
 
 msgctxt "dialogue"
 msgid "座標に矛盾がないとき、アメジストから二つのゴーストへと流れる魔力が見えるでしょう。"
-msgstr "When your positions do not conflict, you will see magic flowing from the amethyst to your two ghosts."
+msgstr "When your positions do not conflict, you will see mana flowing from the amethyst to your two ghosts."
 
 msgctxt "dialogue"
 msgid "マージしたいときは、可能な限り、すべての条件をブランチ間で揃えることです。"

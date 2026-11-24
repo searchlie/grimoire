@@ -31,11 +31,11 @@ func test_quick_load_under_open_shutter_is_not_in_stone():
 	# シャッターが下りても石の中の判定はしない（実際のプレイと同じ）。物理の上では重なっている
 	assert_true(main.is_player_in_stone(), "下りたシャッターと重なっている")
 	main.quick_load(main.current_branch)
-	assert_false(main._state().dialogue_open, "戻した直後に「いしのなかにいる」を出さない")
+	assert_false(main._state().dialogue_open, "戻した直後に「かべのなかにいる」を出さない")
 	# 確かめ直しが終わるまで、どのフレームでも出さない（1 フレームだけ待つ版ではここで出ていた）
 	for i in 4:
 		await wait_physics_frames(1)
-		assert_false(main._state().dialogue_open, "%d フレーム後も「いしのなかにいる」を出さない" % (i + 1))
+		assert_false(main._state().dialogue_open, "%d フレーム後も「かべのなかにいる」を出さない" % (i + 1))
 	assert_false(shutter.closed, "R で開いた状態に戻る")
 	assert_false(main.player.in_stone, "開いたシャッターの下なので石の中ではない")
 
@@ -53,4 +53,4 @@ func test_quick_load_does_not_push_player_into_open_shutter():
 	await wait_physics_frames(8)
 	assert_almost_eq(main.player.position.y, committed_y, 2.0, "押し出されずにコミットした高さのまま")
 	assert_false(main.player.in_stone, "石の中ではない")
-	assert_false(main._state().dialogue_open, "「いしのなかにいる」を出さない")
+	assert_false(main._state().dialogue_open, "「かべのなかにいる」を出さない")

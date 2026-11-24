@@ -154,7 +154,7 @@ func _suck_player(player: CharacterBody2D, vortex: ColorRect, center: Vector2, s
 	# 部屋ごとこのノードは消えるので、プレイヤーの再表示は暗転明けに合わせてツリーのタイマーで行う
 	CrystalBall.talking = false
 	get_tree().create_timer(0.2).timeout.connect(player.show)
-	# 行き先が壁の中なら「いしのなかにいる」にする。部屋に入るだけでは石の判定をしないので、
+	# 行き先が壁の中なら「かべのなかにいる」にする。部屋に入るだけでは石の判定をしないので、
 	# 暗転明け（main が物理処理を戻す前）に判定させる
 	var main := get_tree().current_scene
 	if main.has_method("update_stone"):

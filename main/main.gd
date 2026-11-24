@@ -91,7 +91,7 @@ const IN_STONE_DIALOGUE := preload("res://dialogues/in_stone.dialogue")
 ## 小さめの balloon（フォント 8px 前後）をベースに、さらにサイズ・位置を調整して使う
 const STONE_BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 ## balloon の本文（in_stone.dialogue と同じ文。幅の計算に使う）
-const STONE_TEXT := "いしのなかにいる"
+const STONE_TEXT := "かべのなかにいる"
 const STONE_BALLOON_FONT_SIZE := 16
 ## プレイヤーの見た目の高さ（32x32, 原点は足元）
 const PLAYER_HEIGHT := 32.0
@@ -103,7 +103,7 @@ const STONE_BALLOON_GAP := 4.0
 var _stone_hint: Label
 ## ヒントを重ねる最下段の床ブロック 1 列の高さ
 const HINT_ROW_HEIGHT := 32.0
-## 表示中の「いしのなかにいる」balloon（無ければ null）
+## 表示中の「かべのなかにいる」balloon（無ければ null）
 var _stone_balloon: Node
 ## 部屋の番号と名前の表示
 const RoomTitleScript := preload("res://ui/room_title.gd")
@@ -447,7 +447,7 @@ func _commit_position(cid: int) -> Vector2:
 
 ## コミットの位置（ワールド座標）を今の部屋のローカル座標へ。
 ## Vector2 は単精度なので、world_offset が大きいと 1/256px 単位に丸められ、床に接して立った位置が
-## 床にめり込んで「いしのなかにいる」になる。x・y を倍精度の float で引いてから Vector2 にする
+## 床にめり込んで「かべのなかにいる」になる。x・y を倍精度の float で引いてから Vector2 にする
 func _to_local(pm: Variant) -> Vector2:
 	return Vector2(float(pm["player_pos_x"]) - room.world_offset.x,
 		float(pm["player_pos_y"]) - room.world_offset.y)
@@ -880,7 +880,7 @@ func _show_criss_cross() -> void:
 			bases.append(_commit_position(cid) + PLAYER_CENTER)
 	fx.criss_cross(bases, FX_COLORS["ruby"], FX_COLORS["sapphire"])
 
-# ---- いしのなかにいる ----
+# ---- かべのなかにいる ----
 
 ## プレイヤーの現在位置が衝突物と重なっているか（自分自身は除く）
 func is_player_in_stone() -> bool:
@@ -959,7 +959,7 @@ var _push_offsets: Array[Vector2] = []
 
 ## 戻した位置（reset・R・切替・マージ）が壁に浅く埋まっていたら、いちばん近い空いた位置へずらす。
 ## コミットの吸着やマージの許容で、軸が POS_TOLERANCE だけずれて壁に入ることがあるため。
-## 空いた位置がなければ動かさない（深く埋まっていれば「いしのなかにいる」）。
+## 空いた位置がなければ動かさない（深く埋まっていれば「かべのなかにいる」）。
 func _push_out_of_shallow_wall() -> void:
 	if not is_player_in_stone():
 		return

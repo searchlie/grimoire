@@ -14,7 +14,7 @@ class_name CrystalBall extends Area2D
 ## 部屋（シーンのパス）ごとの、話しかけた回数
 static var _talk_counts := {}
 
-## 小さめの balloon をベースに、サイズと位置を調整して使う（main.gd の「いしのなかにいる」と同じ方式）
+## 小さめの balloon をベースに、サイズと位置を調整して使う（main.gd の「かべのなかにいる」と同じ方式）
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16
 ## 本文の折り返し幅（画面 px）

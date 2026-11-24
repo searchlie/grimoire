@@ -1,5 +1,5 @@
 extends GutTest
-## Issue #19: マージワープ先がブロック内だった場合（いしのなかにいる）
+## Issue #19: マージワープ先がブロック内だった場合（かべのなかにいる）
 
 var main: Node
 var _before_merge: int
@@ -49,7 +49,7 @@ func test_merge_into_block_puts_player_in_stone():
 	await _enter_stone()
 	var s: Dictionary = main._state()
 	assert_true(s.in_stone)
-	assert_true(s.dialogue_open, "いしのなかにいる が表示される")
+	assert_true(s.dialogue_open, "かべのなかにいる が表示される")
 	assert_true(main._stone_hint.visible, "Rキーのヒントが表示される")
 
 func test_player_does_not_move_in_stone():

@@ -202,7 +202,7 @@ godot --headless --path <プロジェクトのパス> -s addons/gut/gut_cmdln.gd
 
 ## 4.5 追加（2026-11-14決定）：石マージの詰みチェック
 
-仕様書の項目9「いしのなかにいる」の検証として、次を追加すること（実装時に座標・手順は実レベル1に合わせて書き換える）：
+仕様書の項目9「かべのなかにいる」の検証として、次を追加すること（実装時に座標・手順は実レベル1に合わせて書き換える）：
 
 - `_state()` に `"in_stone"`（bool）を追加する。
 - データ `res://test/data/level01_stone.json`（石へマージ → `in_stone: true` かつ `conflict: false` → コミットを押しても `in_stone` のまま → R（HEAD＝石の中）では `in_stone` のまま → ポーズのグラフからマージ前のコミットへ reset で `in_stone: false`）と、復旧後に解法スクリプトを通す `test_level01_stone_then_recover` を追加する。仕様の正は `docs/git-merge-platformer-spec.md` の項目9。

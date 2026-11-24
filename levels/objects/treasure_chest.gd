@@ -79,7 +79,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 # SubViewport の中にあるため Input をポーリングする（crystal_ball.gd と同じ）
 func _physics_process(_delta: float) -> void:
-	if _player == null or _busy or opened or _player.in_stone:
+	if _player == null or _busy or opened or _player.in_wall:
 		return
 	if Input.is_action_just_pressed("move_up"):
 		_open()

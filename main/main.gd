@@ -87,24 +87,24 @@ var _changing_room := false
 const POS_TOLERANCE := 8.0
 const Merge = preload("res://addons/pmap/merge.gd")
 
-const IN_STONE_DIALOGUE := preload("res://dialogues/in_stone.dialogue")
+const IN_WALL_DIALOGUE := preload("res://dialogues/in_wall.dialogue")
 ## 小さめの balloon（フォント 8px 前後）をベースに、さらにサイズ・位置を調整して使う
-const STONE_BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
-## balloon の本文（in_stone.dialogue と同じ文。幅の計算に使う）
-const STONE_TEXT := "かべのなかにいる"
-const STONE_BALLOON_FONT_SIZE := 16
+const WALL_BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
+## balloon の本文（in_wall.dialogue と同じ文。幅の計算に使う）
+const WALL_TEXT := "かべのなかにいる"
+const WALL_BALLOON_FONT_SIZE := 16
 ## プレイヤーの見た目の高さ（32x32, 原点は足元）
 const PLAYER_HEIGHT := 32.0
 ## 足元から見た目の中心へのずれ
 const PLAYER_CENTER := Vector2(0, -PLAYER_HEIGHT / 2.0)
 ## プレイヤーと balloon の間の余白
-const STONE_BALLOON_GAP := 4.0
+const WALL_BALLOON_GAP := 4.0
 ## 石の中にいる間ずっと出すチュートリアル風のヒント（ウィンドウなし）
-var _stone_hint: Label
+var _wall_hint: Label
 ## ヒントを重ねる最下段の床ブロック 1 列の高さ
 const HINT_ROW_HEIGHT := 32.0
 ## 表示中の「かべのなかにいる」balloon（無ければ null）
-var _stone_balloon: Node
+var _wall_balloon: Node
 ## 部屋の番号と名前の表示
 const RoomTitleScript := preload("res://ui/room_title.gd")
 var _room_title: Control
@@ -120,7 +120,7 @@ func _ready() -> void:
 	white_rect.modulate.a = 0.0
 	var mat = container.material as ShaderMaterial
 	mat.set_shader_parameter("intensity", 0)
-	_create_stone_hint()
+	_create_wall_hint()
 	_create_transition_rect()
 	fx =BranchFx.new()
 	$SubViewportContainer/SubViewport/Stage.add_child(fx)
@@ -148,10 +148,10 @@ func enter_room(path: String, entrance: StringName) -> void:
 	for k in Key.held_keys(get_tree()):
 		k.snap_to_holder()
 	# 入口は石の中に置かない約束なので、前の部屋の「石の中」は持ち越さない
-	player.in_stone = false
+	player.in_wall = false
 	bgm_player.stream_paused = false
-	_stone_hint.visible = false
-	_close_stone_dialogue()
+	_wall_hint.visible = false
+	_close_wall_dialogue()
 	# 詠唱は前の部屋での立ち位置に出ているので、部屋を移ったら消す
 	if spell:
 		spell.cancel()
@@ -598,7 +598,7 @@ func _checkout(pm: Variant) -> void:
 	if moved:
 		_restore_markers()
 		_refresh_lca_links()
-	_update_stone_after_checkout()
+	_update_wall_after_checkout()
 
 func quick_load(branch:String) -> void:
 	rewind_effect()
@@ -638,8 +638,8 @@ func _input(event: InputEvent)->void:
 
 ## コミット。石の中では reset 先が石の中になって詰むので行わない
 func try_commit() -> void:
-	if player.in_stone:
-		_show_stone_dialogue()
+	if player.in_wall:
+		_show_wall_dialogue()
 		return
 	quick_save(current_branch)
 	_cast("git add . && git commit")
@@ -670,9 +670,9 @@ func _rename_marker(old_name: String, new_name: String) -> void:
 
 func switch_branch() -> void:
 	if current_branch == AMETHYST:
-		if player.in_stone:
+		if player.in_wall:
 			# 新しいブランチを作るにはコミットが要るので、石の中ではできない
-			_show_stone_dialogue()
+			_show_wall_dialogue()
 			return
 		# 分岐：元の側（amethyst）が ruby になり、新しい sapphire へ移る
 		var id:int = quick_save(AMETHYST)
@@ -811,8 +811,8 @@ func _resolve_pos(anc: Variant, our: Variant, their: Variant) -> Variant:
 	return null
 
 func merge_branch() -> void:
-	if player.in_stone:
-		_show_stone_dialogue()
+	if player.in_wall:
+		_show_wall_dialogue()
 		return
 	if len(store.list_branches())<2:
 		# 相手がいないので詠唱が崩れる。エラー文は本物（引数なしの git merge は
@@ -845,14 +845,14 @@ func merge_branch() -> void:
 		_apply_branch_color(true)
 		_fade_lca_links()
 		_push_out_of_shallow_wall()
-		update_stone()
-		if not player.in_stone:
+		update_wall()
+		if not player.in_wall:
 			_cast("git merge " + another_branch)
 		# 取り込んだブランチのゴーストが吸い込まれて消え、紫に戻る（石の中ならリング・音・文字は出さない）
-		var ring := Color(FX_COLORS[AMETHYST], 0.0 if player.in_stone else 1.0)
+		var ring := Color(FX_COLORS[AMETHYST], 0.0 if player.in_wall else 1.0)
 		fx.absorb(absorbed_texture, absorbed_from, animated_sprite.global_position, absorbed_scale, absorbed_rotation,
 			FX_COLORS[another_branch], ring)
-		if not player.in_stone:
+		if not player.in_wall:
 			merge_sound.play()
 	elif res.error == Merge.CRISS_CROSS_ERROR:
 		_fail_criss_cross(another_branch)
@@ -883,11 +883,11 @@ func _show_criss_cross() -> void:
 # ---- かべのなかにいる ----
 
 ## プレイヤーの現在位置が衝突物と重なっているか（自分自身は除く）
-func is_player_in_stone() -> bool:
-	return _in_stone_at(Vector2.ZERO)
+func is_player_in_wall() -> bool:
+	return _in_wall_at(Vector2.ZERO)
 
 ## プレイヤーを offset だけずらした位置が衝突物と重なっているか（自分自身は除く）
-func _in_stone_at(offset: Vector2) -> bool:
+func _in_wall_at(offset: Vector2) -> bool:
 	var shape_node: CollisionShape2D = player.get_node("CollisionShape2D")
 	var params := PhysicsShapeQueryParameters2D.new()
 	params.shape = shape_node.shape
@@ -943,15 +943,15 @@ func _overlaps_solid_tile(layer: TileMapLayer, shape_node: CollisionShape2D) -> 
 ## 石の外と出たときだけすぐ反映し（R で石から出る操作の手応えを保つ）、
 ## 石の中と出たときは物理が 1 歩進んでから確かめ直す。
 ## physics_frame は物理が進む「前」に来るので、2 回待ってはじめて 1 歩進んだあとになる
-func _update_stone_after_checkout() -> void:
+func _update_wall_after_checkout() -> void:
 	_push_out_of_shallow_wall()
-	if not is_player_in_stone():
-		update_stone()
+	if not is_player_in_wall():
+		update_wall()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	if is_instance_valid(player):
 		_push_out_of_shallow_wall()
-		update_stone()
+		update_wall()
 
 ## 押し出しで試すずらし方（整数 px、近い順）。壁にぴったり接した位置も重なりと判定されるので、
 ## POS_TOLERANCE に接触の余白 1px を足した範囲まで探す
@@ -961,7 +961,7 @@ var _push_offsets: Array[Vector2] = []
 ## コミットの吸着やマージの許容で、軸が POS_TOLERANCE だけずれて壁に入ることがあるため。
 ## 空いた位置がなければ動かさない（深く埋まっていれば「かべのなかにいる」）。
 func _push_out_of_shallow_wall() -> void:
-	if not is_player_in_stone():
+	if not is_player_in_wall():
 		return
 	if _push_offsets.is_empty():
 		var reach := POS_TOLERANCE + 1.0
@@ -973,14 +973,14 @@ func _push_out_of_shallow_wall() -> void:
 					_push_offsets.append(o)
 		_push_offsets.sort_custom(func(a: Vector2, b: Vector2): return a.length() < b.length())
 	for o in _push_offsets:
-		if _in_stone_at(o):
+		if _in_wall_at(o):
 			continue
 		# 同じ向きで、空いている最小のずらし方まで詰める（壁ぎりぎりに置く）
 		var lo := maxf(o.length() - 1.0, 0.0) / o.length()
 		var hi := 1.0
 		for i in 12:
 			var mid := (lo + hi) / 2.0
-			if _in_stone_at(o * mid):
+			if _in_wall_at(o * mid):
 				lo = mid
 			else:
 				hi = mid
@@ -990,35 +990,35 @@ func _push_out_of_shallow_wall() -> void:
 ## 石の中にいる間は毎フレーム確かめ直す。重なっていた床・シャッターなどが消えたら、
 ## その場で石の外に戻す（判定が古い世界を見ていた場合の保険も兼ねる）
 func _physics_process(_delta: float) -> void:
-	if player.in_stone and not is_player_in_stone():
-		update_stone()
+	if player.in_wall and not is_player_in_wall():
+		update_wall()
 
 ## 石の中かどうかを判定し直し、表示を切り替える
-func update_stone() -> void:
-	var was_in := bool(player.in_stone)
-	player.in_stone = is_player_in_stone()
+func update_wall() -> void:
+	var was_in := bool(player.in_wall)
+	player.in_wall = is_player_in_wall()
 	# 石の中では BGM を止めて悲壮感を出す。出たら止めた位置から再開する
-	bgm_player.stream_paused = player.in_stone
-	if player.in_stone:
+	bgm_player.stream_paused = player.in_wall
+	if player.in_wall:
 		player.velocity = Vector2.ZERO
-		_stone_hint.visible = true
+		_wall_hint.visible = true
 		if not was_in:
-			_show_stone_dialogue()
+			_show_wall_dialogue()
 	else:
-		_stone_hint.visible = false
-		_close_stone_dialogue()
+		_wall_hint.visible = false
+		_close_wall_dialogue()
 
-func _show_stone_dialogue() -> void:
-	if is_instance_valid(_stone_balloon):
+func _show_wall_dialogue() -> void:
+	if is_instance_valid(_wall_balloon):
 		return
-	_stone_balloon = DialogueManager.show_dialogue_balloon_scene(STONE_BALLOON_SCENE, IN_STONE_DIALOGUE, "in_stone")
+	_wall_balloon = DialogueManager.show_dialogue_balloon_scene(WALL_BALLOON_SCENE, IN_WALL_DIALOGUE, "in_wall")
 	# 配置が決まるまでは隠しておく（既定位置＝画面下に空の balloon が一瞬出るのを防ぐ）
 	# （visible は Dialogue Manager 側が開始時に戻すので、透明度で隠す）
-	_stone_balloon.get_node("Balloon").modulate.a = 0.0
-	_layout_stone_balloon.call_deferred(_stone_balloon)
+	_wall_balloon.get_node("Balloon").modulate.a = 0.0
+	_layout_wall_balloon.call_deferred(_wall_balloon)
 
 ## balloon を小さくし、プレイヤーと重ならない位置（プレイヤーの上、入らなければ下）に置く
-func _layout_stone_balloon(balloon_root: Node) -> void:
+func _layout_wall_balloon(balloon_root: Node) -> void:
 	# balloon は DialogueManager 側で遅延開始されるので、本文が入るまで待つ
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -1026,12 +1026,12 @@ func _layout_stone_balloon(balloon_root: Node) -> void:
 		return
 	var balloon: Control = balloon_root.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()
-	balloon.theme.default_font_size = STONE_BALLOON_FONT_SIZE
+	balloon.theme.default_font_size = WALL_BALLOON_FONT_SIZE
 	# 一行に収める：折り返しを止め、全文の幅を最初から確保する（タイプ中に箱が伸び縮みしないように）
 	var label: RichTextLabel = balloon_root.get_node("%DialogueLabel")
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var font := balloon.get_theme_default_font()
-	var text_w := font.get_string_size(STONE_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, STONE_BALLOON_FONT_SIZE).x
+	var text_w := font.get_string_size(WALL_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, WALL_BALLOON_FONT_SIZE).x
 	label.custom_minimum_size = Vector2(ceil(text_w) + 2, 0)
 	var box: Control = balloon.get_node("MarginContainer")
 	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -1041,9 +1041,9 @@ func _layout_stone_balloon(balloon_root: Node) -> void:
 	var screen := get_viewport().get_visible_rect().size
 	var p := _player_screen_position()
 	var x := clampf(p.x - box_size.x / 2.0, 0.0, screen.x - box_size.x)
-	var y := p.y - PLAYER_HEIGHT - STONE_BALLOON_GAP - box_size.y
+	var y := p.y - PLAYER_HEIGHT - WALL_BALLOON_GAP - box_size.y
 	if y < 0.0:
-		y = p.y + STONE_BALLOON_GAP
+		y = p.y + WALL_BALLOON_GAP
 	box.position = Vector2(x, y)
 	balloon.modulate.a = 1.0
 
@@ -1052,32 +1052,32 @@ func _player_screen_position() -> Vector2:
 	var in_viewport: Vector2 = player.get_global_transform_with_canvas().origin
 	return container.get_global_transform_with_canvas() * (in_viewport * container.stretch_shrink)
 
-func _close_stone_dialogue() -> void:
-	if is_instance_valid(_stone_balloon):
-		_stone_balloon.queue_free()
-	_stone_balloon = null
+func _close_wall_dialogue() -> void:
+	if is_instance_valid(_wall_balloon):
+		_wall_balloon.queue_free()
+	_wall_balloon = null
 
-func _create_stone_hint() -> void:
-	_stone_hint = Label.new()
-	_stone_hint.text = "Pキー：ポーズ → グラフで過去のコミットへ"
-	_stone_hint.add_theme_font_size_override("font_size", 16)
-	_stone_hint.add_theme_color_override("font_outline_color", Color.BLACK)
-	_stone_hint.add_theme_constant_override("outline_size", 4)
+func _create_wall_hint() -> void:
+	_wall_hint = Label.new()
+	_wall_hint.text = "Pキー：ポーズ → グラフで過去のコミットへ"
+	_wall_hint.add_theme_font_size_override("font_size", 16)
+	_wall_hint.add_theme_color_override("font_outline_color", Color.BLACK)
+	_wall_hint.add_theme_constant_override("outline_size", 4)
 	# 最下段の床ブロック 1 列（画面下端から 32px）に重ねて表示する
-	_stone_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_stone_hint.offset_top = -HINT_ROW_HEIGHT
-	_stone_hint.offset_bottom = 0
-	_stone_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_stone_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_stone_hint.visible = false
-	$CanvasLayer.add_child(_stone_hint)
+	_wall_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_wall_hint.offset_top = -HINT_ROW_HEIGHT
+	_wall_hint.offset_bottom = 0
+	_wall_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_wall_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_wall_hint.visible = false
+	$CanvasLayer.add_child(_wall_hint)
 
 ## テスト・デバッグ用の状態スナップショット
 func _state() -> Dictionary:
 	return {
 		"room": room.scene_file_path,
-		"in_stone": player.in_stone,
+		"in_wall": player.in_wall,
 		"branch": current_branch,
 		"player_pos": player.position,
-		"dialogue_open": is_instance_valid(_stone_balloon),
+		"dialogue_open": is_instance_valid(_wall_balloon),
 	}

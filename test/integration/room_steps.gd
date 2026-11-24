@@ -25,8 +25,8 @@ func _init(test: GutTest, main_node: Node) -> void:
 # ---- 共通の操作 ----
 
 func trace(label: String) -> void:
-	t.gut.p("%s pos=%s floor=%s stone=%s room=%s branch=%s" % [label, player.position, player.is_on_floor(),
-		player.in_stone, main.room.scene_file_path.get_file(), main.current_branch])
+	t.gut.p("%s pos=%s floor=%s wall=%s room=%s branch=%s" % [label, player.position, player.is_on_floor(),
+		player.in_wall, main.room.scene_file_path.get_file(), main.current_branch])
 
 func frames(n: int) -> void:
 	await t.wait_physics_frames(n)
@@ -171,7 +171,7 @@ func merge(label: String) -> void:
 	await press(&"merge_branch")
 	await frames(10)
 	t.assert_eq(main.current_branch, "amethyst", label + "：マージできた")
-	t.assert_false(player.in_stone, label + "：石の中に入っていない")
+	t.assert_false(player.in_wall, label + "：石の中に入っていない")
 
 func delete_other_branch() -> void:
 	Input.action_press("delete_branch")

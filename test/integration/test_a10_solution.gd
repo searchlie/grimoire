@@ -165,7 +165,7 @@ func test_route_to_exit():
 	await _press(&"quick_save")
 	await _press(&"merge_branch")  # マージ 1
 	assert_eq(main.current_branch, "amethyst", "マージ 1")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	await _land()
 	_trace("key room")
 	assert_almost_eq(player.position.y, PIT_Y, 2.0, "鍵の小部屋の床にいる")
@@ -196,7 +196,7 @@ func test_route_to_exit():
 	await _press(&"quick_save")
 	await _press(&"merge_branch")  # マージ 2
 	assert_eq(main.current_branch, "amethyst", "マージ 2")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	await _land()
 	await wait_physics_frames(30)
 	_trace("back on corridor")
@@ -274,7 +274,7 @@ func test_alt_reset_to_pit_bottom():
 	await _reset(q)
 	await wait_physics_frames(10)
 	_trace("reset q")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	assert_eq(Key.held_keys(get_tree()).size(), 0, "q では鍵を持っていない")
 	await _cross_pit(-1)
 	await _walk(-1, SHAFT_X)
@@ -286,7 +286,7 @@ func test_alt_reset_to_pit_bottom():
 	await _press(&"switch_branch")
 	await _press(&"merge_branch")  # マージ 2
 	assert_eq(main.current_branch, "amethyst", "マージ 2")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	await _land()
 	await wait_physics_frames(30)
 	_trace("bottom with key")

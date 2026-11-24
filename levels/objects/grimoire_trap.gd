@@ -84,7 +84,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 # SubViewport の中にあるため、プレイヤーと同じく Input をポーリングする（crystal_ball.gd と同じ）
 func _physics_process(_delta: float) -> void:
-	if _player == null or _busy or _player.in_stone:
+	if _player == null or _busy or _player.in_wall:
 		return
 	if Input.is_action_just_pressed("move_up"):
 		_spring()
@@ -157,8 +157,8 @@ func _suck_player(player: CharacterBody2D, vortex: ColorRect, center: Vector2, s
 	# 行き先が壁の中なら「かべのなかにいる」にする。部屋に入るだけでは石の判定をしないので、
 	# 暗転明け（main が物理処理を戻す前）に判定させる
 	var main := get_tree().current_scene
-	if main.has_method("update_stone"):
-		get_tree().create_timer(0.2).timeout.connect(main.update_stone)
+	if main.has_method("update_wall"):
+		get_tree().create_timer(0.2).timeout.connect(main.update_wall)
 	reached.emit(target_room, target_entrance, false)
 
 ## 指輪あり：指輪がキラリと光って罠が跳ね返り、デスカルテスがベッドから飛び出して渦に吸われる

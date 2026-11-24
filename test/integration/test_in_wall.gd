@@ -13,7 +13,7 @@ func before_each():
 	await wait_physics_frames(2)
 
 func after_each():
-	main._close_stone_dialogue()
+	main._close_wall_dialogue()
 
 ## 衝突のあるタイルか（背景タイルは衝突なし）
 func _solid(layer: TileMapLayer, c: Vector2i) -> bool:
@@ -21,7 +21,7 @@ func _solid(layer: TileMapLayer, c: Vector2i) -> bool:
 	return td != null and td.get_collision_polygons_count(0) > 0
 
 ## 衝突ブロックの内側（上下左右も衝突ブロック）にあるセルの中心を、10px 単位に丸めて返す
-func _stone_position() -> Vector2:
+func _wall_position() -> Vector2:
 	var layer: TileMapLayer = main.room.get_node("TerrainLayer")
 	for c in layer.get_used_cells():
 		var ok := _solid(layer, c)
@@ -33,62 +33,62 @@ func _stone_position() -> Vector2:
 	return Vector2.INF
 
 ## ruby(P0) と sapphire(P0+d) を作って、マージ結果が石の位置になるようにする
-func _enter_stone() -> void:
+func _enter_wall() -> void:
 	var p0: Vector2 = main.player.position
-	var stone := _stone_position()
-	assert_ne(stone, Vector2.INF, "内側のブロックが見つからない")
+	var wall := _wall_position()
+	assert_ne(wall, Vector2.INF, "内側のブロックが見つからない")
 	main.switch_branch()            # amethyst → ruby に改名し、sapphire を P0 で作成
-	main.player.position = stone
+	main.player.position = wall
 	main.quick_save("sapphire")     # sapphire: P0 + d
 	main.switch_branch()            # ruby(P0) に戻る
 	_before_merge = main.store.list_branches()["ruby"]
-	assert_false(main._state().in_stone, "マージ前は石の外")
-	main.merge_branch()             # LCA + 0 + d = stone
+	assert_false(main._state().in_wall, "マージ前は石の外")
+	main.merge_branch()             # LCA + 0 + d = wall
 
-func test_merge_into_block_puts_player_in_stone():
-	await _enter_stone()
+func test_merge_into_block_puts_player_in_wall():
+	await _enter_wall()
 	var s: Dictionary = main._state()
-	assert_true(s.in_stone)
+	assert_true(s.in_wall)
 	assert_true(s.dialogue_open, "かべのなかにいる が表示される")
-	assert_true(main._stone_hint.visible, "Rキーのヒントが表示される")
+	assert_true(main._wall_hint.visible, "Rキーのヒントが表示される")
 
-func test_player_does_not_move_in_stone():
-	await _enter_stone()
+func test_player_does_not_move_in_wall():
+	await _enter_wall()
 	var pos: Vector2 = main.player.position
 	await wait_physics_frames(10)
 	assert_eq(main.player.position, pos)
 
-func test_commit_is_disabled_in_stone():
-	await _enter_stone()
+func test_commit_is_disabled_in_wall():
+	await _enter_wall()
 	var head: int = main.store.list_branches()[main.current_branch]
-	main._close_stone_dialogue()
+	main._close_wall_dialogue()
 	main.try_commit()
 	assert_eq(main.store.list_branches()[main.current_branch], head, "コミットされない")
 	assert_true(main._state().dialogue_open, "ウィンドウが再表示される")
 
-func test_merge_is_disabled_in_stone():
-	await _enter_stone()
-	main._close_stone_dialogue()
+func test_merge_is_disabled_in_wall():
+	await _enter_wall()
+	main._close_wall_dialogue()
 	main.merge_branch()
-	assert_true(main._state().in_stone)
+	assert_true(main._state().in_wall)
 	assert_true(main._state().dialogue_open)
 
-func test_reset_to_past_commit_recovers_from_stone():
-	await _enter_stone()
+func test_reset_to_past_commit_recovers_from_wall():
+	await _enter_wall()
 	main.reset_to(_before_merge)  # マージ前の ruby のコミット（石の外）へ reset
 	var s: Dictionary = main._state()
-	assert_false(s.in_stone)
+	assert_false(s.in_wall)
 	assert_false(s.dialogue_open, "石から出たらウィンドウは自動で閉じる")
-	assert_false(main._stone_hint.visible)
+	assert_false(main._wall_hint.visible)
 
-func test_bgm_pauses_in_stone_and_resumes_after_reset():
-	await _enter_stone()
+func test_bgm_pauses_in_wall_and_resumes_after_reset():
+	await _enter_wall()
 	assert_true(main.bgm_player.stream_paused, "石の中では BGM が止まる")
 	main.reset_to(_before_merge)
 	assert_false(main.bgm_player.stream_paused, "石から出たら BGM が再開する")
 
 ## 一方通行床（タイルの one_way）に重なっていても石とみなさない
-func test_one_way_tile_is_not_stone():
+func test_one_way_tile_is_not_wall():
 	var layer: TileMapLayer = main.room.get_node("DecorationLayer")
 	var cell := Vector2i(-9999, -9999)
 	for c in layer.get_used_cells():
@@ -98,10 +98,10 @@ func test_one_way_tile_is_not_stone():
 			break
 	assert_ne(cell, Vector2i(-9999, -9999), "a_01 に一方通行床がない")
 	main.player.position = layer.to_global(layer.map_to_local(cell))
-	assert_false(main.is_player_in_stone())
+	assert_false(main.is_player_in_wall())
 
 ## 壊れる一方通行床（one_way_collision）に重なっていても石とみなさない
-func test_one_way_body_is_not_stone():
+func test_one_way_body_is_not_wall():
 	main.player.set_physics_process(false)  # 床から押し出されないように止める
 	var floor := StaticBody2D.new()
 	var cs := CollisionShape2D.new()
@@ -114,8 +114,8 @@ func test_one_way_body_is_not_stone():
 	main.room.add_child(floor)
 	floor.global_position = main.player.get_node("CollisionShape2D").global_position
 	await wait_physics_frames(2)
-	assert_false(main.is_player_in_stone())
+	assert_false(main.is_player_in_wall())
 	cs.one_way_collision = false
 	await wait_physics_frames(2)
-	assert_true(main.is_player_in_stone(), "一方通行でなければ石")
+	assert_true(main.is_player_in_wall(), "一方通行でなければ石")
 	floor.queue_free()

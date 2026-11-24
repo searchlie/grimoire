@@ -125,7 +125,7 @@ func test_merge_warps_to_upper_right():
 	await wait_physics_frames(30)
 	_trace("merged")
 	assert_eq(main.current_branch, "amethyst", "マージできた")
-	assert_false(main.player.in_stone, "石の中に入っていない")
+	assert_false(main.player.in_wall, "石の中に入っていない")
 	await _land()
 	assert_almost_eq(player.position.y, TOP_Y, 2.0, "右上の小部屋の床にいる")
 

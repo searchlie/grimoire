@@ -147,7 +147,7 @@ func test_merge_two_keys():
 	_trace("merged")
 	assert_eq(main.current_branch, "amethyst", "マージできた")
 	assert_eq(Key.held_keys(get_tree()).size(), 2, "鍵を 2 つ持っている")
-	assert_false(main.player.in_stone, "石の中に入っていない")
+	assert_false(main.player.in_wall, "石の中に入っていない")
 
 	# 扉 2 枚を開けて縦穴を登り、上の出口へ
 	await _unlock("A")

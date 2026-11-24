@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c45qdtu5v83kv"
+path="res://.godot/imported/in_wall.dialogue-92984d255e79bc4e8c2fc850c6df4c2f.tres"
+
+[deps]
+
+source_file="res://dialogues/in_wall.dialogue"
+dest_files=["res://.godot/imported/in_wall.dialogue-92984d255e79bc4e8c2fc850c6df4c2f.tres"]
+
+[params]
+
+defaults=true

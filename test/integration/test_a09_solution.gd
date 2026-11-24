@@ -59,8 +59,8 @@ func after_each():
 		Input.action_release(a)
 
 func _trace(label: String) -> void:
-	gut.p("%s pos=%s floor=%s stone=%s room=%s branch=%s" % [label, player.position, player.is_on_floor(),
-		player.in_stone, main.room.scene_file_path.get_file(), main.current_branch])
+	gut.p("%s pos=%s floor=%s wall=%s room=%s branch=%s" % [label, player.position, player.is_on_floor(),
+		player.in_wall, main.room.scene_file_path.get_file(), main.current_branch])
 
 ## C・切替・マージなどの操作をキー入力と同じ経路（main._input）で送る
 func _press(action: StringName) -> void:
@@ -149,7 +149,7 @@ func _step_off(dir: float) -> void:
 	await _land()
 
 ## 別解：岩の中を経由する
-func test_five_merges_via_stone():
+func test_five_merges_via_wall():
 	await _land()
 	_trace("start")
 	assert_almost_eq(player.position.y, CORRIDOR_Y, 2.0, "上の通路にいる")
@@ -184,7 +184,7 @@ func test_five_merges_via_stone():
 	await _press(&"quick_save")
 	await _press(&"merge_branch")  # マージ 1
 	assert_eq(main.current_branch, "amethyst", "マージ 1")
-	assert_false(player.in_stone)
+	assert_false(player.in_wall)
 	await _land()
 	_trace("Q")
 	assert_almost_eq(player.position.y, Q_Y, 2.0, "Q の底にいる")
@@ -222,7 +222,7 @@ func test_five_merges_via_stone():
 	await _press(&"quick_save")
 	await _press(&"merge_branch")  # マージ 2
 	assert_eq(main.current_branch, "amethyst", "マージ 2")
-	assert_false(player.in_stone)
+	assert_false(player.in_wall)
 	await _land()
 	_trace("P")
 	assert_almost_eq(player.position.y, P_Y, 2.0, "P の床にいる")
@@ -252,29 +252,29 @@ func test_five_merges_via_stone():
 	assert_almost_eq(player.position.y, Q_Y, 2.0, "d（Q の底）に戻った")
 	await _press(&"merge_branch")  # マージ 4
 	assert_eq(main.current_branch, "amethyst", "マージ 4")
-	_trace("in stone")
-	assert_true(player.in_stone, "岩の中にいる")
+	_trace("in wall")
+	assert_true(player.in_wall, "岩の中にいる")
 	var y := _head("amethyst")
 
 	# --- 5. G へ ---
 	await _reset(mp)
 	await _land()
 	_trace("reset mp")
-	assert_false(player.in_stone, "P に戻って岩から出た")
+	assert_false(player.in_wall, "P に戻って岩から出た")
 	assert_almost_eq(player.position.y, P_Y, 2.0, "P の床にいる")
 	await _walk(1, GOAL_X)
 	_trace("P right")
 	await _press(&"switch_branch")
 	assert_eq(main.current_branch, "sapphire")
 	await _reset(y)
-	assert_true(player.in_stone, "y（岩の中）に戻った")
+	assert_true(player.in_wall, "y（岩の中）に戻った")
 	await _press(&"switch_branch")  # 岩の中でも切り替えはできる
 	assert_eq(main.current_branch, "ruby")
-	assert_false(player.in_stone)
+	assert_false(player.in_wall)
 	await _press(&"merge_branch")  # マージ 5
 	assert_eq(main.current_branch, "amethyst", "マージ 5")
 	_trace("merged")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	assert_almost_eq(player.position.x, GOAL_X, main.POS_TOLERANCE, "G の上にいる")
 
 	# G を落ちて下の出口から出る
@@ -362,7 +362,7 @@ func test_intended_solution():
 	await _press(&"quick_save")
 	await _press(&"merge_branch")  # マージ 2
 	assert_eq(main.current_branch, "amethyst", "マージ 2")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	await _land()
 	_trace("L")
 	assert_almost_eq(player.position.y, Q_Y, 2.0, "左下の小部屋の床にいる")
@@ -397,7 +397,7 @@ func _upper_right_then_goal(base: int, l: int) -> void:
 	await _press(&"quick_save")
 	await _press(&"merge_branch")  # マージ 3
 	assert_eq(main.current_branch, "amethyst", "マージ 3")
-	assert_false(player.in_stone)
+	assert_false(player.in_wall)
 	await _land()
 	_trace("P")
 	assert_almost_eq(player.position.y, P_Y, 2.0, "P の床にいる")
@@ -423,7 +423,7 @@ func _upper_right_then_goal(base: int, l: int) -> void:
 	await _press(&"quick_save")
 	await _press(&"merge_branch")  # マージ 4
 	assert_eq(main.current_branch, "amethyst", "マージ 4")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	await _land()
 	_trace("R")
 	assert_almost_eq(player.position.y, R_Y, 2.0, "右上の小部屋の床にいる")
@@ -438,7 +438,7 @@ func _upper_right_then_goal(base: int, l: int) -> void:
 	await _press(&"merge_branch")  # マージ 5
 	assert_eq(main.current_branch, "amethyst", "マージ 5")
 	_trace("merged")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	assert_almost_eq(player.position.x, GOAL_X, main.POS_TOLERANCE, "G の上にいる")
 	for i in 120:
 		if main.room.scene_file_path != A09:
@@ -484,7 +484,7 @@ func test_alt_left_room_via_corridor():
 	var e := _head("sapphire")
 	await _press(&"merge_branch")  # マージ 2
 	assert_eq(main.current_branch, "amethyst", "マージ 2")
-	assert_false(player.in_stone, "石の中に入っていない")
+	assert_false(player.in_wall, "石の中に入っていない")
 	await _land()
 	_trace("L")
 	assert_between(player.position.x, 70.5, 89.5, "左下の小部屋（x 64〜96）にいる")

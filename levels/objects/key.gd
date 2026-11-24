@@ -85,7 +85,7 @@ func _process(delta: float) -> void:
 	if state != State.HELD or _holder == null or _tween:
 		return
 	# 持ち主が石の中にいる間は揺れを止める（悲壮感を出すため。出たら続きから揺れる）
-	if not _holder.get("in_stone"):
+	if not _holder.get("in_wall"):
 		_t += delta
 	global_position = global_position.lerp(_hold_target(), 1.0 - exp(-FOLLOW_SPEED * delta))
 	# ピクセルアートなので見た目は整数 px に丸める

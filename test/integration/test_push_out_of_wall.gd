@@ -35,25 +35,25 @@ func _commit_at(pos: Vector2) -> int:
 func test_shallow_overlap_is_pushed_out():
 	main.reset_to(_commit_at(Vector2(PIT_RIGHT_X + 3.5, PIT_Y)))
 	await wait_physics_frames(5)
-	assert_false(player.in_stone, "3.5px の埋まりは石の中にしない")
+	assert_false(player.in_wall, "3.5px の埋まりは石の中にしない")
 	assert_almost_eq(player.position.x, PIT_RIGHT_X, 1.0, "穴の中へ押し出された")
 	assert_almost_eq(player.position.y, PIT_Y, 2.0, "穴の底にいる")
 
 func test_overlap_up_to_tolerance_is_pushed_out():
 	main.reset_to(_commit_at(Vector2(PIT_RIGHT_X + main.POS_TOLERANCE, PIT_Y)))
 	await wait_physics_frames(5)
-	assert_false(player.in_stone, "POS_TOLERANCE ちょうどの埋まりも押し出す")
+	assert_false(player.in_wall, "POS_TOLERANCE ちょうどの埋まりも押し出す")
 	assert_almost_eq(player.position.x, PIT_RIGHT_X, 1.0, "穴の中へ押し出された")
 
-func test_deep_overlap_stays_in_stone():
+func test_deep_overlap_stays_in_wall():
 	main.reset_to(_commit_at(Vector2(PIT_RIGHT_X + 20.0, PIT_Y)))
 	await wait_physics_frames(5)
-	assert_true(player.in_stone, "20px 埋まっていれば石の中")
+	assert_true(player.in_wall, "20px 埋まっていれば石の中")
 
 func test_quick_load_pushes_out_too():
 	var cid := _commit_at(Vector2(PIT_RIGHT_X + 3.5, PIT_Y))
 	main.store.update_branch(main.current_branch, cid)
 	main.quick_load(main.current_branch)
 	await wait_physics_frames(5)
-	assert_false(player.in_stone, "R でも押し出す")
+	assert_false(player.in_wall, "R でも押し出す")
 	assert_almost_eq(player.position.x, PIT_RIGHT_X, 1.0, "穴の中へ押し出された")

@@ -16,7 +16,7 @@ func before_each():
 
 func after_each():
 	Input.action_release("move_up")
-	main._close_stone_dialogue()
+	main._close_wall_dialogue()
 
 func _solid(layer: TileMapLayer, c: Vector2i) -> bool:
 	var td := layer.get_cell_tile_data(c)
@@ -24,7 +24,7 @@ func _solid(layer: TileMapLayer, c: Vector2i) -> bool:
 
 ## プレイヤーを本物のブロックの内側へ動かして石の中にする。
 ## ウィンドウは閉じておく（会話中で拾えないのではなく、石の中だから拾えないことを確かめる）
-func _enter_stone() -> void:
+func _enter_wall() -> void:
 	var layer: TileMapLayer = main.room.get_node("TerrainLayer")
 	for c in layer.get_used_cells():
 		var ok := _solid(layer, c)
@@ -34,9 +34,9 @@ func _enter_stone() -> void:
 		if ok:
 			main.player.position = layer.to_global(layer.map_to_local(c)).snapped(Vector2(10, 10))
 			break
-	main.update_stone()
-	main._close_stone_dialogue()
-	assert_true(main.player.in_stone, "前提：石の中")
+	main.update_wall()
+	main._close_wall_dialogue()
+	assert_true(main.player.in_wall, "前提：石の中")
 	assert_false(CrystalBall.talking, "前提：会話中ではない")
 
 ## プレイヤーの足元に置く（Area2D の重なり判定が効くよう物理フレームを待つ）
@@ -53,23 +53,23 @@ func _press_up() -> void:
 	Input.action_release("move_up")
 	await wait_physics_frames(2)
 
-func test_key_is_not_picked_up_in_stone():
-	_enter_stone()
+func test_key_is_not_picked_up_in_wall():
+	_enter_wall()
 	var key: Key = await _place_at_player(KEY_SCENE)
 	await _press_up()
 	assert_eq(key.state, Key.State.FLOOR, "石の中では拾えない")
 
-func test_key_door_does_not_open_in_stone():
+func test_key_door_does_not_open_in_wall():
 	var key: Key = await _place_at_player(KEY_SCENE)
 	assert_eq(key.state, Key.State.HELD, "前提：鍵を持っている")
-	_enter_stone()
+	_enter_wall()
 	key.global_position = main.player.global_position
 	var door: KeyDoor = await _place_at_player(DOOR_SCENE)
 	await _press_up()
 	assert_false(door.opened, "石の中では扉が開かない")
 	assert_eq(key.state, Key.State.HELD, "鍵は使われない")
 
-func test_key_door_opens_outside_stone():
+func test_key_door_opens_outside_wall():
 	var key: Key = await _place_at_player(KEY_SCENE)
 	var door: KeyDoor = await _place_at_player(DOOR_SCENE)
 	await _press_up()

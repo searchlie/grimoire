@@ -39,9 +39,9 @@ var direction: Vector2 = Vector2.ZERO
 var state: PLAYER_STATE = PLAYER_STATE.IDLE  # 現在の状態
 ## 石（ブロック）の中に埋まっているか。true の間は移動・ジャンプ・重力をすべて止める
 ## 石の中ではアニメーションも止める（idle が動き続けると不自然なため）
-var in_stone: bool = false:
+var in_wall: bool = false:
 	set(value):
-		in_stone = value
+		in_wall = value
 		if not is_node_ready():
 			return
 		if value:
@@ -52,7 +52,7 @@ var in_stone: bool = false:
 ## 鍵の取得・鍵扉の開錠を受け付けるか。石の中では受け付けない（仕様書 項目9・16）
 ## 死亡状態を実装したら、ここに死亡中も加える（項目13）
 func can_use_keys() -> bool:
-	return not in_stone
+	return not in_wall
 
 ## 残りこのフレーム数だけ物理処理を止める。チェックアウト直後、戻した床・シャッターの当たり判定が
 ## 物理に反映されるまでの間、古い（戻す前の）壁に押し出されて本物の壁にめり込まないようにする
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		hold_physics_frames -= 1
 		velocity = Vector2.ZERO
 		return
-	if in_stone:
+	if in_wall:
 		velocity = Vector2.ZERO
 		return
 	apply_gravity(delta)  # 重力の適用

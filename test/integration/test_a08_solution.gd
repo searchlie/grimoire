@@ -147,7 +147,7 @@ func test_merge_warps_to_lower_right():
 	await wait_physics_frames(30)
 	_trace("merged")
 	assert_eq(main.current_branch, "amethyst", "マージできた")
-	assert_false(main.player.in_stone, "石の中に入っていない")
+	assert_false(main.player.in_wall, "石の中に入っていない")
 	await _land()
 	_trace("goal")
 	assert_eq(main.room.scene_file_path, A08, "まだ a_08 にいる")

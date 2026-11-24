@@ -34,12 +34,12 @@ msgid "私です。学院長です。"
 msgstr "It is I, the Headmaster."
 
 msgctxt "dialogue"
-msgid "この砦には、監視用の水晶玉がいくつか置かれていたようですが……"
-msgstr "This fortress seems to have a number of crystal balls for surveillance..."
+msgid "この城には、監視用の水晶玉がいくつか置かれていたようですが……"
+msgstr "This castle seems to have a number of crystal balls for surveillance..."
 
 msgctxt "dialogue"
 msgid "ちょうど今、すべての水晶玉の管理者権限を私が魔術で上書きしました。"
-msgstr "...but I have just overwritten their admin rights with my own magic."
+msgstr "...but I have just seized admin rights over all of them with my magic."
 
 msgctxt "dialogue"
 msgid "デスカルテスがあなたを先に見つけることはないから、安心してください。"
@@ -72,11 +72,11 @@ msgstr "Now, [color=#ffd866]press R to quick load[/color]. Hurry!"
 
 # --- a02 ---
 msgctxt "dialogue"
-msgid "この砦には、デスカルテスが仕掛けた巧妙な罠がたくさん潜んでいることでしょう"
-msgstr "This fortress must be full of cunning traps set by Deathcartes."
+msgid "この城には、デスカルテスが仕掛けた巧妙な罠がたくさん潜んでいることでしょう。"
+msgstr "This castle must be full of cunning traps set by Deathcartes."
 
 msgctxt "dialogue"
-msgid "そこで一つ、私からアドバイスを授けます"
+msgid "そこで一つ、私からアドバイスを授けます。"
 msgstr "So let me give you a piece of advice."
 
 msgctxt "dialogue"
@@ -84,53 +84,53 @@ msgid "難所をひとつ突破するたび、その努力が無駄にならな�
 msgstr "Each time you get past a hard spot, [color=#ffd866]press C to quick save[/color], so your effort is not wasted."
 
 msgctxt "dialogue"
-msgid "クイックロードで戻る地点を、更新することができますよ"
-msgstr "That updates the point a quick load takes you back to."
+msgid "クイックロードで戻る地点を、更新することができますよ。"
+msgstr "That way, a quick load will bring you back to that point."
 
 # --- a03 ---
 msgctxt "dialogue"
 msgid "さて、分かれ道に来ましたね。"
-msgstr "Now, you have come to a fork in the road."
+msgstr "Now, the path branches here."
 
 msgctxt "dialogue"
 msgid "こういうときは、あなた自身も分岐するのが良いでしょう。"
-msgstr "At times like this, it is wise to fork yourself as well."
+msgstr "At times like this, it is wise for you to branch as well."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]SHIFTを押して、ブランチを作成[/color]しなさい"
+msgid "[color=#ffd866]SHIFTを押して、ブランチを作成[/color]しなさい。"
 msgstr "[color=#ffd866]Press SHIFT to create a branch[/color]."
 
 msgctxt "dialogue"
-msgid "ブランチとは、あなたが行き来できる並行世界への扉です"
+msgid "ブランチとは、あなたが行き来できる並行世界への扉です。"
 msgstr "A branch is a door to a parallel world you can travel between."
 
 msgctxt "dialogue"
-msgid "それぞれのブランチを使って、並行して作業を進めることができます"
+msgid "それぞれのブランチを使って、並行して作業を進めることができます。"
 msgstr "You can use each branch to make progress in parallel."
 
 msgctxt "dialogue"
-msgid "自分が今どの並行世界にいるかは、色でわかりますよ"
+msgid "自分が今どの並行世界にいるかは、色でわかりますよ。"
 msgstr "Your color tells you which parallel world you are in."
 
 msgctxt "dialogue"
-msgid "分岐する前は紫、分岐したら赤と青になります"
+msgid "分岐する前は紫、分岐したら赤と青になります。"
 msgstr "Purple before you branch; red and blue after."
 
 msgctxt "dialogue"
-msgid "あなたの魔力では、二つのブランチしか作れませんが、それでもこの砦を攻略するのには十分強力なはずです"
-msgstr "With your magic you can make only two branches, but that should be more than enough to conquer this fortress."
+msgid "あなたの魔力では、二つのブランチしか作れませんが、それでもこの城を攻略するのには十分強力なはずです。"
+msgstr "With your magic you can make only two branches, but that should be more than enough to conquer this castle."
 
 # --- a05 ---
 msgctxt "dialogue"
-msgid "こちらが行き止まりでしたね"
+msgid "こちらが行き止まりでしたね。"
 msgstr "So this way was a dead end."
 
 msgctxt "dialogue"
-msgid "分岐点の前に戻りましょう"
+msgid "分岐点の前に戻りましょう。"
 msgstr "Let us go back to before the fork."
 
 msgctxt "dialogue"
-msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、別のブランチに移動[/color]できますよ"
+msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、別のブランチに移動[/color]できますよ。"
 msgstr "Once you have a branch, [color=#ffd866]press SHIFT again to move to the other branch[/color]."
 
 msgctxt "dialogue"
@@ -138,8 +138,8 @@ msgid "もしあなたがブランチを作るのを忘れていたら……安�
 msgstr "And if you forgot to make a branch... do not worry."
 
 msgctxt "dialogue"
-msgid "Pでポーズメニューを開けば、いつでも過去のどの[color=#ffd866]コミット、つまりセーブデータ[/color]にでも戻ることができますよ"
-msgstr "Press P to open the pause menu, and you can go back to any past [color=#ffd866]commit, that is, save data[/color], at any time."
+msgid "Pでポーズメニューを開けば、いつでも過去のどの[color=#ffd866]コミット、つまりセーブデータ[/color]にでも戻ることができますよ。"
+msgstr "Press P to open the pause menu, and you can go back to any past [color=#ffd866]commit—that is, a save[/color]—at any time."
 
 # --- a04 ---
 msgctxt "dialogue"
@@ -147,15 +147,15 @@ msgid "そうそう、一つ言い忘れていましたが、"
 msgstr "Oh yes, one thing I forgot to mention:"
 
 msgctxt "dialogue"
-msgid "いつでも[color=#ffd866]Deleteキーを長押しして、別のブランチを削除[/color]することができますよ"
+msgid "いつでも[color=#ffd866]Deleteキーを長押しして、別のブランチを削除[/color]することができますよ。"
 msgstr "At any time, you can [color=#ffd866]hold the Delete key to delete the other branch[/color]."
 
 msgctxt "dialogue"
-msgid "ブランチが消えても、コミットは消えないので安心してください"
+msgid "ブランチが消えても、コミットは消えないので安心してください。"
 msgstr "Do not worry: deleting a branch does not delete its commits."
 
 msgctxt "dialogue"
-msgid "Pでポーズメニューを開けば、またどのコミットにでも行ける……つまり、ブランチを移すことができます"
+msgid "Pでポーズメニューを開けば、またどのコミットにでも行ける……つまり、ブランチを移すことができます。"
 msgstr "Open the pause menu with P and you can go to any commit again... in other words, move the branch."
 
 msgctxt "dialogue"
@@ -167,20 +167,20 @@ msgid "コミットが並行世界で、ブランチは並行世界への扉な�
 msgstr "Commits are the parallel worlds; branches are the doors to them."
 
 msgctxt "dialogue"
-msgid "気軽に扉を開いたり閉じたりして、その振る舞いを学ぶのが良いでしょう"
+msgid "気軽に扉を開いたり閉じたりして、その振る舞いを学ぶのが良いでしょう。"
 msgstr "Feel free to open and close these doors, and learn how they behave."
 
 # --- a06 ---
 msgctxt "dialogue"
-msgid "さて、その魔導書に載っている最後の魔法について教えましょう。よく聞いてください"
+msgid "さて、その魔導書に載っている最後の魔法について教えましょう。よく聞いてください。"
 msgstr "Now, let me teach you the last spell in that grimoire. Listen carefully."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Enterキーを押すことで、二つの並行世界を融合（マージ）する[/color]ことができます"
-msgstr "[color=#ffd866]Press Enter to fuse (merge) the two parallel worlds[/color]."
+msgid "[color=#ffd866]Enterキーを押すことで、二つの並行世界を融合（マージ）する[/color]ことができます。"
+msgstr "[color=#ffd866]Press Enter to merge the two parallel worlds[/color]."
 
 msgctxt "dialogue"
-msgid "例えば、別の並行世界でしか手に入らなかったアイテムを、労せず手に入れることができます"
+msgid "例えば、別の並行世界でしか手に入らなかったアイテムを、労せず手に入れることができます。"
 msgstr "For example, an item you could only get in the other parallel world becomes yours without effort."
 
 msgctxt "dialogue"
@@ -196,30 +196,30 @@ msgid "それは、[color=#ffd866]二つのブランチが持つ分岐点から�
 msgstr "[color=#ffd866]The changes each branch made since the fork must not conflict with each other[/color]."
 
 msgctxt "dialogue"
-msgid "たとえば、あるブランチでは分岐点から右に一歩進んだのに、別のブランチでは分岐点から左に一歩進んだ……これだけでも矛盾（コンフリクト）になります"
+msgid "たとえば、あるブランチでは分岐点から右に一歩進んだのに、別のブランチでは分岐点から左に一歩進んだ……これだけでも矛盾（コンフリクト）になります。"
 msgstr "Say you took one step right from the fork on one branch, and one step left on the other... even that is a conflict."
 
 msgctxt "dialogue"
-msgid "マージしたいときは、可能な限り、すべての条件をブランチ間で揃えることです"
+msgid "マージしたいときは、可能な限り、すべての条件をブランチ間で揃えることです。"
 msgstr "When you want to merge, make everything match between the branches as much as you can."
 
 # --- a07 ---
 msgctxt "dialogue"
 msgid "マージは、並行世界のすべての状態を融合します。そう、あなたの存在する座標すら……。"
-msgstr "A merge fuses every state of the parallel worlds. Yes, even the coordinates where you stand..."
+msgstr "A merge fuses every state of the parallel worlds. Yes, even your own position..."
 
 msgctxt "dialogue"
 msgid "うまく条件を調整できれば、マージは空間魔法のように振る舞うことでしょう。"
 msgstr "Set up the conditions well, and a merge will behave just like space magic."
 
 msgctxt "dialogue"
-msgid "それが、この空間魔法で捻じ曲げられた砦の攻略に、あなたが選ばれた最大の理由です"
-msgstr "That is the main reason you were chosen to conquer this fortress twisted by space magic."
+msgid "それが、この空間魔法で捻じ曲げられた城の攻略に、あなたが選ばれた最大の理由です。"
+msgstr "That is the main reason you were chosen to conquer this castle twisted by space magic."
 
 # --- a12 ---
 msgctxt "dialogue"
 msgid "エヴェレッタ。まさかとは思いますが、よからぬことは考えていないでしょうね？"
-msgstr "Everetta. Surely you are not thinking of anything foolish?"
+msgstr "Everetta. Surely you are not up to anything?"
 
 msgctxt "dialogue"
 msgid "おや。それは学院から盗まれた『鏡の指輪』。悪意ある魔法を跳ね返すマジックアイテムです。"

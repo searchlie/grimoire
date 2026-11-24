@@ -336,17 +336,17 @@ msgid "試したのは十三人。魔導書の光を浴び、発狂し、吐き�
 msgstr "Thirteen tried. Bathed in the grimoire's light, they went mad, they retched, they fainted. No one at the Academy could bear the grimoire — none at all."
 
 msgid "ただ一人を除いて。魔導書の光が過ぎ去っても平気だった少女。遅刻魔。落ちこぼれ。エヴェレッタ。"
-msgstr "Save one. A girl who stood unharmed after the grimoire's light had passed. Always late. The class failure. Everetta."
+msgstr "Save one. A girl who stood unharmed after the grimoire's light had passed. Always late. A washout. Everetta."
 
 msgid "学院は、彼女に時間の魔導書を託した。エヴェレッタは、落ちこぼれのまま、デスカルテスの居城へと旅立つ。"
-msgstr "The Academy entrusted her with the Grimoire of Time. Still a failure, Everetta sets out for Deathcartes's castle."
+msgstr "The Academy entrusted her with the Grimoire of Time. Still a washout, Everetta sets out for Deathcartes's castle."
 
 # --- エンディング ---
 msgid "その日以来、デスカルテスの行方を知るものはいない。確かなのは、王国に平穏が訪れたことだけ。"
 msgstr "Since that day, no one knows where Deathcartes went. All that is certain is that peace came to the kingdom."
 
 msgid "二つの魔導書は再び封印された。エヴェレッタはただの魔女見習いに戻った。でも、もう誰も、彼女を落ちこぼれとは呼ばない。"
-msgstr "The two grimoires were sealed away once more. Everetta went back to being a mere apprentice witch. But no one calls her a failure anymore."
+msgstr "The two grimoires were sealed away once more. Everetta went back to being a mere apprentice witch. But no one calls her a washout anymore."
 
 # --- コミットメッセージ（ポーズメニューのグラフ） ---
 msgid "・"

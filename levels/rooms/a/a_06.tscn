@@ -36,6 +36,7 @@ target_entrance = &"down"
 
 [node name="CrystalBall" parent="." index="4" unique_id=1576950924 instance=ExtResource("3_7ec4b")]
 position = Vector2(564, 320)
+title = "a06"
 
 [node name="KeyDoorA" parent="." index="5" unique_id=1961482623 instance=ExtResource("5_pisip")]
 position = Vector2(212, 320)

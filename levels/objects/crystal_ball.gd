@@ -5,6 +5,14 @@ class_name CrystalBall extends Area2D
 @export var dialogue: DialogueResource = preload("res://dialogues/crystal_ball.dialogue")
 ## 会話の開始タイトル（部屋ごとに変える）
 @export var title: String = "start"
+## 2 回目以降に話しかけたときの開始タイトル（空なら毎回 title）。回数は部屋ごとにゲーム起動中だけ数える
+@export var title_again: String = ""
+## この品を持っていたら title_after_item で始める（空なら使わない）。持っているかは TreasureChest.has_item で見る
+@export var after_item: String = ""
+@export var title_after_item: String = ""
+
+## 部屋（シーンのパス）ごとの、話しかけた回数
+static var _talk_counts := {}
 
 ## 小さめの balloon をベースに、サイズと位置を調整して使う（main.gd の「いしのなかにいる」と同じ方式）
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
@@ -61,7 +69,7 @@ func _start_talk() -> void:
 	# 会話中はプレイヤーを止める（会話送りの Space がジャンプにならないように）
 	_player.velocity = Vector2.ZERO
 	_player.set_physics_process(false)
-	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, title)
+	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, _pick_title())
 	var balloon: Control = _balloon.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()
 	balloon.theme.default_font_size = BALLOON_FONT_SIZE
@@ -90,6 +98,17 @@ func _start_talk() -> void:
 	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	# 配置が決まるまで隠す（既定位置＝画面下に一瞬出るのを防ぐ）
 	box.modulate.a = 0.0
+
+## 状況に合った開始タイトルを選ぶ（品を持っている > 2 回目以降 > 通常）
+func _pick_title() -> String:
+	var key := owner.scene_file_path if owner else String(get_path())
+	var count: int = _talk_counts.get(key, 0)
+	_talk_counts[key] = count + 1
+	if after_item != "" and title_after_item != "" and TreasureChest.has_item(get_tree(), after_item):
+		return title_after_item
+	if count > 0 and title_again != "":
+		return title_again
+	return title
 
 ## 会話中は毎フレーム、balloon をプレイヤーと重ならない位置（上、入らなければ下）に置く。
 ## 行ごとに本文の高さが変わるので、そのたびに置き直す

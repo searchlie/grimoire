@@ -43,3 +43,4 @@ target_entrance = &"up"
 
 [node name="CrystalBall" parent="." index="4" unique_id=1576950924 instance=ExtResource("3_bun14")]
 position = Vector2(564, 320)
+title = "a07"

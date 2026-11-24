@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_onujb"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_6g30g"]
-[ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="3_2vblf"]
 [ext_resource type="PackedScene" uid="uid://cfudl5qxhkmip" path="res://levels/objects/key_door.tscn" id="4_6oqoy"]
 [ext_resource type="PackedScene" uid="uid://0146j7s7psli" path="res://levels/objects/key.tscn" id="5_ie6w4"]
 
@@ -23,9 +22,6 @@ position = Vector2(649.00006, 272)
 scale = Vector2(1.071, 1.5)
 target_room = "uid://da61bjpaoos1o"
 target_entrance = &"left-up"
-
-[node name="CrystalBall" parent="." index="4" unique_id=1576950924 instance=ExtResource("3_2vblf")]
-position = Vector2(564, 320)
 
 [node name="KeyDoor" parent="." index="5" unique_id=861712065 instance=ExtResource("4_6oqoy")]
 position = Vector2(435, 320)

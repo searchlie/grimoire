@@ -31,6 +31,8 @@ position = Vector2(400, 176)
 
 [node name="CrystalBall" parent="." index="5" unique_id=892693562 instance=ExtResource("5_xb8j5")]
 position = Vector2(423, 321)
+title = "a01"
+title_again = "a01_again"
 
 [node name="NoReturn" parent="." index="6" instance=ExtResource("no_return")]
 position = Vector2(-16, 128)

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://byhihokjkvnqe"]
 
+[ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="crystal_ball"]
 [ext_resource type="PackedScene" uid="uid://dtfihkej4tlrl" path="res://levels/objects/breakable_floor_single.tscn" id="3_1ms5f"]
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
@@ -37,3 +38,7 @@ position = Vector2(336, 144)
 
 [node name="BreakableFloorSingle2" parent="." index="6" unique_id=332836323 instance=ExtResource("3_1ms5f")]
 position = Vector2(496, 144)
+
+[node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
+position = Vector2(250, 320)
+title = "a02"

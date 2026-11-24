@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dm88qt1e8iyi"]
 
+[ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="crystal_ball"]
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_ceoi0"]
 [ext_resource type="Texture2D" uid="uid://cyv6ity0pj0q0" path="res://assets/sprites/coin_piles.png" id="2_4k10n"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_l3p54"]
@@ -51,7 +52,7 @@ tile_map_data = PackedByteArray("AAACAAgAAgAFAAIAAAAEAAYAAgAFAAIAAAAKAAIAAgABAAE
 
 [node name="CoinLayer" type="TileMapLayer" parent="." index="2" unique_id=1804000439]
 position = Vector2(0, 1)
-tile_map_data = PackedByteArray("AAAZAAsAAAADAAAAAAAaAAsAAAADAAAAAAAbAAsAAAACAAAAAAAcAAsAAAACAAAAAAAdAAsAAAACAAAAAAAeAAsAAAADAAAAAAAYAAsAAAACAAAAAAAXAAsAAAABAAAAAAAWAAsAAAADAAAAAAAhAAsAAAACAAAAAAAgAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAUAAsAAAADAAAAAAAVAAsAAAACAAAAAAASAAsAAAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAZAAsAAAADAAAAAAAaAAsAAAADAAAAAAAbAAsAAAACAAAAAAAcAAsAAAACAAAAAAAdAAsAAAACAAAAAAAeAAsAAAADAAAAAAAYAAsAAAACAAAAAAAXAAsAAAABAAAAAAAWAAsAAAADAAAAAAAhAAsAAAACAAAAAAAgAAsAAAAAAAAAAAATAAsAAAAAAAAAAAASAAsAAAAEAAAAAAA=")
 tile_set = SubResource("TileSet_c7jss")
 
 [node name="left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=2027160382]
@@ -68,3 +69,9 @@ position = Vector2(276, 192)
 
 [node name="Chest" parent="." index="6" unique_id=2123591210 instance=ExtResource("7_chest")]
 position = Vector2(504, 193)
+
+[node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
+position = Vector2(336, 192)
+title = "a12"
+after_item = "鏡の指輪"
+title_after_item = "a12_after"

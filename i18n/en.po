@@ -184,8 +184,8 @@ msgid "例えば、別の並行世界でしか手に入らなかったアイテ�
 msgstr "For example, an item you could only get in the other parallel world becomes yours without effort."
 
 msgctxt "dialogue"
-msgid "これぞ時間魔法の奥義。そして、その魔導書の正式な名前……[color=#ffd866]綾なす時の魔導書（GIT）[/color]の由来です。"
-msgstr "This is the secret art of time magic, and the origin of that grimoire's true name... [color=#ffd866]the Grimoire of Interwoven Timelines (GIT)[/color]."
+msgid "これぞ時間魔法の奥義。そして、その魔導書の正式な名前……[color=#ffd866]綾なす時の魔導書（Grimoire of Interwoven Timelines）[/color]の由来です。"
+msgstr "This is the secret art of time magic, and the origin of that grimoire's true name... [color=#ffd866]the Grimoire of Interwoven Timelines[/color]."
 
 msgctxt "dialogue"
 msgid "ただし、マージが成功するには条件があります。"

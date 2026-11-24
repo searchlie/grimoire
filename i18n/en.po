@@ -109,12 +109,32 @@ msgid "それぞれのブランチを使って、並行して作業を進める�
 msgstr "You can use each branch to make progress in parallel."
 
 msgctxt "dialogue"
-msgid "自分が今どの並行世界にいるかは、色でわかりますよ。"
-msgstr "Your color tells you which parallel world you are in."
+msgid "……おや、もう分岐していましたか。さすがですね。"
+msgstr "...Oh, you have already branched. Well done."
 
 msgctxt "dialogue"
-msgid "分岐する前は紫、分岐したら赤と青になります。"
-msgstr "Purple before you branch; red and blue after."
+msgid "ところで、その魔導書の文字は、砕いた宝石を溶かしたインクで書かれているのを知っていますか？"
+msgstr "By the way, did you know the letters of that grimoire are written in ink made from crushed gemstones?"
+
+msgctxt "dialogue"
+msgid "分岐する前の頁は、紫のアメジストのインク。"
+msgstr "Before you branched, the page was written in purple amethyst ink."
+
+msgctxt "dialogue"
+msgid "分岐すると、記述は二つに分かれます。赤いルビーのインクと、青いサファイアのインクに。"
+msgstr "When you branch, the writing splits in two: red ruby ink and blue sapphire ink."
+
+msgctxt "dialogue"
+msgid "あなたの衣が赤や青なのは、そのためです。"
+msgstr "That is why your robe is red or blue."
+
+msgctxt "dialogue"
+msgid "いまの頁は、紫のアメジストのインク。あなたの衣が紫なのは、そのためです。"
+msgstr "This page is written in purple amethyst ink. That is why your robe is purple."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]ブランチの名は、その世界を書いているインクの名[/color]。赤の世界はルビー、青の世界はサファイアです。"
+msgstr "[color=#ffd866]A branch is named after the ink that writes its world[/color]. The red world is Ruby; the blue world is Sapphire."
 
 msgctxt "dialogue"
 msgid "あなたの魔力では、二つのブランチしか作れませんが、それでもこの城を攻略するのには十分強力なはずです。"

@@ -69,7 +69,10 @@ func _start_talk() -> void:
 	# 会話中はプレイヤーを止める（会話送りの Space がジャンプにならないように）
 	_player.velocity = Vector2.ZERO
 	_player.set_physics_process(false)
-	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, _pick_title())
+	# 台詞の if で使う状態（branched = 分岐中＝紫以外のブランチにいる）
+	var branch = get_tree().current_scene.get("current_branch")
+	var states := [{"branched": branch != null and branch != "amethyst"}]
+	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, _pick_title(), states)
 	var balloon: Control = _balloon.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()
 	balloon.theme.default_font_size = BALLOON_FONT_SIZE

@@ -293,7 +293,7 @@ msgid "足し算の記号"
 msgstr "The Plus Sign"
 
 msgid "開かずの扉"
-msgstr "The Door That Never Opens"
+msgstr "The Unopened Door"
 
 msgid "二重スリット実験"
 msgstr "Double-Slit Experiment"

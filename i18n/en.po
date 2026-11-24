@@ -87,6 +87,14 @@ msgctxt "dialogue"
 msgid "クイックロードで戻る地点を、更新することができますよ。"
 msgstr "That way, a quick load will bring you back to that point."
 
+msgctxt "dialogue"
+msgid "セーブした場所には、あなたの幻影……ゴーストが残ります。"
+msgstr "Where you save, a phantom of you... a ghost, remains behind."
+
+msgctxt "dialogue"
+msgid "それが、クイックロードで戻る地点の目印です。"
+msgstr "It marks the point a quick load will return you to."
+
 # --- a03 ---
 msgctxt "dialogue"
 msgid "さて、分かれ道に来ましたね。"
@@ -202,6 +210,14 @@ msgstr "[color=#ffd866]The changes each branch made since the fork must not conf
 msgctxt "dialogue"
 msgid "たとえば、あるブランチでは分岐点から右に一歩進んだのに、別のブランチでは分岐点から左に一歩進んだ……これだけでも矛盾（コンフリクト）になります。"
 msgstr "Say you took one step right from the fork on one branch, and one step left on the other... even that is a conflict."
+
+msgctxt "dialogue"
+msgid "分岐点にはアメジストが現れます。"
+msgstr "An amethyst appears at the branch point."
+
+msgctxt "dialogue"
+msgid "座標に矛盾がないとき、アメジストから二つのゴーストへと流れる魔力が見えるでしょう。"
+msgstr "When your positions do not conflict, you will see magic flowing from the amethyst to your two ghosts."
 
 msgctxt "dialogue"
 msgid "マージしたいときは、可能な限り、すべての条件をブランチ間で揃えることです。"

@@ -642,7 +642,7 @@ func try_commit() -> void:
 		_show_wall_dialogue()
 		return
 	quick_save(current_branch)
-	_cast("git add . && git commit")
+	_cast("git commit -am \"save\"")
 
 ## 時間魔法の詠唱。color を省くと今のブランチの色
 func _cast(command: String, branch := "") -> void:
@@ -688,7 +688,7 @@ func switch_branch() -> void:
 		fx.pop_in(ruby_ghost)
 		branch_sound.play()
 		current_branch = "sapphire"
-		_cast("git switch -c sapphire")
+		_cast("git commit -am \"split\"\ngit switch -c sapphire")
 	else:
 		var another_branch := _other_branch(current_branch)
 		# 未コミットの移動は消える：今の位置の残像を自分のゴースト（＝先頭のコミット）へ引き戻す

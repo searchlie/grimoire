@@ -174,13 +174,13 @@ func _clear_colored() -> void:
 			p.queue_free()
 	_colored.clear()
 
-## 左から n 文字は本当の文字、残りは記号（空白はそのまま）
+## 左から n 文字は本当の文字、残りは記号（空白と改行はそのまま）
 func _reveal(n: float) -> void:
 	var shown := int(n)
 	var s := _command.substr(0, shown)
 	for i in range(shown, _command.length()):
 		var c := _command[i]
-		s += c if c == " " else RUNES[randi() % RUNES.length()]
+		s += c if c == " " or c == "\n" else RUNES[randi() % RUNES.length()]
 	text = s
 
 ## 見えている範囲（親のローカル座標）

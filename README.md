@@ -72,21 +72,33 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 ### リモートリポジトリ
 
-リモートは2つある。
-| リモート名 | リポジトリ | 役割 |
-|---|---|---|
-| `origin` | `searchlie/git-game` | 開発用の本拠地。Game Off 後も更新を続ける |
-| `gameoff` | `searchlie/grimoire` | GitHub Game Off 2026 の提出用（公開リポジトリ）。Issue もこちらで管理する |
+リポジトリは2つあり、リモート `origin` 1つにまとめている。
 
-- Game Off の締め切り（2026-12-02 06:37 JST）までは、両方に同じ内容を push して同期させる。
-- Game Off 後は `gameoff` を更新せず、`origin`（git-game）だけで開発を続ける。
+| リポジトリ | 役割 |
+|---|---|
+| `searchlie/grimoire` | GitHub Game Off 2026 の提出用（公開リポジトリ）。Issue もこちらで管理する |
+| `searchlie/git-game` | 開発用の本拠地。Game Off 後も更新を続ける |
+
+- `origin` は fetch / pull を grimoire から行い、`git push` で grimoire と git-game の両方へ push する（pushurl を2つ設定）。
+- 設定方法（clone し直したときなど）:
+  ```bash
+  git remote set-url origin git@github.com:searchlie/grimoire.git
+  git remote set-url --add --push origin git@github.com:searchlie/grimoire.git
+  git remote set-url --add --push origin git@github.com:searchlie/git-game.git
+  ```
+- 片方だけ push が拒否されたら、2つのリポジトリの中身がずれている。揃えてから push し直す。
+- Game Off の締め切り（2026-12-02 06:37 JST）後は grimoire を更新しない。`origin` を git-game だけに戻す:
+  ```bash
+  git config --unset-all remote.origin.pushurl
+  git remote set-url origin git@github.com:searchlie/git-game.git
+  ```
 
 
 ### ブランチ運用
 
 - 作業は main から作業ブランチを切って行う。
 - 終わったら PR は作らず、ローカルで main にマージしてから push する。
-- Issue の完了条件の一部を実装したら、push 後にその Issue（`gameoff` 側）のチェックボックスにチェックを入れる（`gh issue edit <番号> -R searchlie/grimoire --body-file <file>`）。
+- Issue の完了条件の一部を実装したら、push 後にその Issue（grimoire 側）のチェックボックスにチェックを入れる（`gh issue edit <番号> -R searchlie/grimoire --body-file <file>`）。
 
 ### その他の約束
 

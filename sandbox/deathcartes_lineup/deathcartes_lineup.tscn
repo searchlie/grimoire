@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dgsj34h8omm5q" path="res://assets/sprites/crown_pedestal.png" id="6_crown"]
 [ext_resource type="Texture2D" uid="uid://cyv6ity0pj0q0" path="res://assets/sprites/coin_piles.png" id="7_coins"]
 [ext_resource type="Texture2D" uid="uid://c6xmll6dp67j4" path="res://assets/sprites/gem_pile.png" id="8_gems"]
+[ext_resource type="Texture2D" path="res://sandbox/deathcartes_lineup/pajama_man_front.png" id="9_pajama"]
 
 [sub_resource type="AtlasTexture" id="bed_0"]
 atlas = ExtResource("3_bed")
@@ -115,6 +116,14 @@ centered = false
 position = Vector2(160, -32)
 texture = ExtResource("6_crown")
 centered = false
+
+[node name="PajamaMan" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(4, -30)
+texture = ExtResource("9_pajama")
+centered = false
+hframes = 4
+frame = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=822688337]
 position = Vector2(85, -20)

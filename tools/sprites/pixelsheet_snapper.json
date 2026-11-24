@@ -1,0 +1,1470 @@
+{
+ "id": "92112d97-bb64-4b44-86f2-ea5691ef8f6e",
+ "revision": 0,
+ "last_node_id": 101,
+ "last_link_id": 184,
+ "nodes": [
+  {
+   "id": 80,
+   "type": "KSamplerSelect",
+   "pos": [
+    579.3334333497455,
+    386.50001743669037
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "サンプラー名",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "サンプラー",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      165
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSamplerSelect",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    "euler"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler"
+   }
+  },
+  {
+   "id": 83,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    879.3334333497455,
+    166.50001743669037
+   ],
+   "size": [
+    221.9,
+    106
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ノイズ",
+     "name": "noise",
+     "type": "NOISE",
+     "link": 163
+    },
+    {
+     "localized_name": "ガイダー",
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 164
+    },
+    {
+     "localized_name": "サンプラー",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 165
+    },
+    {
+     "localized_name": "シグマ",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 166
+    },
+    {
+     "localized_name": "潜在イメージ",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 167
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "出力",
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      168
+     ]
+    },
+    {
+     "localized_name": "ノイズ除去出力",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SamplerCustomAdvanced",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   }
+  },
+  {
+   "id": 84,
+   "type": "VAEDecode",
+   "pos": [
+    1133.3334333497455,
+    96.50001743669037
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "サンプル",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 168
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 169
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "画像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      174,
+      183
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   }
+  },
+  {
+   "id": 86,
+   "type": "CLIPTextEncode",
+   "pos": [
+    83.33343334974552,
+    476.5000174366903
+   ],
+   "size": [
+    430,
+    100
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "クリップ",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 181
+    },
+    {
+     "localized_name": "テキスト",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "条件付け",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      162
+     ]
+    }
+   ],
+   "title": "CLIP Text Encode (Negative Prompt)",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 93,
+   "type": "CLIPTextEncode",
+   "pos": [
+    83.33343334974552,
+    146.50001743669037
+   ],
+   "size": [
+    430,
+    280
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "クリップ",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 180
+    },
+    {
+     "localized_name": "テキスト",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 175
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "条件付け",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      161
+     ]
+    }
+   ],
+   "title": "CLIP Text Encode (Positive Prompt)",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 85,
+   "type": "EmptyFlux2LatentImage",
+   "pos": [
+    70,
+    670
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "幅",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 170
+    },
+    {
+     "localized_name": "高さ",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 171
+    },
+    {
+     "localized_name": "バッチサイズ",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "潜在",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      167
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyFlux2LatentImage",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 9,
+   "type": "SaveImage",
+   "pos": [
+    1130,
+    180
+   ],
+   "size": [
+    520,
+    495
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "画像",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 174
+    },
+    {
+     "localized_name": "ファイル名_プレフィックス",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    "flux2-klein/Flux2-Klein"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "flux2-klein/Flux2-Klein"
+   }
+  },
+  {
+   "id": 79,
+   "type": "MarkdownNote",
+   "pos": [
+    -870,
+    310
+   ],
+   "size": [
+    430,
+    657.4739583333334
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Guide: [Subgraph](https://docs.comfy.org/interface/features/subgraph)\n\n## Model links (for local users)\n\n**text_encoders**\n\n- [qwen_3_4b.safetensors](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors)\n\n**diffusion_models**\n\n- [flux-2-klein-base-4b.safetensors](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-base-4b.safetensors)\n- [flux-2-klein-4b.safetensors](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-4b.safetensors)\n\n**vae**\n\n- [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors)\n\n\nModel Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 text_encoders/\n│   │      └── qwen_3_4b.safetensors\n│   ├── 📂 diffusion_models/\n│   │      ├── flux-2-klein-base-4b.safetensors\n│   │      └── flux-2-klein-4b.safetensors\n│   └── 📂 vae/\n│          └── flux2-vae.safetensors\n```\n\n## Report issue\n\nNote: please update ComfyUI first ([guide](https://docs.comfy.org/zh-CN/installation/update_comfyui)) and prepare the required models. Desktop/Cloud ship stable builds; nightly-supported models may not be included yet, please wait for the next stable release.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n\n"
+   ],
+   "widgets_values_named": {
+    "text": "Guide: [Subgraph](https://docs.comfy.org/interface/features/subgraph)\n\n## Model links (for local users)\n\n**text_encoders**\n\n- [qwen_3_4b.safetensors](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors)\n\n**diffusion_models**\n\n- [flux-2-klein-base-4b.safetensors](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-base-4b.safetensors)\n- [flux-2-klein-4b.safetensors](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-4b.safetensors)\n\n**vae**\n\n- [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors)\n\n\nModel Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 text_encoders/\n│   │      └── qwen_3_4b.safetensors\n│   ├── 📂 diffusion_models/\n│   │      ├── flux-2-klein-base-4b.safetensors\n│   │      └── flux-2-klein-4b.safetensors\n│   └── 📂 vae/\n│          └── flux2-vae.safetensors\n```\n\n## Report issue\n\nNote: please update ComfyUI first ([guide](https://docs.comfy.org/zh-CN/installation/update_comfyui)) and prepare the required models. Desktop/Cloud ship stable builds; nightly-supported models may not be included yet, please wait for the next stable release.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n\n"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 81,
+   "type": "Flux2Scheduler",
+   "pos": [
+    579.3334333497455,
+    486.5000174366903
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ステップ数",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "幅",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 158
+    },
+    {
+     "localized_name": "高さ",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 159
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "シグマ",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      166
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Flux2Scheduler",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    20,
+    1024,
+    1024
+   ],
+   "widgets_values_named": {
+    "steps": 20,
+    "width": 1024,
+    "height": 1024
+   }
+  },
+  {
+   "id": 82,
+   "type": "CFGGuider",
+   "pos": [
+    579.3334333497455,
+    246.50001743669037
+   ],
+   "size": [
+    270,
+    98
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "モデル",
+     "name": "model",
+     "type": "MODEL",
+     "link": 182
+    },
+    {
+     "localized_name": "ポジティブ",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 161
+    },
+    {
+     "localized_name": "ネガティブ",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 162
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "ガイダー",
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      164
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CFGGuider",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    5
+   ],
+   "widgets_values_named": {
+    "cfg": 5
+   }
+  },
+  {
+   "id": 89,
+   "type": "RandomNoise",
+   "pos": [
+    579.3334333497455,
+    126.50001743669037
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ノイズシード",
+     "name": "noise_seed",
+     "type": "INT",
+     "widget": {
+      "name": "noise_seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "ノイズ",
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      163
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RandomNoise",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    240967391870462,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 240967391870462,
+    "control_after_generate": "randomize"
+   }
+  },
+  {
+   "id": 76,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -800,
+    90
+   ],
+   "size": [
+    400,
+    145
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "値",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "文字列",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      175
+     ]
+    }
+   ],
+   "title": "Prompt",
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core",
+    "ver": "0.9.1",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    "A pixel art spritesheet of a man with a black beard wearing striped pajamas.\nThe spritesheet is a 4 by 4 grid of four rows of frames - first row is 3 walking frames facing down and 1 frame both arms raised, second row is 3 walking frames facing left and 1 frame jumping left, third row is 3 walking frames facing right and 1 frame jumping right, fourth row is 3 walking frames back view facing up and 1 frame lying on floor."
+   ],
+   "widgets_values_named": {
+    "value": "A pixel art spritesheet of a man with a black beard wearing striped pajamas.\nThe spritesheet is a 4 by 4 grid of four rows of frames - first row is 3 walking frames facing down and 1 frame both arms raised, second row is 3 walking frames facing left and 1 frame jumping left, third row is 3 walking frames facing right and 1 frame jumping right, fourth row is 3 walking frames back view facing up and 1 frame lying on floor."
+   }
+  },
+  {
+   "id": 87,
+   "type": "PrimitiveInt",
+   "pos": [
+    -296.6665666502545,
+    726.5000174366903
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "値",
+     "name": "value",
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "整数",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      158,
+      170
+     ]
+    }
+   ],
+   "title": "Width",
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    512,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 512,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 88,
+   "type": "PrimitiveInt",
+   "pos": [
+    -296.6665666502545,
+    876.5000174366903
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "値",
+     "name": "value",
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "整数",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      159,
+      171
+     ]
+    }
+   ],
+   "title": "Height",
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65
+   },
+   "widgets_values": [
+    512,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 512,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 94,
+   "type": "CLIPLoaderGGUF",
+   "pos": [
+    -340,
+    250
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      178
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoaderGGUF",
+    "cnr_id": "ComfyUI-GGUF",
+    "ver": "fa48477de8643e70506676ea3d08969e646e3372"
+   },
+   "widgets_values": [
+    "Qwen_3_4b-Q8_0.gguf",
+    "flux2"
+   ],
+   "widgets_values_named": {
+    "clip_name": "Qwen_3_4b-Q8_0.gguf",
+    "type": "flux2"
+   }
+  },
+  {
+   "id": 92,
+   "type": "VAELoader",
+   "pos": [
+    -340,
+    530
+   ],
+   "size": [
+    364.42708333333337,
+    58
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      169
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "models": [
+     {
+      "name": "flux2-vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "flux2-vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "flux2-vae.safetensors"
+   }
+  },
+  {
+   "id": 90,
+   "type": "UNETLoader",
+   "pos": [
+    -340,
+    130
+   ],
+   "size": [
+    364.42708333333337,
+    82
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "重みdtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "モデル",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      179
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.8.2",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "models": [
+     {
+      "name": "flux-2-klein-base-4b.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-base-4b.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "flux-2-klein-base-4b-fp8.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "flux-2-klein-base-4b-fp8.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 95,
+   "type": "LoraLoader",
+   "pos": [
+    -340,
+    370
+   ],
+   "size": [
+    360,
+    126
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "モデル",
+     "name": "model",
+     "type": "MODEL",
+     "link": 179
+    },
+    {
+     "localized_name": "クリップ",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 178
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "モデルの強度",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "クリップの強度",
+     "name": "strength_clip",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_clip"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "モデル",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      182
+     ]
+    },
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      180,
+      181
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.9.2"
+   },
+   "widgets_values": [
+    "pixel_4walk_small_flux2_klein_base_4b_v1.safetensors",
+    1,
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "pixel_4walk_small_flux2_klein_base_4b_v1.safetensors",
+    "strength_model": 1,
+    "strength_clip": 1
+   }
+  },
+  {
+   "id": 100,
+   "type": "PixelSnapper",
+   "pos": [
+    1433.3334333497455,
+    246.50001743669037
+   ],
+   "size": [
+    300,
+    330
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 183
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      184
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PixelSnapper"
+   },
+   "widgets_values": [
+    16,
+    42,
+    1,
+    15,
+    0.2,
+    4,
+    0.35,
+    2,
+    0.5,
+    4,
+    64,
+    1.8,
+    0
+   ]
+  },
+  {
+   "id": 101,
+   "type": "SaveImage",
+   "pos": [
+    1783.3334333497455,
+    246.50001743669037
+   ],
+   "size": [
+    300,
+    300
+   ],
+   "flags": {},
+   "order": 100,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 184
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "pixelsheet/snap"
+   ]
+  }
+ ],
+ "links": [
+  [
+   161,
+   93,
+   0,
+   82,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   162,
+   86,
+   0,
+   82,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   163,
+   89,
+   0,
+   83,
+   0,
+   "NOISE"
+  ],
+  [
+   164,
+   82,
+   0,
+   83,
+   1,
+   "GUIDER"
+  ],
+  [
+   165,
+   80,
+   0,
+   83,
+   2,
+   "SAMPLER"
+  ],
+  [
+   166,
+   81,
+   0,
+   83,
+   3,
+   "SIGMAS"
+  ],
+  [
+   167,
+   85,
+   0,
+   83,
+   4,
+   "LATENT"
+  ],
+  [
+   168,
+   83,
+   0,
+   84,
+   0,
+   "LATENT"
+  ],
+  [
+   169,
+   92,
+   0,
+   84,
+   1,
+   "VAE"
+  ],
+  [
+   170,
+   87,
+   0,
+   85,
+   0,
+   "INT"
+  ],
+  [
+   171,
+   88,
+   0,
+   85,
+   1,
+   "INT"
+  ],
+  [
+   174,
+   84,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   175,
+   76,
+   0,
+   93,
+   1,
+   "STRING"
+  ],
+  [
+   178,
+   94,
+   0,
+   95,
+   1,
+   "CLIP"
+  ],
+  [
+   179,
+   90,
+   0,
+   95,
+   0,
+   "MODEL"
+  ],
+  [
+   180,
+   95,
+   1,
+   93,
+   0,
+   "CLIP"
+  ],
+  [
+   181,
+   95,
+   1,
+   86,
+   0,
+   "CLIP"
+  ],
+  [
+   182,
+   95,
+   0,
+   82,
+   0,
+   "MODEL"
+  ],
+  [
+   158,
+   87,
+   0,
+   81,
+   1,
+   "INT"
+  ],
+  [
+   159,
+   88,
+   0,
+   81,
+   2,
+   "INT"
+  ],
+  [
+   183,
+   84,
+   0,
+   100,
+   0,
+   "IMAGE"
+  ],
+  [
+   184,
+   100,
+   0,
+   101,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Models",
+   "bounding": [
+    -351.9998869182572,
+    57.66668383253432,
+    380,
+    550
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Prompt",
+   "bounding": [
+    68.00011308174282,
+    57.66668383253432,
+    470,
+    550
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Sampler",
+   "bounding": [
+    578.0001130817428,
+    57.66668383253432,
+    532.3638671875,
+    550
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "Image Size",
+   "bounding": [
+    -351.9998869182572,
+    637.6666838325343,
+    380,
+    350
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 1.300398216507862,
+   "offset": [
+    -205.30035748259246,
+    -28.96398257739054
+   ]
+  },
+  "frontendVersion": "1.37.11",
+  "workflowRendererVersion": "LG",
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0,
+  "VHS_MetadataImage": true,
+  "VHS_KeepIntermediate": true
+ },
+ "extensions": {
+  "widget_idx_map": {
+   "80": {
+    "sampler_name": 0
+   },
+   "89": {
+    "noise_seed": 0
+   }
+  },
+  "seed_widgets": {
+   "89": 0
+  }
+ },
+ "version": 0.4
+}

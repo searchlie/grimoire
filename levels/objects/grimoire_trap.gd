@@ -44,8 +44,11 @@ const SIT_TIME := 0.4
 const PAJAMA_START := Vector2(34, 20)
 const LEAP_TIME := 0.5
 const LEAP_HEIGHT := 24.0
-## パジャマ姿（32x40）の高さの半分。足元から体の中央まで
-const PAJAMA_HALF_HEIGHT := 20.0
+## パジャマ姿（32x32、足元はマスの下から 2px 上）の足元から体の中央（画像の中央）まで
+const PAJAMA_HALF_HEIGHT := 14.0
+## パジャマ姿のコマ（0〜2 歩き、3 両手を上げる）：飛び出し中と吸い込み中
+const PAJAMA_FRAME_LEAP := 1
+const PAJAMA_FRAME_SUCK := 3
 
 ## デスカルテスが渦に消えてからエンディングに入るまで（秒）
 const ENDING_DELAY := 1.2
@@ -172,8 +175,8 @@ func _reflect(player: CharacterBody2D, vortex: ColorRect, center: Vector2, side:
 	bed.play(&"empty")
 	var pj := Sprite2D.new()
 	pj.texture = PAJAMA_TEXTURE
-	pj.hframes = 2
-	pj.frame = 0
+	pj.hframes = 4
+	pj.frame = PAJAMA_FRAME_LEAP
 	pj.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	# 原点は体の中央（回転・縮小の中心）。渦より後・プレイヤーより前のツリー順なので、渦の手前・エヴェレッタの後ろに描かれる
 	vortex.get_parent().add_child(pj)
@@ -186,7 +189,7 @@ func _reflect(player: CharacterBody2D, vortex: ColorRect, center: Vector2, side:
 		pj.global_position = from.lerp(to, t) + Vector2(0, -LEAP_HEIGHT * 4.0 * t * (1.0 - t)), 0.0, 1.0, LEAP_TIME)
 	await leap.finished
 	# 吸い込み：手足をばたつかせながら回って縮む
-	pj.frame = 1
+	pj.frame = PAJAMA_FRAME_SUCK
 	_play_twist_sound()
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_property(pj, "global_position", center, SUCK_TIME)

@@ -489,15 +489,41 @@ func first_commit(branch:String) -> int:
 	store.create_branch(branch, id)
 	return id
 
-func quick_save(branch:String)->int:
+## kind はコミットメッセージの種類（"save" = C、"split" = Shift での分岐）
+func quick_save(branch:String, kind := "save")->int:
 	flash_effect()
 	refresh_marker(branch)
 	var head: int = store.list_branches()[branch]
-	var id :int = store.add_commit(_commit_pos(branch, head),
-		[head], "Quick Save")
+	var data := _commit_pos(branch, head)
+	var id :int = store.add_commit(data, [head], CommitMessage.encode(kind, _describe_changes(head, data)))
 	store.update_branch(branch, id)
 	_refresh_lca_links()
 	return id
+
+## 親コミットからの変化を、コミットメッセージに書く原文の列に（物の変化が先、移動が後）
+func _describe_changes(parent_id: int, data: Dictionary) -> Array:
+	var parent: Variant = store.checkout_commit(parent_id).value
+	var nodes := {}
+	for node in _versioned_nodes():
+		if node is Key and node.carried_from != "":
+			continue  # 持ち越した鍵の写しは、拾った部屋の記録（下）で見る
+		nodes[_state_key(node)] = node
+	for k in _carried_keys():
+		nodes[k.carried_from] = k
+	var out: Array = []
+	for key in nodes:
+		var node: Node = nodes[key]
+		if node.has_method("describe_change"):
+			var d: String = node.describe_change(parent.get_value(key, null), data.get(key))
+			if d != "" and not d in out:
+				out.append(d)
+	if parent.get_value("room", "") != data["room"]:
+		out.append(CommitMessage.room_change(Room.id_for_path(data["room"])))
+	else:
+		out.append(CommitMessage.direction(Vector2(
+			float(data["player_pos_x"]) - float(parent.get_value("player_pos_x", 0.0)),
+			float(data["player_pos_y"]) - float(parent.get_value("player_pos_y", 0.0)))))
+	return out
 
 ## コミットに記録する座標。もう一方のブランチとの LCA との差が POS_TOLERANCE 以内の軸は
 ## LCA の値に揃える（キャラ自体は動かさない）
@@ -675,7 +701,7 @@ func switch_branch() -> void:
 			_show_wall_dialogue()
 			return
 		# 分岐：元の側（amethyst）が ruby になり、新しい sapphire へ移る
-		var id:int = quick_save(AMETHYST)
+		var id:int = quick_save(AMETHYST, "split")
 		store.rename_branch(AMETHYST, "ruby")
 		_rename_marker(AMETHYST, "ruby")
 		store.create_branch("sapphire", id)
@@ -788,15 +814,15 @@ func delete_other_branch() -> void:
 ##   （保存時の吸着は保存時点の LCA 基準なので、後から LCA が変わったときのため）
 ## まず resolver なしで試し、残った衝突がすべて解決できる座標のときだけ resolver 付きでやり直す
 ## （resolver の中では「解決できない」を返せず、失敗時に孤立コミットも作りたくないため）
-func _merge_with_pos_tolerance(ours: Variant, theirs: Variant) -> Variant:
-	var res = ours.merge(theirs)
+func _merge_with_pos_tolerance(ours: Variant, theirs: Variant, message := "") -> Variant:
+	var res = ours.merge(theirs, Callable(), message)
 	if res.ok or not (res.details is Dictionary):
 		return res
 	for key in res.details:
 		var info: Array = res.details[key]  # [ancestor, ours, theirs]
 		if not key in ["player_pos_x", "player_pos_y"] or _resolve_pos(info[0], info[1], info[2]) == null:
 			return res
-	return ours.merge(theirs, func(_k, anc, our, their): return _resolve_pos(anc, our, their))
+	return ours.merge(theirs, func(_k, anc, our, their): return _resolve_pos(anc, our, their), message)
 
 ## 座標の衝突の解決値。解決できなければ null
 func _resolve_pos(anc: Variant, our: Variant, their: Variant) -> Variant:
@@ -823,7 +849,8 @@ func merge_branch() -> void:
 	var another_branch := _other_branch(current_branch)
 	var current_commit :Variant= store.checkout(current_branch).value
 	var another_commit :Variant= store.checkout(another_branch).value
-	var res = _merge_with_pos_tolerance(current_commit, another_commit)
+	var res = _merge_with_pos_tolerance(current_commit, another_commit,
+		"Merge branch '%s' into %s" % [another_branch, current_branch])
 	if res.ok:
 		merge_sound.pitch_scale = 1.0
 		var pm:Variant = res.value

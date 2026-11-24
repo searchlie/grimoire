@@ -165,6 +165,11 @@ func _apply() -> void:
 		global_position = _home
 
 ## 状態は名前（"FLOOR" / "HELD" / "USED"）で記録する。変数表でそのまま読め、enum の並びを変えても壊れない
+## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
+## 使ったときは扉の側（鍵で扉を開けた）で書く
+func describe_change(old: Variant, new: Variant) -> String:
+	return "鍵を拾った" if new == "HELD" and (old == null or old == "FLOOR") else ""
+
 func save_state() -> Variant:
 	return State.keys()[state]
 

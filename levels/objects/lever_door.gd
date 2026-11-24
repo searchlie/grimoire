@@ -30,6 +30,11 @@ func _apply() -> void:
 	# 物理コールバック中に呼ばれても安全なように遅延で切り替える
 	_blocker.set_deferred("disabled", opened)
 
+## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
+## レバーが開け閉めするので、レバーの側で書く
+func describe_change(_old: Variant, _new: Variant) -> String:
+	return ""
+
 func save_state() -> Variant:
 	return opened
 

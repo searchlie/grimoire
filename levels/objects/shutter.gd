@@ -42,6 +42,10 @@ func close() -> void:
 	# 下りきって床に当たった瞬間に鳴らす
 	_tween.tween_callback(_sound.play)
 
+## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
+func describe_change(old: Variant, new: Variant) -> String:
+	return "柱が下りた" if (new == true) and not (old == true) else ""
+
 func save_state() -> Variant:
 	return closed
 

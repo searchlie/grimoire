@@ -59,6 +59,12 @@ func _apply() -> void:
 	if _hint:
 		_hint.visible = _player != null and not _busy and not opened
 
+## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
+func describe_change(old: Variant, new: Variant) -> String:
+	var was_open := old is String and String(old).begins_with(STATE_OPEN_PREFIX)
+	var is_open := new is String and String(new).begins_with(STATE_OPEN_PREFIX)
+	return "宝箱を開けた" if is_open and not was_open else ""
+
 func save_state() -> Variant:
 	return STATE_OPEN_PREFIX + item_name if opened else STATE_CLOSED
 

@@ -397,7 +397,7 @@ func _on_node_focused(cid: int) -> void:
 	for name: String in branches:
 		if branches[name] == cid:
 			heads.append(name)
-	_detail.text = "#%d  %s%s" % [cid, commit.message,
+	_detail.text = "#%d  %s%s" % [cid, CommitMessage.format(commit.message),
 		("   [%s]" % ", ".join(heads)) if not heads.is_empty() else ""]
 	_var_table.show_vars(_store.checkout_commit(cid).value)
 	_scroll_to_center(_buttons[cid])

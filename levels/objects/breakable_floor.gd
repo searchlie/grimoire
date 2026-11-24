@@ -58,6 +58,10 @@ func _is_standing_on(cb: CharacterBody2D) -> bool:
 			return true
 	return false
 
+## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
+func describe_change(old: Variant, new: Variant) -> String:
+	return "床が崩れた" if (new == true) and not (old == true) else ""
+
 func save_state() -> Variant:
 	return broken
 

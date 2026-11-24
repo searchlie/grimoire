@@ -347,3 +347,55 @@ msgstr "Since that day, no one knows where Deathcartes went. All that is certain
 
 msgid "二つの魔導書は再び封印された。エヴェレッタはただの魔女見習いに戻った。でも、もう誰も、彼女を落ちこぼれとは呼ばない。"
 msgstr "The two grimoires were sealed away once more. Everetta went back to being a mere apprentice witch. But no one calls her a dropout anymore."
+
+# --- コミットメッセージ（ポーズメニューのグラフ） ---
+msgid "・"
+msgstr ", "
+
+msgid "%s へ"
+msgstr "moved to %s"
+
+msgid "右へ"
+msgstr "moved right"
+
+msgid "左へ"
+msgstr "moved left"
+
+msgid "上へ"
+msgstr "moved up"
+
+msgid "下へ"
+msgstr "moved down"
+
+msgid "右上へ"
+msgstr "moved up-right"
+
+msgid "左上へ"
+msgstr "moved up-left"
+
+msgid "右下へ"
+msgstr "moved down-right"
+
+msgid "左下へ"
+msgstr "moved down-left"
+
+msgid "レバーを倒した"
+msgstr "pulled the lever"
+
+msgid "レバーを戻した"
+msgstr "reset the lever"
+
+msgid "柱が下りた"
+msgstr "the pillar dropped"
+
+msgid "床が崩れた"
+msgstr "the floor crumbled"
+
+msgid "鍵で扉を開けた"
+msgstr "unlocked the door"
+
+msgid "鍵を拾った"
+msgstr "picked up the key"
+
+msgid "宝箱を開けた"
+msgstr "opened the chest"

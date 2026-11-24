@@ -85,6 +85,10 @@ func _apply() -> void:
 	# 物理コールバック中に呼ばれても安全なように遅延で切り替える
 	_blocker.set_deferred("disabled", opened)
 
+## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
+func describe_change(old: Variant, new: Variant) -> String:
+	return "鍵で扉を開けた" if (new == true) and not (old == true) else ""
+
 func save_state() -> Variant:
 	return opened
 

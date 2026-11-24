@@ -55,6 +55,12 @@ func _apply() -> void:
 	_sprite.frame = 1 if pulled else 0
 	_hint.visible = _player != null
 
+## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
+func describe_change(old: Variant, new: Variant) -> String:
+	if (old == true) == (new == true):
+		return ""
+	return "レバーを倒した" if (new == true) else "レバーを戻した"
+
 func save_state() -> Variant:
 	return pulled
 

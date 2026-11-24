@@ -23,9 +23,10 @@ extends Node2D
 @export_range(0.0, 1.0) var tail_alpha := 0.15
 @export_group("")
 ## ゴーストに重ならないよう、終点（ゴースト側）の手前で線を止める距離（px）。
-## 横線は x 方向、縦線は y 方向の値を使う（線は見た目の中心どうしを結ぶ。プレイヤーは 32x32 なので半分＋余白）
-@export var end_margin_x := 22.0
-@export var end_margin_y := 22.0
+## 横線は x 方向、縦線は y 方向の値を使う（線は見た目の中心どうしを結ぶ）。
+## ゴーストの胴体は線の高さで中心から左右 8px、上下は 14〜16px まで描かれているので、その少し外で止める
+@export var end_margin_x := 11.0
+@export var end_margin_y := 18.0
 
 var from := Vector2.ZERO
 var to := Vector2.ZERO

@@ -109,6 +109,10 @@ msgid "それぞれのブランチを使って、並行して作業を進める�
 msgstr "You can use each branch to make progress in parallel."
 
 msgctxt "dialogue"
+msgid "……おや、もう分岐していましたか。さすがですね。"
+msgstr "...Oh, you have already branched. Well done."
+
+msgctxt "dialogue"
 msgid "自分が今どの並行世界にいるかは、色でわかりますよ。"
 msgstr "Your color tells you which parallel world you are in."
 
@@ -117,8 +121,8 @@ msgid "分岐する前は紫、分岐したら赤と青になります。"
 msgstr "Purple before you branch; red and blue after."
 
 msgctxt "dialogue"
-msgid "あなたの魔力では、二つのブランチしか作れませんが、それでもこの城を攻略するのには十分強力なはずです。"
-msgstr "With your magic you can make only two branches, but that should be more than enough to conquer this castle."
+msgid "アメジスト、ルビー、サファイア……魔導書のインクに溶けた宝石の魔力が、あなたの衣にも影響を与えるのです。"
+msgstr "Amethyst, Ruby, Sapphire... The magic of the gems dissolved in the grimoire's ink colors your robe as well."
 
 # --- a05 ---
 msgctxt "dialogue"

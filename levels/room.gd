@@ -44,6 +44,9 @@ func display_title() -> String:
 	var id := id_for_path(scene_file_path)
 	return id if room_name.is_empty() else "%s  %s" % [id, tr(room_name)]
 
+## 窓の外の月の色（月の絵に掛け合わせる）。白ならそのまま
+@export var moon_color := Color.WHITE
+
 ## この部屋で流す曲。空なら main の DEFAULT_BGM（ステージ曲）。前の部屋と同じ曲なら途切れずに流れ続ける
 @export var bgm: AudioStream
 
@@ -54,7 +57,7 @@ func _ready() -> void:
 	# 窓の外の夜空。壁（TerrainLayer）の上、窓枠（DecorationLayer）の下に差し込む
 	var decoration := get_node_or_null("DecorationLayer") as TileMapLayer
 	if decoration != null:
-		var sky := NightSky.create_for(decoration)
+		var sky := NightSky.create_for(decoration, moon_color)
 		if sky != null:
 			add_child(sky)
 			move_child(sky, decoration.get_index())

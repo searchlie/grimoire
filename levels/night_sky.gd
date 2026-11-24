@@ -31,7 +31,7 @@ const CLOUD_SIZE := Vector2(32, 12)
 var _clouds: Array = []
 
 ## decoration に窓が無ければ null を返す（部屋に何も足さない）
-static func create_for(decoration: TileMapLayer) -> NightSky:
+static func create_for(decoration: TileMapLayer, moon_color := Color.WHITE) -> NightSky:
 	var origins: Array[Vector2] = []
 	var variants: Array[Dictionary] = []
 	for cell in decoration.get_used_cells():
@@ -43,10 +43,10 @@ static func create_for(decoration: TileMapLayer) -> NightSky:
 		return null
 	var sky := NightSky.new()
 	sky.name = "NightSky"
-	sky._build(origins, variants)
+	sky._build(origins, variants, moon_color)
 	return sky
 
-func _build(origins: Array[Vector2], variants: Array[Dictionary]) -> void:
+func _build(origins: Array[Vector2], variants: Array[Dictionary], moon_color: Color) -> void:
 	color = SKY_COLOR
 	clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -80,6 +80,7 @@ func _build(origins: Array[Vector2], variants: Array[Dictionary]) -> void:
 			continue
 		var moon := Sprite2D.new()
 		moon.texture = MOON
+		moon.modulate = moon_color
 		moon.centered = false
 		moon.position = origins[i] + GLASS_RECT.position + Vector2(5, 2)
 		add_child(moon)

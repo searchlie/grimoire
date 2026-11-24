@@ -284,7 +284,7 @@ msgid "時間よ戻れ"
 msgstr "Turn Back, Time"
 
 msgid "もっと端っこ"
-msgstr "Further to the Edge"
+msgstr "Closer to the Edge"
 
 msgid "回帰不能点"
 msgstr "Point of No Return"

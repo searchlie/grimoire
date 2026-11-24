@@ -421,8 +421,13 @@ func _refresh_lca_links() -> void:
 	var lca_pos := _commit_position(lca_id) + PLAYER_CENTER
 	lca.position = lca_pos
 	lca.visible = true
+	# 座標がコンフリクトする（マージが座標で失敗する）ときは線を出さない（A06 の学院長の説明どおり）
+	var pos_conflict := _pos_conflicts(store.checkout_commit(lca_id).value,
+		store.checkout_commit(branches["ruby"]).value, store.checkout_commit(branches["sapphire"]).value)
 	for pair in [[lca_to_ruby, "ruby"], [lca_to_sapphire, "sapphire"]]:
-		if _commit_in_room(branches[pair[1]]):
+		if pos_conflict:
+			pair[0].visible = false
+		elif _commit_in_room(branches[pair[1]]):
 			_update_lca_link(pair[0], lca_pos, _commit_position(branches[pair[1]]) + PLAYER_CENTER)
 		else:
 			pair[0].visible = false
@@ -823,6 +828,20 @@ func _merge_with_pos_tolerance(ours: Variant, theirs: Variant, message := "") ->
 		if not key in ["player_pos_x", "player_pos_y"] or _resolve_pos(info[0], info[1], info[2]) == null:
 			return res
 	return ours.merge(theirs, func(_k, anc, our, their): return _resolve_pos(anc, our, their), message)
+
+## 座標（x・y のどちらか）が、マージでコンフリクトになるか。
+## three_way_merge の判定（両方が LCA から変わり、値が違う）と、_merge_with_pos_tolerance の
+## 解決（_resolve_pos）を同じ順でなぞる
+func _pos_conflicts(anc: Variant, ours: Variant, theirs: Variant) -> bool:
+	for key in ["player_pos_x", "player_pos_y"]:
+		var a = anc.get(key)
+		var o = ours.get(key)
+		var t = theirs.get(key)
+		if o == a or t == a or o == t:
+			continue
+		if _resolve_pos(a, o, t) == null:
+			return true
+	return false
 
 ## 座標の衝突の解決値。解決できなければ null
 func _resolve_pos(anc: Variant, our: Variant, their: Variant) -> Variant:

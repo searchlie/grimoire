@@ -193,7 +193,7 @@ msgstr "However, a merge only succeeds under one condition."
 
 msgctxt "dialogue"
 msgid "それは、[color=#ffd866]二つのブランチが持つ分岐点からの差分が、矛盾（コンフリクト）しないこと[/color]です。"
-msgstr "[color=#ffd866]The changes each branch made since the fork must not contradict (conflict) each other[/color]."
+msgstr "[color=#ffd866]The changes each branch made since the fork must not conflict with each other[/color]."
 
 msgctxt "dialogue"
 msgid "たとえば、あるブランチでは分岐点から右に一歩進んだのに、別のブランチでは分岐点から左に一歩進んだ……これだけでも矛盾（コンフリクト）になります"

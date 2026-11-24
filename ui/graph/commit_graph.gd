@@ -64,6 +64,7 @@ var _press_armed := false  # このボタン押下がロードとして有効か
 var _scroll_tween: Tween
 var _blink_tween: Tween
 var _dragging := false
+var _lang_button: Button
 
 
 func _ready() -> void:
@@ -107,8 +108,20 @@ func _ready() -> void:
 	_delete_button = Button.new()
 	_delete_button.pressed.connect(func() -> void: _confirm_delete.popup_centered())
 	bottom.add_child(_delete_button)
+	# 言語の切り替え。ボタンには切り替え先の言語名を出す。矢印キーの移動はノード間だけにしたいのでフォーカスは取らない
+	_lang_button = Button.new()
+	_lang_button.focus_mode = Control.FOCUS_NONE
+	_lang_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_lang_button.pressed.connect(func() -> void:
+		Lang.toggle()
+		_update_lang_button()
+		if _store:
+			_update_delete_button(_store.list_branches()))
+	bottom.add_child(_lang_button)
+	_update_lang_button()
 
 	_confirm_gc = ConfirmationDialog.new()
+	# dialog_text は翻訳キーとして自動で訳される。英語は i18n/en.po
 	_confirm_gc.dialog_text = "置き去りのコミットを削除しますか？\n（元に戻せません）"
 	_confirm_gc.confirmed.connect(func() -> void: gc_requested.emit())
 	add_child(_confirm_gc)
@@ -146,6 +159,7 @@ func refresh(store: Store, current_branch: String) -> void:
 	_add_branch_labels()
 	_canvas.queue_redraw()
 	_update_delete_button(store.list_branches())
+	_update_lang_button()
 
 	var branches := store.list_branches()
 	if branches.has(current_branch):
@@ -166,6 +180,11 @@ func _toggle_var_table() -> void:
 	_scroll_to_center(node)
 
 
+## 言語ボタンには切り替え先の言語名を出す
+func _update_lang_button() -> void:
+	_lang_button.text = "English" if Lang.is_ja() else "日本語"
+
+
 ## 分岐しているときだけ、もう一方のブランチの削除を出す
 func _update_delete_button(branches: Dictionary) -> void:
 	var other := ""
@@ -175,9 +194,8 @@ func _update_delete_button(branches: Dictionary) -> void:
 	_delete_button.visible = branches.size() == 2 and other != ""
 	if not _delete_button.visible:
 		return
-	_delete_button.text = other + " を削除"
-	_confirm_delete.dialog_text = other + " のブランチを削除しますか？
-（そのコミットは GC までは残ります）"
+	_delete_button.text = tr("{branch} を削除").format({branch = other})
+	_confirm_delete.dialog_text = tr("{branch} のブランチを削除しますか？\n（そのコミットは GC までは残ります）").format({branch = other})
 
 
 func _make_node_button(cid: int) -> Button:

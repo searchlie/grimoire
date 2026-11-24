@@ -42,7 +42,7 @@ static func id_for_path(path: String) -> String:
 ## 画面に出す表記（番号＋名前）
 func display_title() -> String:
 	var id := id_for_path(scene_file_path)
-	return id if room_name.is_empty() else "%s  %s" % [id, room_name]
+	return id if room_name.is_empty() else "%s  %s" % [id, tr(room_name)]
 
 ## この部屋で流す曲。空なら main の DEFAULT_BGM（ステージ曲）。前の部屋と同じ曲なら途切れずに流れ続ける
 @export var bgm: AudioStream

@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.6")
 [autoload]
 
 DialogueManager="*uid://c3rodes2l3gxb"
+Lang="*res://i18n/lang.gd"
 McpRuntimeAutoload="*res://addons/open_godot_mcp/runtime/runtime_autoload.gd"
 
 [debug]
@@ -124,6 +125,8 @@ jump={
 
 [internationalization]
 
+locale/translations=PackedStringArray("res://i18n/en.po")
+locale/fallback="ja"
 locale/translations_pot_files=PackedStringArray("res://dialogues/test.dialogue", "res://dialogues/in_wall.dialogue", "res://dialogues/crystal_ball.dialogue")
 
 [open_godot_mcp]

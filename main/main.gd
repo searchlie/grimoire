@@ -1031,7 +1031,7 @@ func _layout_wall_balloon(balloon_root: Node) -> void:
 	var label: RichTextLabel = balloon_root.get_node("%DialogueLabel")
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var font := balloon.get_theme_default_font()
-	var text_w := font.get_string_size(WALL_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, WALL_BALLOON_FONT_SIZE).x
+	var text_w := font.get_string_size(tr(WALL_TEXT, "dialogue"), HORIZONTAL_ALIGNMENT_LEFT, -1, WALL_BALLOON_FONT_SIZE).x
 	label.custom_minimum_size = Vector2(ceil(text_w) + 2, 0)
 	var box: Control = balloon.get_node("MarginContainer")
 	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -1059,6 +1059,7 @@ func _close_wall_dialogue() -> void:
 
 func _create_wall_hint() -> void:
 	_wall_hint = Label.new()
+	# Label は text を翻訳キーとして自動で訳す（言語を切り替えると表示も変わる）。英語は i18n/en.po
 	_wall_hint.text = "Pキー：ポーズ → グラフで過去のコミットへ"
 	_wall_hint.add_theme_font_size_override("font_size", 16)
 	_wall_hint.add_theme_color_override("font_outline_color", Color.BLACK)

@@ -1,0 +1,349 @@
+# G.I.T. — 英語訳。原文（日本語）を msgid、英語を msgstr に書く。
+# Dialogue Manager のセリフとキャラ名は msgctxt "dialogue"、コード中の tr() の文字列は msgctxt なし。
+# msgid は原文と一字一句（句読点・BBCode・…の数まで）一致させる。原文を直したらここも直す。
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ===== キャラ名 =====
+
+msgctxt "dialogue"
+msgid "学院長"
+msgstr "Headmaster"
+
+msgctxt "dialogue"
+msgid "デスカルテス"
+msgstr "Deathcartes"
+
+msgctxt "dialogue"
+msgid "エヴェレッタ"
+msgstr "Everetta"
+
+# ===== 水晶玉（dialogues/crystal_ball.dialogue） =====
+
+# --- a01 ---
+msgctxt "dialogue"
+msgid "エヴェレッタ、無事に着いたようですね。"
+msgstr "Everetta, I see you have arrived safely."
+
+msgctxt "dialogue"
+msgid "私です。学院長です。"
+msgstr "It is I, the Headmaster."
+
+msgctxt "dialogue"
+msgid "この砦には、監視用の水晶玉がいくつか置かれていたようですが……"
+msgstr "This fortress seems to have a number of crystal balls for surveillance..."
+
+msgctxt "dialogue"
+msgid "ちょうど今、すべての水晶玉の管理者権限を私が魔術で上書きしました。"
+msgstr "...but I have just overwritten their admin rights with my own magic."
+
+msgctxt "dialogue"
+msgid "デスカルテスがあなたを先に見つけることはないから、安心してください。"
+msgstr "Rest assured, Deathcartes will not find you first."
+
+# --- a01_again ---
+msgctxt "dialogue"
+msgid "……え？"
+msgstr "...Pardon?"
+
+msgctxt "dialogue"
+msgid "穴に落ちて、戻れない？"
+msgstr "You fell into a pit and cannot get back?"
+
+msgctxt "dialogue"
+msgid "何を言っているのです。"
+msgstr "What are you talking about?"
+
+msgctxt "dialogue"
+msgid "あなたに託したのは、時間の魔導書。"
+msgstr "What I entrusted to you is the Grimoire of Time."
+
+msgctxt "dialogue"
+msgid "今やあなただけが、空間の魔導書を持つデスカルテスに唯一対抗できる存在なのですよ。"
+msgstr "You alone can stand against Deathcartes and his Grimoire of Space."
+
+msgctxt "dialogue"
+msgid "さあ、はやく[color=#ffd866]Rを押して、クイックロード[/color]しなさい！"
+msgstr "Now, [color=#ffd866]press R to quick load[/color]. Hurry!"
+
+# --- a02 ---
+msgctxt "dialogue"
+msgid "この砦には、デスカルテスが仕掛けた巧妙な罠がたくさん潜んでいることでしょう"
+msgstr "This fortress must be full of cunning traps set by Deathcartes."
+
+msgctxt "dialogue"
+msgid "そこで一つ、私からアドバイスを授けます"
+msgstr "So let me give you a piece of advice."
+
+msgctxt "dialogue"
+msgid "難所をひとつ突破するたび、その努力が無駄にならないよう、[color=#ffd866]Cを押して、クイックセーブ[/color]することです。"
+msgstr "Each time you get past a hard spot, [color=#ffd866]press C to quick save[/color], so your effort is not wasted."
+
+msgctxt "dialogue"
+msgid "クイックロードで戻る地点を、更新することができますよ"
+msgstr "That updates the point a quick load takes you back to."
+
+# --- a03 ---
+msgctxt "dialogue"
+msgid "さて、分かれ道に来ましたね。"
+msgstr "Now, you have come to a fork in the road."
+
+msgctxt "dialogue"
+msgid "こういうときは、あなた自身も分岐するのが良いでしょう。"
+msgstr "At times like this, it is wise to fork yourself as well."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]SHIFTを押して、ブランチを作成[/color]しなさい"
+msgstr "[color=#ffd866]Press SHIFT to create a branch[/color]."
+
+msgctxt "dialogue"
+msgid "ブランチとは、あなたが行き来できる並行世界への扉です"
+msgstr "A branch is a door to a parallel world you can travel between."
+
+msgctxt "dialogue"
+msgid "それぞれのブランチを使って、並行して作業を進めることができます"
+msgstr "You can use each branch to make progress in parallel."
+
+msgctxt "dialogue"
+msgid "自分が今どの並行世界にいるかは、色でわかりますよ"
+msgstr "Your color tells you which parallel world you are in."
+
+msgctxt "dialogue"
+msgid "分岐する前は紫、分岐したら赤と青になります"
+msgstr "Purple before you branch; red and blue after."
+
+msgctxt "dialogue"
+msgid "あなたの魔力では、二つのブランチしか作れませんが、それでもこの砦を攻略するのには十分強力なはずです"
+msgstr "With your magic you can make only two branches, but that should be more than enough to conquer this fortress."
+
+# --- a05 ---
+msgctxt "dialogue"
+msgid "こちらが行き止まりでしたね"
+msgstr "So this way was a dead end."
+
+msgctxt "dialogue"
+msgid "分岐点の前に戻りましょう"
+msgstr "Let us go back to before the fork."
+
+msgctxt "dialogue"
+msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、別のブランチに移動[/color]できますよ"
+msgstr "Once you have a branch, [color=#ffd866]press SHIFT again to move to the other branch[/color]."
+
+msgctxt "dialogue"
+msgid "もしあなたがブランチを作るのを忘れていたら……安心してください。"
+msgstr "And if you forgot to make a branch... do not worry."
+
+msgctxt "dialogue"
+msgid "Pでポーズメニューを開けば、いつでも過去のどの[color=#ffd866]コミット、つまりセーブデータ[/color]にでも戻ることができますよ"
+msgstr "Press P to open the pause menu, and you can go back to any past [color=#ffd866]commit, that is, save data[/color], at any time."
+
+# --- a04 ---
+msgctxt "dialogue"
+msgid "そうそう、一つ言い忘れていましたが、"
+msgstr "Oh yes, one thing I forgot to mention:"
+
+msgctxt "dialogue"
+msgid "いつでも[color=#ffd866]Deleteキーを長押しして、別のブランチを削除[/color]することができますよ"
+msgstr "At any time, you can [color=#ffd866]hold the Delete key to delete the other branch[/color]."
+
+msgctxt "dialogue"
+msgid "ブランチが消えても、コミットは消えないので安心してください"
+msgstr "Do not worry: deleting a branch does not delete its commits."
+
+msgctxt "dialogue"
+msgid "Pでポーズメニューを開けば、またどのコミットにでも行ける……つまり、ブランチを移すことができます"
+msgstr "Open the pause menu with P and you can go to any commit again... in other words, move the branch."
+
+msgctxt "dialogue"
+msgid "そう、[color=#ffd866]ブランチというのは、コミットそのものではなく、あくまでもコミットを指し示す印[/color]に過ぎないのです。"
+msgstr "Yes, [color=#ffd866]a branch is not a commit itself; it is merely a marker pointing to a commit[/color]."
+
+msgctxt "dialogue"
+msgid "コミットが並行世界で、ブランチは並行世界への扉なのです。"
+msgstr "Commits are the parallel worlds; branches are the doors to them."
+
+msgctxt "dialogue"
+msgid "気軽に扉を開いたり閉じたりして、その振る舞いを学ぶのが良いでしょう"
+msgstr "Feel free to open and close these doors, and learn how they behave."
+
+# --- a06 ---
+msgctxt "dialogue"
+msgid "さて、その魔導書に載っている最後の魔法について教えましょう。よく聞いてください"
+msgstr "Now, let me teach you the last spell in that grimoire. Listen carefully."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Enterキーを押すことで、二つのブランチを融合（マージ）する[/color]ことができます"
+msgstr "[color=#ffd866]Press Enter to fuse (merge) the two branches[/color]."
+
+msgctxt "dialogue"
+msgid "例えば、別のブランチでしか手に入らなかったアイテムを、労せず手に入れることができます"
+msgstr "For example, an item you could only get on the other branch becomes yours without effort."
+
+msgctxt "dialogue"
+msgid "これぞ時間魔法の奥義。そして、その魔導書の正式な名前……[color=#ffd866]綾なす時の魔導書（GIT）[/color]の由来です。"
+msgstr "This is the secret art of time magic, and the origin of that grimoire's true name... [color=#ffd866]the Grimoire of Interwoven Timelines (GIT)[/color]."
+
+msgctxt "dialogue"
+msgid "ただし、マージが成功するには条件があります。"
+msgstr "However, a merge only succeeds under one condition."
+
+msgctxt "dialogue"
+msgid "それは、[color=#ffd866]二つのブランチが持つ分岐点からの差分が、矛盾（コンフリクト）しないこと[/color]です。"
+msgstr "[color=#ffd866]The changes each branch made since the fork must not contradict (conflict) each other[/color]."
+
+msgctxt "dialogue"
+msgid "たとえば、あるブランチでは分岐点から右に一歩進んだのに、別のブランチでは分岐点から左に一歩進んだ……これだけでも矛盾（コンフリクト）になります"
+msgstr "Say you took one step right from the fork on one branch, and one step left on the other... even that is a conflict."
+
+msgctxt "dialogue"
+msgid "マージしたいときは、可能な限り、すべての条件をブランチ間で揃えることです"
+msgstr "When you want to merge, make everything match between the branches as much as you can."
+
+# --- a07 ---
+msgctxt "dialogue"
+msgid "マージは、並行世界のすべての状態を融合します。そう、あなたの存在する座標すら……。"
+msgstr "A merge fuses every state of the parallel worlds. Yes, even the coordinates where you stand..."
+
+msgctxt "dialogue"
+msgid "うまく条件を調整できれば、マージは空間魔法のように振る舞うことでしょう。"
+msgstr "Set up the conditions well, and a merge will behave just like space magic."
+
+msgctxt "dialogue"
+msgid "それが、この空間魔法で捻じ曲げられた砦の攻略に、あなたが選ばれた最大の理由です"
+msgstr "That is the main reason you were chosen to conquer this fortress twisted by space magic."
+
+# --- a12 ---
+msgctxt "dialogue"
+msgid "エヴェレッタ。まさかとは思いますが、よからぬことは考えていないでしょうね？"
+msgstr "Everetta. Surely you are not thinking of anything foolish?"
+
+msgctxt "dialogue"
+msgid "おや。それは学院から盗まれた『鏡の指輪』。悪意ある魔法を跳ね返すマジックアイテムです。"
+msgstr "Oh? That is the Mirror Ring stolen from the Academy. A magic item that reflects malicious spells."
+
+msgctxt "dialogue"
+msgid "これから何が起こるかわかりません。念のため、あなたが持っておいた方がいいでしょう。"
+msgstr "There is no telling what lies ahead. You had better keep it, just in case."
+
+# ===== 壁の中（dialogues/in_wall.dialogue） =====
+
+msgctxt "dialogue"
+msgid "かべのなかにいる"
+msgstr "You're stuck in the wall."
+
+# ===== オブジェクトのセリフ（コードで組み立てる台本） =====
+
+msgctxt "dialogue"
+msgid "鏡の指輪を手に入れた！"
+msgstr "Got the Mirror Ring!"
+
+msgctxt "dialogue"
+msgid "空間の魔導書を取り戻すまでは帰れない⋯⋯！"
+msgstr "I can't go back until I recover the Grimoire of Space...!"
+
+msgctxt "dialogue"
+msgid "魔導書を取り返しますか？"
+msgstr "Take back the grimoire?"
+
+msgctxt "dialogue"
+msgid "はい"
+msgstr "Yes"
+
+msgctxt "dialogue"
+msgid "いいえ"
+msgstr "No"
+
+msgctxt "dialogue"
+msgid "…やめておこう。"
+msgstr "...Better not."
+
+msgctxt "dialogue"
+msgid "またネズミが罠にかかったか…"
+msgstr "Another rat caught in the trap..."
+
+# ===== 画面の文字（tr()） =====
+
+msgid "Pキー：ポーズ → グラフで過去のコミットへ"
+msgstr "P: Pause → go back to a past commit in the graph"
+
+msgid "置き去りのコミットを削除しますか？\n（元に戻せません）"
+msgstr "Delete the abandoned commits?\n(This cannot be undone.)"
+
+msgid "{branch} を削除"
+msgstr "Delete {branch}"
+
+msgid "{branch} のブランチを削除しますか？\n（そのコミットは GC までは残ります）"
+msgstr "Delete the {branch} branch?\n(Its commits remain until GC.)"
+
+# --- 部屋名 ---
+msgid "時間よ戻れ"
+msgstr "Turn Back, Time"
+
+msgid "もっと端っこ"
+msgstr "Further to the Edge"
+
+msgid "回帰不能点"
+msgstr "Point of No Return"
+
+msgid "足し算の記号"
+msgstr "The Plus Sign"
+
+msgid "開かずの扉"
+msgstr "The Door That Never Opens"
+
+msgid "二重スリット実験"
+msgstr "Double-Slit Experiment"
+
+msgid "星が私の目的地"
+msgstr "The Stars My Destination"
+
+msgid "閃光少女"
+msgstr "Flash Girl"
+
+msgid "一方通行"
+msgstr "One Way"
+
+msgid "行きて帰りし物語"
+msgstr "There and Back Again"
+
+msgid "デスカルテスの寝室"
+msgstr "Deathcartes's Bedchamber"
+
+msgid "デスカルテスの宝物庫"
+msgstr "Deathcartes's Treasury"
+
+msgid "かべのなか"
+msgstr "Inside the Wall"
+
+# --- オープニング ---
+msgid "魔術学院の禁書庫から、空間を操る魔導書が盗まれた。盗んだのはデスカルテス。かつて学院に在籍しながら、禁じられた魔法に手を出し、追放された異端者だ。"
+msgstr "From the Academy of Magic's forbidden archive, a grimoire that bends space was stolen. The thief: Deathcartes, a heretic once of the Academy, expelled for dabbling in forbidden magic."
+
+msgid "デスカルテスにとって、壁も錠も意味をなさない。宝物庫も、屋敷も、王の寝室さえも。彼は空間を折り、欲しいものを欲しいだけ持ち去った。"
+msgstr "To Deathcartes, walls and locks mean nothing. Not vaults, not mansions, not even the king's bedchamber. He folded space and took whatever he wanted."
+
+msgid "やがて砦を根城にされた。空間ごと折り畳まれ、階段は天井に繋がり、扉を開けば扉がある。物理的な入口が存在しない。"
+msgstr "At last he made a fortress his lair. Folded up with space itself, its stairs lead to the ceiling, and behind every door is another door. It has no physical entrance."
+
+msgid "盗まれた書と、残された書。二冊はもともと対だった。空間を貫くのは、時間しかない。"
+msgstr "The stolen book, and the book left behind. The two were once a pair. Only time can pierce space."
+
+msgid "試したのは十三人。発狂し、吐き、気を失った。魔導書に耐えられる人間は──学院には、いない。"
+msgstr "Thirteen tried. They went mad, they retched, they fainted. No one who could bear the grimoire... existed at the Academy."
+
+msgid "唯一、魔導書の光が過ぎ去っても平気だった少女がいた。遅刻魔。落ちこぼれ。エヴェレッタ。"
+msgstr "Only one girl stood unharmed after the grimoire's light passed. Always late. The class dropout. Everetta."
+
+msgid "学院は、彼女に時間の魔導書を託した。エヴェレッタは、落ちこぼれのまま、敵の砦へと旅立つ。"
+msgstr "The Academy entrusted her with the Grimoire of Time. Still a dropout, Everetta sets out for the enemy's fortress."
+
+# --- エンディング ---
+msgid "その日以来、デスカルテスの行方を知るものはいない。確かなのは、王国に平穏が訪れたことだけ。"
+msgstr "Since that day, no one knows where Deathcartes went. All that is certain is that peace came to the kingdom."
+
+msgid "二つの魔導書は再び封印された。エヴェレッタはただの魔女見習いに戻った。でも、もう誰も、彼女を落ちこぼれとは呼ばない。"
+msgstr "The two grimoires were sealed away once more. Everetta went back to being a mere apprentice witch. But no one calls her a dropout anymore."

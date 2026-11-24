@@ -28,7 +28,7 @@ const DOT_STEP := 0.28
 const FLOAT_AMPLITUDE := 2.0
 const FLOAT_PERIOD := 3.2
 
-@onready var _items: Array[Label] = [$Menu/Start, $Menu/Quit]
+@onready var _items: Array[Label] = [$Menu/Start, $Menu/Language, $Menu/Quit]
 @onready var _everetta: TextureRect = $Everetta
 @onready var _glow: Control = $LogoGlow
 @onready var _fade: ColorRect = $Fade
@@ -83,6 +83,9 @@ func _activate() -> void:
 	match _items[_index].name:
 		"Start":
 			_start_game()
+		"Language":
+			Lang.toggle()
+			_refresh()
 		"Quit":
 			get_tree().quit()
 
@@ -109,6 +112,9 @@ func _refresh() -> void:
 		var item := _items[i]
 		var selected := i == _index
 		item.text = String(item.name)
+		if item.name == &"Language":
+			# Righteous に日本語の字は無いので、言語名も英字で出す
+			item.text = "Language: " + ("Japanese" if Lang.is_ja() else "English")
 		item.add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
 
 

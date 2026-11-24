@@ -87,7 +87,7 @@ func _ready() -> void:
 func _show(i: int) -> void:
 	_index = i
 	_still.texture = load(CUTS[i][0])
-	_label.text = "「%s」" % CUTS[i][1]
+	_label.text = Lang.quote(tr(CUTS[i][1]))
 	# 折り返しは全文で決まったまま、見える文字数だけ増やす
 	_label.visible_characters = 0
 	_type_time = 0.0

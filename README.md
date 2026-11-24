@@ -114,6 +114,14 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 - **ヒンティングを切らない（`HINTING_NONE` にしない）。** 線が太って、「魔」「術」「書」のような画数の多い字が潰れる。
 - 描き方の設定を変えるときは、`sandbox/opening_layout/font_test.tscn` で設定ごとの見た目を並べて比べる。
 
+### 日英の翻訳
+
+- 原文は日本語。日本語のテキストをそのまま翻訳キーにして、英語を `i18n/en.po` に並べる（Godot 標準の翻訳機能）。
+- Dialogue Manager のセリフとキャラ名は `msgctxt "dialogue"` を付ける。コードの文字列は `tr("原文")`（Label の text は自動で訳される）。
+- **原文を変えたら `en.po` の msgid も同じに直す。** 一字（句読点・`…` の数・BBCode）でも違うと、英語でも日本語のまま出る。
+- 言語は autoload `Lang`（`i18n/lang.gd`）が管理する。初期言語は OS（Web はブラウザ）が日本語なら日本語、それ以外は英語。切り替えると `user://settings.cfg` に保存する。切り替えはタイトル画面とポーズメニュー。
+- 固有名詞：エヴェレッタ = Everetta、デスカルテス = Deathcartes、学院長 = Headmaster、鏡の指輪 = Mirror Ring。
+
 ### 効果音の作り方
 
 - 自作の効果音は `tools/gen_sfx.py`（標準ライブラリのみ）で合成し、`assets/sfx/` に `.wav` で書き出す。1 音 = 1 関数。調整は定数を変えて `python tools/gen_sfx.py` を再実行する（乱数は固定シードなので、他の音は変わらない）。
@@ -146,6 +154,7 @@ docs/commit_graph.md        — コミットグラフの仕様書
 sandbox/commit_graph_preview.tscn — グラフ見た目確認用シーン（サンプル履歴を表示）
 dialogues/                  — Dialogue Manager アドオン用の会話データ
 test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge / test_commit_graph_layout / test_commit_graph_classify）
+i18n/                       — 日英の翻訳（lang.gd = autoload Lang、en.po = 英語訳）
 addons/pmap/                — GDScript 移植：HAMT ベース不変辞書型ライブラリ（pmap）
   result.gd                 — PMapResult（成否コンテナ）
   hamt.gd                   — HAMT（Hash Array Mapped Trie）

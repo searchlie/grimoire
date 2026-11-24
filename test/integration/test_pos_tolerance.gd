@@ -99,3 +99,24 @@ func test_merge_conflicts_when_both_moved_differently():
 	main.merge_branch()
 	assert_eq(main.store.list_branches().size(), 2, "許容外のずれはコンフリクト")
 	assert_eq(main.store.commits.size(), commits_before, "失敗時に孤立コミットを作らない")
+
+## エネルギーライン：座標がコンフリクトしないときだけ出す（A06 の説明）
+func test_lines_shown_when_both_moved_same_dx():
+	_move_both_by(40.0, 0.4)
+	assert_true(main.lca_to_ruby.visible, "同じ Δx はコンフリクトしない")
+	assert_true(main.lca_to_sapphire.visible)
+
+func test_lines_hidden_when_both_moved_different_dx():
+	_move_both_by(40.0, main.POS_TOLERANCE + 0.5)
+	assert_false(main.lca_to_ruby.visible, "違う Δx はコンフリクト")
+	assert_false(main.lca_to_sapphire.visible)
+	assert_true(main.lca.visible, "分岐点のアメジストは出したまま")
+
+func test_lines_shown_when_one_moved_x_other_moved_y():
+	var lca := _branch_at_lca()  # 現在 sapphire
+	main.player.position = lca + Vector2(40, 0)
+	main.quick_save("ruby")
+	main.player.position = lca + Vector2(0, -40)
+	main.quick_save("sapphire")
+	assert_true(main.lca_to_ruby.visible, "横と縦はコンフリクトしない")
+	assert_true(main.lca_to_sapphire.visible)

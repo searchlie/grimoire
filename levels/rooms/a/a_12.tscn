@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://dm88qt1e8iyi"]
 
-[ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="crystal_ball"]
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_ceoi0"]
 [ext_resource type="Texture2D" uid="uid://cyv6ity0pj0q0" path="res://assets/sprites/coin_piles.png" id="2_4k10n"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_l3p54"]
@@ -9,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://5r333syeokcr" path="res://assets/sprites/treasure_chest.png" id="5_0t432"]
 [ext_resource type="PackedScene" uid="uid://cfudl5qxhkmip" path="res://levels/objects/key_door.tscn" id="6_0t432"]
 [ext_resource type="PackedScene" path="res://levels/objects/treasure_chest.tscn" id="7_chest"]
+[ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="crystal_ball"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wi087"]
 texture = ExtResource("2_4k10n")
@@ -18,28 +18,29 @@ texture = ExtResource("2_4k10n")
 3:0/0 = 0
 4:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_50x64"]
-texture = ExtResource("3_ymil6")
-margins = Vector2i(8, 0)
-texture_region_size = Vector2i(16, 32)
-0:0/0 = 0
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snp6o"]
 texture = ExtResource("4_wi8l4")
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k6cxl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ymil6"]
+texture = ExtResource("3_ymil6")
+margins = Vector2i(8, 0)
+0:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wi8l4"]
 texture = ExtResource("5_0t432")
-margins = Vector2i(7, 0)
-texture_region_size = Vector2i(18, 16)
+1:0/0 = 0
+2:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
+2:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_c7jss"]
 sources/0 = SubResource("TileSetAtlasSource_wi087")
-sources/1 = SubResource("TileSetAtlasSource_50x64")
 sources/2 = SubResource("TileSetAtlasSource_snp6o")
-sources/3 = SubResource("TileSetAtlasSource_k6cxl")
+sources/4 = SubResource("TileSetAtlasSource_ymil6")
+sources/5 = SubResource("TileSetAtlasSource_wi8l4")
 
 [node name="A12" unique_id=555758844 instance=ExtResource("1_ceoi0")]
 room_name = "デスカルテスの宝物庫"
@@ -52,7 +53,7 @@ tile_map_data = PackedByteArray("AAACAAgAAgAFAAIAAAAEAAYAAgAFAAIAAAAKAAIAAgABAAE
 
 [node name="CoinLayer" type="TileMapLayer" parent="." index="2" unique_id=1804000439]
 position = Vector2(0, 1)
-tile_map_data = PackedByteArray("AAAZAAsAAAADAAAAAAAaAAsAAAADAAAAAAAbAAsAAAACAAAAAAAcAAsAAAACAAAAAAAdAAsAAAACAAAAAAAeAAsAAAADAAAAAAAYAAsAAAACAAAAAAAXAAsAAAABAAAAAAAWAAsAAAADAAAAAAAhAAsAAAACAAAAAAAgAAsAAAAAAAAAAAATAAsAAAAAAAAAAAASAAsAAAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAZAAsAAgAAAAAAAAAaAAsAAAADAAAAAAAbAAsABQACAAEAAAAcAAsAAgAAAAAAAAAdAAsAAAACAAAAAAAeAAsAAAADAAAAAAAYAAsAAAACAAAAAAAXAAsABQABAAEAAAAWAAsAAAADAAAAAAAhAAsABAAAAAEAAAAgAAsAAAAAAAAAAAATAAsAAgAAAAAAAAASAAsAAAAEAAAAAAAhAAoABAAAAAAAAAAXAAoABQABAAAAAAAbAAoABQACAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAADAAAAAAA=")
 tile_set = SubResource("TileSet_c7jss")
 
 [node name="left" type="Marker2D" parent="Entrances" parent_id_path=PackedInt32Array(1925528472) index="0" unique_id=2027160382]
@@ -70,7 +71,7 @@ position = Vector2(276, 192)
 [node name="Chest" parent="." index="6" unique_id=2123591210 instance=ExtResource("7_chest")]
 position = Vector2(504, 193)
 
-[node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
+[node name="CrystalBall" parent="." index="7" unique_id=1788893155 instance=ExtResource("crystal_ball")]
 position = Vector2(336, 192)
 title = "a12"
 after_item = "鏡の指輪"

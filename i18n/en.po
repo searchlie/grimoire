@@ -321,32 +321,32 @@ msgstr "Inside the Wall"
 
 # --- オープニング ---
 msgid "魔術学院の禁書庫から、空間を操る魔導書が盗まれた。盗んだのはデスカルテス。かつて学院に在籍しながら、禁じられた魔法に手を出し、追放された異端者だ。"
-msgstr "From the Academy of Magic's forbidden archive, a grimoire that bends space was stolen. The thief: Deathcartes, a heretic once of the Academy, expelled for dabbling in forbidden magic."
+msgstr "From the Academy of Magic's forbidden archive, a grimoire that bends space was stolen. The thief: Deathcartes, a former student turned heretic, expelled for dabbling in forbidden magic."
 
 msgid "デスカルテスにとって、壁も錠も意味をなさない。宝物庫も、屋敷も、王の寝室さえも。彼は空間を折り、欲しいものを欲しいだけ持ち去った。"
 msgstr "To Deathcartes, walls and locks mean nothing. Not vaults, not mansions, not even the king's bedchamber. He folded space and took whatever he wanted."
 
-msgid "やがて砦を根城にされた。空間ごと折り畳まれ、階段は天井に繋がり、扉を開けば扉がある。物理的な入口が存在しない。"
-msgstr "At last he made a fortress his lair. Folded up with space itself, its stairs lead to the ceiling, and behind every door is another door. It has no physical entrance."
+msgid "やがてデスカルテスは、自ら居城を造り、そこに閉じ籠もった。扉に次ぐ扉。入口のない部屋。捻じ曲がった回廊。まさに難攻不落。"
+msgstr "In time, Deathcartes built a castle of his own and shut himself away inside. Door after door. Rooms without entrances. Twisting corridors. Truly impregnable."
 
-msgid "盗まれた書と、残された書。二冊はもともと対だった。空間を貫くのは、時間しかない。"
-msgstr "The stolen book, and the book left behind. The two were once a pair. Only time can pierce space."
+msgid "盗まれた空間の書と、残された時間の書。二冊はもともと対だった。空間を貫けるのは、時間だけ。"
+msgstr "The stolen Grimoire of Space, and the Grimoire of Time left behind. The two were once a pair. Only time can pierce space."
 
-msgid "試したのは十三人。発狂し、吐き、気を失った。魔導書に耐えられる人間は──学院には、いない。"
-msgstr "Thirteen tried. They went mad, they retched, they fainted. No one who could bear the grimoire... existed at the Academy."
+msgid "試したのは十三人。魔導書の光を浴び、発狂し、吐き、気を失った。魔導書に耐えられる人間は──学院には、いない。"
+msgstr "Thirteen tried. Bathed in the grimoire's light, they went mad, they retched, they fainted. No one at the Academy could bear the grimoire — none at all."
 
-msgid "唯一、魔導書の光が過ぎ去っても平気だった少女がいた。遅刻魔。落ちこぼれ。エヴェレッタ。"
-msgstr "Only one girl stood unharmed after the grimoire's light passed. Always late. The class dropout. Everetta."
+msgid "ただ一人を除いて。魔導書の光が過ぎ去っても平気だった少女。遅刻魔。落ちこぼれ。エヴェレッタ。"
+msgstr "Save one. A girl who stood unharmed after the grimoire's light had passed. Always late. The class failure. Everetta."
 
-msgid "学院は、彼女に時間の魔導書を託した。エヴェレッタは、落ちこぼれのまま、敵の砦へと旅立つ。"
-msgstr "The Academy entrusted her with the Grimoire of Time. Still a dropout, Everetta sets out for the enemy's fortress."
+msgid "学院は、彼女に時間の魔導書を託した。エヴェレッタは、落ちこぼれのまま、デスカルテスの居城へと旅立つ。"
+msgstr "The Academy entrusted her with the Grimoire of Time. Still a failure, Everetta sets out for Deathcartes's castle."
 
 # --- エンディング ---
 msgid "その日以来、デスカルテスの行方を知るものはいない。確かなのは、王国に平穏が訪れたことだけ。"
 msgstr "Since that day, no one knows where Deathcartes went. All that is certain is that peace came to the kingdom."
 
 msgid "二つの魔導書は再び封印された。エヴェレッタはただの魔女見習いに戻った。でも、もう誰も、彼女を落ちこぼれとは呼ばない。"
-msgstr "The two grimoires were sealed away once more. Everetta went back to being a mere apprentice witch. But no one calls her a dropout anymore."
+msgstr "The two grimoires were sealed away once more. Everetta went back to being a mere apprentice witch. But no one calls her a failure anymore."
 
 # --- コミットメッセージ（ポーズメニューのグラフ） ---
 msgid "・"

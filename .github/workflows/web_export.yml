@@ -1,0 +1,77 @@
+# Web 書き出しと itch へのデプロイ（Issue #35）
+# - main への push：書き出しだけ（クリーンな clone で書き出せるかの確認）
+# - v* タグの push／手動実行：書き出して butler で itch へ push
+# - デプロイは grimoire だけで行う（git-game にも同じコミットが入るため）。
+#   Game Off の締め切り後は DEPLOY_REPO を searchlie/git-game に書き換える。
+name: web-export
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.6.2
+  DEPLOY_REPO: searchlie/grimoire
+  ITCH_TARGET: searchlie/grimoire:html5
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Download Godot and export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          mv /tmp/templates/templates/* "$dest/"
+
+      - name: Import project
+        run: ~/godot/godot --headless --import --path . || true
+
+      - name: Export Web
+        run: |
+          set -euo pipefail
+          mkdir -p export
+          ~/godot/godot --headless --path . --export-release "Web" export/index.html
+          test -s export/index.html
+          test -s export/index.pck
+          test -s export/index.wasm
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: export/
+
+      - name: Push to itch
+        if: github.repository == env.DEPLOY_REPO && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BUTLER_API_KEY" ]; then echo "::error::BUTLER_API_KEY が未登録"; exit 1; fi
+          curl -fsSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q /tmp/butler.zip -d ~/butler
+          chmod +x ~/butler/butler
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then ver="${GITHUB_REF_NAME}"; else ver="${GITHUB_SHA::7}"; fi
+          ~/butler/butler push export "$ITCH_TARGET" --userversion "$ver"

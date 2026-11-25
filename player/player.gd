@@ -162,6 +162,13 @@ func update_state():
 		else:
 			set_state(PLAYER_STATE.JUMP)  # ジャンプ状態
 
+## 操作を止めるとき（会話など）に呼ぶ。速度を 0 にして待機アニメに切り替える
+## （走ったまま止めると、その場で走り続けて見えるため）
+func stop() -> void:
+	velocity = Vector2.ZERO
+	if state == PLAYER_STATE.RUN:
+		set_state(PLAYER_STATE.IDLE)
+
 # プレイヤーの状態を設定
 func set_state(new_state: PLAYER_STATE):
 	if new_state == state:  # 状態が変更されていない場合

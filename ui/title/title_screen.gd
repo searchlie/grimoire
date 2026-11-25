@@ -44,6 +44,8 @@ var _intro_done := false
 func _ready() -> void:
 	_everetta_base_y = _everetta.position.y
 	_glow.draw.connect(_draw_glow)
+	var lang: Label = $Menu/Language
+	lang.draw.connect(_draw_lang_arrows.bind(lang))
 	_add_fireflies()
 	_refresh()
 	_play_intro()
@@ -119,8 +121,10 @@ func _refresh() -> void:
 		var selected := i == _index
 		item.text = String(item.name)
 		if item.name == &"Language":
-			# Righteous に日本語の字は無いので、言語は英字の略（JP / EN）で出す。左右の矢印で切り替えられることを示す
-			item.text = "< %s >" % ("JP" if Lang.is_ja() else "EN")
+			# Righteous に日本語の字は無いので、言語は英字の略（JP / EN）で出す。
+			# 左右の矢印は _draw_lang_arrows で描く（Righteous に < > の字が無く、Web 版では豆腐になる）
+			item.text = "JP" if Lang.is_ja() else "EN"
+			item.queue_redraw()
 		item.add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
 
 
@@ -203,3 +207,23 @@ func _add_fireflies() -> void:
 	add_child(particles)
 	# 背景の上、エヴェレッタの後ろに置く
 	move_child(particles, _everetta.get_index())
+
+
+## 言語の項目の左右に、切り替えられることを示す三角を描く。色は項目の文字と同じ、縁取りも文字と同じ色
+func _draw_lang_arrows(label: Label) -> void:
+	var font := label.get_theme_font("font")
+	var font_size := label.get_theme_font_size("font_size")
+	var text_w := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var cx := label.size.x / 2.0
+	var cy: float = round(label.size.y / 2.0)
+	var color := label.get_theme_color("font_color")
+	var outline := label.get_theme_color("font_outline_color")
+	var gap := 8.0
+	for side in [-1.0, 1.0]:
+		var tip_x: float = round(cx + side * (text_w / 2.0 + gap + 4.0))
+		var base_x: float = tip_x - side * 4.0
+		# 先が外を向く三角（幅 4px、高さ 7px）。縁取りは 1px 大きい三角を先に描く
+		var o := PackedVector2Array([Vector2(tip_x + side * 2.0, cy), Vector2(base_x - side * 1.0, cy - 5.0), Vector2(base_x - side * 1.0, cy + 5.0)])
+		label.draw_colored_polygon(o, outline)
+		var t := PackedVector2Array([Vector2(tip_x, cy), Vector2(base_x, cy - 3.5), Vector2(base_x, cy + 3.5)])
+		label.draw_colored_polygon(t, color)

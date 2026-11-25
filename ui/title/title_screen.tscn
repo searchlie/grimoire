@@ -67,14 +67,15 @@ text = "Grimoire of Interwoven Timelines"
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=804610889]
 layout_mode = 0
-offset_left = 105.0
+offset_left = 80.0
 offset_top = 236.0
-offset_right = 225.0
+offset_right = 200.0
 offset_bottom = 312.0
 theme_override_constants/separation = 8
 
 [node name="Start" type="Label" parent="Menu" unique_id=149569952]
 layout_mode = 2
+horizontal_alignment = 1
 theme_override_colors/font_outline_color = Color(0.106, 0.051, 0.188, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("6_righteous")
@@ -83,6 +84,7 @@ text = "Start"
 
 [node name="Quit" type="Label" parent="Menu" unique_id=80947169]
 layout_mode = 2
+horizontal_alignment = 1
 theme_override_colors/font_outline_color = Color(0.106, 0.051, 0.188, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("6_righteous")
@@ -96,6 +98,7 @@ mouse_filter = 2
 
 [node name="Language" type="Label" parent="Menu"]
 layout_mode = 2
+horizontal_alignment = 1
 theme_override_colors/font_outline_color = Color(0.106, 0.051, 0.188, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("6_righteous")

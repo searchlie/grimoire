@@ -7,8 +7,8 @@
 | フォント | ファイル | 使っている場所 | 収録文字 |
 |---|---|---|---|
 | DotGothic16 | `assets/fonts/dot_gothic_16_regular.ttf` | プロジェクト既定（`project.godot` の `gui/theme/custom_font`）。下の表にない文字は全部これ | 日本語・英数字・記号 |
-| Righteous | `assets/fonts/Righteous.ttf` | タイトル画面のサブタイトル、メニュー Start / Quit | 英数字・欧文記号のみ（日本語なし） |
-| alagard | `assets/fonts/alagard.ttf` | 呪文の詠唱（`ui/spell/spell.gd` の `FONT`） | ASCII ＋ `¢£¥€` の100字のみ |
+| Righteous | `assets/fonts/Righteous.ttf` | タイトル画面のサブタイトル、メニュー Start / Credits / Quit | 英数字・欧文記号のみ（日本語なし） |
+| alagard | `assets/fonts/alagard.ttf` | 呪文の詠唱（`ui/spell/spell.gd` の `FONT`）、エンディングの「fin.」 | ASCII ＋ `¢£¥€` の100字のみ |
 
 ### DotGothic16（既定）のまま表示している主な英語
 

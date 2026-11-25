@@ -13,6 +13,8 @@ extends Control
 
 ## 「Start」で始めるシーン（オープニング）。最初の部屋は、オープニングの start_room で決める
 @export_file("*.tscn") var opening_scene := "res://ui/opening/opening.tscn"
+## 「Credits」で開くシーン
+@export_file("*.tscn") var credits_scene := "res://ui/credits/credits.tscn"
 
 const COLOR_SELECTED := Color("#fbe8b0")
 const COLOR_NORMAL := Color(1, 1, 1, 0.6)
@@ -28,11 +30,13 @@ const DOT_STEP := 0.28
 const FLOAT_AMPLITUDE := 2.0
 const FLOAT_PERIOD := 3.2
 
-@onready var _items: Array[Label] = [$Menu/Start, $Menu/Quit, $Menu/Language]
+@onready var _items: Array[Label] = [$Menu/Start, $Menu/Credits, $Menu/Quit, $Menu/Language]
 @onready var _everetta: TextureRect = $Everetta
 @onready var _glow: Control = $LogoGlow
 @onready var _fade: ColorRect = $Fade
-var _index := 0
+## クレジットから戻ったときにカーソルを元の項目に置くため、シーンをまたいで覚えておく
+static var _last_index := 0
+var _index := _last_index
 var _time := 0.0
 var _everetta_base_y := 0.0
 ## 各点の明るさ（0〜1）。導入で順に 1 まで上げ、その後は明滅させる
@@ -88,9 +92,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _activate() -> void:
+	_last_index = _index
 	match _items[_index].name:
 		"Start":
 			_start_game()
+		"Credits":
+			# クレジットも DotGothic16 で出すので、本編と同じく文字キャッシュを捨ててから移る
+			_reset_game_font_cache()
+			get_tree().change_scene_to_file(credits_scene)
 		"Language":
 			Lang.toggle()
 			_refresh()

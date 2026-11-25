@@ -11,6 +11,7 @@ signal gc_requested
 signal delete_branch_requested
 ## フォーカス（＝選択）が cid に移った
 signal commit_focused(cid: int)
+signal title_requested
 
 const COL_W := 56.0
 const LANE_H := 48.0
@@ -118,6 +119,12 @@ func _ready() -> void:
 			_update_delete_button(_store.list_branches()))
 	bottom.add_child(_lang_button)
 	_update_lang_button()
+	# タイトル画面に戻る（確認なし）
+	var title_button := Button.new()
+	title_button.text = "Title"
+	title_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	title_button.pressed.connect(func() -> void: title_requested.emit())
+	bottom.add_child(title_button)
 
 	_confirm_gc = ConfirmationDialog.new()
 	# dialog_text は翻訳キーとして自動で訳される。英語は i18n/en.po

@@ -119,8 +119,8 @@ func _refresh() -> void:
 		var selected := i == _index
 		item.text = String(item.name)
 		if item.name == &"Language":
-			# Righteous に日本語の字は無いので、言語名も英字で出す。左右の矢印で切り替えられることを示す
-			item.text = "< %s >" % ("Japanese" if Lang.is_ja() else "English")
+			# Righteous に日本語の字は無いので、言語は英字の略（JP / EN）で出す。左右の矢印で切り替えられることを示す
+			item.text = "< %s >" % ("JP" if Lang.is_ja() else "EN")
 		item.add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
 
 

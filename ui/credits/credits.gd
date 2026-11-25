@@ -13,10 +13,10 @@ const FADE_SEC := 0.4
 
 ## 1ページ = [見出し, 行, 行, ...]。行は空文字で1行あける
 const PAGES := [
-	["G.I.T. — Grimoire of Interwoven Timelines", "", "Made by searchlie", "with", "Code — Claude (Anthropic)", "Art — Z-Image Turbo + Pixel Art Style LoRA (tarn59)", "Portraits — Qwen-Image Rapid AIO + Pixel Portrait LoRA (svntax-dev)", "Music — ACE-Step 1.5", "Project Management — Muse (Meta)", "", "Made for GitHub Game Off 2026"],
+	["G.I.T. — Grimoire of Interwoven Timelines", "", "Made by searchlie", "with", "Code — Claude (Anthropic)", "Art — Z-Image Turbo + Pixel Art Style LoRA (tarn59)", "Portraits — Qwen-Image Rapid AIO + Pixel Portrait LoRA (svntax-dev)", "Music — ACE-Step 1.5", "Project Management — Muse (Meta)"],
 	["Fonts", "", "DotGothic16 — Fontworks", "Righteous — Astigmatic", "alagard — Hewett Tsoi"],
 	["Tools", "", "Godot Engine", "Dialogue Manager — Nathan Hoad", "Aseprite", "ComfyUI"],
-	["", "", "Thank you for playing!"],
+	["Thank you for playing!", "", "Made for GitHub Game Off 2026"],
 ]
 
 var _index := 0

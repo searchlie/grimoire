@@ -28,7 +28,7 @@ const DOT_STEP := 0.28
 const FLOAT_AMPLITUDE := 2.0
 const FLOAT_PERIOD := 3.2
 
-@onready var _items: Array[Label] = [$Menu/Start, $Menu/Language, $Menu/Quit]
+@onready var _items: Array[Label] = [$Menu/Start, $Menu/Quit, $Menu/Language]
 @onready var _everetta: TextureRect = $Everetta
 @onready var _glow: Control = $LogoGlow
 @onready var _fade: ColorRect = $Fade
@@ -68,6 +68,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_refresh()
 	elif event.is_action_pressed("move_down") or event.is_action_pressed("ui_down"):
 		_index = posmod(_index + 1, _items.size())
+		_refresh()
+	elif _items[_index].name == &"Language" and (
+			event.is_action_pressed("move_left") or event.is_action_pressed("ui_left")
+			or event.is_action_pressed("move_right") or event.is_action_pressed("ui_right")):
+		# 言語は2つなので、左右どちらでも切り替える
+		Lang.toggle()
 		_refresh()
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("jump"):
 		# Start でシーンを替えるとこのノードは木から外れ、get_viewport() が null になる。先に入力を処理済みにする
@@ -113,8 +119,8 @@ func _refresh() -> void:
 		var selected := i == _index
 		item.text = String(item.name)
 		if item.name == &"Language":
-			# Righteous に日本語の字は無いので、言語名も英字で出す
-			item.text = "Language: " + ("Japanese" if Lang.is_ja() else "English")
+			# Righteous に日本語の字は無いので、言語名も英字で出す。左右の矢印で切り替えられることを示す
+			item.text = "< %s >" % ("Japanese" if Lang.is_ja() else "English")
 		item.add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
 
 

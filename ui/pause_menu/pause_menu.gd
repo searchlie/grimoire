@@ -12,6 +12,7 @@ func _ready() -> void:
 	$CommitGraph.gc_requested.connect(_on_gc_requested)
 	$CommitGraph.delete_branch_requested.connect(_on_delete_branch_requested)
 	$CommitGraph.commit_focused.connect(_on_commit_focused)
+	$CommitGraph.title_requested.connect(_on_title_requested)
 	disableUI()
 
 
@@ -100,3 +101,9 @@ func _on_gc_requested() -> void:
 func _on_delete_branch_requested() -> void:
 	disableUI()
 	get_tree().current_scene.delete_other_branch()
+
+
+## タイトル画面に戻る。ポーズを解いてからシーンを切り替える
+func _on_title_requested() -> void:
+	disableUI()
+	get_tree().change_scene_to_file("res://ui/title/title_screen.tscn")

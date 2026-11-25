@@ -103,7 +103,7 @@ theme_override_colors/font_outline_color = Color(0.106, 0.051, 0.188, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("6_righteous")
 theme_override_font_sizes/font_size = 8
-text = "< English >"
+text = "< EN >"
 
 [node name="Fade" type="ColorRect" parent="." unique_id=1673055072]
 layout_mode = 0

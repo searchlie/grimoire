@@ -97,7 +97,7 @@ func _open() -> void:
 	CrystalBall.talking = true
 	_hint.visible = false
 	var player := _player
-	player.velocity = Vector2.ZERO
+	player.stop()
 	player.set_physics_process(false)
 	_sprite.frame = 1
 

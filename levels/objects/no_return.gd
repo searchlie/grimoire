@@ -24,7 +24,7 @@ func _turn_back(player: CharacterBody2D) -> void:
 	_busy = true
 	# 演出中は C / R / Shift / ポーズなどを止める（水晶玉の会話中フラグを借りる。treasure_chest.gd と同じ）
 	CrystalBall.talking = true
-	player.velocity = Vector2.ZERO
+	player.stop()
 	player.set_physics_process(false)
 	player.animated_sprite_2d.play("idle")
 	player.state = player.PLAYER_STATE.IDLE

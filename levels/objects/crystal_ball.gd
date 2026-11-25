@@ -67,7 +67,7 @@ func _start_talk() -> void:
 	talking = true
 	_hint.visible = false
 	# 会話中はプレイヤーを止める（会話送りの Space がジャンプにならないように）
-	_player.velocity = Vector2.ZERO
+	_player.stop()
 	_player.set_physics_process(false)
 	# 台詞の if で使う状態（branched = 分岐中＝紫以外のブランチにいる）
 	var branch = get_tree().current_scene.get("current_branch")

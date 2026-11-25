@@ -108,9 +108,8 @@ func _ready() -> void:
 	_delete_button = Button.new()
 	_delete_button.pressed.connect(func() -> void: _confirm_delete.popup_centered())
 	bottom.add_child(_delete_button)
-	# 言語の切り替え。ボタンには切り替え先の言語名を出す。矢印キーの移動はノード間だけにしたいのでフォーカスは取らない
+	# 言語の切り替え。ボタンには切り替え先の言語名を出す。show / GC と同じくキーボードでもフォーカスできる
 	_lang_button = Button.new()
-	_lang_button.focus_mode = Control.FOCUS_NONE
 	_lang_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_lang_button.pressed.connect(func() -> void:
 		Lang.toggle()

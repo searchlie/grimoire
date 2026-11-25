@@ -66,6 +66,7 @@ var _scroll_tween: Tween
 var _blink_tween: Tween
 var _dragging := false
 var _lang_button: Button
+var _confirm_title: ConfirmationDialog
 
 
 func _ready() -> void:
@@ -119,11 +120,11 @@ func _ready() -> void:
 			_update_delete_button(_store.list_branches()))
 	bottom.add_child(_lang_button)
 	_update_lang_button()
-	# タイトル画面に戻る（確認なし）
+	# タイトル画面に戻る（確認ダイアログで OK）
 	var title_button := Button.new()
 	title_button.text = "Title"
 	title_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	title_button.pressed.connect(func() -> void: title_requested.emit())
+	title_button.pressed.connect(func() -> void: _confirm_title.popup_centered())
 	bottom.add_child(title_button)
 
 	_confirm_gc = ConfirmationDialog.new()
@@ -131,6 +132,11 @@ func _ready() -> void:
 	_confirm_gc.dialog_text = "置き去りのコミットを削除しますか？\n（元に戻せません）"
 	_confirm_gc.confirmed.connect(func() -> void: gc_requested.emit())
 	add_child(_confirm_gc)
+
+	_confirm_title = ConfirmationDialog.new()
+	_confirm_title.dialog_text = "すべてのセーブデータを消して、タイトルに戻ります。\nよろしいですか？"
+	_confirm_title.confirmed.connect(func() -> void: title_requested.emit())
+	add_child(_confirm_title)
 
 	_confirm_delete = ConfirmationDialog.new()
 	_confirm_delete.confirmed.connect(func() -> void: delete_branch_requested.emit())

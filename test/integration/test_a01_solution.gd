@@ -5,8 +5,11 @@ extends GutTest
 
 const A02 := "res://levels/rooms/a/a_02.tscn"
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 var main: Node
 var player: CharacterBody2D
+var s: RoomSteps
 
 func before_each():
 	main = load("res://main/main.tscn").instantiate()
@@ -15,34 +18,12 @@ func before_each():
 	main.start_entrance = &"start"
 	add_child_autofree(main)
 	player = main.player
+	s = RoomSteps.new(self, main)
 	await wait_physics_frames(2)
 
 func after_each():
 	for a in ["move_left", "move_right", "jump"]:
 		Input.action_release(a)
-
-func _trace(label: String) -> void:
-	gut.p("%s pos=%s floor=%s room=%s" % [label, player.position, player.is_on_floor(), main.room.scene_file_path.get_file()])
-
-## C・R などの操作をキー入力と同じ経路（main._input）で送る
-func _press(action: StringName) -> void:
-	var ev := InputEventAction.new()
-	ev.action = action
-	ev.pressed = true
-	Input.parse_input_event(ev)
-	await wait_physics_frames(1)
-	ev = ev.duplicate()
-	ev.pressed = false
-	Input.parse_input_event(ev)
-	await wait_physics_frames(1)
-
-## 床に着くまで待つ（最大 frames フレーム）
-func _land(frames := 180) -> void:
-	await wait_physics_frames(2)
-	for i in frames:
-		if player.is_on_floor():
-			return
-		await wait_physics_frames(1)
 
 ## 右へ歩き、x が edge 以上になったらジャンプ（右は押したまま）。着地したら右を離す
 func _hop_right(edge: float) -> void:
@@ -52,7 +33,7 @@ func _hop_right(edge: float) -> void:
 			break
 		await wait_physics_frames(1)
 	Input.action_press("jump")
-	await _land()
+	await s.land()
 	Input.action_release("jump")
 	Input.action_release("move_right")
 	await wait_physics_frames(2)
@@ -71,10 +52,10 @@ func _exit_over_wall() -> void:
 ## 正解手順：壊れる床の中心を踏まずに、足場を跳んで出口へ（C・R は使わない）
 func test_clean_route_reaches_exit():
 	var floor_node: BreakableFloor = main.room.get_node("BreakableFloorRight")
-	await _land()
+	await s.land()
 	await _hop_right(90)    # 足場1 → 足場6-7
 	await _hop_right(250)   # 足場6-7 → 足場11
-	_trace("on 11")
+	s.trace("on 11")
 	await _hop_right(387)   # 壊れる床の左端（中心から 6px より外）で踏み切って足場16へ
 	assert_false(floor_node.broken, "中心を踏まなければ壊れない")
 	assert_almost_eq(player.position.x, 520.0, 16.0, "足場16に着地")
@@ -83,10 +64,10 @@ func test_clean_route_reaches_exit():
 
 ## 事故手順：足場11で C → 壊れる床を踏んで下へ落ちる → 戻れない → R で足場11へ戻り、床も直っている → クリア
 func test_fall_then_reset_and_clear():
-	await _land()
+	await s.land()
 	await _hop_right(90)
 	await _hop_right(250)
-	await _press(&"quick_save")  # C
+	await s.press(&"quick_save")  # C
 	var saved := player.position
 	var floor_node: BreakableFloor = main.room.get_node("BreakableFloorRight")
 
@@ -98,8 +79,8 @@ func test_fall_then_reset_and_clear():
 		await wait_physics_frames(1)
 	Input.action_release("move_right")
 	assert_true(floor_node.broken, "中心まで来て壊れた")
-	await _land()
-	_trace("fell")
+	await s.land()
+	s.trace("fell")
 	assert_gt(player.position.y, 272.0, "下の床まで落ちた")
 
 	# 下の床からは出口へ行けない（右へ走りながら跳び続けても a_01 のまま）
@@ -112,7 +93,7 @@ func test_fall_then_reset_and_clear():
 	Input.action_release("move_right")
 	assert_eq(main.room.scene_file_path.get_file(), "a_01.tscn", "下の床からは出られない")
 
-	await _press(&"quick_load")  # R
+	await s.press(&"quick_load")  # R
 	assert_eq(player.position, saved, "R で足場11へ戻る")
 	assert_false(floor_node.broken, "R で壊れる床も元に戻る")
 	await wait_physics_frames(30)  # 巻き戻しの演出が終わるまで

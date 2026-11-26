@@ -11,8 +11,11 @@ extends GutTest
 const A02 := "res://levels/rooms/a/a_02.tscn"
 const PLANK_X := [176.0, 336.0, 496.0]
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 var main: Node
 var player: CharacterBody2D
+var s: RoomSteps
 
 func before_each():
 	main = load("res://main/main.tscn").instantiate()
@@ -20,32 +23,19 @@ func before_each():
 	main.start_entrance = &"left"
 	add_child_autofree(main)
 	player = main.player
+	s = RoomSteps.new(self, main)
 	await wait_physics_frames(2)
 
 func after_each():
 	for a in ["move_left", "move_right", "jump"]:
 		Input.action_release(a)
 
-func _trace(label: String) -> void:
-	gut.p("%s pos=%s floor=%s" % [label, player.position, player.is_on_floor()])
-
-## 床に着くまで待つ
-func _land(frames := 180) -> void:
-	await wait_physics_frames(2)
-	for i in frames:
-		if player.is_on_floor():
-			return
-		await wait_physics_frames(1)
-
-func _past(x: float, dir: float) -> bool:
-	return player.position.x * dir >= x * dir
-
 ## dir 方向へ歩き、x を越えたらジャンプ。空中で stop_x を越えたら横移動をやめて着地を待つ
 func _jump(dir: float, x: float, stop_x: float, small := false) -> void:
 	var key := "move_right" if dir > 0 else "move_left"
 	Input.action_press(key)
 	for i in 300:
-		if _past(x, dir):
+		if s.past(x, dir):
 			break
 		await wait_physics_frames(1)
 	Input.action_press("jump")
@@ -53,31 +43,31 @@ func _jump(dir: float, x: float, stop_x: float, small := false) -> void:
 		await wait_physics_frames(1)
 		Input.action_release("jump")  # 小ジャンプ
 	for i in 120:
-		if _past(stop_x, dir):
+		if s.past(stop_x, dir):
 			break
 		await wait_physics_frames(1)
 	Input.action_release(key)
-	await _land()
+	await s.land()
 	Input.action_release("jump")
 	await wait_physics_frames(2)
 
 func test_route_to_exit():
-	await _land()
+	await s.land()
 	# 下の床 → 右の足場(18,8)
 	await _jump(1, 540, 590)
-	_trace("on 18,8")
+	s.trace("on 18,8")
 	assert_almost_eq(player.position.y, 256.0, 2.0)
 	# → (15,7) → (10,7) → (5,7)
 	await _jump(-1, 590, 500)
-	_trace("on 15,7")
+	s.trace("on 15,7")
 	await _jump(-1, 476, 340)
-	_trace("on 10,7")
+	s.trace("on 10,7")
 	await _jump(-1, 316, 180)
-	_trace("on 5,7")
+	s.trace("on 5,7")
 	assert_almost_eq(player.position.y, 224.0, 2.0)
 	# → 左上の足場(1,5)
 	await _jump(-1, 156, 50)
-	_trace("on 1,5")
+	s.trace("on 1,5")
 	assert_almost_eq(player.position.y, 160.0, 2.0)
 
 	# 壊れる床を 1 枚ずつ：左端に着地 → 中心を小ジャンプで越えて右端へ
@@ -86,10 +76,10 @@ func test_route_to_exit():
 		var c: float = PLANK_X[i]
 		var plank: BreakableFloor = main.room.get_node("BreakableFloorSingle%s" % ("" if i == 0 else str(i)))
 		await _jump(1, from_x, c - 12.0)
-		_trace("plank%d left" % i)
+		s.trace("plank%d left" % i)
 		assert_almost_eq(player.position.y, 128.0, 2.0, "床%dに着地" % i)
 		await _jump(1, c - 12.0, c + 12.0, true)
-		_trace("plank%d right" % i)
+		s.trace("plank%d right" % i)
 		assert_false(plank.broken, "床%dは壊れていない" % i)
 		from_x = c + 29.0  # 右端の外で踏み切る。床の上に立てる限界は c+22.5（床の半幅 16＋プレイヤーの半幅 6.5）。
 		# 実測：床1→床2 は 357.95（床の上）で届かず、358.95（限界 358.5 の 0.45px 外）で届く。
@@ -112,5 +102,5 @@ func test_route_to_exit():
 		if main.room.scene_file_path != A02:
 			break
 		await wait_physics_frames(1)
-	_trace("end")
+	s.trace("end")
 	assert_ne(main.room.scene_file_path, A02, "右上の出口から次の部屋へ移った（クリア）")

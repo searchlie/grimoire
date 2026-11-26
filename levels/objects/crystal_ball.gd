@@ -31,7 +31,7 @@ const PLAYER_HEIGHT := 32.0
 const BALLOON_GAP := 4.0
 ## 本文の右に出す学院長の顔グラ（64x64、等倍）。元絵は右向きなので左右反転して本文の方を向かせる
 const PORTRAIT := preload("res://assets/sprites/dean_portrait.png")
-const PORTRAIT_BG := Color("#2e4a3a")
+const PORTRAIT_BG := Color("#6e866e")
 ## 本文と顔グラの間隔（画面 px）
 const PORTRAIT_GAP := 12
 

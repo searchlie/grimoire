@@ -118,20 +118,20 @@ msgid "そこで一つ、私からアドバイスを授けます。"
 msgstr "So let me give you a piece of advice."
 
 msgctxt "dialogue"
-msgid "難所をひとつ突破するたび、その努力が無駄にならないよう、[color=#ffd866]Cを押して、クイックセーブ[/color]することです。"
-msgstr "Each time you get past a hard spot, [color=#ffd866]press C to quick save[/color], so your effort is not wasted."
+msgid "難所をひとつ越えたら、[color=#ffd866]Cを押して、クイックセーブ[/color]しなさい。"
+msgstr "Each time you get past a hard spot, [color=#ffd866]press C to quick save[/color]."
 
 msgctxt "dialogue"
-msgid "クイックロードで戻る地点を、更新することができますよ。"
-msgstr "That way, a quick load will bring you back to that point."
+msgid "Rでクイックロードしたとき、戻ってくる場所がそこになります。"
+msgstr "When you quick load with R, that is where you will return."
 
 msgctxt "dialogue"
-msgid "セーブした場所には、あなたの幻影...ゴーストが残ります。"
-msgstr "Where you save, a phantom of you... a ghost, remains behind."
+msgid "セーブした場所には、あなたの幻影が残ります。戻る場所の目印です。"
+msgstr "Where you save, a phantom of you remains. It marks where you will return."
 
 msgctxt "dialogue"
-msgid "それが、クイックロードで戻る地点の目印です。"
-msgstr "It marks the point a quick load will return you to."
+msgid "時間の魔導書では、このセーブポイントのことを[color=#ffd866]コミット[/color]と呼びます。"
+msgstr "In the grimoire of time, such a save point is called a [color=#ffd866]commit[/color]."
 
 # --- a03 ---
 msgctxt "dialogue"
@@ -180,16 +180,16 @@ msgid "分岐点の前に戻りましょう。"
 msgstr "Let us go back to before the branch point."
 
 msgctxt "dialogue"
-msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、別のブランチに移動[/color]できますよ。"
-msgstr "Once you have a branch, [color=#ffd866]press SHIFT again to move to the other branch[/color]."
+msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、もう一方の並行世界へ[/color]移れますよ。"
+msgstr "Once you have a branch, [color=#ffd866]press SHIFT again to cross to the other parallel world[/color]."
 
 msgctxt "dialogue"
 msgid "もしあなたがブランチを作るのを忘れていたら...安心してください。"
 msgstr "And if you forgot to make a branch... do not worry."
 
 msgctxt "dialogue"
-msgid "Pでポーズメニューを開けば、いつでも過去のどの[color=#ffd866]コミット、つまりセーブデータ[/color]にでも戻ることができますよ。"
-msgstr "Press P to open the pause menu, and you can go back to any past [color=#ffd866]commit—that is, a save[/color]—at any time."
+msgid "Pでポーズメニューを開けば、いつでも過去のどの[color=#ffd866]コミット、つまりセーブポイント[/color]にでも戻ることができますよ。"
+msgstr "Press P to open the pause menu, and you can go back to any past [color=#ffd866]commit—that is, a save point[/color]—at any time."
 
 # --- a04 ---
 msgctxt "dialogue"
@@ -201,20 +201,20 @@ msgid "いつでも[color=#ffd866]Deleteキーを長押しして、別のブラ�
 msgstr "At any time, you can [color=#ffd866]hold the Delete key to delete the other branch[/color]."
 
 msgctxt "dialogue"
-msgid "ブランチが消えても、コミットは消えないので安心してください。"
-msgstr "Do not worry: deleting a branch does not delete its commits."
+msgid "長押しすると、もう一方の並行世界への扉が閉じます。"
+msgstr "Holding it closes the door to the other parallel world."
 
 msgctxt "dialogue"
-msgid "Pでポーズメニューを開けば、またどのコミットにでも行ける...つまり、ブランチを移すことができます。"
-msgstr "Open the pause menu with P and you can go to any commit again... in other words, move the branch."
+msgid "扉が閉じても、コミット...セーブポイントは消えないので安心してください。"
+msgstr "Do not worry: closing the door does not erase your commits... your save points."
 
 msgctxt "dialogue"
-msgid "そう、[color=#ffd866]ブランチというのは、コミットそのものではなく、あくまでもコミットを指し示す印[/color]に過ぎないのです。"
-msgstr "Yes, [color=#ffd866]a branch is not a commit itself; it is merely a marker pointing to a commit[/color]."
+msgid "Pでポーズメニューを開けば、またどのコミットにでも行ける...つまり、扉の行き先を変えることができます。"
+msgstr "Open the pause menu with P and you can go to any commit again... in other words, change where the door leads."
 
 msgctxt "dialogue"
-msgid "コミットが並行世界で、ブランチは並行世界への扉なのです。"
-msgstr "Commits are the parallel worlds; branches are the doors to them."
+msgid "そう、[color=#ffd866]ブランチというのは、コミットそのものではなく、あくまでもコミットへ通じる扉[/color]に過ぎないのです。"
+msgstr "Yes, [color=#ffd866]a branch is not a commit itself; it is merely a door leading to a commit[/color]."
 
 msgctxt "dialogue"
 msgid "気軽に扉を開いたり閉じたりして、その振る舞いを学ぶのが良いでしょう。"
@@ -226,8 +226,8 @@ msgid "さて、その魔導書に載っている最後の魔法について教�
 msgstr "Now, let me teach you the last spell in that grimoire. Listen carefully."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Enterキーを押すことで、二つの並行世界を融合（マージ）する[/color]ことができます。"
-msgstr "[color=#ffd866]Press Enter to merge the two parallel worlds[/color]."
+msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合（マージ）[/color]します。"
+msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
 
 msgctxt "dialogue"
 msgid "例えば、別の並行世界でしか手に入らなかったアイテムを、労せず手に入れることができます。"
@@ -238,28 +238,52 @@ msgid "これぞ時間魔法の奥義。そして、その魔導書の正式な�
 msgstr "This is the secret art of time magic, and the origin of that grimoire's true name... [color=#ffd866]the Grimoire of Interwoven Timelines[/color]."
 
 msgctxt "dialogue"
-msgid "ただし、マージが成功するには条件があります。"
-msgstr "However, a merge only succeeds under one condition."
+msgid "マージが成功するには条件があります。"
+msgstr "A merge only succeeds under one condition."
 
 msgctxt "dialogue"
-msgid "それは、[color=#ffd866]二つのブランチが持つ分岐点からの差分が、矛盾（コンフリクト）しないこと[/color]です。"
-msgstr "[color=#ffd866]The changes each branch made since the branch point must not conflict with each other[/color]."
+msgid "それは、分岐点から変わったところが、[color=#ffd866]二つの並行世界で矛盾しないこと[/color]です。"
+msgstr "[color=#ffd866]What changed since the branch point must not conflict between the two parallel worlds[/color]."
 
 msgctxt "dialogue"
-msgid "たとえば、あるブランチでは分岐点から右に一歩進んだのに、別のブランチでは分岐点から左に一歩進んだ...これだけでも矛盾（コンフリクト）になります。"
-msgstr "Say you took one step right from the branch point on one branch, and one step left on the other... even that is a conflict."
+msgid "魔導書が比べるのは、[color=#ffd866]分岐点の状態と、二つの並行世界の今の状態[/color]だけです。"
+msgstr "The grimoire compares only [color=#ffd866]the state at the branch point and the current state of each world[/color]."
+
+msgctxt "dialogue"
+msgid "途中で何をしたかは関係ありません。"
+msgstr "What you did along the way does not matter."
+
+msgctxt "dialogue"
+msgid "たとえば、ある並行世界では分岐点から右に一歩進んだのに、別の並行世界では分岐点から左に一歩進んだ...これだけでも矛盾（コンフリクト）になります。"
+msgstr "Say you took one step right from the branch point in one world, and one step left in the other... even that is a conflict."
+
+msgctxt "dialogue"
+msgid "では、ある並行世界では右に一歩進んでから左に一歩戻り、別の並行世界では左に一歩進んだなら？"
+msgstr "Then what if, in one world, you stepped right and then back left, and in the other, you stepped one step left?"
+
+msgctxt "dialogue"
+msgid "一つ目の並行世界は、分岐点から何も変わっていません。変わったのは二つ目だけなので、矛盾はありません。"
+msgstr "The first world has not changed since the branch point. Only the second has changed, so there is no conflict."
+
+msgctxt "dialogue"
+msgid "マージすると、あなたは分岐点から左に一歩の場所に立つことになります。"
+msgstr "After the merge, you will stand one step left of the branch point."
 
 msgctxt "dialogue"
 msgid "分岐点にはアメジストが現れます。"
 msgstr "An amethyst appears at the branch point."
 
 msgctxt "dialogue"
-msgid "座標に矛盾がないとき、アメジストから二つのゴーストへと流れる魔力が見えるでしょう。"
-msgstr "When your positions do not conflict, you will see mana flowing from the amethyst to your two ghosts."
+msgid "矛盾がないとき、アメジストから二人の幻影へと流れる魔力が見えるでしょう。"
+msgstr "When there is no conflict, you will see mana flowing from the amethyst to your two phantoms."
 
 msgctxt "dialogue"
-msgid "マージしたいときは、可能な限り、すべての条件をブランチ間で揃えることです。"
-msgstr "When you want to merge, make everything match between the branches as much as you can."
+msgid "マージしたいときは、可能な限り、すべての条件を二つの並行世界で揃えることです。"
+msgstr "When you want to merge, make everything match between the two worlds as much as you can."
+
+msgctxt "dialogue"
+msgid "あなたが書き換えたい状態を除いて、ね。"
+msgstr "Except, of course, for whatever you want to rewrite."
 
 # --- a09 ---
 msgctxt "dialogue"

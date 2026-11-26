@@ -307,13 +307,24 @@ func solve_a07() -> void:
 	t.assert_eq(main.room.scene_file_path, A08, "a_07：右上の出口から a_08 へ")
 
 # ---- a_08（左の入口 → 右の出口 → a_09）----
+# 説明と座標の根拠は test_a08_solution.gd。
 
-func solve_a08() -> void:
+## 右の床の左端で分岐する x
+const A08_EDGE_X := 126.0
+## 縦穴の手前で跳ぶ x
+const A08_JUMP_X := 65.5
+## 右の床で歩いていく x（右下の廊下の真上）
+const A08_RIGHT_X := 560.0
+## 縦穴を落ちながらコミットする高さ
+const A08_FALL_COMMIT_Y := 312.0
+
+## 入口から、マージで右下の廊下に着くまで（出口へは出ない）
+func a08_to_corridor() -> void:
 	await land()
-	# 縦穴の縁ぎりぎりで跳んで右の床へ
+	# 縦穴を跳び越えて右の床へ
 	Input.action_press("move_right")
 	for i in 120:
-		if player.position.x >= 65.5:
+		if player.position.x >= A08_JUMP_X:
 			break
 		await frames(1)
 	Input.action_press("jump")
@@ -325,25 +336,40 @@ func solve_a08() -> void:
 	Input.action_release("jump")
 	Input.action_release("move_right")
 	await land()
+	t.assert_almost_eq(player.position.y, 96.0, 2.0, "a_08：右の床に渡った")
 	await walk(-1, 150.0)
-	await nudge(-1, 126.0)
+	await nudge(-1, A08_EDGE_X)
+	t.assert_true(player.is_on_floor(), "a_08：右の床の左端に立っている")
+	var branch_x := player.position.x
 	await press(&"switch_branch")
 	await frames(30)
-	Input.action_press("move_left")  # 縦穴の途中の足場へ
+	# sapphire：縦穴へ飛び降り、廊下と同じ高さを通るときにコミット。そのまま a_04 へ落ちていく
+	Input.action_press("move_left")
 	for i in 60:
 		if not player.is_on_floor():
 			break
 		await frames(1)
 	Input.action_release("move_left")
-	await land()
+	for i in 120:
+		if player.position.y >= A08_FALL_COMMIT_Y:
+			break
+		await frames(1)
 	await press(&"quick_save")
+	t.assert_almost_eq(player.position.x, branch_x, main.POS_TOLERANCE, "a_08：分岐位置の真下にいる")
+	await frames(120)
+	# ruby：右の床を廊下の真上まで歩いてコミット
 	await press(&"switch_branch")
 	await frames(30)
-	await walk(1, 560.0)
+	await walk(1, A08_RIGHT_X)
 	await press(&"quick_save")
 	await merge("a_08")
 	await land()
+	t.assert_eq(main.room.scene_file_path, A08, "a_08：まだ a_08 にいる")
 	t.assert_almost_eq(player.position.y, 320.0, 2.0, "a_08：右下の廊下に着いた")
+	t.assert_gt(player.position.x, 480.0, "a_08：右下の廊下にいる")
+
+func solve_a08() -> void:
+	await a08_to_corridor()
 	await walk_out(1, A08)
 	t.assert_eq(main.room.scene_file_path, A09, "a_08：右の出口から a_09 へ")
 

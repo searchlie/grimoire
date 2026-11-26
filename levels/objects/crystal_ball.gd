@@ -69,10 +69,11 @@ func _start_talk() -> void:
 	# 会話中はプレイヤーを止める（会話送りの Space がジャンプにならないように）
 	_player.stop()
 	_player.set_physics_process(false)
-	# 台詞の if で使う状態（branched = 分岐中＝紫以外のブランチにいる）
+	# 台詞の if で使う状態（branched = 分岐中＝紫以外のブランチにいる、talks = この部屋で前に話しかけた回数）
 	var branch = get_tree().current_scene.get("current_branch")
-	var states := [{"branched": branch != null and branch != "amethyst"}]
-	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, _pick_title(), states)
+	var talks := _count_talk()
+	var states := [{"branched": branch != null and branch != "amethyst", "talks": talks}]
+	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, _pick_title(talks), states)
 	var balloon: Control = _balloon.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()
 	balloon.theme.default_font_size = BALLOON_FONT_SIZE
@@ -102,11 +103,15 @@ func _start_talk() -> void:
 	# 配置が決まるまで隠す（既定位置＝画面下に一瞬出るのを防ぐ）
 	box.modulate.a = 0.0
 
-## 状況に合った開始タイトルを選ぶ（品を持っている > 2 回目以降 > 通常）
-func _pick_title() -> String:
+## この部屋で前に話しかけた回数を返し、1 増やす
+func _count_talk() -> int:
 	var key := owner.scene_file_path if owner else String(get_path())
 	var count: int = _talk_counts.get(key, 0)
 	_talk_counts[key] = count + 1
+	return count
+
+## 状況に合った開始タイトルを選ぶ（品を持っている > 2 回目以降 > 通常）
+func _pick_title(count: int) -> String:
 	if after_item != "" and title_after_item != "" and TreasureChest.has_item(get_tree(), after_item):
 		return title_after_item
 	if count > 0 and title_again != "":

@@ -217,7 +217,15 @@ addons/pmap/                — GDScript 移植：HAMT ベース不変辞書型�
 /c/Godot/Godot_v4.6.2-stable_win64_console.exe res://sandbox/commit_graph_preview.tscn -- --shot=graph.png
 ```
 
-Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`）の設定と一致させること。`-gtest` オプションで特定のテストファイルを実行できる。
+Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`）の設定と一致させること。
+
+**全テストは時間がかかるので、作業の途中では回さない。** 直したところに関係するテストだけを回し、全テストは最後に 1 回だけ回す。
+
+- `.gutconfig.json` の `dirs` が効いていると、`-gtest` を付けても全テストが走る。1 ファイルだけ回すときは `-gconfig=` で設定を外し、ディレクトリとファイル名で絞る:
+  ```bash
+  /c/Godot/Godot_v4.6.2-stable_win64_console.exe --headless --path . -s addons/gut/gut_cmdln.gd     -gconfig= -gdir=res://test/integration -gselect=test_in_wall
+  ```
+- 全テストの結果から失敗を探すときも、全テストを回し直さない。最後に回したときの出力をファイルに保存しておき、そこから探す。
 
 ### e2eテスト方針（LLMとGUTの役割分担）
 

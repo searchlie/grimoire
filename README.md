@@ -221,7 +221,7 @@ Godot のパスは `.vscode/settings.json`（`gut-extension.godotOverridePath`�
 
 **全テストは時間がかかるので、作業の途中では回さない。** 直したところに関係するテストだけを回し、全テストは最後に 1 回だけ回す。
 
-- `.gutconfig.json` の `dirs` が効いていると、`-gtest` を付けても全テストが走る。1 ファイルだけ回すときは `-gconfig=` で設定を外し、ディレクトリとファイル名で絞る:
+- `-gtest` は「このファイル**も**回す」という追加の指定で、絞り込みではない（GUT は `.gutconfig.json` の `dirs` と `-gtest` の両方を実行対象に足す）。`dirs` には `res://test/` が入っているので、`-gtest` を付けても全テストが走る。`dirs` は全テストや VS Code の GUT 拡張で使うので消さない。1 ファイルだけ回すときは、絞り込みの `-gselect` を使う（下の例は `-gconfig=` で設定ファイルを外し、ディレクトリも指定している）:
   ```bash
   /c/Godot/Godot_v4.6.2-stable_win64_console.exe --headless --path . -s addons/gut/gut_cmdln.gd     -gconfig= -gdir=res://test/integration -gselect=test_in_wall
   ```

@@ -20,7 +20,7 @@ func _commit_count() -> int:
 	return main.store.commits.size()
 
 func _head_room(branch: String) -> String:
-	return main.store.checkout(branch).value.get_value("room")
+	return Room.path_for_name(main.store.checkout(branch).value.get_value("player/room"))
 
 func _ghost_alpha(branch: String) -> float:
 	return main.get_node("SubViewportContainer/SubViewport/Stage/" + branch).modulate.a
@@ -53,7 +53,7 @@ func test_commit_records_world_position():
 	main.quick_save("amethyst")
 	var pm: Variant = main.store.checkout("amethyst").value
 	var w: Vector2 = main.room.entrance_position(&"left") + main.room.world_offset
-	assert_eq(Vector2(pm["player_pos_x"], pm["player_pos_y"]), w)
+	assert_eq(Vector2(pm["player/x"], pm["player/y"]), w)
 
 func test_quick_load_after_entering_returns_to_previous_room():
 	var head_pos: Vector2 = main._commit_position(s.head("amethyst"))

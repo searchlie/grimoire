@@ -53,8 +53,8 @@ func test_reset_onto_key_spot_picks_it_up():
 	var data: Dictionary = {}
 	for k in pm.keys():
 		data[k] = pm.get_value(k)
-	data["player_pos_x"] = player.position.x + main.room.world_offset.x
-	data["player_pos_y"] = player.position.y + main.room.world_offset.y
+	data["player/x"] = player.position.x + main.room.world_offset.x
+	data["player/y"] = player.position.y + main.room.world_offset.y
 	var on_key: int = main.store.add_commit(data, [before], "on key")
 	main.reset_to(on_key)
 	await wait_physics_frames(10)

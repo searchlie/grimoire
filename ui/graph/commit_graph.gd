@@ -339,7 +339,7 @@ func _cell_pos(cell: Vector2i) -> Vector2:
 func _compute_room_bands() -> Array[Dictionary]:
 	var by_col := {}  # 列 → 部屋の表示名
 	for cid: int in _layout:
-		var room_path: String = _store.checkout_commit(cid).value.get_value("room", "")
+		var room_path: String = _store.checkout_commit(cid).value.get_value("player/room", "")
 		by_col[_layout[cid].x] = Room.id_for_path(room_path)
 	var bands: Array[Dictionary] = []
 	var cols: Array = by_col.keys()

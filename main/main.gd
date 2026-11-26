@@ -69,7 +69,7 @@ var criss_cross_sound: AudioStreamPlayer
 ## 最初に入る部屋と入口
 @export_file("*.tscn") var start_room := "res://levels/rooms/a/a_01.tscn"
 @export var start_entrance: StringName = &"start"
-## 全部屋の状態の作業ツリー（仕様 項目12・14）。キーは "obj:<部屋のパス>:<ノードのパス>"。
+## 全部屋の状態の作業ツリー（仕様 項目12・14）。キーは "<部屋名>/<ノード名の snake_case>"（例 "a_02/breakable_floor_2"）。
 ## 今いる部屋のノードの状態は退室時・コミット時にここへ書き込む。未コミットの変更も残る。
 ## コミット履歴（store）はワールドで 1 つ。部屋ごとには持たない
 var world_state := {}
@@ -421,11 +421,11 @@ func _refresh_lca_links() -> void:
 	var lca_pos := _commit_position(lca_id) + PLAYER_CENTER
 	lca.position = lca_pos
 	lca.visible = true
-	# 座標がコンフリクトする（マージが座標で失敗する）ときは線を出さない（A06 の学院長の説明どおり）
-	var pos_conflict := _pos_conflicts(store.checkout_commit(lca_id).value,
-		store.checkout_commit(branches["ruby"]).value, store.checkout_commit(branches["sapphire"]).value)
+	# マージが失敗する（どれかのキーがコンフリクトする）ときは線を出さない（A06 の学院長の説明どおり）
+	var conflict := not _merge_conflicts(store.checkout_commit(lca_id).value,
+		store.checkout_commit(branches["ruby"]).value, store.checkout_commit(branches["sapphire"]).value).is_empty()
 	for pair in [[lca_to_ruby, "ruby"], [lca_to_sapphire, "sapphire"]]:
-		if pos_conflict:
+		if conflict:
 			pair[0].visible = false
 		elif _commit_in_room(branches[pair[1]]):
 			_update_lca_link(pair[0], lca_pos, _commit_position(branches[pair[1]]) + PLAYER_CENTER)
@@ -454,12 +454,12 @@ func _commit_position(cid: int) -> Vector2:
 ## Vector2 は単精度なので、world_offset が大きいと 1/256px 単位に丸められ、床に接して立った位置が
 ## 床にめり込んで「かべのなかにいる」になる。x・y を倍精度の float で引いてから Vector2 にする
 func _to_local(pm: Variant) -> Vector2:
-	return Vector2(float(pm["player_pos_x"]) - room.world_offset.x,
-		float(pm["player_pos_y"]) - room.world_offset.y)
+	return Vector2(float(pm["player/x"]) - room.world_offset.x,
+		float(pm["player/y"]) - room.world_offset.y)
 
 ## コミットが今の部屋で作られたか
 func _commit_in_room(cid: int) -> bool:
-	return store.checkout_commit(cid).value.get_value("room", "") == room.scene_file_path
+	return store.checkout_commit(cid).value.get_value(PLAYER_ROOM, "") == Room.name_for_path(room.scene_file_path)
 
 ## コミットのプレイヤー位置（今の部屋のローカル座標）。別の部屋のコミットなら null（ポーズメニューが使う）
 func commit_local_position(cid: int) -> Variant:
@@ -470,9 +470,9 @@ func commit_local_position(cid: int) -> Variant:
 ## コミットに記録するプレイヤー位置（ワールド座標）と部屋
 func _player_record() -> Dictionary:
 	# 倍精度の float で足す（_to_local と同じ理由で Vector2 のまま足さない）
-	return {"player_pos_x": float(player.position.x) + room.world_offset.x,
-		"player_pos_y": float(player.position.y) + room.world_offset.y,
-		"room": room.scene_file_path}
+	return {PLAYER_X: float(player.position.x) + room.world_offset.x,
+		PLAYER_Y: float(player.position.y) + room.world_offset.y,
+		PLAYER_ROOM: Room.name_for_path(room.scene_file_path)}
 
 ## LCA との差が POS_TOLERANCE 以内の軸は「動いていない」とみなす。保存時の吸着（_commit_pos）は
 ## その時点の LCA 基準なので、後からポーズメニューの reset で LCA が変わっても、ここで今の LCA 基準に揃える
@@ -522,12 +522,12 @@ func _describe_changes(parent_id: int, data: Dictionary) -> Array:
 			var d: String = node.describe_change(parent.get_value(key, null), data.get(key))
 			if d != "" and not d in out:
 				out.append(d)
-	if parent.get_value("room", "") != data["room"]:
-		out.append(CommitMessage.room_change(Room.id_for_path(data["room"])))
+	if parent.get_value(PLAYER_ROOM, "") != data[PLAYER_ROOM]:
+		out.append(CommitMessage.room_change(Room.id_for_path(data[PLAYER_ROOM])))
 	else:
 		out.append(CommitMessage.direction(Vector2(
-			float(data["player_pos_x"]) - float(parent.get_value("player_pos_x", 0.0)),
-			float(data["player_pos_y"]) - float(parent.get_value("player_pos_y", 0.0)))))
+			float(data[PLAYER_X]) - float(parent.get_value(PLAYER_X, 0.0)),
+			float(data[PLAYER_Y]) - float(parent.get_value(PLAYER_Y, 0.0)))))
 	return out
 
 ## コミットに記録する座標。もう一方のブランチとの LCA との差が POS_TOLERANCE 以内の軸は
@@ -540,14 +540,19 @@ func _commit_pos(branch: String, head: int) -> Dictionary:
 		var lca_id: int = Merge.find_lca(store, head, branches[other])
 		if lca_id >= 0:
 			var lca_pm: Variant = store.checkout_commit(lca_id).value
-			for key in ["player_pos_x", "player_pos_y"]:
+			for key in POS_KEYS:
 				if absf(pos[key] - lca_pm[key]) <= POS_TOLERANCE:
 					pos[key] = lca_pm[key]
 	pos.merge(_room_state())
 	return pos
 
-## 部屋の中で git に記録するもの（グループ "versioned" のノード）の状態（仕様 項目14）
-const ROOM_STATE_PREFIX := "obj:"
+## コミットのキー（小文字の snake_case、階層は "/"）。プレイヤーは "player/…"、
+## 部屋の中で git に記録するもの（グループ "versioned" のノード、仕様 項目14）は "<部屋名>/<ノード名>"
+const PLAYER_X := "player/x"
+const PLAYER_Y := "player/y"
+const PLAYER_ROOM := "player/room"
+const POS_KEYS := [PLAYER_X, PLAYER_Y]
+const PLAYER_PREFIX := "player/"
 
 func _versioned_nodes() -> Array[Node]:
 	var out: Array[Node] = []
@@ -557,7 +562,11 @@ func _versioned_nodes() -> Array[Node]:
 	return out
 
 func _state_key(node: Node) -> String:
-	return ROOM_STATE_PREFIX + room.scene_file_path + ":" + str(room.get_path_to(node))
+	return _room_prefix() + String(node.name).to_snake_case()
+
+## 今の部屋のノードのキーの頭（"a_02/"）
+func _room_prefix() -> String:
+	return Room.name_for_path(room.scene_file_path) + "/"
 
 ## コミットに記録する部屋の状態。全部屋ぶん（まだ訪れていない部屋は含まない）
 func _room_state() -> Dictionary:
@@ -598,7 +607,7 @@ func _sync_carried_keys() -> void:
 		k.queue_free()
 	if room == null:
 		return
-	var here := ROOM_STATE_PREFIX + room.scene_file_path + ":"
+	var here := _room_prefix()
 	var ids := world_state.keys()
 	ids.sort()
 	for id in ids:
@@ -615,9 +624,9 @@ func _sync_carried_keys() -> void:
 func _checkout(pm: Variant) -> void:
 	world_state = {}
 	for key in pm.keys():
-		if String(key).begins_with(ROOM_STATE_PREFIX):
+		if not String(key).begins_with(PLAYER_PREFIX):
 			world_state[key] = pm.get_value(key)
-	var path: String = pm.get_value("room", room.scene_file_path)
+	var path: String = Room.path_for_name(pm.get_value(PLAYER_ROOM, Room.name_for_path(room.scene_file_path)))
 	var moved := path != room.scene_file_path
 	if moved:
 		_load_room(path, false)
@@ -830,23 +839,38 @@ func _merge_with_pos_tolerance(ours: Variant, theirs: Variant, message := "") ->
 		return res
 	for key in res.details:
 		var info: Array = res.details[key]  # [ancestor, ours, theirs]
-		if not key in ["player_pos_x", "player_pos_y"] or _resolve_pos(info[0], info[1], info[2]) == null:
+		if not key in POS_KEYS or _resolve_pos(info[0], info[1], info[2]) == null:
 			return res
 	return ours.merge(theirs, func(_k, anc, our, their): return _resolve_pos(anc, our, their), message)
 
-## 座標（x・y のどちらか）が、マージでコンフリクトになるか。
+## マージでコンフリクトになるキー（名前順）。空ならマージは成功する。
 ## three_way_merge の判定（両方が LCA から変わり、値が違う）と、_merge_with_pos_tolerance の
-## 解決（_resolve_pos）を同じ順でなぞる
-func _pos_conflicts(anc: Variant, ours: Variant, theirs: Variant) -> bool:
-	for key in ["player_pos_x", "player_pos_y"]:
-		var a = anc.get(key)
-		var o = ours.get(key)
-		var t = theirs.get(key)
-		if o == a or t == a or o == t:
+## 座標の解決（_resolve_pos）を同じ順でなぞる。コミットは作らない
+func _merge_conflicts(anc: Variant, ours: Variant, theirs: Variant) -> Array[String]:
+	var ad: Dictionary = anc.to_dict() if anc != null else {}
+	var od: Dictionary = ours.to_dict()
+	var td: Dictionary = theirs.to_dict()
+	var keys := {}
+	for d in [ad, od, td]:
+		keys.merge(d)
+	var out: Array[String] = []
+	for key in keys:
+		var a: Array = [ad[key]] if ad.has(key) else []
+		var o: Array = [od[key]] if od.has(key) else []
+		var t: Array = [td[key]] if td.has(key) else []
+		if _same(o, a) or _same(t, a) or _same(o, t):
 			continue
-		if _resolve_pos(a, o, t) == null:
-			return true
-	return false
+		if key in POS_KEYS and not (o.is_empty() or t.is_empty()) 				and _resolve_pos(null if a.is_empty() else a[0], o[0], t[0]) != null:
+			continue
+		out.append(String(key))
+	out.sort()
+	return out
+
+## 値の比較（[] = キーが無い、[値] = ある）。型の違う値を == で比べるとエラーになるので Merge の比較を使う
+static func _same(x: Array, y: Array) -> bool:
+	if x.is_empty() or y.is_empty():
+		return x.is_empty() and y.is_empty()
+	return Merge._value_equals(x[0], y[0])
 
 ## 座標の衝突の解決値。解決できなければ null
 func _resolve_pos(anc: Variant, our: Variant, their: Variant) -> Variant:
@@ -908,8 +932,16 @@ func merge_branch() -> void:
 	elif res.error == Merge.CRISS_CROSS_ERROR:
 		_fail_criss_cross(another_branch)
 	else:
-		# 詠唱が崩れる瞬間にブザー
-		var t := spell.fizzle("git merge " + another_branch, "CONFLICT (content): Merge conflict",
+		# 詠唱が崩れる瞬間にブザー。本物の git と同じく、食い違ったキーを 1 行ずつ並べる
+		var lca_id: int = Merge.find_lca(store, store.list_branches()[current_branch], store.list_branches()[another_branch])
+		var lines: Array[String] = []
+		for key in _merge_conflicts(store.checkout_commit(lca_id).value if lca_id >= 0 else null,
+				current_commit, another_commit):
+			lines.append("CONFLICT (content): Merge conflict in " + key)
+		if lines.is_empty():
+			lines.append("CONFLICT (content): Merge conflict")
+		var t := spell.fizzle("git merge " + another_branch, "
+".join(lines),
 			player.position, FX_COLORS[current_branch])
 		get_tree().create_timer(t).timeout.connect(beep_sound.play)
 

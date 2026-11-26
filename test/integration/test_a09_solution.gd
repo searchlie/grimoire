@@ -96,7 +96,7 @@ func test_five_merges_via_wall():
 		await wait_physics_frames(1)
 	await s.press(&"quick_save")
 	var s_a := s.head("sapphire")
-	var s_a_y: float = main.store.checkout_commit(s_a).value["player_pos_y"] - main.room.world_offset.y
+	var s_a_y: float = main.store.checkout_commit(s_a).value["player/y"] - main.room.world_offset.y
 	s.trace("sA y=%s" % s_a_y)
 	assert_between(s_a_y, RoomSteps.A09_P_Y - 7.0, RoomSteps.A09_P_Y, "頂点は P の床の高さ（体が P の 1 マスに収まる）")
 	await s.land()

@@ -33,6 +33,12 @@ const AMETHYST_COLOR := Color(0.75, 0.4, 1.0)
 const PLAIN_COLOR := Color(1, 1, 1)
 const ORPHAN_COLOR := Color(0.6, 0.6, 0.6, 0.35)
 const SELECTED_RING_COLOR := Color(1, 1, 0.4)
+## 今の 2 本のブランチの分岐点（LCA）に付ける菱形。ゲーム中の LCA のアメジストと同じ色
+const LCA_COLOR := AMETHYST_COLOR
+const LCA_R := NODE_R + 7.0  ## 菱形の中心から頂点まで
+const LCA_W := 2.0
+
+const Merge = preload("res://addons/pmap/merge.gd")
 
 ## 分類ごとのノードの色（BOTH は左右に塗り分けるのでここにはない）
 const CLASS_COLORS := {
@@ -169,6 +175,7 @@ func refresh(store: Store, current_branch: String) -> void:
 	_room_bands = _compute_room_bands()
 	_add_room_headers()
 	_add_branch_labels()
+	_add_lca_marker()
 	_canvas.queue_redraw()
 	_update_delete_button(store.list_branches())
 	_update_lang_button()
@@ -293,6 +300,33 @@ func _add_branch_labels() -> void:
 			var first: Label = row.get_child(0)
 			anchor_x = first.get_combined_minimum_size().x + row.get_theme_constant("separation") / 2.0
 		row.position = _cell_pos(_layout[cid]) + Vector2(-anchor_x, -NODE_R - 4 - row_size.y)
+
+
+## ruby と sapphire の分岐点（LCA）のコミットを菱形で囲み、下に「分岐点」と出す。
+## グラフで片方のブランチを動かすと分岐点も移ることを、目で確かめられるようにする
+func _add_lca_marker() -> void:
+	var branches := _store.list_branches()
+	if not (branches.has("ruby") and branches.has("sapphire")):
+		return
+	var cid: int = Merge.find_lca(_store, branches["ruby"], branches["sapphire"])
+	if not _layout.has(cid):
+		return
+	var center := _cell_pos(_layout[cid])
+	var marker := Control.new()
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marker.position = center
+	marker.draw.connect(func() -> void:
+		var pts := PackedVector2Array([Vector2(0, -LCA_R), Vector2(LCA_R, 0), Vector2(0, LCA_R), Vector2(-LCA_R, 0), Vector2(0, -LCA_R)])
+		marker.draw_polyline(pts, LCA_COLOR, LCA_W, true))
+	_canvas.add_child(marker)
+	var label := Label.new()
+	label.text = "分岐点"
+	label.add_theme_color_override("font_color", LCA_COLOR)
+	label.add_theme_font_size_override("font_size", 16)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_canvas.add_child(label)
+	var label_size := label.get_combined_minimum_size()
+	label.position = center + Vector2(-label_size.x / 2.0, LCA_R + 2)
 
 
 func _cell_pos(cell: Vector2i) -> Vector2:

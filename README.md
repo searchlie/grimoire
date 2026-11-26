@@ -134,9 +134,10 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 - 原文は日本語。日本語のテキストをそのまま翻訳キーにして、英語を `i18n/en.po` に並べる（Godot 標準の翻訳機能）。
 - Dialogue Manager のセリフとキャラ名は `msgctxt "dialogue"` を付ける。コードの文字列は `tr("原文")`（Label の text は自動で訳される）。
-- **原文を変えたら `en.po` の msgid も同じに直す。** 一字（句読点・`…` の数・BBCode）でも違うと、英語でも日本語のまま出る。
+- **原文を変えたら `en.po` の msgid も同じに直す。** 一字（句読点・`...` の数・BBCode）でも違うと、英語でも日本語のまま出る。
 - 言語は autoload `Lang`（`i18n/lang.gd`）が管理する。初期言語は OS（Web はブラウザ）が日本語なら日本語、それ以外は英語。切り替えると `user://settings.cfg` に保存する。切り替えはタイトル画面とポーズメニュー。
 - 固有名詞：エヴェレッタ = Everetta、デスカルテス = Deathcartes、学院長 = Headmaster、鏡の指輪 = Mirror Ring。
+- 用語：分岐点 = branch point（fork とは訳さない。fork はリポジトリの複製を連想させるため）。
 
 ### 効果音の作り方
 

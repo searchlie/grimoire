@@ -19,14 +19,14 @@ signal deathcartes_trapped
 const VORTEX_SCENE := preload("res://effects/vortex.tscn")
 const PAJAMA_TEXTURE := preload("res://assets/sprites/deathcartes_pajama.png")
 const MIRROR_RING := "鏡の指輪"
-const LINE_WITHOUT_RING := "デスカルテス: またネズミが罠にかかったか…"
+const LINE_WITHOUT_RING := "デスカルテス: またネズミが罠にかかったか..."
 ## 調べたときの問い。「はい」を選ぶと answer_yes が true になる（Dialogue Manager の選択肢。self はこのノード）
 const QUESTION := "~ start
 魔導書を取り返しますか？
 - はい
 	set answer_yes = true
 - いいえ
-	エヴェレッタ: …やめておこう。
+	エヴェレッタ: ...やめておこう。
 => END"
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16

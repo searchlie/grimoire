@@ -26,21 +26,16 @@ const LOWER_Y := 320.0
 const UPPER_Y := 128.0
 
 var main: Node
-var s
+var s: RoomSteps
 
 func before_each():
 	# 行き止まりの決定は static なので、テストごとに消す
 	RoomExit.dead_end_choice.clear()
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = RoomSteps.A03
-	main.start_entrance = &"left"
-	add_child_autofree(main)
-	s = RoomSteps.new(self, main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A03, &"left")
+	main = s.main
 
 func after_each():
-	for a in ["move_left", "move_right", "move_up", "jump", "delete_branch"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 	RoomExit.dead_end_choice.clear()
 
 ## 左下の穴（x 192〜256）を跳び越えて、左の出口から a_06 へ

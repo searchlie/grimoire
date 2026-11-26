@@ -16,16 +16,11 @@ var main: Node
 var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = RoomSteps.A07
-	main.start_entrance = &"down"
-	add_child_autofree(main)
-	s = RoomSteps.new(self, main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A07, &"down")
+	main = s.main
 
 func after_each():
-	for a in ["move_left", "move_right", "move_up", "jump"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 
 ## 正解手順
 func test_merge_warps_to_upper_right():

@@ -2,19 +2,18 @@ extends GutTest
 ## 部屋とコミット履歴（仕様 項目12）：履歴はワールドで 1 つ。入室時にはコミットしない。
 ## 部屋ごとの world_offset により、部屋をまたぐマージはコンフリクトになる
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 const A01 := "res://levels/rooms/a/a_01.tscn"
 const A02 := "res://levels/rooms/a/a_02.tscn"
 const A03 := "res://levels/rooms/a/a_03.tscn"
 
 var main: Node
+var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	# main.tscn の開始部屋は試作中に変わるので、テストは a_01 から始める
-	main.start_room = "res://levels/rooms/a/a_01.tscn"
-	main.start_entrance = &"start"
-	add_child_autofree(main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A01, &"start")
+	main = s.main
 	main.player.set_physics_process(false)  # 物理で位置が動かないよう止める
 
 func _commit_count() -> int:
@@ -57,7 +56,7 @@ func test_commit_records_world_position():
 	assert_eq(Vector2(pm["player_pos_x"], pm["player_pos_y"]), w)
 
 func test_quick_load_after_entering_returns_to_previous_room():
-	var head_pos: Vector2 = main._commit_position(main.store.list_branches()["amethyst"])
+	var head_pos: Vector2 = main._commit_position(s.head("amethyst"))
 	main.enter_room(A02, &"left")
 	main.quick_load(main.current_branch)
 	assert_eq(main.room.scene_file_path, A01, "HEAD のある前の部屋へ戻る")
@@ -78,7 +77,7 @@ func test_ghost_of_branch_in_other_room_is_hidden():
 
 func test_switch_to_branch_in_other_room_moves_there():
 	_branch_in_a01()
-	var ruby_pos: Vector2 = main._commit_position(main.store.list_branches()["ruby"])
+	var ruby_pos: Vector2 = main._commit_position(s.head("ruby"))
 	main.enter_room(A02, &"left")
 	main.switch_branch()
 	assert_eq(main.current_branch, "ruby")

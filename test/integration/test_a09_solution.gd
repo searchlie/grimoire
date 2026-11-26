@@ -30,16 +30,11 @@ var main: Node
 var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = RoomSteps.A09
-	main.start_entrance = &"left"
-	add_child_autofree(main)
-	s = RoomSteps.new(self, main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A09, &"left")
+	main = s.main
 
 func after_each():
-	for a in ["move_left", "move_right", "move_up", "jump"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 
 ## 別解：岩の中を経由する
 func test_five_merges_via_wall():

@@ -4,6 +4,8 @@ extends GutTest
 ## 例：a_10 の上の通路の小さな穴（x 192〜224、底 y=160）。穴の中で立てるのは x 198.5〜217.5。
 ## 縁 (221,96) で分岐して穴の底へ降りると、コミットの x は縁の 221 にそろい、穴の底としては壁に 3.5px 埋まる。
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 const A10 := "res://levels/rooms/a/a_10.tscn"
 ## 穴の底（足元の y）
 const PIT_Y := 160.0
@@ -11,19 +13,17 @@ const PIT_Y := 160.0
 const PIT_RIGHT_X := 217.5
 
 var main: Node
+var s: RoomSteps
 var player: CharacterBody2D
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = A10
-	main.start_entrance = &"right"
-	add_child_autofree(main)
+	s = await RoomSteps.start(self, A10, &"right", 5)
+	main = s.main
 	player = main.player
-	await wait_physics_frames(5)
 
 ## 今の部屋の位置 pos にいるコミットを作る（ほかの記録は今の先頭と同じ）
 func _commit_at(pos: Vector2) -> int:
-	var head: int = main.store.list_branches()[main.current_branch]
+	var head: int = s.head(main.current_branch)
 	var pm: Variant = main.store.checkout_commit(head).value
 	var data: Dictionary = {}
 	for k in pm.keys():

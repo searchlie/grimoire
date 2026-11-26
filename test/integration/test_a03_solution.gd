@@ -21,16 +21,11 @@ var s: RoomSteps
 func before_each():
 	# 行き止まりの決定は static なので、テストごとに消す
 	RoomExit.dead_end_choice.clear()
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = RoomSteps.A03
-	main.start_entrance = &"left"
-	add_child_autofree(main)
-	s = RoomSteps.new(self, main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A03, &"left")
+	main = s.main
 
 func after_each():
-	for a in ["move_left", "move_right", "jump"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 	RoomExit.dead_end_choice.clear()
 
 ## 左の入口から、シャッターの真下まで歩く

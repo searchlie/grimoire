@@ -3,25 +3,22 @@ extends GutTest
 ## 分岐点 O から x だけ動かした a1 と y だけ動かした b1 を、向きを変えて 2 回マージする
 ## （m_a は a1 ← b1、m_b は b1 ← a1）。m_a と m_b の最良の共通祖先は a1 と b1 の 2 つになる。
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 const Merge = preload("res://addons/pmap/merge.gd")
 
 var main: Node
+var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = "res://levels/rooms/a/a_01.tscn"
-	main.start_entrance = &"start"
-	add_child_autofree(main)
-	await wait_physics_frames(2)
-
-func _head(branch: String) -> int:
-	return main.store.list_branches()[branch]
+	s = await RoomSteps.start(self, RoomSteps.A01, &"start")
+	main = s.main
 
 ## 今のブランチで位置を offset だけずらしてコミット（物理で動く前に記録する）
 func _commit_moved(offset: Vector2) -> int:
 	main.player.position += offset
 	main.quick_save(main.current_branch)
-	return _head(main.current_branch)
+	return s.head(main.current_branch)
 
 ## criss-cross の 2 本（ruby = m_b 側、sapphire = m_a）を作る
 func _make_criss_cross() -> void:
@@ -31,7 +28,7 @@ func _make_criss_cross() -> void:
 	var b1 := _commit_moved(Vector2(0, -20))
 	main.merge_branch()  # m_a（ruby の b1 に sapphire の a1 を取り込む）
 	assert_eq(main.current_branch, "amethyst")
-	var m_a := _head("amethyst")
+	var m_a := s.head("amethyst")
 	main.switch_branch()  # ruby = m_a の上のコミット、sapphire へ
 	main.reset_to(a1)
 	main.switch_branch()  # ruby へ
@@ -40,7 +37,7 @@ func _make_criss_cross() -> void:
 	assert_eq(main.current_branch, "amethyst")
 	main.switch_branch()  # ruby = m_b の上のコミット、sapphire へ
 	main.reset_to(m_a)
-	var bases: Array[int] = Merge.find_merge_bases(main.store, _head("ruby"), _head("sapphire"))
+	var bases: Array[int] = Merge.find_merge_bases(main.store, s.head("ruby"), s.head("sapphire"))
 	assert_eq(bases, [mini(a1, b1), maxi(a1, b1)], "最良の共通祖先が a1 と b1 の 2 つ")
 
 func test_criss_cross_merge_is_refused():

@@ -290,7 +290,7 @@ msgid "空間の魔導書を取り戻すまでは帰れない⋯⋯！"
 msgstr "I can't go back until I recover the Grimoire of Space...!"
 
 msgctxt "dialogue"
-msgid "魔導書を取り返しますか？"
+msgid "魔導書を取り戻しますか？"
 msgstr "Take back the grimoire?"
 
 msgctxt "dialogue"

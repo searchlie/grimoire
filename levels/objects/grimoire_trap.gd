@@ -1,5 +1,5 @@
 class_name GrimoireTrap extends Area2D
-## 魔法の罠つきの魔導書（a_11 デスカルテスの部屋）。近くで ↑（move_up）を押すと「魔導書を取り返しますか？」と聞く。
+## 魔法の罠つきの魔導書（a_11 デスカルテスの部屋）。近くで ↑（move_up）を押すと「魔導書を取り戻しますか？」と聞く。
 ## 「はい」でエヴェレッタの背後に渦（effects/vortex.tscn）が開く。「いいえ」なら何も起きない。
 ## ・鏡の指輪なし：エヴェレッタが吸い込まれる → ベッドのデスカルテスの鼻提灯が割れて起き上がり、ひとこと言う
 ##   → 暗転して target_room の target_entrance へ飛ぶ
@@ -22,7 +22,7 @@ const MIRROR_RING := "鏡の指輪"
 const LINE_WITHOUT_RING := "デスカルテス: またネズミが罠にかかったか..."
 ## 調べたときの問い。「はい」を選ぶと answer_yes が true になる（Dialogue Manager の選択肢。self はこのノード）
 const QUESTION := "~ start
-魔導書を取り返しますか？
+魔導書を取り戻しますか？
 - はい
 	set answer_yes = true
 - いいえ

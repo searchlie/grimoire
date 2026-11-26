@@ -79,7 +79,7 @@ func _a04_to_a11() -> void:
 ##   3. sapphire（K のまま）：足場から真上に跳んで a_11 へ。足場を登って寝室の扉を開け、コミット。
 ##   4. マージ。LCA は K。位置は sapphire の a_11、鍵は両方「使用済み」で同じ、扉 2 つと宝箱は片方ずつの変更
 ##      → 指輪を持って寝室の扉の内側にいる。
-##   5. 書見台の魔導書を調べ、「魔導書を取り返しますか？」に「はい」→ 罠が跳ね返り、エンディングへ。
+##   5. 書見台の魔導書を調べ、「魔導書を取り戻しますか？」に「はい」→ 罠が跳ね返り、エンディングへ。
 func test_reach_ending():
 	# --- 1. 鍵を拾って K ---
 	await s.land()
@@ -135,7 +135,7 @@ func test_reach_ending():
 	await s.walk(1, 519.0)
 	s.trace("grimoire")
 	await s.press(&"move_up")
-	# 「魔導書を取り返しますか？」→ 先頭の「はい」を選ぶ（決定キーで文字送り → 選択）
+	# 「魔導書を取り戻しますか？」→ 先頭の「はい」を選ぶ（決定キーで文字送り → 選択）
 	for i in 40:
 		var cur := get_tree().current_scene
 		if cur and cur.scene_file_path == ENDING:

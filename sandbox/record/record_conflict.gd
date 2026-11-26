@@ -5,7 +5,7 @@ extends Node
 ## Movie Maker で撮る（出力の「mark split frame=」の少し前から切り出す）：
 ##   Godot --path . --write-movie out.avi --fixed-fps 60 --resolution 640x352 res://sandbox/record/record_conflict.tscn
 ## 切り抜きと変換は record_merge_warp.gd の頭のコマンドと同じ。範囲は
-##   V="trim=start_frame=187:end_frame=583,setpts=PTS-STARTPTS,crop=336:120:66:232"
+##   V="trim=start_frame=197:end_frame=583,setpts=PTS-STARTPTS,crop=384:120:20:232"
 
 const A01 := "res://levels/rooms/a/a_01.tscn"
 const SPLIT_X := 260.0

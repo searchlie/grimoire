@@ -1,19 +1,19 @@
 extends GutTest
 ## シャッター（3 面）：下りた状態・開いた状態はコミットに記録され、R で戻る
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 const A03 := "res://levels/rooms/a/a_03.tscn"
 ## 柱の下の隙間（開いているときに通れる所）。下りるとシャッターの中になる
 const UNDER_SHUTTER := Vector2(320, 319)
 
 var main: Node
+var s: RoomSteps
 var shutter: Shutter
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = A03
-	main.start_entrance = &"left"
-	add_child_autofree(main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, A03, &"left")
+	main = s.main
 	main.player.set_physics_process(false)  # 物理で位置が動かないよう止める
 	shutter = main.room.get_node("Shutter")
 

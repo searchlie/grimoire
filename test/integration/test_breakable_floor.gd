@@ -1,18 +1,17 @@
 extends GutTest
 ## 壊れる床（仕様 項目14）：踏むと壊れ、R・reset・再入室で HEAD の状態に戻る
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 const A02 := "res://levels/rooms/a/a_02.tscn"
 
 var main: Node
+var s: RoomSteps
 var floor_node: BreakableFloor
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	# main.tscn の開始部屋は試作中に変わるので、テストは a_01 から始める
-	main.start_room = "res://levels/rooms/a/a_01.tscn"
-	main.start_entrance = &"start"
-	add_child_autofree(main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A01, &"start")
+	main = s.main
 	floor_node = main.room.get_node("BreakableFloorRight")
 
 ## 床の真上に落として踏ませる

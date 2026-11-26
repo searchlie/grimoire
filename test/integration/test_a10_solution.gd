@@ -23,16 +23,11 @@ var main: Node
 var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = RoomSteps.A10
-	main.start_entrance = &"up"
-	add_child_autofree(main)
-	s = RoomSteps.new(self, main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A10, &"up")
+	main = s.main
 
 func after_each():
-	for a in ["move_left", "move_right", "move_up", "jump"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 
 func test_route_to_exit():
 	await s.a10_to_exit()
@@ -104,10 +99,8 @@ func test_alt_reset_to_pit_bottom():
 	assert_eq(Key.held_keys(get_tree()).size(), 1, "鍵を持ったまま")
 	# --- 3. 扉を開けて右の出口へ ---
 	await s.walk(1, RoomSteps.A10_DOOR_X)
-	Input.action_press("move_up")
-	await wait_physics_frames(5)
-	Input.action_release("move_up")
-	await wait_physics_frames(90)
+	await s.press_up(5)
+	await wait_physics_frames(88)
 	assert_true(main.room.get_node("KeyDoor").opened, "扉が開いた")
 	Input.action_press("move_right")
 	for i in 300:

@@ -2,21 +2,21 @@ extends GutTest
 ## Issue #26: 鍵は部屋をまたいで持ち越す（仕様書 項目12・16）
 ## 鍵の持ち越しがある部屋の組み合わせはまだ無いので、a_06 の鍵を持って a_01 へ移り、a_01 に鍵扉を置いて確かめる
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 const DOOR_SCENE := preload("res://levels/objects/key_door.tscn")
 const A01 := "res://levels/rooms/a/a_01.tscn"
 const A06 := "res://levels/rooms/a/a_06.tscn"
 
 var main: Node
+var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = A06
-	main.start_entrance = &"right"
-	add_child_autofree(main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, A06, &"right")
+	main = s.main
 
 func after_each():
-	Input.action_release("move_up")
+	RoomSteps.release_keys()
 
 ## a_06 の KeyA を拾う
 func _pick_key_a() -> Key:
@@ -29,18 +29,12 @@ func _go(path: String, entrance: StringName) -> void:
 	main.enter_room(path, entrance)
 	await wait_physics_frames(3)
 
-func _press_up() -> void:
-	Input.action_press("move_up")
-	await wait_physics_frames(1)
-	Input.action_release("move_up")
-	await wait_physics_frames(2)
-
 func _use_on_new_door() -> KeyDoor:
 	var door: KeyDoor = DOOR_SCENE.instantiate()
 	main.room.add_child(door)
 	door.global_position = main.player.global_position
 	await wait_physics_frames(3)
-	await _press_up()
+	await s.press_up()
 	await wait_seconds(0.6)  # 鍵が鍵穴へ飛ぶ演出を待つ
 	return door
 

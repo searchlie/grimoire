@@ -4,23 +4,20 @@ extends GutTest
 ## 「床にあってプレイヤーが近い」と判定して拾い直さないこと。
 ## 一方、戻した先でプレイヤーが鍵の元の位置に立っているなら、そのまま拾う。
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 const A10 := "res://levels/rooms/a/a_10.tscn"
 
 var main: Node
+var s: RoomSteps
 var player: CharacterBody2D
 var key: Key
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = A10
-	main.start_entrance = &"right"
-	add_child_autofree(main)
+	s = await RoomSteps.start(self, A10, &"right", 5)
+	main = s.main
 	player = main.player
-	await wait_physics_frames(5)
 	key = main.room.get_node("Key")
-
-func _head() -> int:
-	return main.store.list_branches()[main.current_branch]
 
 ## 鍵の元の位置へプレイヤーを置き、触れて拾わせる
 func _touch_key() -> void:
@@ -30,7 +27,7 @@ func _touch_key() -> void:
 
 func test_reset_to_before_pickup_puts_key_back():
 	main.quick_save(main.current_branch)
-	var before := _head()
+	var before := s.head(main.current_branch)
 	await _touch_key()
 	assert_eq(key.state, Key.State.HELD, "前提：鍵を拾った")
 	main.reset_to(before)
@@ -48,7 +45,7 @@ func test_quick_load_to_before_pickup_puts_key_back():
 func test_reset_onto_key_spot_picks_it_up():
 	# 鍵の上に立った位置を、まだ拾っていない状態として記録する（拾えない石の中ではないので、すぐ拾う前に記録）
 	main.quick_save(main.current_branch)
-	var before := _head()
+	var before := s.head(main.current_branch)
 	await _touch_key()
 	assert_eq(key.state, Key.State.HELD, "前提：鍵を拾った")
 	# 鍵の上に立ったまま、床にある状態のコミットを作る

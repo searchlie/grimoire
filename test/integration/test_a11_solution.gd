@@ -29,8 +29,7 @@ func before_each():
 	await wait_physics_frames(2)
 
 func after_each():
-	for a in ["move_left", "move_right", "move_up", "jump"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 	CrystalBall.talking = false
 	GrimoireTrap.deathcartes_gone = false
 	RoomExit.dead_end_choice.clear()
@@ -42,24 +41,13 @@ func after_each():
 	get_tree().current_scene = null
 	await wait_physics_frames(2)
 
-func _accept() -> void:
-	var ev := InputEventAction.new()
-	ev.action = &"ui_accept"
-	ev.pressed = true
-	Input.parse_input_event(ev)
-	await wait_physics_frames(2)
-	ev = ev.duplicate()
-	ev.pressed = false
-	Input.parse_input_event(ev)
-	await wait_physics_frames(2)
-
 ## 吹き出しを閉じるまで決定キーを送る
 func _close_dialogue() -> void:
 	for i in 20:
 		await s.frames(30)
 		if not CrystalBall.talking:
 			break
-		await _accept()
+		await s.press(&"ui_accept", 2)
 	await s.frames(10)
 
 ## a_11・a_12 は同じ形：左下から入り、左右の足場を登って y=192 の通路へ、右へ歩いて鍵付き扉を開ける
@@ -153,7 +141,7 @@ func test_reach_ending():
 		if cur and cur.scene_file_path == ENDING:
 			break
 		if is_instance_valid(main) and main.get_tree() and not GrimoireTrap.deathcartes_gone:
-			await _accept()
+			await s.press(&"ui_accept", 2)
 		await s.frames(30)
 	assert_true(GrimoireTrap.deathcartes_gone, "デスカルテスが渦に消えた")
 	assert_eq(get_tree().current_scene.scene_file_path, ENDING, "エンディングに入った")
@@ -178,7 +166,7 @@ func test_grimoire_no():
 	down.pressed = false
 	Input.parse_input_event(down)
 	await s.frames(10)
-	await _accept()  # 「いいえ」
+	await s.press(&"ui_accept", 2)  # 「いいえ」
 	await _close_dialogue()
 	assert_false(CrystalBall.talking, "会話が閉じた")
 	assert_eq(main.room.scene_file_path, A11, "罠は動かない（部屋は a_11 のまま）")

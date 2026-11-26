@@ -1,31 +1,20 @@
 extends GutTest
 ## a_01 の左の入口（戻れない入口）：入ると独り言が出て、閉じると右へ引き返す
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 var main: Node
+var s: RoomSteps
 var player: CharacterBody2D
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = "res://levels/rooms/a/a_01.tscn"
-	main.start_entrance = &"start"
-	add_child_autofree(main)
+	s = await RoomSteps.start(self, RoomSteps.A01, &"start")
+	main = s.main
 	player = main.player
-	await wait_physics_frames(2)
 
 func after_each():
-	Input.action_release("move_left")
+	RoomSteps.release_keys()
 	CrystalBall.talking = false
-
-func _accept() -> void:
-	var ev := InputEventAction.new()
-	ev.action = &"ui_accept"
-	ev.pressed = true
-	Input.parse_input_event(ev)
-	await wait_physics_frames(2)
-	ev = ev.duplicate()
-	ev.pressed = false
-	Input.parse_input_event(ev)
-	await wait_physics_frames(2)
 
 func test_left_entrance_turns_back():
 	Input.action_press("move_left")
@@ -42,7 +31,7 @@ func test_left_entrance_turns_back():
 	for i in 10:
 		if not CrystalBall.talking:
 			break
-		await _accept()
+		await s.press(&"ui_accept", 2)
 		await wait_physics_frames(20)
 	await wait_physics_frames(30)
 	assert_false(CrystalBall.talking, "閉じると操作が戻る")

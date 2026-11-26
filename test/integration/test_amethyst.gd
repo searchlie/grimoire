@@ -1,15 +1,14 @@
 extends GutTest
 ## ブランチが 1 本のときは amethyst。分岐で ruby（元の側）/ sapphire（新しい側）、マージで amethyst に戻る
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 var main: Node
+var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	# main.tscn の開始部屋は試作中に変わるので、テストは a_01 から始める
-	main.start_room = "res://levels/rooms/a/a_01.tscn"
-	main.start_entrance = &"start"
-	add_child_autofree(main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A01, &"start")
+	main = s.main
 
 func test_starts_as_amethyst():
 	assert_eq(main.current_branch, "amethyst")
@@ -48,8 +47,8 @@ func test_delete_other_branch_returns_to_amethyst():
 	main.switch_branch()
 	main.try_commit()
 	main.switch_branch()
-	var head: int = main.store.list_branches()["sapphire"]
-	var ruby_head: int = main.store.list_branches()["ruby"]
+	var head: int = s.head("sapphire")
+	var ruby_head: int = s.head("ruby")
 	assert_ne(ruby_head, head)
 	var pos: Vector2 = main.player.position
 	main.delete_other_branch()
@@ -62,7 +61,7 @@ func test_delete_other_branch_returns_to_amethyst():
 func test_delete_other_branch_from_ruby():
 	main.switch_branch()
 	main.switch_branch()
-	var head: int = main.store.list_branches()["ruby"]
+	var head: int = s.head("ruby")
 	main.delete_other_branch()
 	assert_eq(main.current_branch, "amethyst")
 	assert_eq(main.store.list_branches(), {"amethyst": head})

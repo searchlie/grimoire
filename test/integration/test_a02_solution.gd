@@ -18,17 +18,12 @@ var player: CharacterBody2D
 var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	main.start_room = A02
-	main.start_entrance = &"left"
-	add_child_autofree(main)
+	s = await RoomSteps.start(self, A02, &"left")
+	main = s.main
 	player = main.player
-	s = RoomSteps.new(self, main)
-	await wait_physics_frames(2)
 
 func after_each():
-	for a in ["move_left", "move_right", "jump"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 
 ## dir 方向へ歩き、x を越えたらジャンプ。空中で stop_x を越えたら横移動をやめて着地を待つ
 func _jump(dir: float, x: float, stop_x: float, small := false) -> void:

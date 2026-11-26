@@ -12,18 +12,12 @@ var player: CharacterBody2D
 var s: RoomSteps
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	# main.tscn の開始部屋は試作中に変わるので、テストは a_01 から始める
-	main.start_room = "res://levels/rooms/a/a_01.tscn"
-	main.start_entrance = &"start"
-	add_child_autofree(main)
+	s = await RoomSteps.start(self, RoomSteps.A01, &"start")
+	main = s.main
 	player = main.player
-	s = RoomSteps.new(self, main)
-	await wait_physics_frames(2)
 
 func after_each():
-	for a in ["move_left", "move_right", "jump"]:
-		Input.action_release(a)
+	RoomSteps.release_keys()
 
 ## 右へ歩き、x が edge 以上になったらジャンプ（右は押したまま）。着地したら右を離す
 func _hop_right(edge: float) -> void:

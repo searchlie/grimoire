@@ -1,32 +1,26 @@
 extends GutTest
 ## Issue #19: マージワープ先がブロック内だった場合（かべのなかにいる）
 
+const RoomSteps = preload("res://test/integration/room_steps.gd")
+
 var main: Node
+var s: RoomSteps
 var _before_merge: int
 
 func before_each():
-	main = load("res://main/main.tscn").instantiate()
-	# main.tscn の開始部屋は試作中に変わるので、テストは a_01 から始める
-	main.start_room = "res://levels/rooms/a/a_01.tscn"
-	main.start_entrance = &"start"
-	add_child_autofree(main)
-	await wait_physics_frames(2)
+	s = await RoomSteps.start(self, RoomSteps.A01, &"start")
+	main = s.main
 
 func after_each():
 	main._close_wall_dialogue()
-
-## 衝突のあるタイルか（背景タイルは衝突なし）
-func _solid(layer: TileMapLayer, c: Vector2i) -> bool:
-	var td := layer.get_cell_tile_data(c)
-	return td != null and td.get_collision_polygons_count(0) > 0
 
 ## 衝突ブロックの内側（上下左右も衝突ブロック）にあるセルの中心を、10px 単位に丸めて返す
 func _wall_position() -> Vector2:
 	var layer: TileMapLayer = main.room.get_node("TerrainLayer")
 	for c in layer.get_used_cells():
-		var ok := _solid(layer, c)
+		var ok := RoomSteps.solid(layer, c)
 		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			if not _solid(layer, c + d):
+			if not RoomSteps.solid(layer, c + d):
 				ok = false
 		if ok:
 			return layer.to_global(layer.map_to_local(c)).snapped(Vector2(10, 10))
@@ -41,7 +35,7 @@ func _enter_wall() -> void:
 	main.player.position = wall
 	main.quick_save("sapphire")     # sapphire: P0 + d
 	main.switch_branch()            # ruby(P0) に戻る
-	_before_merge = main.store.list_branches()["ruby"]
+	_before_merge = s.head("ruby")
 	assert_false(main._state().in_wall, "マージ前は石の外")
 	main.merge_branch()             # LCA + 0 + d = wall
 
@@ -60,10 +54,10 @@ func test_player_does_not_move_in_wall():
 
 func test_commit_is_disabled_in_wall():
 	await _enter_wall()
-	var head: int = main.store.list_branches()[main.current_branch]
+	var head: int = s.head(main.current_branch)
 	main._close_wall_dialogue()
 	main.try_commit()
-	assert_eq(main.store.list_branches()[main.current_branch], head, "コミットされない")
+	assert_eq(s.head(main.current_branch), head, "コミットされない")
 	assert_true(main._state().dialogue_open, "ウィンドウが再表示される")
 
 func test_merge_is_disabled_in_wall():

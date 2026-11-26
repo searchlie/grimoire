@@ -6,6 +6,8 @@ extends RefCounted
 ## 状態で始まり、1 本の状態で終わる。部屋の中だけの手順は aXX_to_...() に分けてある。
 ## 地形の説明・座標の根拠・別解は各部屋の test_aXX_solution.gd の頭にある。
 
+const A01 := "res://levels/rooms/a/a_01.tscn"
+const A02 := "res://levels/rooms/a/a_02.tscn"
 const A03 := "res://levels/rooms/a/a_03.tscn"
 const A04 := "res://levels/rooms/a/a_04.tscn"
 const A05 := "res://levels/rooms/a/a_05.tscn"
@@ -24,6 +26,30 @@ func _init(test: GutTest, main_node: Node) -> void:
 	main = main_node
 	player = main.player
 
+## テストで押しっぱなしにしうるキー。after_each で release_keys() がまとめて離す
+const HELD_ACTIONS := ["move_left", "move_right", "move_up", "jump", "delete_branch"]
+
+## main.tscn を作って部屋 room の入口 entrance から始め、操作用の RoomSteps を返す（before_each 用）。
+## main.tscn の開始部屋は試作中に変わるので、テストは必ず部屋を指定して始める。
+## settle は始めてから待つ物理フレーム数
+static func start(test: GutTest, room: String, entrance: StringName, settle := 2):
+	var m: Node = load("res://main/main.tscn").instantiate()
+	m.start_room = room
+	m.start_entrance = entrance
+	test.add_child_autofree(m)
+	await test.wait_physics_frames(settle)
+	return load("res://test/integration/room_steps.gd").new(test, m)
+
+## 押しっぱなしのキーを全部離す（after_each 用）
+static func release_keys() -> void:
+	for a in HELD_ACTIONS:
+		Input.action_release(a)
+
+## タイルに当たり判定があるか
+static func solid(layer: TileMapLayer, c: Vector2i) -> bool:
+	var td := layer.get_cell_tile_data(c)
+	return td != null and td.get_collision_polygons_count(0) > 0
+
 # ---- 共通の操作 ----
 
 func trace(label: String) -> void:
@@ -33,17 +59,25 @@ func trace(label: String) -> void:
 func frames(n: int) -> void:
 	await t.wait_physics_frames(n)
 
-## C・切替・マージなどの操作をキー入力と同じ経路（main._input）で送る
-func press(action: StringName) -> void:
+## C・切替・マージ・決定（ui_accept）などの操作をキー入力と同じ経路（main._input）で送る。
+## 押した後・離した後にそれぞれ wait フレーム待つ
+func press(action: StringName, wait := 1) -> void:
 	var ev := InputEventAction.new()
 	ev.action = action
 	ev.pressed = true
 	Input.parse_input_event(ev)
-	await frames(1)
+	await frames(wait)
 	ev = ev.duplicate()
 	ev.pressed = false
 	Input.parse_input_event(ev)
-	await frames(1)
+	await frames(wait)
+
+## ↑ を hold フレーム押して離す（扉を開ける・鍵を使う・水晶玉と話す）。離した後 2 フレーム待つ
+func press_up(hold := 1) -> void:
+	Input.action_press("move_up")
+	await frames(hold)
+	Input.action_release("move_up")
+	await frames(2)
 
 func head(branch: String) -> int:
 	return main.store.list_branches()[branch]
@@ -256,10 +290,8 @@ func a06_key(n: String) -> Key:
 func _a06_unlock(n: String) -> void:
 	var door: KeyDoor = main.room.get_node("KeyDoor" + n)
 	await walk(-1, door.position.x + 4.0)
-	Input.action_press("move_up")
-	await frames(2)
-	Input.action_release("move_up")
-	await frames(30)
+	await press_up(2)
+	await frames(28)
 	t.assert_true(door.opened, "a_06：扉%sが開いた" % n)
 
 ## 右の入口から、上の出口で部屋を出るまで（出た先は見ない）
@@ -758,10 +790,8 @@ func a10_to_exit() -> void:
 	t.assert_almost_eq(player.position.y, A10_BOTTOM_Y, 2.0, "下の通路に着いた")
 	t.assert_eq(Key.held_keys(t.get_tree()).size(), 1, "鍵を持ったまま")
 	await walk(1, A10_DOOR_X)
-	Input.action_press("move_up")
-	await frames(5)
-	Input.action_release("move_up")
-	await frames(90)
+	await press_up(5)
+	await frames(88)
 	trace("door")
 	t.assert_true(main.room.get_node("KeyDoor").opened, "扉が開いた")
 	Input.action_press("move_right")

@@ -37,6 +37,17 @@ static func start(test: GutTest, room: String, entrance: StringName, settle := 2
 	m.start_room = room
 	m.start_entrance = entrance
 	test.add_child_autofree(m)
+	# テストでは current_scene が null なので、Dialogue Manager は吹き出しを root の最後の子（main の外）に置く。
+	# すると main を消しても吹き出しが残り、後のテストで言語を変えたときに SCRIPT ERROR が出る（#39）。
+	# 吹き出しを main の子に置き、main と一緒に消えるようにする
+	# main は weakref で持つ（消えた main をラムダが直接掴むとエラーになる）
+	var main_ref: WeakRef = weakref(m)
+	DialogueManager.get_current_scene = func() -> Node:
+		var node: Node = main_ref.get_ref()
+		if node:
+			return node
+		var tree: SceneTree = Engine.get_main_loop()
+		return tree.current_scene if tree.current_scene else tree.root.get_child(tree.root.get_child_count() - 1)
 	await test.wait_physics_frames(settle)
 	return load("res://test/integration/room_steps.gd").new(test, m)
 

@@ -105,7 +105,7 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 | 手動実行 | 同上（バージョン名はコミットの短いハッシュ） |
 
 - 手動で上げる: `gh workflow run web-export -R searchlie/grimoire`
-- タグで上げる: `git tag v0.1.0 && git push origin v0.1.0`
+- タグで上げる: `git tag v0.1.x && git push origin main v0.1.x`（main とタグを一緒に送る。`git push origin v0.1.x` だけだと itch には上がるが、リモートの main は進まない）
 - itch の API キーは grimoire の Secret `BUTLER_API_KEY`。登録し直すときは `gh secret set BUTLER_API_KEY -R searchlie/grimoire`。
 - デプロイは grimoire だけで走る（同じコミットが git-game にも入るので、二重デプロイを防ぐ）。Game Off の締め切り後は、ワークフローの `DEPLOY_REPO` と `ITCH_TARGET` を見直す。
 - itch ページの埋め込みサイズは、横 640・縦 352 の倍数にすると帯が出ない（例: 1280×704）。少しでも足りないと倍率が 1 段下がる。

@@ -28,8 +28,8 @@ func _commit_at(pos: Vector2) -> int:
 	var data: Dictionary = {}
 	for k in pm.keys():
 		data[k] = pm.get_value(k)
-	data["player_pos_x"] = pos.x + main.room.world_offset.x
-	data["player_pos_y"] = pos.y + main.room.world_offset.y
+	data["player/x"] = pos.x + main.room.world_offset.x
+	data["player/y"] = pos.y + main.room.world_offset.y
 	return main.store.add_commit(data, [head], "test")
 
 func test_shallow_overlap_is_pushed_out():

@@ -633,7 +633,7 @@ func a09_upper_right_then_goal(base: int, l: int) -> void:
 			break
 		await frames(1)
 	await press(&"quick_save")
-	var r_apex_y: float = main.store.checkout_commit(head("sapphire")).value["player_pos_y"] - main.room.world_offset.y
+	var r_apex_y: float = main.store.checkout_commit(head("sapphire")).value["player/y"] - main.room.world_offset.y
 	trace("P shaft apex y=%s" % r_apex_y)
 	t.assert_between(r_apex_y, A09_R_Y - 7.0, A09_R_Y, "頂点は R の床の高さ（体が R の 1 マスに収まる）")
 	await land()
@@ -762,7 +762,7 @@ func a10_to_exit() -> void:
 			break
 		await frames(1)
 	await press(&"quick_save")
-	var apex_y: float = main.store.checkout_commit(head("sapphire")).value["player_pos_y"] - main.room.world_offset.y
+	var apex_y: float = main.store.checkout_commit(head("sapphire")).value["player/y"] - main.room.world_offset.y
 	trace("apex y=%s" % apex_y)
 	t.assert_between(apex_y, A10_CORRIDOR_Y - 7.0, A10_CORRIDOR_Y, "頂点は上の通路の床の高さ（体が通路の 1 マスに収まる）")
 	await land()

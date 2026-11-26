@@ -4,7 +4,7 @@ class_name VarTable
 extends ScrollContainer
 
 const ROWS := 5  # 画面高 352px の下半分に収まる行数
-const ROOM_STATE_PREFIX := "obj:"
+const PLAYER_PREFIX := "player/"
 const KEY_COLOR := Color(0.75, 0.75, 0.75)
 
 var _hbox: HBoxContainer
@@ -33,13 +33,12 @@ func show_vars(pm: Variant) -> void:
 			grid.add_theme_constant_override("h_separation", 12)
 			_hbox.add_child(grid)
 		var name_label := Label.new()
-		name_label.text = display_name(String(keys[i]))
+		name_label.text = String(keys[i])
 		name_label.add_theme_color_override("font_color", KEY_COLOR)
 		grid.add_child(name_label)
 		var value_label := Label.new()
 		var value: Variant = pm.get_value(keys[i])
-		# 部屋はパスが長いので拡張子なしのファイル名だけ出す（"a_03"）
-		value_label.text = String(value).get_file().get_basename() if keys[i] == "room" else format_value(value)
+		value_label.text = format_value(value)
 		grid.add_child(value_label)
 
 
@@ -53,23 +52,10 @@ static func format_value(value: Variant) -> String:
 	return str(value)
 
 
-## プレイヤー系を先に、部屋の状態はキー順で後ろに並べる
+## プレイヤー系（"player/…"）を先に、部屋の状態はキー順で後ろに並べる
 static func _key_less(a: Variant, b: Variant) -> bool:
-	var ra := String(a).begins_with(ROOM_STATE_PREFIX)
-	var rb := String(b).begins_with(ROOM_STATE_PREFIX)
-	if ra != rb:
-		return rb
+	var pa := String(a).begins_with(PLAYER_PREFIX)
+	var pb := String(b).begins_with(PLAYER_PREFIX)
+	if pa != pb:
+		return pa
 	return String(a) < String(b)
-
-
-## "obj:res://levels/rooms/a/a_03.tscn:Floor2" → "a_03/Floor2"。部屋のパスは "a_03" だけにする
-static func display_name(key: String) -> String:
-	if key == "room":
-		return key
-	if not key.begins_with(ROOM_STATE_PREFIX):
-		return key
-	var rest := key.substr(ROOM_STATE_PREFIX.length())
-	var sep := rest.find(".tscn:")
-	if sep < 0:
-		return rest
-	return rest.substr(0, sep).get_file() + "/" + rest.substr(sep + ".tscn:".length())

@@ -39,6 +39,14 @@ static func id_for_path(path: String) -> String:
 		return "?"
 	return path.get_file().get_basename().replace("_", "").to_upper()
 
+## 部屋の名前（コミットのキーに使う）。"res://levels/rooms/a/a_03.tscn" → "a_03"
+static func name_for_path(path: String) -> String:
+	return path.get_file().get_basename()
+
+## 部屋の名前からシーンのパス。"a_03" → "res://levels/rooms/a/a_03.tscn"
+static func path_for_name(room_name_: String) -> String:
+	return "res://levels/rooms/%s/%s.tscn" % [room_name_.get_slice("_", 0), room_name_]
+
 ## 画面に出す表記（番号＋名前）
 func display_title() -> String:
 	var id := id_for_path(scene_file_path)

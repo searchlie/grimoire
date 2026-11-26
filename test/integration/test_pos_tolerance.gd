@@ -13,7 +13,7 @@ func before_each():
 
 func _head_pos(branch: String) -> Vector2:
 	var pm: Variant = main.store.checkout(branch).value
-	return Vector2(pm["player_pos_x"], pm["player_pos_y"])
+	return Vector2(pm["player/x"], pm["player/y"])
 
 func _branch_at_lca() -> Vector2:
 	main.switch_branch()  # amethyst → ruby、sapphire を作成（この時点が LCA）

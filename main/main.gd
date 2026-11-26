@@ -767,6 +767,7 @@ func _apply_branch_color(animate: bool, delay := 0.0) -> void:
 ## もう一方のブランチを消す（ポーズメニューから）。位置もコミットも変えず、残った側が amethyst に戻る。
 ## 消えたブランチのコミットはどこからも辿れなくなり、GC まではグラフに残る。
 ## 演出：消えるゴーストが砕け、その色の粒子がプレイヤーと残るゴーストへ飛び、届いたものから紫になる
+## （消えるゴーストが別の部屋なら、その色の粒子がプレイヤーと残るゴーストの周りに湧いて吸い込まれる）
 func delete_other_branch() -> void:
 	var branches := store.list_branches()
 	if branches.size() < 2:
@@ -791,15 +792,17 @@ func delete_other_branch() -> void:
 	_fade_lca_links()
 	_cast("git branch -D " + another_branch)
 
-	if not doomed_here:
-		# 消えるゴーストが別の部屋にいる：その場で紫に戻るだけ
-		_apply_branch_color(true)
-		return
 	var targets: Array[Node2D] = [animated_sprite]
 	if own_here:
 		targets.append(level.get_node(AMETHYST))
-	var arrive := fx.shatter(doomed_texture, doomed_from, doomed_scale, doomed_rotation,
-		FX_COLORS[another_branch], targets, FX_COLORS[AMETHYST])
+	var arrive: float
+	if doomed_here:
+		arrive = fx.shatter(doomed_texture, doomed_from, doomed_scale, doomed_rotation,
+			FX_COLORS[another_branch], targets, FX_COLORS[AMETHYST])
+	else:
+		# 消えるゴーストが別の部屋にいる：砕ける姿は見えないので、
+		# その色の粒子がプレイヤー（と残るゴースト）の周りに湧いて吸い込まれる
+		arrive = fx.gather(targets, FX_COLORS[another_branch], FX_COLORS[AMETHYST])
 	_apply_branch_color(true, arrive)
 	if own_here:
 		# 残るゴーストも、粒子が届くまでは元の色のまま
@@ -810,6 +813,8 @@ func delete_other_branch() -> void:
 			amethyst_ghost.modulate = Color(c, amethyst_ghost.modulate.a)
 		set_rgb.call(old_ghost_color)
 		amethyst_ghost.create_tween().tween_method(set_rgb, old_ghost_color, purple, 0.25).set_delay(arrive)
+	if not doomed_here:
+		return
 	# 音は震え（溜め）が終わって砕ける瞬間に鳴らす
 	get_tree().create_timer(BranchFx.SHATTER_SHAKE).timeout.connect(glass_shatter_sound.play)
 

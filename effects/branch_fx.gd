@@ -249,3 +249,70 @@ func _burst(texture: Texture2D, from: Vector2, sprite_scale: Vector2, sprite_rot
 		node.set_meta("t", v)
 		node.queue_redraw(), 0.0, total, total)
 	t.tween_callback(node.queue_free)
+
+
+## 別の部屋のブランチを消したときの、湧く・留まる・集まる、それぞれの長さ
+const GATHER_APPEAR := 0.2
+const GATHER_HOLD := 0.15
+const GATHER_FLY := 0.55
+## 粒子ごとの集まり始めのばらつき
+const GATHER_STAGGER := 0.1
+## 1 つの target の周りに湧く粒子の数と、湧く距離
+const GATHER_COUNT := 24
+const GATHER_RADIUS_MIN := 22.0
+const GATHER_RADIUS_MAX := 40.0
+const GATHER_SIZE := 4.0
+
+## 削除（消えるゴーストが別の部屋）：targets（のノード）それぞれの周りに color の粒子が等方的に湧き、
+## 少し留まってからその target へ吸い込まれる。届いたところで ring_color のリングを出す。
+## 粒子は target からの相対位置で持つので、演出中にプレイヤーが動いても一緒についてくる。
+## 最後の粒子が届くまでの秒数を返す
+func gather(targets: Array[Node2D], color: Color, ring_color: Color) -> float:
+	var arrive := GATHER_APPEAR + GATHER_HOLD + GATHER_STAGGER + GATHER_FLY
+	var parts: Array[Dictionary] = []
+	for to in targets:
+		for i in GATHER_COUNT:
+			# 角度は等間隔に少し揺らぎを足して、偏りなく全方向から来るようにする
+			var a := TAU * (i + randf_range(-0.3, 0.3)) / GATHER_COUNT
+			parts.append({
+				"off": Vector2.from_angle(a) * randf_range(GATHER_RADIUS_MIN, GATHER_RADIUS_MAX),
+				"to": to,
+				"start": randf() * GATHER_STAGGER,
+			})
+	var node := Node2D.new()
+	node.z_index = Z
+	node.set_meta("t", 0.0)
+	node.draw.connect(func():
+		var t: float = node.get_meta("t")
+		var c := Color(color.lerp(Color.WHITE, 0.35), 1.0)
+		for p in parts:
+			var to: Node2D = p.to
+			if not is_instance_valid(to):
+				continue
+			var off: Vector2 = p.off
+			var k := 1.0
+			if t < GATHER_APPEAR:
+				# 湧く：小さい点から膨らみ、少し外へ漂う
+				var u := t / GATHER_APPEAR
+				k = u
+				off *= 0.85 + 0.15 * u
+				c.a = u
+			else:
+				var u := clampf((t - GATHER_APPEAR - GATHER_HOLD - p.start) / GATHER_FLY, 0.0, 1.0)
+				u = u * u * u  # 加速しながら吸い込まれる
+				off *= 1.0 - u
+				k = 1.0 - 0.6 * u
+				c.a = 1.0
+			var sz := GATHER_SIZE * k
+			node.draw_rect(Rect2(to.global_position + off - Vector2.ONE * sz / 2.0, Vector2.ONE * sz), c))
+	add_child(node)
+	var tw := node.create_tween()
+	tw.tween_method(func(v: float):
+		node.set_meta("t", v)
+		node.queue_redraw(), 0.0, arrive, arrive)
+	tw.tween_callback(node.queue_free)
+	for to in targets:
+		get_tree().create_timer(arrive, false).timeout.connect(func():
+			if is_instance_valid(to):
+				_ring(to.global_position, ring_color, 28.0, 0.3))
+	return arrive

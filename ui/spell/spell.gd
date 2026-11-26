@@ -10,6 +10,8 @@ const FONT := preload("res://assets/fonts/alagard.ttf")
 const RUNES := "#$%&*+@?~¢£¥€"
 ## 1 文字が本当の文字に変わるまでの間隔（秒）
 const REVEAL_STEP := 0.025 #0.018
+## 全部の文字が出そろうまでの上限（秒）。長い詠唱（ブランチ作成の 2 行など）はこれに収まるよう速める
+const REVEAL_MAX := 0.6
 ## 全部読めるようになってから消え始めるまで（秒）
 const HOLD_TIME := 0.7
 const FADE_TIME := 0.35
@@ -50,7 +52,7 @@ func _init() -> void:
 ## feet：プレイヤーの足元（Stage のローカル座標）。color：ブランチの色（縁取りと光に使う）
 func cast(command: String, feet: Vector2, color: Color) -> void:
 	_start(command, feet, color)
-	_tween.tween_method(_reveal, 0.0, float(command.length()), REVEAL_STEP * command.length())
+	_tween.tween_method(_reveal, 0.0, float(command.length()), _reveal_time(command.length()))
 	_tween.tween_interval(HOLD_TIME)
 	# 待ち終わってから、消えるのと浮かぶのを同時に
 	_tween.tween_property(self, "modulate:a", 0.0, FADE_TIME)
@@ -64,7 +66,7 @@ func fizzle(command: String, error: String, feet: Vector2, color: Color, error_c
 	# サブコマンド（merge など）までは読ませて、そこで止まる。引数があれば引数は記号のまま崩れる
 	var sub_end := command.find(" ", command.find(" ") + 1)
 	var stop_at := float(command.length() if sub_end < 0 else sub_end)
-	var reveal_time := REVEAL_STEP * stop_at
+	var reveal_time := _reveal_time(int(stop_at))
 	_tween.tween_method(_reveal, 0.0, stop_at, reveal_time)
 	# 止まって赤く明滅（記号はそのまま震える）
 	var flicker := FLICKER_TIME / 6.0
@@ -201,3 +203,7 @@ func cancel() -> void:
 		if is_instance_valid(p):
 			p.queue_free()
 	_pieces.clear()
+
+## n 文字が出そろうまでの秒数（1 文字 REVEAL_STEP、ただし REVEAL_MAX まで）
+func _reveal_time(n: int) -> float:
+	return minf(REVEAL_STEP * n, REVEAL_MAX)

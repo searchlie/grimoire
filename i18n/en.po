@@ -286,7 +286,7 @@ msgid "鏡の指輪を手に入れた！"
 msgstr "Got the Mirror Ring!"
 
 msgctxt "dialogue"
-msgid "空間の魔導書を取り戻すまでは帰れない⋯⋯！"
+msgid "空間の魔導書を取り戻すまでは帰れない...！"
 msgstr "I can't go back until I recover the Grimoire of Space...!"
 
 msgctxt "dialogue"

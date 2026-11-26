@@ -2,7 +2,7 @@ class_name NoReturn extends Area2D
 ## 戻れない入口。プレイヤーが触れると独り言を出し、少し引き返させる（a_01 の左の入口）。
 ## 部屋の状態を持たないので git 管理（versioned）には入れない。
 
-@export_multiline var message := "空間の魔導書を取り戻すまでは帰れない⋯⋯！"
+@export_multiline var message := "空間の魔導書を取り戻すまでは帰れない...！"
 ## 引き返す距離（px）。右向きに歩いて戻る
 @export var walk_back := 32.0
 

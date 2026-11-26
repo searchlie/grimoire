@@ -10,6 +10,12 @@ class_name CrystalBall extends Area2D
 ## この品を持っていたら title_after_item で始める（空なら使わない）。持っているかは TreasureChest.has_item で見る
 @export var after_item: String = ""
 @export var title_after_item: String = ""
+## HEAD のコミットが詰んだ状態なら title_stuck で始める（空なら使わない。#37）。
+## 詰んだ状態 = HEAD のプレイヤー位置がこの部屋で y > stuck_below_y、または HEAD で壊れている BreakableFloor がある（stuck_if_floor_broken）。
+## 話しかけられるのは下にいるときだけなので、今の状態ではなく HEAD を見る（R で戻る先が詰んでいるか）
+@export var title_stuck: String = ""
+@export var stuck_below_y: float = INF
+@export var stuck_if_floor_broken := false
 
 ## 部屋（シーンのパス）ごとの、話しかけた回数
 static var _talk_counts := {}
@@ -110,13 +116,37 @@ func _count_talk() -> int:
 	_talk_counts[key] = count + 1
 	return count
 
-## 状況に合った開始タイトルを選ぶ（品を持っている > 2 回目以降 > 通常）
+## 状況に合った開始タイトルを選ぶ（品を持っている > HEAD が詰んでいる > 2 回目以降 > 通常）。
+## 2 回目以降のタイトルがある部屋（a_01）では、初回のあいさつを優先する
 func _pick_title(count: int) -> String:
 	if after_item != "" and title_after_item != "" and TreasureChest.has_item(get_tree(), after_item):
 		return title_after_item
+	if title_stuck != "" and (count > 0 or title_again == "") and _head_is_stuck():
+		return title_stuck
 	if count > 0 and title_again != "":
 		return title_again
 	return title
+
+## HEAD のコミットが、R で戻っても抜け出せない状態か
+func _head_is_stuck() -> bool:
+	# テストでは current_scene が null なので、祖先から main を探す
+	var main: Node = get_parent()
+	while main and not main.has_method("head_commit"):
+		main = main.get_parent()
+	if main == null:
+		return false
+	var cid: int = main.head_commit()
+	if cid < 0:
+		return false
+	if stuck_below_y < INF:
+		var pos: Variant = main.commit_local_position(cid)
+		if pos != null and pos.y > stuck_below_y:
+			return true
+	if stuck_if_floor_broken and owner:
+		for node in owner.find_children("*", "", true, false):
+			if node is BreakableFloor and main.head_node_state(node) == true:
+				return true
+	return false
 
 ## 会話中は毎フレーム、balloon をプレイヤーと重ならない位置（上、入らなければ下）に置く。
 ## 行ごとに本文の高さが変わるので、そのたびに置き直す

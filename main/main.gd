@@ -461,6 +461,17 @@ func _to_local(pm: Variant) -> Vector2:
 func _commit_in_room(cid: int) -> bool:
 	return store.checkout_commit(cid).value.get_value(PLAYER_ROOM, "") == Room.name_for_path(room.scene_file_path)
 
+## 現在のブランチの先頭（HEAD）のコミット ID。ブランチがまだ無ければ -1（水晶玉が参照する）
+func head_commit() -> int:
+	return store.list_branches().get(current_branch, -1)
+
+## HEAD のコミットに記録された、今の部屋のノードの状態。記録が無ければ null（水晶玉が参照する）
+func head_node_state(node: Node) -> Variant:
+	var cid := head_commit()
+	if cid < 0:
+		return null
+	return store.checkout_commit(cid).value.get_value(_state_key(node), null)
+
 ## コミットのプレイヤー位置（今の部屋のローカル座標）。別の部屋のコミットなら null（ポーズメニューが使う）
 func commit_local_position(cid: int) -> Variant:
 	if not _commit_in_room(cid):

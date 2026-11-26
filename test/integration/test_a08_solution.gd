@@ -2,11 +2,12 @@ extends GutTest
 ## a_08（閃光少女）の解法スクリプト。左上の入口から入り、右下の廊下に着けばクリア
 ## （右の出口の接続先へは出ない）。
 ## 地形：上の床（y=96）は縦穴（x 64〜128）で左右に分かれ、縦穴は部屋の下の出口まで抜けている。
-##   縦穴の途中には一方通行の足場（装飾レイヤー、x 96〜128, y=320）がある。
+##   縦穴の途中に足場はない（下の出口から隣の部屋 a_04 へ落ちていく）。
 ##   右下には高さ 1 マスの廊下（床 y=320, x 480〜）があるが、上の床とも縦穴ともつながっていない。
 ## 正解：縦穴を跳び越えて右の床の左端で分岐
-##   → 一方は縦穴に降りて途中の足場（廊下と同じ高さ）でコミット（y だけ変える）
-##   → 切替 → もう一方は右の床を廊下の真上まで歩いてコミット（x だけ変える）
+##   → 一方は縦穴に飛び降り、落ちている途中で廊下と同じ高さを通るときにコミット（y だけ変える）。
+##     そのまま下の出口から a_04 へ落ちていくが、コミットは a_08 の中に残る
+##   → 切替（ruby は a_08 の分岐位置に戻る）→ もう一方は右の床を廊下の真上まで歩いてコミット（x だけ変える）
 ##   → マージで (廊下の真上の x, 廊下の y) = 右下の廊下へワープする。
 
 const A08 := "res://levels/rooms/a/a_08.tscn"
@@ -20,6 +21,8 @@ const RIGHT_X := 560.0
 ## 上の床・右下の廊下の床の高さ
 const TOP_Y := 96.0
 const BOTTOM_Y := 320.0
+## 縦穴を落ちながらコミットする高さ。これを越えた最初のフレームでコミットする
+const FALL_COMMIT_Y := 312.0
 
 var main: Node
 var player: CharacterBody2D
@@ -119,18 +122,23 @@ func test_merge_warps_to_lower_right():
 	assert_eq(main.current_branch, "sapphire")
 	await wait_physics_frames(30)
 
-	# sapphire：縦穴へ降り、途中の足場に乗ってコミット（x はほぼ変えない）
+	# sapphire：縦穴へ飛び降り、落ちている途中で廊下と同じ高さを通るときにコミット（x はほぼ変えない）
 	Input.action_press("move_left")
 	for i in 60:
 		if not player.is_on_floor():
 			break
 		await wait_physics_frames(1)
 	Input.action_release("move_left")
-	await _land()
-	_trace("platform")
-	assert_almost_eq(player.position.x, branch_x, main.POS_TOLERANCE, "分岐位置の真下にいる")
-	assert_almost_eq(player.position.y, BOTTOM_Y, 2.0, "縦穴の足場（廊下と同じ高さ）にいる")
+	for i in 120:
+		if player.position.y >= FALL_COMMIT_Y:
+			break
+		await wait_physics_frames(1)
+	_trace("falling")
 	await _press(&"quick_save")
+	assert_almost_eq(player.position.x, branch_x, main.POS_TOLERANCE, "分岐位置の真下にいる")
+	# そのまま下の出口から隣の部屋へ落ちていく。部屋の移り変わりが終わるのを待ってから切り替える
+	await wait_physics_frames(120)
+	_trace("fell out")
 
 	# ruby：右の床を廊下の真上まで歩いてコミット（x だけ変わる）
 	await _press(&"switch_branch")

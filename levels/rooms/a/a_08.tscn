@@ -24,7 +24,7 @@ position = Vector2(595, 319)
 [node name="ExitLeft" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="0" unique_id=612491950 instance=ExtResource("2_fanmf")]
 position = Vector2(-9.000001, 67.99997)
 scale = Vector2(1.071, 1.5)
-target_room = "uid://d36tv4mck7s7f"
+target_room = "uid://c1p4186fgylly"
 target_entrance = &"right-up"
 
 [node name="ExitRight" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="1" unique_id=499094256 instance=ExtResource("2_fanmf")]

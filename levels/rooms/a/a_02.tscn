@@ -43,3 +43,5 @@ position = Vector2(496, 144)
 [node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
 position = Vector2(250, 320)
 title = "a02"
+title_stuck = "a02_stuck"
+stuck_if_floor_broken = true

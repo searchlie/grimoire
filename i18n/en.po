@@ -70,6 +70,44 @@ msgctxt "dialogue"
 msgid "さあ、はやく[color=#ffd866]Rを押して、クイックロード[/color]しなさい！"
 msgstr "Now, [color=#ffd866]press R to quick load[/color]. Hurry!"
 
+# --- a01_stuck ---
+msgctxt "dialogue"
+msgid "穴の中でクイックセーブしてしまった？"
+msgstr "You quick saved inside the pit?"
+
+msgctxt "dialogue"
+msgid "それでは、Rでクイックロードしても穴の中に戻るだけですね。"
+msgstr "Then pressing R to quick load will only bring you back into the pit."
+
+msgctxt "dialogue"
+msgid "落ち着きなさい。時間の魔導書は、これまでのセーブをすべて覚えています。"
+msgstr "Calm down. The Grimoire of Time remembers every save you have made."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Pを押して、ポーズメニュー[/color]を開きなさい。"
+msgstr "[color=#ffd866]Press P to open the pause menu[/color]."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]穴に落ちる前のセーブを選んで、Enter[/color]を押せば、そこへ戻れますよ。"
+msgstr "[color=#ffd866]Pick a save from before you fell and press Enter[/color], and you will return there."
+
+# --- a02_stuck ---
+msgctxt "dialogue"
+msgid "床が壊れたまま、クイックセーブしてしまったのですね。"
+msgstr "So you quick saved after the floor broke."
+
+msgctxt "dialogue"
+msgid "それでは、Rでクイックロードしても床は直りません。"
+msgstr "Then pressing R to quick load will not mend the floor."
+
+msgctxt "dialogue"
+msgid "時間の魔導書は、これまでのセーブをすべて覚えています。"
+msgstr "The Grimoire of Time remembers every save you have made."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]床が壊れる前のセーブを選んで、Enter[/color]を押せば、そこへ戻れますよ。"
+msgstr "[color=#ffd866]Pick a save from before the floor broke and press Enter[/color], and you will return there."
+
 # --- a02 ---
 msgctxt "dialogue"
 msgid "この城には、デスカルテスが仕掛けた巧妙な罠がたくさん潜んでいることでしょう。"

@@ -4,7 +4,7 @@ extends Node
 ## Movie Maker で撮る：
 ##   Godot --path . --write-movie out.avi --fixed-fps 60 --resolution 640x352 res://sandbox/record/record_graph.tscn
 ## 書き出し（docs/media/commit_graph.*）：PNG は「mark shot frame=」の 1 枚を 2 倍、GIF は切り抜かず 1 倍、MP4 は 2 倍。
-##   ffmpeg -i out.avi -vf "select='eq(n,914)',scale=iw*2:ih*2:flags=neighbor" -frames:v 1 commit_graph.png
+##   ffmpeg -i out.avi -vf "select='eq(n\,914)',scale=iw*2:ih*2:flags=neighbor" -frames:v 1 commit_graph.png
 ##   V="trim=start_frame=790:end_frame=1178,setpts=PTS-STARTPTS"（GIF・MP4 の作り方は record_merge_warp.gd と同じ）
 
 const A01 := "res://levels/rooms/a/a_01.tscn"

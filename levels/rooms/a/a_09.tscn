@@ -22,7 +22,7 @@ position = Vector2(560, 320)
 [node name="ExitLeft" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="0" unique_id=2025233948 instance=ExtResource("2_gikok")]
 position = Vector2(-8.000001, 52.999996)
 scale = Vector2(1.071, 1.5)
-target_room = "uid://dt2l7u5sfeh2w"
+target_room = "res://levels/rooms/p/p_02.tscn"
 target_entrance = &"right"
 
 [node name="ExitDown" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="1" unique_id=1263834394 instance=ExtResource("2_gikok")]

@@ -21,6 +21,9 @@ tile_map_data = PackedByteArray(0, 0, 14, 0, 3, 0, 2, 0, 2, 0, 1, 0, 0, 0, 5, 0,
 [node name="left" type="Marker2D" parent="Entrances"]
 position = Vector2(24, 320)
 
+[node name="right" type="Marker2D" parent="Entrances"]
+position = Vector2(616, 320)
+
 [node name="CrystalBall" parent="." instance=ExtResource("ball")]
 position = Vector2(80, 320)
 title = "p02_intro"
@@ -58,3 +61,11 @@ region_rect = Rect2(128, 0, 32, 32)
 [node name="ExitRight" parent="Exits" instance=ExtResource("exit")]
 position = Vector2(648, 273)
 scale = Vector2(1.071, 1.5)
+target_room = "res://levels/rooms/a/a_09.tscn"
+target_entrance = &"left"
+
+[node name="ExitLeft" parent="Exits" instance=ExtResource("exit")]
+position = Vector2(-9, 273)
+scale = Vector2(1.071, 1.5)
+target_room = "res://levels/rooms/a/a_08.tscn"
+target_entrance = &"right"

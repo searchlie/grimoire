@@ -30,7 +30,7 @@ target_entrance = &"right-up"
 [node name="ExitRight" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="1" unique_id=499094256 instance=ExtResource("2_fanmf")]
 position = Vector2(649, 304)
 scale = Vector2(1.071, 1.5)
-target_room = "uid://do6a5lykvnbas"
+target_room = "res://levels/rooms/p/p_02.tscn"
 target_entrance = &"left"
 
 [node name="ExitDown" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="2" unique_id=1905097947 instance=ExtResource("2_fanmf")]

@@ -16,6 +16,7 @@ const A07 := "res://levels/rooms/a/a_07.tscn"
 const A08 := "res://levels/rooms/a/a_08.tscn"
 const A09 := "res://levels/rooms/a/a_09.tscn"
 const A10 := "res://levels/rooms/a/a_10.tscn"
+const P02 := "res://levels/rooms/p/p_02.tscn"
 
 var t: GutTest
 var main: Node
@@ -410,7 +411,7 @@ func solve_a07() -> void:
 	await walk_out(1, A07)
 	t.assert_eq(main.room.scene_file_path, A08, "a_07：右上の出口から a_08 へ")
 
-# ---- a_08（左の入口 → 右の出口 → a_09）----
+# ---- a_08（左の入口 → 右の出口 → p_02 → a_09）----
 # 説明と座標の根拠は test_a08_solution.gd。
 
 ## 右の床の左端で分岐する x
@@ -475,7 +476,10 @@ func a08_to_corridor() -> void:
 func solve_a08() -> void:
 	await a08_to_corridor()
 	await walk_out(1, A08)
-	t.assert_eq(main.room.scene_file_path, A09, "a_08：右の出口から a_09 へ")
+	# a_08 と a_09 の間に分岐点の練習部屋 p_02 がある。地上をまっすぐ歩けば右の出口へ抜ける
+	t.assert_eq(main.room.scene_file_path, P02, "a_08：右の出口から p_02 へ")
+	await walk_out(1, P02)
+	t.assert_eq(main.room.scene_file_path, A09, "p_02：右の出口から a_09 へ")
 
 # ---- a_09（左の入口 → 下の出口 → a_10。想定の解法）----
 # 地形・別解の説明は test_a09_solution.gd。

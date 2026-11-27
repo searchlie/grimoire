@@ -15,6 +15,7 @@ config/description="1画面パズルプラットフォーマー。 テーマは 
 config/tags=PackedStringArray("filesystem")
 run/main_scene="uid://bficpxg4bwy4j"
 config/features=PackedStringArray("4.6")
+config/icon="uid://2lk4g8u2kxib"
 
 [autoload]
 
@@ -126,8 +127,8 @@ jump={
 [internationalization]
 
 locale/translations=PackedStringArray("res://i18n/en.po")
-locale/fallback="ja"
 locale/translations_pot_files=PackedStringArray("res://dialogues/test.dialogue", "res://dialogues/in_wall.dialogue", "res://dialogues/crystal_ball.dialogue")
+locale/fallback="ja"
 
 [open_godot_mcp]
 

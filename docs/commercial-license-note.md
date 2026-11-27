@@ -38,14 +38,31 @@ No license is granted to reuse, modify, or redistribute the code or assets in th
 
 | 素材 | 出どころ / URL | ライセンス | 商用可？ | 再配布可？ | 状態 |
 |---|---|---|---|---|---|
-| 32px タイルセット（現行使用、`tileset_32.tres`） | 未記入 — URL・配布元をここに | 未確認 | 未確認 | 未確認 | **要確認**。Issue #9 の公開前チェックまでに埋める |
-| 24px タイル（phew が見つけたもの） | 未記入 — URL・配布元をここに | 未確認 | 未確認 | 未確認 | 旧B案時の候補。現行では未使用のため確認不要（使うことになったら埋める） |
-| Jump and Run Tileset 24x24 | https://opengameart.org/node/76971 | 未確認 | 未確認 | 未確認 | 候補として挙がっただけ。現行では未使用 |
-| SIDE-SCROLLER STARTER TILESET（$5） | https://sakpix.itch.io/side-scroller-starter-tileset | 未確認 | 未確認 | 未確認 | 候補として挙がっただけ。現行では未使用 |
-| フォント | 未定 | — | — | — | 決まったら行を追加 |
-| タイトルロゴ「G.I.T.」の字形（丸文字のアルファベット画像。G・I・T を切り出して縮小・加工、`assets/title/title_logo.png`） | https://ja.pngtree.com/freepng/cotton-candy-english-alphabet-art-font_4426641.html （元画像は `assets/title/src/logo_alphabet_src.jpg`） | 未確認（ページには「英語のアルファベットフォント」とだけある。pngtree は自動取得を 403 で拒否） | 未確認 | 未確認 | **要確認**。pngtree の無料版は作者表記や商用の制限があることがある。ロゴへの利用・改変・商用（Steam）を、ダウンロード時の規約で確かめる |
-| 音楽 / 効果音 | 未定 | — | — | — | 決まったら行を追加 |
-| 自作スプライト（ComfyUI 実験分を含む） | 自作 | 自作 | ○（自作分） | ○ | 生成に使ったモデルの規約は別途確認（使うモデルが決まったら） |
+| 32px タイル `terrain_32.png`（`tileset_32.tres`）・装飾 `decorations_32.png` | Pixel Frog「Kings and Pigs」 https://pixelfrog-assets.itch.io/kings-and-pigs （元のファイル名 `Terrain (32x32).png` / `Decorations (32x32).png`） | CC0 1.0 | ○ | ○ | 確認済み（2026-11-27）。作者表記は不要だがクレジットに載せる |
+| フォント DotGothic16（`dot_gothic_16_regular.ttf`） | Fontworks（Google Fonts） | SIL OFL 1.1 | ○ | ○（ライセンス文を同梱） | 確認済み。`assets/fonts/OFL_dot_gothic_16.txt` を同梱 |
+| フォント Righteous（`Righteous.ttf`） | Astigmatic（Google Fonts） | SIL OFL 1.1 | ○ | ○（ライセンス文を同梱） | 確認済み。`assets/fonts/OFL_righteous.txt` を同梱 |
+| フォント alagard（`alagard.ttf`） | Hewett Tsoi https://www.dafont.com/alagard.font | 無料（作者メモ "Give credit if used. That's it."） | ○（制限の記載なし） | 記載なし | 確認済み。作者表記が条件 → クレジットに記載 |
+| タイトルロゴの字形（`assets/title/title_logo.png`） | フォント Super Bubble（fsuarez913） https://www.dafont.com/super-bubble.font を元に Aseprite で描き起こし | 無料（作者メモ "Free for personal use & commercial use."） | ○ | `.ttf` は同梱しない | 確認済み（2026-11-27）。pngtree 由来の旧ロゴから差し替え。作り方は `assets/title/src/title_logo_notes.md` |
+| Dialogue Manager（`addons/dialogue_manager/`） | Nathan Hoad | MIT（`addons/dialogue_manager/LICENSE` を同梱） | ○ | ○ | 確認済み |
+| 効果音（`assets/sfx/*.wav` のうち下の 3 つ以外） | 自作（`tools/gen_sfx.py` で合成） | 自作 | ○ | ○ | 確認済み |
+| 効果音 `shutter.wav`（コミット） | freesound「nikonf4」Heigh-hoo https://freesound.org/people/Heigh-hoo/sounds/16071/ （0.36 秒から 0.43 秒を切り出し、+7dB） | CC0 1.0 | ○ | ○ | 確認済み（2026-11-27）。出どころ不明の mp3 から差し替え |
+| 効果音 `buzzer.wav`（コンフリクト） | freesound「acess denied buzz」Jacco18 https://freesound.org/people/Jacco18/sounds/419023/ （+17dB） | CC0 1.0 | ○ | ○ | 確認済み（2026-11-27）。出どころ不明の mp3 から差し替え |
+| 効果音 `rewind.wav`（巻き戻し） | freesound「Rewind Short.wav」LuKaiX https://freesound.org/people/LuKaiX/sounds/700527/ （音程を変えずに 4 倍速） | CC0 1.0 | ○ | ○ | 確認済み（2026-11-27）。出どころ不明の mp3 から差し替え |
+| 音楽（`assets/bgm/*.ogg`） | ACE-Step 1.5 で生成 | 自作（生成） | ○（自作分） | ○ | 生成モデルの規約は商品化の前に確認 |
+| 自作スプライト・スチル（ComfyUI 生成分を含む） | 自作 | 自作 | ○（自作分） | ○ | 生成に使ったモデルの規約は商品化の前に確認 |
+
+### 公開前に削除した素材（2026-11-27、Issue #9）
+
+再配布の禁止・制限があるか、出どころが分からないため、ツリーと履歴の両方から削除した。
+
+| 素材 | 理由 |
+|---|---|
+| D&K Essencials (Cave Tiles)（`caves_tile_v2.png`、Uma Alma & SOMETHING） | 改変後も再販売禁止。鍵の絵は自作に差し替え |
+| Free Pixel Dungeon Tileset 32x32（`dungeon_tileset.png`、Kao と推定） | 改変後も再配布禁止。使っていた針の天井ごと削除 |
+| Library of Books（`library_books_64.png`、Arijkx） | 素材のままの再配布禁止。未使用 |
+| pngtree のアルファベット画像（`logo_alphabet_src.jpg`） | 規約を確認できない。ロゴは Super Bubble から作り直し |
+| 効果音 mp3（`camera_shutter` / `beep` / `rewind` / `rewind_short`） | 出どころ不明 |
+| `demo/` 時代の素材（`little_witch/*`、`red-riding-hood_1.png`、`enemy_crab.png`、`sea_turtle.png`、旧パスの png・ttf・mp3 など） | 出どころ不明・未使用 |
 
 ## 公開（11/28〜29）までのチェック
 

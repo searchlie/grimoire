@@ -15,6 +15,7 @@ const FADE_SEC := 0.4
 const PAGES := [
 	["G.I.T. — Grimoire of Interwoven Timelines", "", "Made by searchlie", "with", "Code — Claude (Anthropic)", "Art — Z-Image Turbo + Pixel Art Style LoRA (tarn59)", "Portraits — Qwen-Image Rapid AIO + Pixel Portrait LoRA (svntax-dev)", "Music — ACE-Step 1.5", "Project Management — Muse (Meta)"],
 	["Fonts", "", "DotGothic16 — Fontworks", "Righteous — Astigmatic", "alagard — Hewett Tsoi"],
+	["Assets", "", "Tiles — Kings and Pigs by Pixel Frog (CC0)", "Logo lettering — based on Super Bubble by fsuarez913", "Sound effects — Heigh-hoo, Jacco18, LuKaiX (freesound, CC0)"],
 	["Tools", "", "Godot Engine", "Dialogue Manager — Nathan Hoad", "Aseprite", "ComfyUI"],
 	["Thank you for playing!", "", "Made for GitHub Game Off 2026"],
 ]

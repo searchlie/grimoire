@@ -292,7 +292,6 @@ def criss_cross():
 		buf[n - fade + i] *= 1.0 - i / fade
 	return buf
 
-
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())

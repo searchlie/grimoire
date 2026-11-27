@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://0146j7s7psli"]
 
 [ext_resource type="Script" uid="uid://cfiayq058ul5v" path="res://levels/objects/key.gd" id="1_ogy1r"]
-[ext_resource type="Texture2D" uid="uid://5y1yucse47ii" path="res://assets/tilesets/caves_tile_v2.png" id="2_6m5gv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/key.png" id="2_6m5gv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p7j1y"]
 atlas = ExtResource("2_6m5gv")
-region = Rect2(144, 80, 16, 16)
+region = Rect2(0, 0, 18, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lahn6"]
 atlas = ExtResource("2_6m5gv")
-region = Rect2(128, 80, 16, 16)
+region = Rect2(18, 0, 18, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ogy1r"]
 animations = [{

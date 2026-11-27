@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://cls0t1am1d526" path="res://main/main.gd" id="1_85g3d"]
 [ext_resource type="Shader" uid="uid://d0s07hlvauqpd" path="res://effects/vhs_effect.gdshader" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://player/player.tscn" id="2_ppgk2"]
-[ext_resource type="AudioStream" uid="uid://c8jqcnrmweklg" path="res://assets/sfx/camera_shutter.mp3" id="5_ya4ey"]
-[ext_resource type="AudioStream" uid="uid://cph3d6opa2g8e" path="res://assets/sfx/beep.mp3" id="6_4dugh"]
+[ext_resource type="AudioStream" path="res://assets/sfx/shutter.wav" id="5_ya4ey"]
+[ext_resource type="AudioStream" path="res://assets/sfx/buzzer.wav" id="6_4dugh"]
 [ext_resource type="PackedScene" uid="uid://cfu60boabltbf" path="res://ui/pause_menu/pause_menu.tscn" id="6_eb6dy"]
-[ext_resource type="AudioStream" uid="uid://badkrp3f0m0rf" path="res://assets/sfx/rewind_short.mp3" id="7_trceg"]
+[ext_resource type="AudioStream" path="res://assets/sfx/rewind.wav" id="7_trceg"]
 [ext_resource type="Script" uid="uid://bgxhqxdf5lrmu" path="res://levels/objects/energy_line.gd" id="8_energy"]
 [ext_resource type="Texture2D" uid="uid://c0kktgsygomr7" path="res://assets/sprites/lca_gem.png" id="9_lcagem"]
 

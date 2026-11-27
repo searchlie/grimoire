@@ -27,10 +27,10 @@ target_room = "uid://ndnp4suqnydv"
 target_entrance = &"right-down"
 
 [node name="ExitUp" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="1" unique_id=55082 instance=ExtResource("2_gwwwq")]
-position = Vector2(-9.000001, 272)
+position = Vector2(-9, 79)
 scale = Vector2(1.071, 1.5)
-target_room = "uid://ndnp4suqnydv"
-target_entrance = &"right-down"
+target_room = "uid://j3uvbpkmv4ia"
+target_entrance = &"right"
 
 [node name="CrystalBall" parent="." index="4" unique_id=1576950924 instance=ExtResource("3_n8nq2")]
 position = Vector2(227, 321)

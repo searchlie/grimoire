@@ -506,8 +506,10 @@ func first_commit(branch:String) -> int:
 	return id
 
 ## kind はコミットメッセージの種類（"save" = C、"split" = Shift での分岐）
-func quick_save(branch:String, kind := "save")->int:
-	flash_effect()
+## flash: シャッター音とフラッシュを出すか（分岐では分岐の演出と重なるので出さない）
+func quick_save(branch:String, kind := "save", flash := true)->int:
+	if flash:
+		flash_effect()
 	refresh_marker(branch)
 	var head: int = store.list_branches()[branch]
 	var data := _commit_pos(branch, head)
@@ -741,7 +743,7 @@ func switch_branch() -> void:
 			_show_wall_dialogue()
 			return
 		# 分岐：元の側（amethyst）が ruby になり、新しい sapphire へ移る
-		var id:int = quick_save(AMETHYST, "split")
+		var id:int = quick_save(AMETHYST, "split", false)
 		store.rename_branch(AMETHYST, "ruby")
 		_rename_marker(AMETHYST, "ruby")
 		store.create_branch("sapphire", id)

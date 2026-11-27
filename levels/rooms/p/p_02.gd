@@ -9,11 +9,11 @@ extends Room
 ## 終わったあと話しかけると、もう一度練習するか尋ねられる（はい → practice_again）。出口は通路 4 の右端
 
 ## 小物の足元の位置（p_02.tscn の配置と同じ）
-const A := Vector2(128, 64)
-const B := Vector2(304, 64)
-const C := Vector2(304, 256)
-const END1 := Vector2(560, 64)
-const END2 := Vector2(560, 160)
+const A := Vector2(112, 96)
+const B := Vector2(336, 96)
+const C := Vector2(240, 256)
+const END1 := Vector2(560, 96)
+const END2 := Vector2(560, 192)
 const NEAR_X := 16.0
 const NEAR_Y := 8.0
 

@@ -140,7 +140,7 @@ func _ready() -> void:
 	add_child(_confirm_gc)
 
 	_confirm_title = ConfirmationDialog.new()
-	_confirm_title.dialog_text = "すべてのセーブデータを消して、タイトルに戻ります。\nよろしいですか？"
+	_confirm_title.dialog_text = "タイトル画面に戻ります。コミットされていない状況は消えますが、\nよろしいですか？"
 	_confirm_title.confirmed.connect(func() -> void: title_requested.emit())
 	add_child(_confirm_title)
 

@@ -379,8 +379,8 @@ msgstr "P: Pause → go back to a past commit in the graph"
 msgid "置き去りのコミットを削除しますか？\n（元に戻せません）"
 msgstr "Delete the abandoned commits?\n(This cannot be undone.)"
 
-msgid "すべてのセーブデータを消して、タイトルに戻ります。\nよろしいですか？"
-msgstr "All save data will be erased and you will return to the title.\nAre you sure?"
+msgid "タイトル画面に戻ります。コミットされていない状況は消えますが、\nよろしいですか？"
+msgstr "Return to the title screen. Anything not committed will be lost.\nAre you sure?"
 
 msgid "{branch} を削除"
 msgstr "Delete {branch}"

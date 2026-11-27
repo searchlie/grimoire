@@ -80,8 +80,9 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _confirm:
-		_confirm_input(event)
+		# 「はい」で本編へ移るとこのノードは木から外れ、get_viewport() が null になる。先に入力を処理済みにする
 		get_viewport().set_input_as_handled()
+		_confirm_input(event)
 		return
 	if not _intro_done:
 		if event.is_pressed() and not event.is_echo():

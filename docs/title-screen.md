@@ -48,7 +48,7 @@
 
 ## ロゴ
 
-- 「G.I.T.」を丸文字（バブル体）の 36px で作る。字形は pngtree の配布画像（`assets/title/src/logo_alphabet_src.jpg`）から G・I・T を切り出してリサイズし、Aseprite で描き直した。ライセンスは [commercial-license-note.md](commercial-license-note.md) で**要確認**。
+- 「G.I.T.」を丸文字（バブル体）の 36px で作る。字形はフォント Super Bubble（fsuarez913、商用可）から取り、Aseprite で描き起こした（作り方は `assets/title/src/title_logo_notes.md`）。以前は pngtree の画像を使っていたが、ライセンスを確認できないため 2026-11-27 に差し替えた（[commercial-license-note.md](commercial-license-note.md)）。
 - ピリオドはコミットの点にして、文字の下をコミットグラフの線（青）が通る。赤のブランチが分かれて合流する。
 - 色: 文字 #f3c678、ハイライト #fbe8b0、影 #c2793b、輪郭 #1b0d30、青線 #4471dd、赤線 #d42a3c、点 #7eb4f5 / #ff6b74 / 白。
 - 点の中心（ロゴの実寸座標）: (46,35)、(87,35)、(141,35)、赤 (93,44)。演出スクリプトの `COMMIT_DOTS` / `BRANCH_DOT` は画面座標（2 倍＋ロゴ位置）なので、ロゴを動かしたら一緒に直す。

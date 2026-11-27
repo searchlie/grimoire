@@ -13,6 +13,26 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 （経緯: 当初は libgit2 をラップした C++ GDExtension `MyGitClass` で実装していたが、pmap に置き換えて削除済み。）
 
+## ライセンス / 素材
+
+```text
+© 2026 searchlie. All rights reserved.
+This repository is public as required for Game Off 2026 submission.
+No license is granted to reuse, modify, or redistribute the code or assets in this repository,
+except for the third-party materials listed below, which remain under their own licenses.
+```
+
+| 素材 | 作者 | ライセンス |
+|---|---|---|
+| タイル・装飾（`assets/tilesets/terrain_32.png`, `decorations_32.png`）— Kings and Pigs | Pixel Frog | CC0 1.0 |
+| フォント DotGothic16 | Fontworks | SIL OFL 1.1（`assets/fonts/OFL_dot_gothic_16.txt`） |
+| フォント Righteous | Astigmatic | SIL OFL 1.1（`assets/fonts/OFL_righteous.txt`） |
+| フォント alagard | Hewett Tsoi | フリー（作者表記が条件） |
+| タイトルロゴの字形の元 — Super Bubble（フォントファイルは同梱しない） | fsuarez913 | フリー（商用可） |
+| Dialogue Manager（`addons/dialogue_manager/`） | Nathan Hoad | MIT（同梱の `LICENSE`） |
+
+台帳（出どころと確認日）は [docs/commercial-license-note.md](docs/commercial-license-note.md)。
+
 ## 開発ルール
 
 ### ファイル名は全部小文字（重要）

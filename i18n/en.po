@@ -609,12 +609,12 @@ msgid "[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押�
 msgstr "Press [color=#ffd866]C[/color] in front of the [color=#ffd866]hourglass[/color] to commit."
 
 msgctxt "dialogue"
-msgid "次は、穴を跳び越えて上の道を進み、[color=#ffd866]燭台[/color]の前で[color=#ffd866]Shift[/color]を押して並行世界を分けてください。"
-msgstr "Next, jump over the hole, follow the upper path, and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]candlestick[/color] to split the parallel worlds."
+msgid "次は、砂時計の先の縦穴を跳んで登り、上の段の[color=#ffd866]燭台[/color]の前で[color=#ffd866]Shift[/color]を押して並行世界を分けてください。"
+msgstr "Next, jump up the shaft past the hourglass, and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]candlestick[/color] on the upper level to split the parallel worlds."
 
 msgctxt "dialogue"
-msgid "二人で別々の道へ。一人は奥の[color=#ffd866]植木鉢[/color]、もう一人は穴を下りた先の[color=#ffd866]壺[/color]の前まで行って、それぞれコミットしてください。"
-msgstr "Now take separate paths. One of you goes on to the [color=#ffd866]flowerpot[/color], the other drops down the hole to the [color=#ffd866]jar[/color]. Commit at each."
+msgid "二人で別々の道へ。一人は縦穴を登った先の[color=#ffd866]植木鉢[/color]、もう一人はそのまま奥の[color=#ffd866]壺[/color]の前まで行って、それぞれコミットしてください。"
+msgstr "Now take separate paths. One of you climbs the shaft to the [color=#ffd866]flowerpot[/color], the other walks on to the [color=#ffd866]jar[/color]. Commit at each."
 
 msgctxt "dialogue"
 msgid "ポーズメニューを開いてごらんなさい。グラフも、燭台のところで二股に分かれているでしょう。分岐点は燭台です。"
@@ -633,12 +633,12 @@ msgid "分岐点とは、[color=#ffd866]二人の歩みがまだ同じだった�
 msgstr "The branch point is [color=#ffd866]the last commit where both of you were still walking the same path[/color]. Send one of you into the past, and the branch point moves back too."
 
 msgctxt "dialogue"
-msgid "今度は、砂時計の先の穴へ落ちて、下の道の[color=#ffd866]本の山[/color]の前でコミットしてください。"
-msgstr "This time, drop into the hole past the hourglass, and commit in front of the [color=#ffd866]pile of books[/color] on the lower path."
+msgid "今度は、縦穴を登らずに、そのまま地上を歩いて、[color=#ffd866]本の山[/color]の前でコミットしてください。"
+msgstr "This time, don't climb the shaft. Walk on along the ground, and commit in front of the [color=#ffd866]pile of books[/color]."
 
 msgctxt "dialogue"
-msgid "砂時計の先の穴へ落ちて、下の道の[color=#ffd866]本の山[/color]の前でコミットしてください。"
-msgstr "Drop into the hole past the hourglass, and commit in front of the [color=#ffd866]pile of books[/color] on the lower path."
+msgid "縦穴を登らずに、そのまま地上を歩いて、[color=#ffd866]本の山[/color]の前でコミットしてください。"
+msgstr "Don't climb the shaft. Walk on along the ground, and commit in front of the [color=#ffd866]pile of books[/color]."
 
 msgctxt "dialogue"
 msgid "グラフを開いてみなさい。砂時計で上下に分かれ、燭台でまた分かれる...この部屋とそっくりでしょう。"
@@ -649,8 +649,8 @@ msgid "二人のどちらから見ても、道が分かれたのは砂時計。�
 msgstr "For both of you, the paths parted at the hourglass. That is your branch point now."
 
 msgctxt "dialogue"
-msgid "出口は、一番下の通路の先にありますよ。"
-msgstr "The exit is at the end of the lowest passage."
+msgid "出口は、地上をまっすぐ進んだ先にありますよ。"
+msgstr "The exit is straight ahead along the ground."
 
 msgctxt "dialogue"
 msgid "これで練習はおしまいです。もう一度、分岐点の練習をしますか？"

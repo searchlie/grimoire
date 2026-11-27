@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://ndnp4suqnydv"]
 
-[ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="crystal_ball"]
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_c6o66"]
 [ext_resource type="PackedScene" uid="uid://0146j7s7psli" path="res://levels/objects/key.tscn" id="3_bp7ff"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="3_exit"]
+[ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="crystal_ball"]
 
 [node name="A04" unique_id=555758844 instance=ExtResource("1_c6o66")]
 room_name = "足し算の記号"
@@ -86,7 +86,7 @@ target_entrance = &"left"
 [node name="ExitLeftDown" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="6" unique_id=1581646730 instance=ExtResource("3_exit")]
 position = Vector2(-8, 273)
 scale = Vector2(1.071, 1.5)
-target_room = "uid://d36tv4mck7s7f"
+target_room = "uid://0illdiyafx6v"
 target_entrance = &"right"
 
 [node name="ExitLeftUp" parent="Exits" parent_id_path=PackedInt32Array(1105152942) index="7" unique_id=43466924 instance=ExtResource("3_exit")]
@@ -98,6 +98,6 @@ target_entrance = &"right-down"
 [node name="KeyA" parent="." index="4" unique_id=1993957146 instance=ExtResource("3_bp7ff")]
 position = Vector2(407, 89.00001)
 
-[node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
+[node name="CrystalBall" parent="." index="5" unique_id=1832621226 instance=ExtResource("crystal_ball")]
 position = Vector2(96, 320)
 title = "a04"

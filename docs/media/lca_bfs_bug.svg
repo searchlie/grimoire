@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 680" font-family="'Noto Sans JP','Yu Gothic',sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a84a8"/>
+    </marker>
+    <style>
+      .e { stroke:#8a84a8; stroke-width:1.6; fill:none; marker-end:url(#ar) }
+      .n { fill:#2c2945; stroke:#8a84a8; stroke-width:1.5 }
+      .t { fill:#ece8f6; font-size:13px; font-weight:700; text-anchor:middle; dominant-baseline:central }
+      .h { fill:#ece8f6; font-size:16px; font-weight:700 }
+      .p { fill:#b9b3d6; font-size:12.5px }
+      .d { fill:#ffd166; font-size:11px; font-weight:700; text-anchor:middle }
+      .ok { fill:#1f4d34; stroke:#58d68d; stroke-width:2.5 }
+      .ng { fill:#5a1f2a; stroke:#ff6b81; stroke-width:2.5 }
+      .head { fill:#2c2945; stroke:#5fd3e0; stroke-width:2.5 }
+    </style>
+  </defs>
+  <rect width="760" height="680" fill="#1d1b2e"/>
+
+  <!-- ===== 上：いちばん単純な例 ===== -->
+  <text x="24" y="34" class="h">例1：いちばん単純な形（親の順に関係なく起きる）</text>
+  <text x="24" y="56" class="p">矢印は過去 → 未来。X と Y をマージする。共通の祖先は s1 と mp。正しい LCA は新しい方の mp。</text>
+
+  <!-- edges -->
+  <path class="e" d="M98,170 L182,112"/>   <!-- s1→mp -->
+  <path class="e" d="M98,180 L302,210"/>   <!-- s1→d -->
+  <path class="e" d="M222,100 L302,100"/>  <!-- mp→X -->
+  <path class="e" d="M216,114 L302,150"/>  <!-- mp→c1 -->
+  <path class="e" d="M342,150 L422,150"/>  <!-- c1→c2 -->
+  <path class="e" d="M460,160 L540,188"/>  <!-- c2→Y -->
+  <path class="e" d="M342,210 L540,198"/>  <!-- d→Y -->
+
+  <circle cx="80" cy="176" r="20" class="ng"/><text x="80" y="176" class="t">s1</text>
+  <circle cx="202" cy="104" r="20" class="ok"/><text x="202" y="104" class="t">mp</text>
+  <circle cx="322" cy="100" r="20" class="head"/><text x="322" y="100" class="t">X</text>
+  <circle cx="322" cy="150" r="20" class="n"/><text x="322" y="150" class="t">c1</text>
+  <circle cx="442" cy="150" r="20" class="n"/><text x="442" y="150" class="t">c2</text>
+  <circle cx="322" cy="210" r="20" class="n"/><text x="322" y="210" class="t">d</text>
+  <circle cx="560" cy="194" r="20" class="head"/><text x="560" y="194" class="t">Y</text>
+
+  <!-- BFS distance from Y -->
+  <text x="560" y="230" class="d">0</text>
+  <text x="442" y="186" class="d">1</text>
+  <text x="322" y="246" class="d">1</text>
+  <text x="322" y="186" class="d">2</text>
+  <text x="80"  y="212" class="d">2 ← ここで見つかる</text>
+  <text x="202" y="140" class="d">3</text>
+
+  <text x="600" y="110" class="p">黄色の数字 = Y から</text>
+  <text x="600" y="128" class="p">さかのぼった手数</text>
+  <text x="600" y="160" class="p">find_lca は手数の</text>
+  <text x="600" y="178" class="p">少ない順に調べ、</text>
+  <text x="600" y="196" class="p">最初に見つかった</text>
+  <text x="600" y="214" class="p">共通の祖先を返す</text>
+
+  <text x="24" y="282" class="p">Y からは d を通る近道で s1 に 2 手で着き、mp には 3 手かかる。手数が少ない s1 が先に見つかり、古い s1 が LCA として返る。</text>
+
+  <line x1="24" y1="306" x2="736" y2="306" stroke="#3a3655"/>
+
+  <!-- ===== 下：a_09 のマージ5 ===== -->
+  <text x="24" y="340" class="h">例2：a_09 のマージ5（手数が同じで、親の順で決まる）</text>
+  <text x="24" y="362" class="p">X′ と y をマージする。s1 にも mp にも y から 3 手で着く。同じ手数なら、先に並んだ親の側が先に調べられる。</text>
+
+  <path class="e" d="M98,470 L182,422"/>   <!-- s1→…→mp -->
+  <text x="128" y="436" class="p">…</text>
+  <path class="e" d="M98,480 L182,520"/>   <!-- s1→M1 -->
+  <path class="e" d="M222,410 L302,410"/>  <!-- mp→X' -->
+  <path class="e" d="M220,420 L302,460"/>  <!-- mp→c' -->
+  <path class="e" d="M222,526 L302,526"/>  <!-- M1→d -->
+  <path class="e" d="M342,460 L422,460"/>  <!-- c'→c'' -->
+  <path class="e" d="M460,468 L540,490"/>  <!-- c''→y -->
+  <path class="e" d="M342,526 L540,502"/>  <!-- d→y -->
+
+  <circle cx="80" cy="476" r="20" class="ng"/><text x="80" y="476" class="t">s1</text>
+  <circle cx="202" cy="414" r="20" class="ok"/><text x="202" y="414" class="t">mp</text>
+  <circle cx="322" cy="410" r="20" class="head"/><text x="322" y="410" class="t">X′</text>
+  <circle cx="322" cy="460" r="20" class="n"/><text x="322" y="460" class="t">c′</text>
+  <circle cx="442" cy="460" r="20" class="n"/><text x="442" y="460" class="t">c″</text>
+  <circle cx="202" cy="526" r="20" class="n"/><text x="202" y="526" class="t">M1</text>
+  <circle cx="322" cy="526" r="20" class="n"/><text x="322" y="526" class="t">d</text>
+  <circle cx="560" cy="496" r="20" class="head"/><text x="560" y="496" class="t">y</text>
+
+  <text x="560" y="532" class="d">0</text>
+  <text x="442" y="496" class="d">1</text>
+  <text x="322" y="562" class="d">1</text>
+  <text x="322" y="496" class="d">2</text>
+  <text x="202" y="562" class="d">2</text>
+  <text x="80"  y="512" class="d">3</text>
+  <text x="202" y="450" class="d">3</text>
+
+  <text x="600" y="420" class="p">y の親の順</text>
+  <text x="600" y="444" class="p" style="fill:#ff6b81">[d, c″] → s1 が先</text>
+  <text x="600" y="462" class="p">　→ コンフリクト</text>
+  <text x="600" y="490" class="p" style="fill:#58d68d">[c″, d] → mp が先</text>
+  <text x="600" y="508" class="p">　→ ゴールへ</text>
+
+  <text x="24" y="596" class="p">マージの親は [今のブランチ, もう一方] の順。マージ4を Q 側（d）から押すと [d, c″] になり、マージ5 が失敗する。</text>
+  <text x="24" y="618" class="p">（M1 のもう一方の親 p1、c′ のもう一方の親 c0、s1 から mp までの途中のコミットは省略）</text>
+
+  <!-- legend -->
+  <line x1="24" y1="638" x2="736" y2="638" stroke="#3a3655"/>
+  <circle cx="34" cy="660" r="7" class="ok"/><text x="48" y="664" class="p">正しい LCA</text>
+  <circle cx="160" cy="660" r="7" class="ng"/><text x="174" y="664" class="p">返ってしまう LCA</text>
+  <circle cx="310" cy="660" r="7" class="head"/><text x="324" y="664" class="p">マージする 2 本の先頭</text>
+</svg>

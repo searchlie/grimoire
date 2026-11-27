@@ -21,6 +21,7 @@ extends GutTest
 const RoomSteps = preload("res://test/integration/room_steps.gd")
 const A04 := "res://levels/rooms/a/a_04.tscn"
 const A06 := "res://levels/rooms/a/a_06.tscn"
+const P01 := "res://levels/rooms/p/p_01.tscn"
 const A05 := "res://levels/rooms/a/a_05.tscn"
 const LOWER_Y := 320.0
 const UPPER_Y := 128.0
@@ -45,6 +46,9 @@ func _lower_left_to_a06() -> void:
 	await s.jump(-1, 252.0, 180.0)
 	assert_almost_eq(s.player.position.y, LOWER_Y, 2.0, "穴の左の床に着いた")
 	await s.walk_out(-1, A04)
+	# a_04 と a_06 の間に練習部屋 p_01 がある。床を歩いて左の出口まで抜ける
+	assert_eq(main.room.scene_file_path, P01, "p_01 に着いた")
+	await s.walk_out(-1, P01)
 	assert_eq(main.room.scene_file_path, A06, "a_06 に着いた")
 
 func test_reach_upper_right():

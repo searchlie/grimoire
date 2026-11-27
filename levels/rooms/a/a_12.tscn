@@ -74,5 +74,5 @@ position = Vector2(504, 193)
 [node name="CrystalBall" parent="." index="7" unique_id=1788893155 instance=ExtResource("crystal_ball")]
 position = Vector2(336, 192)
 title = "a12"
-after_item = "鏡の指輪"
+after_item = "mirror_ring"
 title_after_item = "a12_after"

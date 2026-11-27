@@ -7,7 +7,7 @@ class_name CrystalBall extends Area2D
 @export var title: String = "start"
 ## 2 回目以降に話しかけたときの開始タイトル（空なら毎回 title）。回数は部屋ごとにゲーム起動中だけ数える
 @export var title_again: String = ""
-## この品を持っていたら title_after_item で始める（空なら使わない）。持っているかは TreasureChest.has_item で見る
+## この品（TreasureChest の item_id）を持っていたら title_after_item で始める（空なら使わない）。持っているかは TreasureChest.has_item で見る
 @export var after_item: String = ""
 @export var title_after_item: String = ""
 ## HEAD のコミットが詰んだ状態なら title_stuck で始める（空なら使わない。#37）。

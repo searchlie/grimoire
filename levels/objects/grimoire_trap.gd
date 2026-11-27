@@ -18,7 +18,7 @@ signal deathcartes_trapped
 
 const VORTEX_SCENE := preload("res://effects/vortex.tscn")
 const PAJAMA_TEXTURE := preload("res://assets/sprites/deathcartes_pajama.png")
-const MIRROR_RING := "鏡の指輪"
+const MIRROR_RING := "mirror_ring"
 const LINE_WITHOUT_RING := "デスカルテス: またネズミが罠にかかったか..."
 ## 調べたときの問い。「はい」を選ぶと answer_yes が true になる（Dialogue Manager の選択肢。self はこのノード）
 const QUESTION := "~ start

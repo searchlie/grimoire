@@ -7,7 +7,7 @@ const A04 := "res://levels/rooms/a/a_04.tscn"
 const A11 := "res://levels/rooms/a/a_11.tscn"
 const A12 := "res://levels/rooms/a/a_12.tscn"
 const ENDING := "res://ui/ending/ending.tscn"
-const RING := "鏡の指輪"
+const RING := "mirror_ring"
 const UPPER_Y := 128.0
 ## a_04 の右上の床に落ちている鍵の x
 const KEY_X := 407.0

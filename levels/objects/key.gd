@@ -164,22 +164,40 @@ func _apply() -> void:
 	if state == State.FLOOR:
 		global_position = _home
 
-## 状態は名前（"FLOOR" / "HELD" / "USED"）で記録する。変数表でそのまま読め、enum の並びを変えても壊れない
 ## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
 ## 使ったときは扉の側（鍵で扉を開けた）で書く
 func describe_change(old: Variant, new: Variant) -> String:
-	return "鍵を拾った" if new == "HELD" and (old == null or old == "FLOOR") else ""
+	return "鍵を拾った" if is_taken(new) and (old == null or old == "FLOOR") else ""
+
+## 部屋の記録は部屋から見た鍵の状態で書く："FLOOR"（床にある）/ "TAKEN"（持ち去られた）/ "USED"（扉に使われた）。
+## 持っているかは別に "item/key_<部屋名>" に書く（main._save_item）
+const STATE_TAKEN := "TAKEN"
+const SAVE_NAMES := {State.FLOOR: "FLOOR", State.HELD: STATE_TAKEN, State.USED: "USED"}
+
+## 記録の値が「持ち去られた」か（以前のセーブの "HELD" も含む）
+static func is_taken(v: Variant) -> bool:
+	return v is String and (v == STATE_TAKEN or v == "HELD")
 
 func save_state() -> Variant:
-	return State.keys()[state]
+	return SAVE_NAMES[state]
+
+## 所持品の記録のキー。"a_05/key" → "item/key_a_05"
+func item_key(state_key: String) -> String:
+	return "item/%s_%s" % [state_key.get_slice("/", 1), state_key.get_slice("/", 0)]
+
+func holds_item() -> bool:
+	return state == State.HELD
 
 ## コミットから戻すときは演出なしで切り替える。所持中ならプレイヤーの頭上へすぐ移る
 func load_state(v: Variant) -> void:
 	if _tween:
 		_tween.kill()
 		_tween = null
-	# 以前のセーブは数値で記録していたので、それも読めるようにしておく
-	state = State[v] if v is String else int(v) as State
+	# 以前のセーブは数値や "HELD" で記録していたので、それも読めるようにしておく
+	if is_taken(v):
+		state = State.HELD
+	else:
+		state = State[v] if v is String else int(v) as State
 	_settle = SETTLE_FRAMES
 	if state == State.HELD:
 		_holder = _find_player()

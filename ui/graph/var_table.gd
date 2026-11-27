@@ -5,6 +5,7 @@ extends ScrollContainer
 
 const ROWS := 5  # 画面高 352px の下半分に収まる行数
 const PLAYER_PREFIX := "player/"
+const ITEM_PREFIX := "item/"
 const KEY_COLOR := Color(0.75, 0.75, 0.75)
 
 var _hbox: HBoxContainer
@@ -52,10 +53,17 @@ static func format_value(value: Variant) -> String:
 	return str(value)
 
 
-## プレイヤー系（"player/…"）を先に、部屋の状態はキー順で後ろに並べる
+## プレイヤー系（"player/…"）、所持品（"item/…"）、部屋の状態の順に、それぞれキー順で並べる
 static func _key_less(a: Variant, b: Variant) -> bool:
-	var pa := String(a).begins_with(PLAYER_PREFIX)
-	var pb := String(b).begins_with(PLAYER_PREFIX)
-	if pa != pb:
-		return pa
+	var ra := _rank(String(a))
+	var rb := _rank(String(b))
+	if ra != rb:
+		return ra < rb
 	return String(a) < String(b)
+
+static func _rank(key: String) -> int:
+	if key.begins_with(PLAYER_PREFIX):
+		return 0
+	if key.begins_with(ITEM_PREFIX):
+		return 1
+	return 2

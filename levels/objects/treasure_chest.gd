@@ -5,7 +5,10 @@ class_name TreasureChest extends Area2D
 
 signal item_obtained(item_name: String)
 
+## 表示名（原文。「〜を手に入れた！」に使う）
 @export var item_name := "鏡の指輪"
+## 記録に使う品の ID。持っている間は "item/<item_id>" = true を記録する
+@export var item_id := "mirror_ring"
 @export var item_texture: Texture2D = preload("res://assets/sprites/mirror_ring.png")
 
 ## 飛び出す高さ（px）と時間（秒）
@@ -18,26 +21,21 @@ const BALLOON_FONT_SIZE := 16
 ## 品が飛び出すときの音（鍵の入手と同じ）
 const PICKUP_SOUND := preload("res://assets/sfx/key_pickup.wav")
 
-## 記録する状態の文字列。開けたら "OPEN:<品名>"、まだなら "CLOSED"
+## 記録する状態の文字列。開けたら "OPEN"、まだなら "CLOSED"（以前のセーブは "OPEN:<品名>"）
 const STATE_CLOSED := "CLOSED"
-const STATE_OPEN_PREFIX := "OPEN:"
+const STATE_OPEN := "OPEN"
 
 ## 開けたか（＝中の品を持っているか）。コミットに記録する（"versioned"）
 var opened := false
 
 ## 品を持っているか。開けた宝箱の記録（main.world_state。別の部屋の宝箱も含む）と、今の部屋の宝箱を見る。
 ## コミットを戻すと記録ごと戻るので、持っていない状態に戻る
-static func has_item(tree: SceneTree, name: String) -> bool:
-	var want := STATE_OPEN_PREFIX + name
+static func has_item(tree: SceneTree, id: String) -> bool:
 	for n in tree.get_nodes_in_group("treasure_chests"):
-		if n.opened and n.item_name == name:
+		if n.opened and n.item_id == id:
 			return true
 	var main := tree.current_scene
-	if main and "world_state" in main:
-		for v in main.world_state.values():
-			if v is String and v == want:
-				return true
-	return false
+	return main != null and "world_state" in main and main.world_state.has("item/" + id)
 
 var _player: CharacterBody2D
 var _busy := false
@@ -61,16 +59,24 @@ func _apply() -> void:
 
 ## コミットメッセージに書く、この物の変化（old → new）。書かない変化なら ""（原文。表示時に tr する）
 func describe_change(old: Variant, new: Variant) -> String:
-	var was_open := old is String and String(old).begins_with(STATE_OPEN_PREFIX)
-	var is_open := new is String and String(new).begins_with(STATE_OPEN_PREFIX)
-	return "宝箱を開けた" if is_open and not was_open else ""
+	return "宝箱を開けた" if _is_open(new) and not _is_open(old) else ""
+
+static func _is_open(v: Variant) -> bool:
+	return v is String and String(v).begins_with(STATE_OPEN)
 
 func save_state() -> Variant:
-	return STATE_OPEN_PREFIX + item_name if opened else STATE_CLOSED
+	return STATE_OPEN if opened else STATE_CLOSED
+
+## 所持品の記録のキー（main._save_item）
+func item_key(_state_key: String) -> String:
+	return "item/" + item_id
+
+func holds_item() -> bool:
+	return opened
 
 ## コミットから戻すときは演出なしで切り替える
 func load_state(v: Variant) -> void:
-	opened = v is String and String(v).begins_with(STATE_OPEN_PREFIX)
+	opened = _is_open(v)
 	_apply()
 
 func _on_body_entered(body: Node2D) -> void:

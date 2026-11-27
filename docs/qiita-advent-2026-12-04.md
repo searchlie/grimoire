@@ -31,7 +31,7 @@ GitHub Game Off 2026 に、パズルゲームを1本出しました。その最�
 
 ![マージで斜めにワープする](https://github.com/searchlie/grimoire/raw/main/docs/media/merge_warp.gif)
 
-正確には、軸ごとに「片方が分岐点から動いていなければ、もう片方の値を採る」という規則です。両方が同じ軸で動いていると、矛盾（コンフリクト）になって合流（マージ）できません。
+正確には、軸ごとに「片方が分岐点（共通祖先）から動いていなければ、もう片方の値を採る」という規則です。両方が同じ軸で動いていると、矛盾（コンフリクト）になって合流（マージ）できません。
 
 ![コンフリクトすると合流できない](https://github.com/searchlie/grimoire/raw/main/docs/media/conflict.gif)
 
@@ -118,11 +118,11 @@ Git と同じ方式に直すなら、その方式でも基準点が1つに決ま
 どうすれば criss-cross マージになるでしょう？
 
 ## リンク
-
-- リポジトリ（解法マップとテストもここにあります）：https://github.com/searchlie/grimoire
-- X：【searchlie の X】
+- ゲーム (itch.io)：https://searchlie.itch.io/grimoire
+- リポジトリ (GitHub)：https://github.com/searchlie/grimoire
+- 作者のX：https://x.com/searchlie
 <!-- AI 素材の開示が Game Off の規約上必要なら、ここに1行だけ置く -->
 
 ---
 
-なお、この記事の本文は、私の過去の Qiita 記事を3本読ませた Claude Opus に書かせました。
+なお、この記事の本文も、私の過去の Qiita 記事を3本読ませた Claude Opus に下書きしてもらいました。

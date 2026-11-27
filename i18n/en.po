@@ -594,3 +594,75 @@ msgstr "Very well. Once more, stand in front of the [color=#ffd866]hourglass[/co
 msgctxt "dialogue"
 msgid "では、あとは自由に、いろいろな場所で試してみてください。"
 msgstr "Then feel free to try it in all sorts of places."
+
+msgctxt "dialogue"
+msgid "この部屋では、ポーズメニューで[color=#ffd866]分岐点[/color]を動かす練習をしましょう。"
+msgstr "In this room, let's practice moving the [color=#ffd866]branch point[/color] with the pause menu."
+
+msgctxt "dialogue"
+msgid "まず、[color=#ffd866]本の山[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
+msgstr "First, press [color=#ffd866]C[/color] in front of the [color=#ffd866]pile of books[/color] to commit."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]本の山[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
+msgstr "Press [color=#ffd866]C[/color] in front of the [color=#ffd866]pile of books[/color] to commit."
+
+msgctxt "dialogue"
+msgid "そのまま右の[color=#ffd866]砂時計[/color]まで歩いて、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "Now walk right to the [color=#ffd866]hourglass[/color] and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "いま、分岐点は砂時計です。床にアメジストが見えますね。"
+msgstr "Right now, the branch point is the hourglass. You can see the amethyst on the floor."
+
+msgctxt "dialogue"
+msgid "では、[color=#ffd866]P[/color]でポーズメニューを開いて、[color=#ffd866]本の山でのコミットを選び、Enter[/color]。今のあなたを、そこへ戻します。"
+msgstr "Now open the pause menu with [color=#ffd866]P[/color], [color=#ffd866]pick the commit at the books, and press Enter[/color]. That sends you back there."
+
+msgctxt "dialogue"
+msgid "グラフでカーソルを動かすと、分岐点がどこへ移るか、[color=#ffd866]破線の菱形[/color]で見えますよ。"
+msgstr "As you move the cursor on the graph, a [color=#ffd866]dashed diamond[/color] shows where the branch point will move."
+
+msgctxt "dialogue"
+msgid "アメジストが本の山へ移りましたね。"
+msgstr "See? The amethyst has moved to the books."
+
+msgctxt "dialogue"
+msgid "分岐点とは、[color=#ffd866]二人の歩みがまだ同じだった最後のコミット[/color]。片方を過去へ戻せば、分岐点も過去へ下がるのです。"
+msgstr "The branch point is [color=#ffd866]the last commit where both of you were still walking the same path[/color]. Send one of you into the past, and the branch point moves back too."
+
+msgctxt "dialogue"
+msgid "では、本の山の真上の[color=#ffd866]燭台[/color]まで登って、コミットしてください。"
+msgstr "Now climb to the [color=#ffd866]candlestick[/color] right above the books, and commit there."
+
+msgctxt "dialogue"
+msgid "本の山の真上の[color=#ffd866]燭台[/color]まで登って、コミットしてください。"
+msgstr "Climb to the [color=#ffd866]candlestick[/color] right above the books, and commit there."
+
+msgctxt "dialogue"
+msgid "さあ、[color=#ffd866]Enter[/color]でマージ。分岐点が本の山にあると...？"
+msgstr "Now, merge with [color=#ffd866]Enter[/color]. With the branch point at the books...?"
+
+msgctxt "dialogue"
+msgid "植木鉢の前に出ました。本の山から見て、一人は上へ、もう一人は右へ。それが足されたのです。"
+msgstr "You came out at the flowerpot. Seen from the books, one of you went up and the other went right. Those were added together."
+
+msgctxt "dialogue"
+msgid "もし分岐点が砂時計のままだったら、右への動きは数えられず、燭台の前に出ていたでしょう。"
+msgstr "Had the branch point stayed at the hourglass, the move to the right wouldn't count, and you'd have come out at the candlestick."
+
+msgctxt "dialogue"
+msgid "分岐点が遠い過去にあるほど、遠くへ跳べる。覚えておきなさい。"
+msgstr "The further in the past the branch point lies, the further you can leap. Remember that."
+
+msgctxt "dialogue"
+msgid "これで練習はおしまいです。もう一度、分岐点の練習をしますか？"
+msgstr "That's the end of the practice. Would you like to practice the branch point again?"
+
+msgctxt "dialogue"
+msgid "いいでしょう。もう一度、[color=#ffd866]本の山[/color]の前でコミットしてください。"
+msgstr "Very well. Commit in front of the [color=#ffd866]pile of books[/color] again."
+
+msgctxt "dialogue"
+msgid "では、あとは本編のポーズメニューでも、破線の菱形を見ながら試してみてください。"
+msgstr "Then try it in the pause menu on your journey too, watching the dashed diamond."

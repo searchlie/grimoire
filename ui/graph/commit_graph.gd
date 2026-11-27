@@ -37,6 +37,10 @@ const SELECTED_RING_COLOR := Color(1, 1, 0.4)
 const LCA_COLOR := AMETHYST_COLOR
 const LCA_R := NODE_R + 7.0  ## 菱形の中心から頂点まで
 const LCA_W := 2.0
+## 分岐点の先読み（_add_lca_marker / _update_preview）
+var _lca_cid := -1
+var _preview_cid := -1
+var _preview: Control
 
 const Merge = preload("res://addons/pmap/merge.gd")
 
@@ -305,12 +309,20 @@ func _add_branch_labels() -> void:
 ## ruby と sapphire の分岐点（LCA）のコミットを菱形で囲み、下に「分岐点」と出す。
 ## グラフで片方のブランチを動かすと分岐点も移ることを、目で確かめられるようにする
 func _add_lca_marker() -> void:
+	_lca_cid = -1
+	_preview = null
 	var branches := _store.list_branches()
 	if not (branches.has("ruby") and branches.has("sapphire")):
 		return
 	var cid: int = Merge.find_lca(_store, branches["ruby"], branches["sapphire"])
 	if not _layout.has(cid):
 		return
+	_lca_cid = cid
+	# 選んだコミットへ戻したときの分岐点（破線の菱形と、今の分岐点からの点線）
+	_preview = Control.new()
+	_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_preview.draw.connect(_draw_preview)
+	_canvas.add_child(_preview)
 	var center := _cell_pos(_layout[cid])
 	var marker := Control.new()
 	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -327,6 +339,34 @@ func _add_lca_marker() -> void:
 	_canvas.add_child(label)
 	var label_size := label.get_combined_minimum_size()
 	label.position = center + Vector2(-label_size.x / 2.0, LCA_R + 2)
+
+
+## フォーカス中のコミットへ今のブランチを戻したら、分岐点はどこへ移るか
+func _update_preview() -> void:
+	_preview_cid = -1
+	if _preview == null or not is_instance_valid(_preview):
+		return
+	var branches := _store.list_branches()
+	var other := "sapphire" if _current_branch == "ruby" else "ruby"
+	if _focused_cid >= 0 and branches.has(other) and _focused_cid != branches.get(_current_branch, -1):
+		var cid: int = Merge.find_lca(_store, _focused_cid, branches[other])
+		if cid != _lca_cid and _layout.has(cid):
+			_preview_cid = cid
+	_preview.queue_redraw()
+
+
+func _draw_preview() -> void:
+	if _preview_cid < 0:
+		return
+	var from := _cell_pos(_layout[_lca_cid])
+	var to := _cell_pos(_layout[_preview_cid])
+	var r := LCA_R + 3.0
+	var pts := PackedVector2Array([Vector2(0, -r), Vector2(r, 0), Vector2(0, r), Vector2(-r, 0), Vector2(0, -r)])
+	for i in 4:
+		_preview.draw_dashed_line(to + pts[i], to + pts[i + 1], LCA_COLOR, LCA_W, 4.0)
+	# 今の分岐点から移り先へ（菱形の外から外へ）
+	var dir := (to - from).normalized()
+	_preview.draw_dashed_line(from + dir * (LCA_R + 2.0), to - dir * (r + 2.0), Color(LCA_COLOR, 0.8), LCA_W, 3.0)
 
 
 func _cell_pos(cell: Vector2i) -> Vector2:
@@ -437,6 +477,7 @@ func _on_node_focused(cid: int) -> void:
 	_focused_cid = cid
 	_focus_frame = Engine.get_process_frames()
 	commit_focused.emit(cid)
+	_update_preview()
 	var commit = _store.commits[cid]
 	var heads: Array[String] = []
 	var branches := _store.list_branches()

@@ -131,17 +131,18 @@ func pick_up(player: CharacterBody2D) -> void:
 	_apply()
 
 ## KeyDoor から呼ばれる。target（扉の鍵穴）へ飛んでいって消え、着いたら on_arrived を呼ぶ。
-## from_left なら絵を左右反転し、錠前の左から差し込む（蝶番が右の扉用）
+## from_right（蝶番が右の扉）なら、鍵の先を左に向けて錠前の右から差し込む。そうでなければ左から
 ## 鍵が錠前に着いてから消えるまでの間（秒）
 const USE_HOLD_TIME := 0.2
-## 鍵穴に対する鍵の中心の位置。鍵の先（左端）が鍵穴に刺さるよう右にずらす（from_left では左右逆）
+## 鍵穴に対する鍵の中心の位置。絵は鍵の先が右向きなので、from_right では左右反転して先を左に向け、
+## 先が鍵穴に刺さるよう中心を右にずらす（from_right でなければ左右逆）
 const INSERT_OFFSET := Vector2(6, 0)
 
 func use(target: Vector2, on_arrived: Callable, from_right := false) -> void:
 	state = State.USED
 	_apply()
 	_sprite.visible = true
-	_sprite.flip_h = not from_right
+	_sprite.flip_h = from_right
 	var insert := Vector2(-INSERT_OFFSET.x, INSERT_OFFSET.y) if not from_right else INSERT_OFFSET
 	_tween = create_tween()
 	# スプライトはノードより上に描かれるので、絵そのものが target に重なるところまで飛ばす

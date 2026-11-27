@@ -97,7 +97,6 @@ target_entrance = &"right-down"
 
 [node name="KeyA" parent="." index="4" unique_id=1993957146 instance=ExtResource("3_bp7ff")]
 position = Vector2(407, 89.00001)
-scale = Vector2(1.071, 1.5)
 
 [node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
 position = Vector2(96, 320)

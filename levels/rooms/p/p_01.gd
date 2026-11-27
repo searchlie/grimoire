@@ -1,0 +1,143 @@
+extends Room
+## マージの練習部屋。プレイヤーの操作（分岐・コミット・マージ）を見張り、
+## 段階が進むたびに水晶玉の学院長が自分から次の一言を話す。
+## 前半：砂時計で分岐 → 燭台（真上）と本の山（右）でコミット → マージで植木鉢へ。
+## 後半：砂時計で分岐 → 壺（右上）と本の山でコミット → マージがコンフリクトになる。
+
+## 小物の足元の位置（build_practice_rooms.gd の配置と同じ）
+const HOURGLASS := Vector2(112, 320)
+const CANDLE := Vector2(112, 128)
+const BOOKS := Vector2(336, 320)
+const POT := Vector2(336, 128)
+const JAR := Vector2(208, 192)
+## 小物の前に「いる」とみなす距離（x）。y は床の高さが合っていればよい
+const NEAR_X := 16.0
+const NEAR_Y := 8.0
+## 部屋に入ってから最初に話しかけるまで（部屋の切り替え演出を待つ）
+const INTRO_DELAY := 1.2
+
+const Merge = preload("res://addons/pmap/merge.gd")
+
+enum Step { SPLIT, UP, RIGHT, MERGE, SPLIT2, JAR_BOOKS, CONFLICT, FREE }
+
+## 段階ごとに、↑で話しかけたときにくり返す説明
+const REPEAT := {
+	Step.SPLIT: "p01_split", Step.UP: "p01_up", Step.RIGHT: "p01_right", Step.MERGE: "p01_merge",
+	Step.SPLIT2: "p01_split2", Step.JAR_BOOKS: "p01_jar", Step.CONFLICT: "p01_try", Step.FREE: "p01_free",
+}
+
+var _step := Step.SPLIT
+var _heads := {}
+var _intro_wait := INTRO_DELAY
+var _merge_pressed := false
+
+@onready var _ball: CrystalBall = $CrystalBall
+
+func _ready() -> void:
+	super()
+	_ball.title = REPEAT[_step]
+
+func _main() -> Node:
+	return get_tree().current_scene
+
+func _player() -> CharacterBody2D:
+	return _main().get("player")
+
+func _physics_process(delta: float) -> void:
+	var main := _main()
+	if main == null or not main.has_method("head_commit"):
+		return
+	if _intro_wait > 0.0:
+		_intro_wait -= delta
+		if _intro_wait <= 0.0:
+			_say("p01_intro")
+		return
+	if CrystalBall.talking:
+		return
+	var branches: Dictionary = main.store.list_branches()
+	# マージ（Enter）を押した次のフレームでもブランチが 2 本なら、マージは失敗した
+	if _merge_pressed:
+		_merge_pressed = false
+		if branches.size() == 2:
+			_on_merge_failed()
+			return
+	if Input.is_action_just_pressed("merge_branch") and branches.size() == 2:
+		_merge_pressed = true
+	if branches == _heads:
+		return
+	var was_split := _heads.size() == 2
+	_heads = branches.duplicate()
+	if branches.size() == 2 and not was_split:
+		_on_split()
+	elif branches.size() == 2:
+		_on_commit()
+	elif was_split:
+		_on_merged()
+
+func _on_split() -> void:
+	if _step == Step.SPLIT or _step == Step.SPLIT2:
+		if _near(_lca_pos(), HOURGLASS):
+			_go(Step.UP if _step == Step.SPLIT else Step.JAR_BOOKS)
+		else:
+			_say(REPEAT[_step])
+
+func _on_commit() -> void:
+	var a: Variant = _head_pos("ruby")
+	var b: Variant = _head_pos("sapphire")
+	match _step:
+		Step.UP:
+			if _straight_above(a) or _straight_above(b):
+				_go(Step.RIGHT)
+		Step.RIGHT:
+			if (_straight_above(a) and _near(b, BOOKS)) or (_straight_above(b) and _near(a, BOOKS)):
+				_go(Step.MERGE)
+		Step.JAR_BOOKS:
+			if (_near(a, JAR) and _near(b, BOOKS)) or (_near(b, JAR) and _near(a, BOOKS)):
+				_go(Step.CONFLICT)
+
+func _on_merged() -> void:
+	if _step == Step.MERGE and _near(_player().position, POT):
+		_go(Step.SPLIT2, "p01_done")
+	elif _step in [Step.UP, Step.RIGHT, Step.MERGE]:
+		# 手順の途中で 1 本に戻った（マージ・削除）。分岐からやり直す
+		_go(Step.SPLIT)
+	elif _step in [Step.JAR_BOOKS, Step.CONFLICT]:
+		_go(Step.SPLIT2)
+
+func _on_merge_failed() -> void:
+	if _step == Step.CONFLICT:
+		_go(Step.FREE, "p01_conflict")
+
+## 段階を進め、その段階の説明（または title_）を話す
+func _go(step: Step, title_ := "") -> void:
+	_step = step
+	_ball.title = REPEAT[step]
+	_say(title_ if title_ != "" else REPEAT[step])
+
+func _say(title_: String) -> void:
+	var p := _player()
+	if p != null:
+		_ball.speak(title_, p)
+
+func _head_pos(branch: String) -> Variant:
+	if not _heads.has(branch):
+		return null
+	return _main().commit_local_position(_heads[branch])
+
+func _lca_pos() -> Variant:
+	if _heads.size() != 2:
+		return null
+	var main := _main()
+	var lca: int = Merge.find_lca(main.store, _heads["ruby"], _heads["sapphire"])
+	return main.commit_local_position(lca) if lca >= 0 else null
+
+func _near(pos: Variant, target: Vector2) -> bool:
+	return pos != null and absf(pos.x - target.x) <= NEAR_X and absf(pos.y - target.y) <= NEAR_Y
+
+## 燭台の前で、しかも分岐点の真上（x がずれていない）か。x がずれていると右の移動と矛盾する
+func _straight_above(pos: Variant) -> bool:
+	var lca: Variant = _lca_pos()
+	return _near(pos, CANDLE) and lca != null and absf(pos.x - lca.x) <= POS_TOLERANCE
+
+## main.gd の POS_TOLERANCE と同じ（コミットの吸着の幅）
+const POS_TOLERANCE := 8.0

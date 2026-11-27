@@ -5,8 +5,11 @@
 [ext_resource type="PackedScene" path="res://levels/objects/crystal_ball.tscn" id="ball"]
 [ext_resource type="PackedScene" path="res://levels/objects/key.tscn" id="key"]
 [ext_resource type="PackedScene" path="res://levels/objects/key_door.tscn" id="door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/practice_props.png" id="props"]
+[ext_resource type="Script" path="res://levels/rooms/p/p_01.gd" id="script"]
 
 [node name="P01" instance=ExtResource("base")]
+script = ExtResource("script")
 room_name = "マージの練習"
 
 [node name="TerrainLayer" parent="." index="0"]
@@ -22,47 +25,32 @@ position = Vector2(48, 320)
 position = Vector2(592, 320)
 title = "p01"
 
-[node name="Mark1" type="Label" parent="."]
-offset_left = 96
-offset_top = 264
-offset_right = 128
-offset_bottom = 280
-theme_override_colors/font_color = Color(1, 0.847, 0.4, 1)
-text = "1"
-horizontal_alignment = 1
+[node name="Hourglass" type="Sprite2D" parent="."]
+position = Vector2(112, 304)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
 
-[node name="Mark2" type="Label" parent="."]
-offset_left = 96
-offset_top = 72
-offset_right = 128
-offset_bottom = 88
-theme_override_colors/font_color = Color(1, 0.847, 0.4, 1)
-text = "2"
-horizontal_alignment = 1
+[node name="Candle" type="Sprite2D" parent="."]
+position = Vector2(112, 112)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
 
-[node name="Mark3" type="Label" parent="."]
-offset_left = 320
-offset_top = 264
-offset_right = 352
-offset_bottom = 280
-theme_override_colors/font_color = Color(1, 0.847, 0.4, 1)
-text = "3"
-horizontal_alignment = 1
+[node name="Books" type="Sprite2D" parent="."]
+position = Vector2(336, 304)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
 
-[node name="Mark4" type="Label" parent="."]
-offset_left = 320
-offset_top = 72
-offset_right = 352
-offset_bottom = 88
-theme_override_colors/font_color = Color(1, 0.847, 0.4, 1)
-text = "4"
-horizontal_alignment = 1
+[node name="Pot" type="Sprite2D" parent="."]
+position = Vector2(336, 112)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
 
-[node name="MarkX" type="Label" parent="."]
-offset_left = 192
-offset_top = 136
-offset_right = 224
-offset_bottom = 152
-theme_override_colors/font_color = Color(1, 0.847, 0.4, 1)
-text = "X"
-horizontal_alignment = 1
+[node name="Jar" type="Sprite2D" parent="."]
+position = Vector2(208, 176)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)

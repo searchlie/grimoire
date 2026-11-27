@@ -41,6 +41,8 @@ static var talking := false
 var _player: CharacterBody2D
 var _talking := false
 var _balloon: Node
+## speak で、近くにいないプレイヤーに話しかけている
+var _remote := false
 
 @onready var _hint: Hint = $Hint
 
@@ -68,7 +70,15 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("move_up"):
 		_start_talk()
 
-func _start_talk() -> void:
+## 近くにいなくても、学院長のほうから title_ の会話を始める（練習部屋の段階ごとの説明）
+func speak(title_: String, player: CharacterBody2D) -> void:
+	if _talking or talking:
+		return
+	_remote = _player == null
+	_player = player
+	_start_talk(title_)
+
+func _start_talk(forced_title := "") -> void:
 	_talking = true
 	talking = true
 	_hint.visible = false
@@ -79,7 +89,7 @@ func _start_talk() -> void:
 	var branch = get_tree().current_scene.get("current_branch")
 	var talks := _count_talk()
 	var states := [{"branched": branch != null and branch != "amethyst", "talks": talks}]
-	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, _pick_title(talks), states)
+	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, forced_title if forced_title != "" else _pick_title(talks), states)
 	var balloon: Control = _balloon.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()
 	balloon.theme.default_font_size = BALLOON_FONT_SIZE
@@ -184,6 +194,12 @@ func _on_dialogue_ended(resource: DialogueResource) -> void:
 	if is_instance_valid(_player):
 		_player.set_physics_process(true)
 		_hint.visible = true
+	# 遠くから話しかけたなら、近くにいないことに戻す
+	if _remote:
+		_remote = false
+		if is_instance_valid(_player) and not overlaps_body(_player):
+			_player = null
+			_hint.visible = false
 
 func _exit_tree() -> void:
 	# 会話中に部屋ごと消えても、操作が止まったままにならないようにする

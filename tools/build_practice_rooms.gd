@@ -28,9 +28,11 @@ const ROOMS := [
 		"entrances": {"left": Vector2(48, 320)},
 		"exits": [],
 		"ball": Vector2(592, 320), "title": "p01",
-		# 目印（足元の位置）。1 = 分岐、2 = 真上でコミット、3 = 右でコミット、4 = マージ先、X = コンフリクトになる場所
-		"marks": {"1": Vector2(112, 320), "2": Vector2(112, 128), "3": Vector2(336, 320),
-			"4": Vector2(336, 128), "X": Vector2(208, 192)},
+		"script": "res://levels/rooms/p/p_01.gd",
+		# 目印の小物（足元の位置）。practice_props.png の何番目の絵か
+		# 砂時計 = 分岐、燭台 = 真上でコミット、本の山 = 右でコミット、植木鉢 = マージ先、壺 = コンフリクトになる場所
+		"props": {"Hourglass": [0, Vector2(112, 320)], "Candle": [1, Vector2(112, 128)],
+			"Books": [2, Vector2(336, 320)], "Pot": [3, Vector2(336, 128)], "Jar": [4, Vector2(208, 192)]},
 	},
 ]
 
@@ -78,7 +80,13 @@ func _build(r: Dictionary) -> void:
 	for id in ext:
 		out.append('[ext_resource type="PackedScene" path="%s" id="%s"]' % [ext[id], id])
 	out.append("")
+	if r.has("props"):
+		out.insert(out.size() - 1, '[ext_resource type="Texture2D" path="res://assets/sprites/practice_props.png" id="props"]')
+	if r.has("script"):
+		out.insert(out.size() - 1, '[ext_resource type="Script" path="%s" id="script"]' % r.script)
 	out.append('[node name="%s" instance=ExtResource("base")]' % room.name)
+	if r.has("script"):
+		out.append('script = ExtResource("script")')
 	out.append('room_name = "%s"
 ' % r.name)
 	out.append('[node name="TerrainLayer" parent="." index="0"]')
@@ -102,18 +110,15 @@ func _build(r: Dictionary) -> void:
 	out.append('position = %s' % var_to_str(r.ball))
 	out.append('title = "%s"
 ' % r.title)
-	var marks: Dictionary = r.get("marks", {})
-	for m in marks:
-		# 足元から頭の上（40px）に文字を出す。幅 32 の中央揃え
-		out.append('[node name="Mark%s" type="Label" parent="."]' % m)
-		out.append('offset_left = %d' % (marks[m].x - 16))
-		out.append('offset_top = %d' % (marks[m].y - 56))
-		out.append('offset_right = %d' % (marks[m].x + 16))
-		out.append('offset_bottom = %d' % (marks[m].y - 40))
-		out.append('theme_override_colors/font_color = Color(1, 0.847, 0.4, 1)')
-		out.append('text = "%s"' % m)
-		out.append('horizontal_alignment = 1
-')
+	var props: Dictionary = r.get("props", {})
+	for n in props:
+		# 32x32 の絵の下端を足元に合わせる
+		out.append('[node name="%s" type="Sprite2D" parent="."]' % n)
+		out.append('position = %s' % var_to_str(props[n][1] - Vector2(0, 16)))
+		out.append('texture = ExtResource("props")')
+		out.append('region_enabled = true')
+		out.append('region_rect = Rect2(%d, 0, 32, 32)
+' % (props[n][0] * 32))
 	var keys: Array = r.get("keys", [])
 	for i in keys.size():
 		out.append('[node name="Key%s" parent="." instance=ExtResource("key")]' % ["A", "B"][i])

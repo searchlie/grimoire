@@ -44,7 +44,10 @@ No license is granted to reuse, modify, or redistribute the code or assets in th
 | フォント alagard（`alagard.ttf`） | Hewett Tsoi https://www.dafont.com/alagard.font | 無料（作者メモ "Give credit if used. That's it."） | ○（制限の記載なし） | 記載なし | 確認済み。作者表記が条件 → クレジットに記載 |
 | タイトルロゴの字形（`assets/title/title_logo.png`） | フォント Super Bubble（fsuarez913） https://www.dafont.com/super-bubble.font を元に Aseprite で描き起こし | 無料（作者メモ "Free for personal use & commercial use."） | ○ | `.ttf` は同梱しない | 確認済み（2026-11-27）。pngtree 由来の旧ロゴから差し替え。作り方は `assets/title/src/title_logo_notes.md` |
 | Dialogue Manager（`addons/dialogue_manager/`） | Nathan Hoad | MIT（`addons/dialogue_manager/LICENSE` を同梱） | ○ | ○ | 確認済み |
-| 効果音（`assets/sfx/*.wav`） | 自作（`tools/gen_sfx.py` で合成） | 自作 | ○ | ○ | 出どころ不明のフリー音源 mp3 3 つ（シャッター・ブザー・巻き戻し）は 2026-11-27 に合成音へ差し替え |
+| 効果音（`assets/sfx/*.wav` のうち下の 3 つ以外） | 自作（`tools/gen_sfx.py` で合成） | 自作 | ○ | ○ | 確認済み |
+| 効果音 `shutter.wav`（コミット） | freesound「nikonf4」Heigh-hoo https://freesound.org/people/Heigh-hoo/sounds/16071/ （0.36 秒から 0.43 秒を切り出し、+7dB） | CC0 1.0 | ○ | ○ | 確認済み（2026-11-27）。出どころ不明の mp3 から差し替え |
+| 効果音 `buzzer.wav`（コンフリクト） | freesound「acess denied buzz」Jacco18 https://freesound.org/people/Jacco18/sounds/419023/ （+17dB） | CC0 1.0 | ○ | ○ | 確認済み（2026-11-27）。出どころ不明の mp3 から差し替え |
+| 効果音 `rewind.wav`（巻き戻し） | freesound「Rewind Short.wav」LuKaiX https://freesound.org/people/LuKaiX/sounds/700527/ （音程を変えずに 4 倍速） | CC0 1.0 | ○ | ○ | 確認済み（2026-11-27）。出どころ不明の mp3 から差し替え |
 | 音楽（`assets/bgm/*.ogg`） | ACE-Step 1.5 で生成 | 自作（生成） | ○（自作分） | ○ | 生成モデルの規約は商品化の前に確認 |
 | 自作スプライト・スチル（ComfyUI 生成分を含む） | 自作 | 自作 | ○（自作分） | ○ | 生成に使ったモデルの規約は商品化の前に確認 |
 

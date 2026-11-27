@@ -29,6 +29,7 @@ except for the third-party materials listed below, which remain under their own 
 | フォント Righteous | Astigmatic | SIL OFL 1.1（`assets/fonts/OFL_righteous.txt`） |
 | フォント alagard | Hewett Tsoi | フリー（作者表記が条件） |
 | タイトルロゴの字形の元 — Super Bubble（フォントファイルは同梱しない） | fsuarez913 | フリー（商用可） |
+| 効果音 `shutter.wav` / `buzzer.wav` / `rewind.wav`（freesound） | Heigh-hoo / Jacco18 / LuKaiX | CC0 1.0 |
 | Dialogue Manager（`addons/dialogue_manager/`） | Nathan Hoad | MIT（同梱の `LICENSE`） |
 
 台帳（出どころと確認日）は [docs/commercial-license-note.md](docs/commercial-license-note.md)。

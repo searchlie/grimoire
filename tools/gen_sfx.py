@@ -292,68 +292,6 @@ def criss_cross():
 		buf[n - fade + i] *= 1.0 - i / fade
 	return buf
 
-# コミット：カメラのシャッター（明るいノイズのカチッ 2 回、0.43 秒）
-SHUTTER_CLICKS = (0.0, 0.18)
-def shutter():
-	import random
-	rnd = random.Random(21)
-	n = int(0.43 * RATE)
-	buf = [0.0] * n
-	for k, t0 in enumerate(SHUTTER_CLICKS):
-		start = int(t0 * RATE)
-		dur = 0.09 if k == 0 else 0.06
-		m = int(dur * RATE)
-		prev = 0.0
-		for i in range(m):
-			if start + i >= n:
-				break
-			t = i / RATE
-			w = rnd.uniform(-1, 1)
-			hp = w - prev  # 1 次差分で高域寄りのカシャッとしたノイズにする
-			prev = w
-			env = math.exp(-t / (dur * 0.25))
-			# 機構の「コッ」という短い芯
-			body = math.sin(2 * math.pi * 1800 * t) * math.exp(-t / 0.008)
-			buf[start + i] += (0.5 * hp + 0.35 * body) * env * (1.0 if k == 0 else 0.7)
-	return buf
-
-
-# コンフリクト：ブザー（約 680Hz の矩形寄りの音、0.2 秒）
-BUZZ_FREQ = 680
-def buzzer():
-	d = 0.2
-	n = int(d * RATE)
-	out = []
-	for i in range(n):
-		t = i / RATE
-		s = sum(math.sin(2 * math.pi * BUZZ_FREQ * k * t) / k for k in (1, 3, 5, 7))
-		env = min(t / 0.005, 1.0) * min((d - t) / 0.03, 1.0)
-		out.append(math.tanh(1.5 * s) * env * 0.4)
-	return out
-
-
-# 巻き戻し：テープの早戻し（だんだん大きく明るくなるノイズ、0.35 秒。最後は短いフェード）
-def rewind():
-	import random
-	rnd = random.Random(31)
-	d = 0.35
-	n = int(d * RATE)
-	out = []
-	lp = 0.0
-	for i in range(n):
-		t = i / RATE
-		x = t / d
-		# 低域通過の係数を上げていき、こもった音から明るい音へ
-		a = 0.08 + 0.7 * x ** 1.5
-		lp += a * (rnd.uniform(-1, 1) - lp)
-		# 早戻しの「キュルキュル」：上がっていく音程を少し混ぜる
-		ph = 2 * math.pi * (400 * t + 2600 * t * t)
-		s = lp + 0.15 * math.sin(ph) * x
-		env = min(t / 0.03, 1.0) * (0.2 + 0.8 * x) * min((d - t) / 0.04, 1.0)
-		out.append(s * env)
-	return out
-
-
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())
@@ -366,6 +304,3 @@ if __name__ == "__main__":
 	write("glass_shatter.wav", glass_shatter())
 	write("delete_buzz.wav", delete_buzz())
 	write("criss_cross.wav", criss_cross())
-	write("shutter.wav", shutter())
-	write("buzzer.wav", buzzer())
-	write("rewind.wav", rewind())

@@ -28,6 +28,9 @@ const ROOMS := [
 		"entrances": {"left": Vector2(48, 320)},
 		"exits": [],
 		"ball": Vector2(592, 320), "title": "p01",
+		# 目印（足元の位置）。1 = 分岐、2 = 真上でコミット、3 = 右でコミット、4 = マージ先、X = コンフリクトになる場所
+		"marks": {"1": Vector2(112, 320), "2": Vector2(112, 128), "3": Vector2(336, 320),
+			"4": Vector2(336, 128), "X": Vector2(208, 192)},
 	},
 ]
 
@@ -60,7 +63,11 @@ func _build(r: Dictionary) -> void:
 			else:
 				back.append(Vector2i(x, y))
 				if ch == "-":
-					deco.set_cell(Vector2i(x, y), 2, Vector2i(5, 1))
+					# すり抜け足場は 2:1（左端）・3:1（中）・5:1（右端）をつなげる
+					var left: bool = x == 0 or map[y][x - 1] != "-"
+					var right: bool = x == 19 or map[y][x + 1] != "-"
+					var ax := 2 if left else (5 if right else 3)
+					deco.set_cell(Vector2i(x, y), 2, Vector2i(ax, 1))
 	terrain.set_cells_terrain_connect(solid, 0, 0)
 	# 空きのマスは奥の壁（terrain 1、当たり判定なし）
 	terrain.set_cells_terrain_connect(back, 0, 1)
@@ -95,6 +102,18 @@ func _build(r: Dictionary) -> void:
 	out.append('position = %s' % var_to_str(r.ball))
 	out.append('title = "%s"
 ' % r.title)
+	var marks: Dictionary = r.get("marks", {})
+	for m in marks:
+		# 足元から頭の上（40px）に文字を出す。幅 32 の中央揃え
+		out.append('[node name="Mark%s" type="Label" parent="."]' % m)
+		out.append('offset_left = %d' % (marks[m].x - 16))
+		out.append('offset_top = %d' % (marks[m].y - 56))
+		out.append('offset_right = %d' % (marks[m].x + 16))
+		out.append('offset_bottom = %d' % (marks[m].y - 40))
+		out.append('theme_override_colors/font_color = Color(1, 0.847, 0.4, 1)')
+		out.append('text = "%s"' % m)
+		out.append('horizontal_alignment = 1
+')
 	var keys: Array = r.get("keys", [])
 	for i in keys.size():
 		out.append('[node name="Key%s" parent="." instance=ExtResource("key")]' % ["A", "B"][i])

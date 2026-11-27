@@ -48,6 +48,11 @@ var _everetta_base_y := 0.0
 var _dot_levels: Array[float] = [0.0, 0.0, 0.0, 0.0]
 var _intro: Tween
 var _intro_done := false
+## セーブがあるときに Start を選ぶと出す確認（null なら出していない）
+var _confirm: Control
+## 確認の選択肢（0 = はい、1 = いいえ）と、選んでいる番号
+var _confirm_items: Array[Label] = []
+var _confirm_index := 1
 
 
 func _ready() -> void:
@@ -74,6 +79,10 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _confirm:
+		_confirm_input(event)
+		get_viewport().set_input_as_handled()
+		return
 	if not _intro_done:
 		if event.is_pressed() and not event.is_echo():
 			_skip_intro()
@@ -107,7 +116,10 @@ func _activate() -> void:
 		"Continue":
 			_continue_game()
 		"Start":
-			_start_game()
+			if FileAccess.file_exists(SAVE_PATH):
+				_open_confirm()
+			else:
+				_start_game()
 		"Credits":
 			# クレジットも DotGothic16 で出すので、本編と同じく文字キャッシュを捨ててから移る
 			_reset_game_font_cache()
@@ -135,6 +147,72 @@ func _continue_game() -> void:
 	tree.root.add_child(main)
 	tree.current_scene = main
 	queue_free()
+
+
+## 「セーブを消して最初から始めるか」の確認を出す。初期の選択は「いいえ」（誤って消さないように）。
+## 文は日本語も出すので DotGothic16（既定のフォント）で書く。本編へ移る前に文字キャッシュを捨てるので、ここで使っても構わない
+func _open_confirm() -> void:
+	_confirm = ColorRect.new()
+	(_confirm as ColorRect).color = Color(0, 0, 0, 0.6)
+	_confirm.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_confirm)
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#1b0d30")
+	style.border_color = COLOR_SELECTED
+	style.set_border_width_all(2)
+	style.set_content_margin_all(16)
+	panel.add_theme_stylebox_override("panel", style)
+	_confirm.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 16)
+	panel.add_child(box)
+	var msg := Label.new()
+	msg.text = tr("セーブデータを消して、最初から始めますか？")
+	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(msg)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 48)
+	box.add_child(row)
+	_confirm_items = []
+	for t in ["はい", "いいえ"]:
+		var l := Label.new()
+		l.text = tr(t)
+		row.add_child(l)
+		_confirm_items.append(l)
+	_confirm_index = 1
+	_refresh_confirm()
+	# 大きさが決まってから画面の中央に置く
+	panel.reset_size()
+	panel.position = ((Vector2(640, 352) - panel.get_combined_minimum_size()) / 2.0).round()
+
+
+func _refresh_confirm() -> void:
+	for i in _confirm_items.size():
+		var selected := i == _confirm_index
+		_confirm_items[i].add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
+		_confirm_items[i].text = ("▶ " if selected else "　") + tr(["はい", "いいえ"][i])
+
+
+func _confirm_input(event: InputEvent) -> void:
+	if event.is_action_pressed("move_left") or event.is_action_pressed("ui_left") 			or event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
+		_confirm_index = 1 - _confirm_index
+		_refresh_confirm()
+	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("jump"):
+		var yes := _confirm_index == 0
+		_close_confirm()
+		if yes:
+			DirAccess.remove_absolute(SAVE_PATH)
+			_start_game()
+	elif event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		_close_confirm()
+
+
+func _close_confirm() -> void:
+	_confirm.queue_free()
+	_confirm = null
+	_confirm_items = []
 
 
 ## 本編のフォント（DotGothic16）の 16px の文字キャッシュを捨てる。

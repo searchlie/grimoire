@@ -508,3 +508,12 @@ msgstr "picked up the key"
 
 msgid "宝箱を開けた"
 msgstr "opened the chest"
+
+msgid "セーブデータを消して、最初から始めますか？"
+msgstr "Delete your save data and start over?"
+
+msgid "はい"
+msgstr "Yes"
+
+msgid "いいえ"
+msgstr "No"

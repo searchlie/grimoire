@@ -69,6 +69,13 @@ var criss_cross_sound: AudioStreamPlayer
 ## 最初に入る部屋と入口
 @export_file("*.tscn") var start_room := "res://levels/rooms/a/a_01.tscn"
 @export var start_entrance: StringName = &"start"
+## セーブデータ（コミットグラフ）の保存先。タイトル画面の「Continue」で読む
+const SAVE_PATH := "user://save.json"
+## コミットグラフを保存するファイル。空なら保存しない（テストや sandbox がプレイヤーのセーブを上書きしないように）。
+## オープニングとタイトル画面が、木に入れる前に SAVE_PATH を入れる
+var save_path := ""
+## true なら start_room ではなく save_path のセーブから再開する（木に入れる前に決める）
+var resume := false
 ## 全部屋の状態の作業ツリー（仕様 項目12・14）。キーは "<部屋名>/<ノード名の snake_case>"（例 "a_02/breakable_floor_2"）。
 ## 今いる部屋のノードの状態は退室時・コミット時にここへ書き込む。未コミットの変更も残る。
 ## コミット履歴（store）はワールドで 1 つ。部屋ごとには持たない
@@ -138,7 +145,40 @@ func _ready() -> void:
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
-	enter_room(start_room, start_entrance)
+	if not (resume and _resume()):
+		enter_room(start_room, start_entrance)
+
+## セーブから再開する。作業ツリーとカレントブランチは保存しないので、
+## ruby（無ければ amethyst）の先頭のコミットに reset したのと同じ状態で始める
+func _resume() -> bool:
+	var res := Store.load(save_path)
+	if not res.ok:
+		push_warning("セーブを読めないので最初から始める: " + str(res.error))
+		return false
+	var loaded: Store = res.value
+	var branches := loaded.list_branches()
+	var branch := "ruby" if branches.has("ruby") else AMETHYST
+	if not branches.has(branch):
+		push_warning("セーブに ruby も amethyst も無いので最初から始める")
+		return false
+	store = loaded
+	current_branch = branch
+	var pm: Variant = store.checkout(current_branch).value
+	_load_room(Room.path_for_name(pm.get_value(PLAYER_ROOM)), false)
+	_checkout(pm)
+	_restore_markers()
+	refresh_marker(current_branch)
+	_refresh_lca_links()
+	_apply_branch_color(false)
+	return true
+
+## コミットグラフをセーブに書き出す。store を変えた操作の後に呼ぶ（作業ツリーは保存しない）
+func persist_store() -> void:
+	if save_path.is_empty():
+		return
+	var res := store.save(save_path)
+	if not res.ok:
+		push_warning("セーブに失敗: " + str(res.error))
 
 ## 部屋に入る。履歴はワールドで 1 つなので、部屋を入れ替えて入口に立つだけ。入室時にはコミットしない（仕様 項目12）。
 ## 立ち位置は未コミットの変更になる。ゲーム開始時だけ最初のコミット（git init）を作る
@@ -510,6 +550,7 @@ func first_commit(branch:String) -> int:
 	data.merge(_room_state())
 	var id :int = store.add_commit(data, [], "First commit")
 	store.create_branch(branch, id)
+	persist_store()
 	return id
 
 ## kind はコミットメッセージの種類（"save" = C、"split" = Shift での分岐）
@@ -523,6 +564,7 @@ func quick_save(branch:String, kind := "save", flash := true)->int:
 	var id :int = store.add_commit(data, [head], CommitMessage.encode(kind, _describe_changes(head, data)))
 	store.update_branch(branch, id)
 	_refresh_lca_links()
+	persist_store()
 	return id
 
 ## 親コミットからの変化を、コミットメッセージに書く原文の列に（物の変化が先、移動が後）
@@ -690,6 +732,7 @@ func reset_to(cid: int) -> void:
 		push_error(res.error)
 		return
 	store.update_branch(current_branch, cid)
+	persist_store()
 	rewind_effect()
 	_checkout(res.value)
 	refresh_marker(current_branch)
@@ -754,6 +797,7 @@ func switch_branch() -> void:
 		store.rename_branch(AMETHYST, "ruby")
 		_rename_marker(AMETHYST, "ruby")
 		store.create_branch("sapphire", id)
+		persist_store()
 		refresh_marker("sapphire")
 		_refresh_lca_links()
 		# 紫が赤と青に割れ、赤はゴーストとして残る
@@ -831,6 +875,7 @@ func delete_other_branch() -> void:
 	clear_marker(another_branch)
 	store.delete_branch(another_branch)
 	store.rename_branch(current_branch, AMETHYST)
+	persist_store()
 	_rename_marker(current_branch, AMETHYST)
 	current_branch = AMETHYST
 	_fade_lca_links()
@@ -950,6 +995,7 @@ func merge_branch() -> void:
 		store.delete_branch(another_branch)
 		# 1 本に戻ったので amethyst に改名する
 		store.rename_branch(current_branch, AMETHYST)
+		persist_store()
 		_rename_marker(current_branch, AMETHYST)
 		current_branch = AMETHYST
 		_apply_branch_color(true)

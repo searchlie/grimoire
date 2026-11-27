@@ -13,6 +13,10 @@ extends Control
 
 ## 「Start」で始めるシーン（オープニング）。最初の部屋は、オープニングの start_room で決める
 @export_file("*.tscn") var opening_scene := "res://ui/opening/opening.tscn"
+## 「Continue」で始めるシーン（セーブから再開する）
+@export_file("*.tscn") var game_scene := "res://main/main.tscn"
+## セーブの場所（main.gd の SAVE_PATH と同じ）
+const SAVE_PATH := "user://save.json"
 ## 「Credits」で開くシーン
 @export_file("*.tscn") var credits_scene := "res://ui/credits/credits.tscn"
 
@@ -30,7 +34,8 @@ const DOT_STEP := 0.28
 const FLOAT_AMPLITUDE := 2.0
 const FLOAT_PERIOD := 3.2
 
-@onready var _items: Array[Label] = [$Menu/Start, $Menu/Credits, $Menu/Quit, $Menu/Language]
+## セーブが無いときは Continue を隠し、選べる項目からも外す（_ready で決める）
+@onready var _items: Array[Label] = [$Menu/Continue, $Menu/Start, $Menu/Credits, $Menu/Quit, $Menu/Language]
 @onready var _everetta: TextureRect = $Everetta
 @onready var _glow: Control = $LogoGlow
 @onready var _fade: ColorRect = $Fade
@@ -47,6 +52,11 @@ var _intro_done := false
 
 func _ready() -> void:
 	_everetta_base_y = _everetta.position.y
+	var can_continue := FileAccess.file_exists(SAVE_PATH)
+	$Menu/Continue.visible = can_continue
+	if not can_continue:
+		_items.erase($Menu/Continue)
+	_index = clampi(_index, 0, _items.size() - 1)
 	_glow.draw.connect(_draw_glow)
 	var lang: Label = $Menu/Language
 	lang.draw.connect(_draw_lang_arrows.bind(lang))
@@ -94,6 +104,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _activate() -> void:
 	_last_index = _index
 	match _items[_index].name:
+		"Continue":
+			_continue_game()
 		"Start":
 			_start_game()
 		"Credits":
@@ -111,6 +123,18 @@ func _activate() -> void:
 func _start_game() -> void:
 	_reset_game_font_cache()
 	get_tree().change_scene_to_file(opening_scene)
+
+
+## セーブから再開する。オープニングは飛ばし、main をセーブのコミットから始める
+func _continue_game() -> void:
+	_reset_game_font_cache()
+	var main: Node = load(game_scene).instantiate()
+	main.save_path = SAVE_PATH
+	main.resume = true
+	var tree := get_tree()
+	tree.root.add_child(main)
+	tree.current_scene = main
+	queue_free()
 
 
 ## 本編のフォント（DotGothic16）の 16px の文字キャッシュを捨てる。

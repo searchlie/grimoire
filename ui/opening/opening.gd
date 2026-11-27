@@ -147,6 +147,7 @@ func _start_game() -> void:
 	var main: Node = load(game_scene).instantiate()
 	main.start_room = start_room
 	main.start_entrance = start_entrance
+	main.save_path = main.SAVE_PATH
 	var tree := get_tree()
 	tree.root.add_child(main)
 	tree.current_scene = main

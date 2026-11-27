@@ -94,6 +94,7 @@ func _level_to_local(main: Node, level_pos: Vector2) -> Vector2:
 
 func _on_gc_requested() -> void:
 	get_tree().current_scene.store.gc()
+	get_tree().current_scene.persist_store()
 	_refresh_graph()
 
 

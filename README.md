@@ -9,6 +9,8 @@ GitHub Game Off 2026 提出用、Godot（4.6想定）の1画面パズルプラ�
 
 ポーズメニューのグラフで過去のコミットを選ぶと、現在のブランチの先頭がそのコミットへ戻る（`git reset --hard` 相当）。戻ったことで置き去りになったコミットは半透明でグラフに残り、選べば再びそこへ戻れる。置き去りのコミットは GC ボタンでまとめて削除できる。詳しい仕様は [docs/commit_graph.md](docs/commit_graph.md)。
 
+コミットグラフは、変わるたびに `user://save.json` へ保存する（Web 版はブラウザの IndexedDB）。タイトル画面の Continue で、ruby（無ければ amethyst）の先頭のコミットから再開する。作業ツリーとカレントブランチは保存しない。形式の `version` が違うセーブは読まずに最初から始める。
+
 セーブ状態のバージョン管理は **pmap**（`addons/pmap/`）で行う。Python の `persistent_map` を移植した HAMT ベースの不変辞書 + コミットグラフで、純 GDScript のためネイティブビルドは不要。
 
 （経緯: 当初は libgit2 をラップした C++ GDExtension `MyGitClass` で実装していたが、pmap に置き換えて削除済み。）

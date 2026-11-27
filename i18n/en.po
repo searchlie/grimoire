@@ -517,3 +517,80 @@ msgstr "Yes"
 
 msgid "いいえ"
 msgstr "No"
+
+# --- p01（マージの練習部屋） ---
+msgctxt "dialogue"
+msgid "おや、ここは...マージの練習にちょうどよさそうな部屋ですね。少し寄り道していきましょう。"
+msgstr "Oh, this room looks just right for practicing merges. Let's take a little detour."
+
+msgctxt "dialogue"
+msgid "まず、床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "First, stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "Stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "いいですね。では片方のあなたは、足場を登って、砂時計の真上にある[color=#ffd866]燭台[/color]の前へ。そこで[color=#ffd866]C[/color]を押してコミットです。"
+msgstr "Good. Now, one of you, climb the platforms to the [color=#ffd866]candlestick[/color] right above the hourglass. Press [color=#ffd866]C[/color] there to commit."
+
+msgctxt "dialogue"
+msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、左の[color=#ffd866]本の山[/color]の前へ。そこでもコミットしてください。"
+msgstr "Next, press [color=#ffd866]Shift[/color] to switch to the other you, and go to the [color=#ffd866]stack of books[/color] on the left. Commit there too."
+
+msgctxt "dialogue"
+msgid "さあ、[color=#ffd866]Enter[/color]でマージ。燭台の「上へ」と本の山の「左へ」が足されると...？"
+msgstr "Now, press [color=#ffd866]Enter[/color] to merge. When the candlestick's \"up\" and the books' \"left\" are added together...?"
+
+msgctxt "dialogue"
+msgid "ほら、[color=#ffd866]植木鉢[/color]の前に出ました。二人の動きが足されたのです。"
+msgstr "See, you came out in front of the [color=#ffd866]flower pot[/color]. The two moves were added together."
+
+msgctxt "dialogue"
+msgid "今度は、わざと失敗してみましょう。もう一度、[color=#ffd866]砂時計[/color]の前で分かれてください。"
+msgstr "This time, let's fail on purpose. Split again in front of the [color=#ffd866]hourglass[/color]."
+
+msgctxt "dialogue"
+msgid "もう一度、[color=#ffd866]砂時計[/color]の前で分かれてください。"
+msgstr "Split again in front of the [color=#ffd866]hourglass[/color]."
+
+msgctxt "dialogue"
+msgid "今度は燭台ではなく、[color=#ffd866]ひびの入った壺[/color]の前でコミットしてください。もう一人は、さっきと同じ[color=#ffd866]本の山[/color]の前で。"
+msgstr "This time, commit in front of the [color=#ffd866]cracked jar[/color] instead of the candlestick. The other you, at the same [color=#ffd866]stack of books[/color] as before."
+
+msgctxt "dialogue"
+msgid "では、マージしてみてください。"
+msgstr "Now, try merging."
+
+msgctxt "dialogue"
+msgid "...矛盾（コンフリクト）です。壺は砂時計から見て、上だけでなく左にもずれています。本の山も左。"
+msgstr "...A contradiction (a conflict). Seen from the hourglass, the jar is not only up but also to the left. The books are to the left too."
+
+msgctxt "dialogue"
+msgid "二人とも「左へ」動いたので、魔導書にはどちらの左を採ればいいか決められないのです。"
+msgstr "You both moved \"left\", so the grimoire can't decide whose left to take."
+
+msgctxt "dialogue"
+msgid "マージできるのは、二人が[color=#ffd866]別々の向きにだけ[/color]動いたとき。そのときは、アメジストから二人の幻影へ魔力の線が見えます。"
+msgstr "A merge works only when the two of you moved [color=#ffd866]in different directions only[/color]. Then you can see lines of magic from the amethyst to your two phantoms."
+
+msgctxt "dialogue"
+msgid "位置だけではありません。拾った鍵や開けた扉も、同じように比べられます。"
+msgstr "It's not just positions. Keys you picked up and doors you opened are compared the same way."
+
+msgctxt "dialogue"
+msgid "片方の並行世界だけで変わったことなら、マージすると両方の変化が合わさります。でも、二人が同じものを別々に変えていたら...やはり矛盾になるのです。"
+msgstr "If something changed in only one parallel world, merging combines both changes. But if you both changed the same thing differently... that is a contradiction too."
+
+msgctxt "dialogue"
+msgid "これで練習はおしまいです。もう一度、マージの練習をしますか？"
+msgstr "That's the end of the practice. Would you like to practice merging once more?"
+
+msgctxt "dialogue"
+msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の前で、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "Very well. Once more, stand in front of the [color=#ffd866]hourglass[/color] and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "では、あとは自由に、いろいろな場所で試してみてください。"
+msgstr "Then feel free to try it in all sorts of places."

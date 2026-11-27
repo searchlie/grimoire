@@ -41,6 +41,8 @@ static var talking := false
 var _player: CharacterBody2D
 var _talking := false
 var _balloon: Node
+## 台詞から読み書きできる追加の状態（練習部屋が自分を入れ、do で呼ばせる）
+var extra_states: Array = []
 ## speak で、近くにいないプレイヤーに話しかけている
 var _remote := false
 
@@ -88,7 +90,7 @@ func _start_talk(forced_title := "") -> void:
 	# 台詞の if で使う状態（branched = 分岐中＝紫以外のブランチにいる、talks = この部屋で前に話しかけた回数）
 	var branch = get_tree().current_scene.get("current_branch")
 	var talks := _count_talk()
-	var states := [{"branched": branch != null and branch != "amethyst", "talks": talks}]
+	var states := [{"branched": branch != null and branch != "amethyst", "talks": talks}] + extra_states
 	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, forced_title if forced_title != "" else _pick_title(talks), states)
 	var balloon: Control = _balloon.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()

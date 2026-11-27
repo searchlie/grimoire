@@ -2,6 +2,7 @@ extends SceneTree
 ## マージ練習部屋（p_01〜p_03）を作る。地形は文字の図から作る（# = 壁、. = 空き、- = すり抜け足場）。
 ## 実行: Godot --headless --path . -s tools/build_practice_rooms.gd
 ## 作り直すと部屋の .tscn は上書きされる（エディタで手を入れたら、この図にも反映すること）
+## 注意：p_01 はその後エディタで出口・入口・小物の配置を変えたので、この図とは合っていない。実行すると変更が消える
 
 const BASE := "res://levels/room.tscn"
 const EXIT := "res://levels/objects/room_exit.tscn"

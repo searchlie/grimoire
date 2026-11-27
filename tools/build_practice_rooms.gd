@@ -2,7 +2,7 @@ extends SceneTree
 ## マージ練習部屋（p_01〜p_03）を作る。地形は文字の図から作る（# = 壁、. = 空き、- = すり抜け足場）。
 ## 実行: Godot --headless --path . -s tools/build_practice_rooms.gd
 ## 作り直すと部屋の .tscn は上書きされる（エディタで手を入れたら、この図にも反映すること）
-## 注意：p_01 はその後エディタで出口・入口・小物の配置を変えたので、この図とは合っていない。実行すると変更が消える
+## 注意：p_01 はその後エディタで出口・入口・小物の配置を変えたので、この図とは合っていない（skip にしてある。外すと変更が消える）
 
 const BASE := "res://levels/room.tscn"
 const EXIT := "res://levels/objects/room_exit.tscn"
@@ -12,7 +12,7 @@ const KEY_DOOR := "res://levels/objects/key_door.tscn"
 
 const ROOMS := [
 	{
-		"file": "p_01", "name": "マージの練習",
+		"file": "p_01", "name": "マージの練習", "skip": true,
 		"map": [
 			"####################",
 			"#..................#",
@@ -35,11 +35,38 @@ const ROOMS := [
 		"props": {"Hourglass": [0, Vector2(112, 320)], "Candle": [1, Vector2(112, 128)],
 			"Books": [2, Vector2(336, 320)], "Pot": [3, Vector2(336, 128)], "Jar": [4, Vector2(208, 192)]},
 	},
+	{
+		# 分岐点の練習：コミットツリーと同じ形の部屋。左の A で上下に分かれ、上の B・下の C でまた分かれて、右端は通路 4 本。
+		# 段差はどれも 3 マス（96px > ジャンプの高さ約 81px）なので、分かれた先から歩いて戻れない（通路 4 だけは 1 マス）。
+		# 通路 4 の右端が出口（つなぎ先はエディタで設定する）
+		"file": "p_02", "name": "分岐点の練習",
+		"map": [
+			"####################",
+			"...................#",
+			"#####.#####.########",
+			"#####.#####........#",
+			"#####.#####........#",
+			"#####.##############",
+			"#####..............#",
+			"#####..............#",
+			"###########.########",
+			"###########.........",
+			"####################",
+		],
+		"entrances": {"left": Vector2(24, 64)},
+		"exits": [],
+		"ball": Vector2(80, 64), "title": "p02_intro",
+		"script": "res://levels/rooms/p/p_02.gd",
+		# A = 砂時計、B = 燭台、C = 本の山、通路 1 の奥 = 植木鉢、通路 2 の奥 = 壺
+		"props": {"Hourglass": [0, Vector2(128, 64)], "Candle": [1, Vector2(304, 64)],
+			"Books": [2, Vector2(304, 256)], "Pot": [3, Vector2(560, 64)], "Jar": [4, Vector2(560, 160)]},
+	},
 ]
 
 func _init() -> void:
 	for r in ROOMS:
-		_build(r)
+		if not r.get("skip", false):
+			_build(r)
 	quit(0)
 
 func _build(r: Dictionary) -> void:

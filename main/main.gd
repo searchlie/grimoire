@@ -133,6 +133,8 @@ func _ready() -> void:
 	glass_shatter_sound = _make_sound(GLASS_SHATTER_SOUND)
 	delete_buzz_sound = _make_sound(DELETE_BUZZ_SOUND)
 	bgm_player = _make_sound(null)
+	# Web の既定（Sample 再生）だと、stream_paused を書くたびに曲が頭から鳴り直すことがある。BGM だけ Stream 再生にする
+	bgm_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	var branch_mat := ShaderMaterial.new()
 	branch_mat.shader = BRANCH_COLOR_SHADER
 	animated_sprite.material = branch_mat
@@ -149,7 +151,7 @@ func enter_room(path: String, entrance: StringName) -> void:
 		k.snap_to_holder()
 	# 入口は石の中に置かない約束なので、前の部屋の「石の中」は持ち越さない
 	player.in_wall = false
-	bgm_player.stream_paused = false
+	_set_bgm_paused(false)
 	_wall_hint.visible = false
 	_close_wall_dialogue()
 	# 詠唱は前の部屋での立ち位置に出ているので、部屋を移ったら消す
@@ -278,6 +280,11 @@ func _play_bgm(stream: AudioStream) -> void:
 		return
 	bgm_player.stream = stream
 	bgm_player.play()
+
+## BGM の一時停止を切り替える。値が変わるときだけ書く（Web で同じ値を書くと頭から鳴り直すことがあるため）
+func _set_bgm_paused(paused: bool) -> void:
+	if bgm_player.stream_paused != paused:
+		bgm_player.stream_paused = paused
 
 func _make_sound(stream: AudioStream) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
@@ -1109,7 +1116,7 @@ func update_wall() -> void:
 	var was_in := bool(player.in_wall)
 	player.in_wall = is_player_in_wall()
 	# 石の中では BGM を止めて悲壮感を出す。出たら止めた位置から再開する
-	bgm_player.stream_paused = player.in_wall
+	_set_bgm_paused(player.in_wall)
 	if player.in_wall:
 		player.velocity = Vector2.ZERO
 		_wall_hint.visible = true

@@ -81,6 +81,10 @@ func fizzle(command: String, error: String, feet: Vector2, color: Color, error_c
 	_tween.tween_property(self, "modulate:a", 0.0, FADE_TIME)
 	return reveal_time + FLICKER_TIME
 
+## 詠唱（成功・失敗とも、エラー文が消えるまで）を表示中か
+func is_showing() -> bool:
+	return _tween != null and _tween.is_running()
+
 ## 置き直して表示を始める（前の詠唱は打ち切る）
 func _start(command: String, feet: Vector2, color: Color) -> void:
 	if _tween:

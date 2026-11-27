@@ -30,6 +30,8 @@ var _step := Step.SPLIT
 var _heads := {}
 var _intro_wait := INTRO_DELAY
 var _merge_pressed := false
+## 詠唱の表示が終わってから話す台詞（空なら無し）
+var _pending := ""
 
 @onready var _ball: CrystalBall = $CrystalBall
 
@@ -61,6 +63,14 @@ func _physics_process(delta: float) -> void:
 		if branches.size() == 2:
 			_on_merge_failed()
 			return
+	# コンフリクトのエラー文が消えてから話す（吹き出しでエラー文が隠れないように）
+	if _pending != "":
+		var spell: Node = main.get("spell")
+		if spell == null or not spell.is_showing():
+			var t := _pending
+			_pending = ""
+			_say(t)
+		return
 	if Input.is_action_just_pressed("merge_branch") and branches.size() == 2:
 		_merge_pressed = true
 	if branches == _heads:
@@ -106,7 +116,9 @@ func _on_merged() -> void:
 
 func _on_merge_failed() -> void:
 	if _step == Step.CONFLICT:
-		_go(Step.FREE, "p01_conflict")
+		_step = Step.FREE
+		_ball.title = REPEAT[_step]
+		_pending = "p01_conflict"
 
 ## 段階を進め、その段階の説明（または title_）を話す
 func _go(step: Step, title_ := "") -> void:

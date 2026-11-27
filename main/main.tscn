@@ -70,8 +70,8 @@ animations = [{
 
 [node name="Main" type="Node2D" unique_id=514992048]
 script = ExtResource("1_85g3d")
-start_room = "uid://ndnp4suqnydv"
-start_entrance = &"left-down"
+start_room = "res://levels/rooms/p/p_01.tscn"
+start_entrance = &"left"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1571735494]
 material = SubResource("ShaderMaterial_85g3d")

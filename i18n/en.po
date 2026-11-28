@@ -408,10 +408,6 @@ msgid "縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color
 msgstr "Without climbing the shaft, walk along the ground and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]pile of books[/color] to split the parallel worlds."
 
 msgctxt "dialogue"
-msgid "いいですね。今度の分岐点は本の山です。"
-msgstr "Good. This time the branch point is the books."
-
-msgctxt "dialogue"
 msgid "では、本の山の先の縦穴を登って、通路の奥の[color=#ffd866]コインの山[/color]の前でコミットしてください。"
 msgstr "Now, climb the shaft past the books, and commit in front of the [color=#ffd866]coin pile[/color] at the end of that passage."
 
@@ -420,8 +416,8 @@ msgid "本の山の先の縦穴を登って、通路の奥の[color=#ffd866]コ�
 msgstr "Climb the shaft past the books, and commit in front of the [color=#ffd866]coin pile[/color] at the end of that passage."
 
 msgctxt "dialogue"
-msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま出口の手前の[color=#ffd866]宝石の山[/color]まで歩き、その前でコミットしてください。"
-msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the ground to the [color=#ffd866]pile of gems[/color] just before the exit. Commit in front of it."
+msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、出口の手前にある[color=#ffd866]宝石の山[/color]でコミットしてください。"
+msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and commit at the [color=#ffd866]pile of gems[/color] just before the exit."
 
 msgctxt "dialogue"
 msgid "ほら、また部屋と同じように、新しい二股ができているでしょう。"
@@ -436,11 +432,11 @@ msgid "選んでいるのは植木鉢でのコミットですが、[color=#ffd86
 msgstr "You've selected the commit at the flowerpot, but the [color=#ffd866]dashed diamond[/color] appears at the commit at the hourglass."
 
 msgctxt "dialogue"
-msgid "破線の菱形は、選んだコミットへ今のあなたを移した場合の、新しい分岐点です。"
-msgstr "The dashed diamond is where the branch point would be if you moved the you of this moment to the selected commit."
+msgid "破線の菱形は、選んだコミットへ今のブランチを移した場合の、新しい分岐点です。"
+msgstr "The dashed diamond is where the branch point would be if you moved the current branch to the selected commit."
 
 msgctxt "dialogue"
-msgid "実際にそのコミットを選んで、植木鉢に戻ってみましょう。"
+msgid "実際にそのコミットを選んで、植木鉢に戻ってください。"
 msgstr "Now actually choose that commit, and go back to the flowerpot."
 
 msgctxt "dialogue"
@@ -452,8 +448,12 @@ msgid "コインの山のあなたと植木鉢のあなた、二人の歩みが�
 msgstr "The you at the coin pile and the you at the flowerpot walked the same path only up to the hourglass."
 
 msgctxt "dialogue"
-msgid "分岐点は、[color=#ffd866]二人の歩みがまだ同じだった時点のコミット[/color]。片方のブランチが別のコミットへ移れば、分岐点も自然と別のコミットへと移っていくのです。"
-msgstr "The branch point is [color=#ffd866]the commit from when both of you were still walking the same path[/color]. When one branch moves to another commit, the branch point naturally moves to another commit too."
+msgid "分岐点は、[color=#ffd866]二人の歩みがまだ同じだった時点のコミット[/color]。"
+msgstr "The branch point is [color=#ffd866]the commit from when both of you were still walking the same path[/color]."
+
+msgctxt "dialogue"
+msgid "片方のブランチが別のコミットへ移れば、分岐点も自然と別のコミットへと移っていくのです。"
+msgstr "When one branch moves to another commit, the branch point naturally moves to another commit too."
 
 msgctxt "dialogue"
 msgid "講義は以上です。"
@@ -462,6 +462,10 @@ msgstr "That concludes the lecture."
 msgctxt "dialogue"
 msgid "出口は、地上をまっすぐ進んだ先にありますよ。"
 msgstr "The exit is straight ahead along the ground."
+
+msgctxt "dialogue"
+msgid "ポーズメニューから下の通路に戻る方法は...わかりますね？"
+msgstr "And how to get back to the lower passage from the pause menu... you know that, don't you?"
 
 msgctxt "dialogue"
 msgid "これで練習はおしまいです。もう一度、分岐点の講義をしますか？"

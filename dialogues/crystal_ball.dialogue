@@ -245,6 +245,7 @@ do queue_menu("p02_pick_menu")
 => END
 
 ~ p02_pick_menu
+学院長: ほら、また部屋と同じように、新しい二股ができているでしょう。
 学院長: [color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。
 => END
 

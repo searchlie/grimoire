@@ -380,8 +380,8 @@ msgid "ほら、ここでも部屋と同じように、二股に分かれてい�
 msgstr "See? Just like the room, it forks in two here too. The branch point is the commit you made at the candlestick."
 
 msgctxt "dialogue"
-msgid "では、今のあなたを、[color=#ffd866]砂時計でのコミット[/color]へ戻してください。"
-msgstr "Now send the you of this moment back to [color=#ffd866]the commit at the hourglass[/color]."
+msgid "では、今のあなたを、分岐点よりも前の、[color=#ffd866]砂時計でのコミット[/color]へ戻してください。"
+msgstr "Now send the you of this moment back to [color=#ffd866]the commit at the hourglass[/color], before the branch point."
 
 msgctxt "dialogue"
 msgid "[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。"

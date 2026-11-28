@@ -537,7 +537,7 @@ func _player_record() -> Dictionary:
 		PLAYER_ROOM: Room.name_for_path(room.scene_file_path)}
 
 ## LCA → 先頭のエネルギー線の両端（コミットのプレイヤー位置、今の部屋のローカル座標）。線を出さないなら null。
-## 線は LCA の座標だけを使い、真横（x だけ変えた）か真縦（y だけ変えた）のときだけ出す（ポーズメニューも使う）。
+## x だけ変えたなら真横、y だけなら真縦（LCA の座標だけを使う）、両軸とも変えたなら先頭へ斜めに結ぶ（ポーズメニューも使う）。
 ## LCA との差が POS_TOLERANCE 以内の軸は「動いていない」とみなす。保存時の吸着（_commit_pos）は
 ## その時点の LCA 基準なので、後からポーズメニューの reset で LCA が変わっても、ここで今の LCA 基準に揃える
 func lca_link_ends(lca_id: int, head_id: int) -> Variant:
@@ -547,8 +547,10 @@ func lca_link_ends(lca_id: int, head_id: int) -> Variant:
 	var head_pos := _commit_position(head_id)
 	var dx := absf(head_pos.x - lca_pos.x) > POS_TOLERANCE
 	var dy := absf(head_pos.y - lca_pos.y) > POS_TOLERANCE
-	if dx == dy:  # 両軸とも変えた、または何も変えていない
+	if not dx and not dy:  # 何も変えていない
 		return null
+	if dx and dy:  # 両軸とも変えた：先頭へ斜めに結ぶ
+		return [lca_pos, head_pos]
 	return [lca_pos, Vector2(head_pos.x, lca_pos.y) if dx else Vector2(lca_pos.x, head_pos.y)]
 
 ## コミット a と b のマージがコンフリクトしないか（LCA は lca_id）。コミットは作らない（ポーズメニューも使う）

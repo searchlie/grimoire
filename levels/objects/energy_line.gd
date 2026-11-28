@@ -36,9 +36,15 @@ var _phase := 0.0
 func set_points(a: Vector2, b: Vector2) -> void:
 	from = a
 	var d := b - a
-	# 主に動いている軸の余白だけ手前で止める（真横／真縦の線を想定）
-	var margin := end_margin_x if absf(d.x) >= absf(d.y) else end_margin_y
 	var length := d.length()
+	# ゴーストを囲む箱（中心から左右 end_margin_x・上下 end_margin_y）に入る手前で止める。
+	# 真横なら end_margin_x、真縦なら end_margin_y、斜めなら先に当たる辺までの距離になる
+	var margin := INF
+	if length > 0.0:
+		if absf(d.x) > 0.0:
+			margin = minf(margin, end_margin_x * length / absf(d.x))
+		if absf(d.y) > 0.0:
+			margin = minf(margin, end_margin_y * length / absf(d.y))
 	to = a + d * maxf(length - margin, 0.0) / length if length > 0.0 else a
 	queue_redraw()
 

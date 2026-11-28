@@ -330,9 +330,13 @@ func _add_lca_marker() -> void:
 		return
 	_lca_cid = cid
 	# 選んだコミットへ戻したときの分岐点（破線の菱形）
+	# 大きさはグラフ全体にする。Control は自分の矩形が画面の外だと描かれないので、大きさ 0 で左上に置くと、
+	# 右へスクロールしたときに菱形ごと消える
 	_preview = Control.new()
 	_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_preview.draw.connect(_draw_preview)
+	_preview.size = _canvas.custom_minimum_size.max(_canvas.size)
+	# 作り直した直後に古い _preview の draw が来ても、その古いほうに描く（_preview は新しいほうを指している）
+	_preview.draw.connect(_draw_preview.bind(_preview))
 	_canvas.add_child(_preview)
 	var center := _cell_pos(_layout[cid])
 	var marker := Control.new()
@@ -366,15 +370,15 @@ func _update_preview() -> void:
 	_preview.queue_redraw()
 
 
-func _draw_preview() -> void:
-	if _preview_cid < 0:
+func _draw_preview(target: Control) -> void:
+	if _preview_cid < 0 or target != _preview:
 		return
 	# 移り先を破線の菱形で囲むだけ（今の分岐点から線は引かない。画面が混み合うため）
 	var to := _cell_pos(_layout[_preview_cid])
 	var r := LCA_R + 3.0
 	var pts := PackedVector2Array([Vector2(0, -r), Vector2(r, 0), Vector2(0, r), Vector2(-r, 0), Vector2(0, -r)])
 	for i in 4:
-		_preview.draw_dashed_line(to + pts[i], to + pts[i + 1], LCA_COLOR, LCA_W, 4.0)
+		target.draw_dashed_line(to + pts[i], to + pts[i + 1], LCA_COLOR, LCA_W, 4.0)
 
 
 func _cell_pos(cell: Vector2i) -> Vector2:

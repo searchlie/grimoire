@@ -392,20 +392,12 @@ msgid "分岐点が砂時計へ移りました。"
 msgstr "The branch point has moved to the hourglass."
 
 msgctxt "dialogue"
-msgid "分岐点とは、[color=#ffd866]二人の歩みがまだ同じだった最後のコミット[/color]。片方を過去へ戻せば、分岐点も過去へ下がるのです。"
-msgstr "The branch point is [color=#ffd866]the last commit where both of you were still walking the same path[/color]. Send one of you into the past, and the branch point moves back too."
-
-msgctxt "dialogue"
 msgid "では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
 msgstr "Now hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
 
 msgctxt "dialogue"
 msgid "[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
 msgstr "Hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
-
-msgctxt "dialogue"
-msgid "扉を閉じても、上の段でのコミットはポーズメニューに残っています。"
-msgstr "Even with the door closed, the commits on the upper level stay in the pause menu."
 
 msgctxt "dialogue"
 msgid "では、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"
@@ -436,8 +428,8 @@ msgid "[color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植�
 msgstr "Use the [color=#ffd866]arrow keys[/color] to select [color=#ffd866]the commit at the flowerpot[/color] on the upper level."
 
 msgctxt "dialogue"
-msgid "黄色い丸は植木鉢にありますが、[color=#ffd866]破線の菱形[/color]は砂時計に出ていますね。"
-msgstr "The yellow circle is on the flowerpot, but the [color=#ffd866]dashed diamond[/color] appears at the hourglass."
+msgid "選んでいるのは植木鉢でのコミットですが、[color=#ffd866]破線の菱形[/color]は砂時計でのコミットに出ていますね。"
+msgstr "You've selected the commit at the flowerpot, but the [color=#ffd866]dashed diamond[/color] appears at the commit at the hourglass."
 
 msgctxt "dialogue"
 msgid "破線の菱形は、選んだコミットへ今のあなたを移したときの、新しい分岐点です。"

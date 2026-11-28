@@ -211,11 +211,11 @@ do queue_menu("p02_graph")
 
 ~ p02_moved
 学院長: 分岐点が砂時計へ移りました。
-学院長: では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。
+学院長: では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたを消してください。
 => END
 
 ~ p02_delete
-学院長: [color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。
+学院長: [color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたを消してください。
 => END
 
 ~ p02_deleted

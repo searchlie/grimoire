@@ -392,12 +392,12 @@ msgid "分岐点が砂時計へ移りました。"
 msgstr "The branch point has moved to the hourglass."
 
 msgctxt "dialogue"
-msgid "では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
-msgstr "Now hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
+msgid "では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたを消してください。"
+msgstr "Now hold [color=#ffd866]Delete[/color] to erase the other you, still on the upper level."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
-msgstr "Hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
+msgid "[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたを消してください。"
+msgstr "Hold [color=#ffd866]Delete[/color] to erase the other you, still on the upper level."
 
 msgctxt "dialogue"
 msgid "次は、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"

@@ -11,6 +11,8 @@ signal gc_requested
 signal delete_branch_requested
 ## フォーカス（＝選択）が cid に移った
 signal commit_focused(cid: int)
+## フォーカスがノードから外れた（下のボタンへ移った）。選択中のノードはない
+signal commit_unfocused
 signal title_requested
 
 const COL_W := 56.0
@@ -237,6 +239,7 @@ func _make_node_button(cid: int) -> Button:
 	_dots[cid] = dot
 	button.position = _cell_pos(_layout[cid]) - Vector2.ONE * NODE_R
 	button.focus_entered.connect(_on_node_focused.bind(cid))
+	button.focus_exited.connect(_on_node_focus_exited.bind(cid))
 	button.button_down.connect(_on_node_down.bind(cid))
 	button.pressed.connect(_on_node_pressed)
 	return button
@@ -494,6 +497,25 @@ func _on_node_focused(cid: int) -> void:
 func focus_commit(cid: int) -> void:
 	if _buttons.has(cid):
 		_buttons[cid].grab_focus()
+
+
+## ノードからフォーカスが外れた。移った先が別のノードでなければ（下のボタンなど）、選択中の輪と
+## 分岐点の先読みを消す。_focused_cid は覚えておく（上キーでノードへ戻るとき、詳細欄・変数表もそのまま）
+func _on_node_focus_exited(cid: int) -> void:
+	await get_tree().process_frame  # 移った先のフォーカスが決まってから見る
+	if not is_instance_valid(self) or not _buttons.has(cid):
+		return
+	var owner_ := get_viewport().gui_get_focus_owner()
+	if owner_ != null and owner_ in _buttons.values():
+		return
+	# メニューの中で学院長が話すあいだは吹き出しがフォーカスを取る。選んでいるコミットの話をするので消さない
+	if CrystalBall.talking:
+		return
+	_set_selected_style(_buttons[cid], false)
+	_preview_cid = -1
+	if _preview != null and is_instance_valid(_preview):
+		_preview.queue_redraw()
+	commit_unfocused.emit()
 
 
 ## クリックはフォーカスを移してから button_down が来る。

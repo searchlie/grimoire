@@ -12,6 +12,7 @@ func _ready() -> void:
 	$CommitGraph.gc_requested.connect(_on_gc_requested)
 	$CommitGraph.delete_branch_requested.connect(_on_delete_branch_requested)
 	$CommitGraph.commit_focused.connect(_on_commit_focused)
+	$CommitGraph.commit_unfocused.connect(func(): $WarpDot.visible = false)
 	$CommitGraph.title_requested.connect(_on_title_requested)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	disableUI()

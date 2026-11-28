@@ -428,28 +428,32 @@ msgid "ほら、また部屋と同じように、新しい二股ができてい�
 msgstr "See? Just like the room, it has split in two again."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。"
-msgstr "Use the [color=#ffd866]arrow keys[/color] to select [color=#ffd866]the commit at the flowerpot[/color] on the upper level."
+msgid "最後に、[color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。"
+msgstr "Finally, use the [color=#ffd866]arrow keys[/color] to select [color=#ffd866]the commit at the flowerpot[/color] on the upper level."
 
 msgctxt "dialogue"
 msgid "選んでいるのは植木鉢でのコミットですが、[color=#ffd866]破線の菱形[/color]は砂時計でのコミットに出ていますね。"
 msgstr "You've selected the commit at the flowerpot, but the [color=#ffd866]dashed diamond[/color] appears at the commit at the hourglass."
 
 msgctxt "dialogue"
-msgid "破線の菱形は、選んだコミットへ今のあなたを移したときの、新しい分岐点です。"
+msgid "破線の菱形は、選んだコミットへ今のあなたを移した場合の、新しい分岐点です。"
 msgstr "The dashed diamond is where the branch point would be if you moved the you of this moment to the selected commit."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Enter[/color]で、植木鉢でのコミットへ移してください。"
-msgstr "Press [color=#ffd866]Enter[/color] to move to the commit at the flowerpot."
+msgid "実際にそのコミットを選んで、植木鉢に戻ってみましょう。"
+msgstr "Now actually choose that commit, and go back to the flowerpot."
 
 msgctxt "dialogue"
-msgid "分岐点が砂時計へ移りました。コインの山のあなたと植木鉢のあなた、二人の歩みが同じだったのは砂時計までですから。"
-msgstr "The branch point has moved to the hourglass. The you at the coin pile and the you at the flowerpot walked the same path only up to the hourglass."
+msgid "ポーズメニューで示されていたように、アメジストが砂時計へ移りましたね。"
+msgstr "Just as the pause menu showed, the amethyst has moved to the hourglass."
 
 msgctxt "dialogue"
-msgid "分岐点は、二人の歩みがまだ同じだった最後のコミット。どのコミットへ移るかで、過去へも未来へも動くのです。"
-msgstr "The branch point is the last commit where both of you walked the same path. Depending on which commit you move to, it can move into the past or into the future."
+msgid "コインの山のあなたと植木鉢のあなた、二人の歩みが同じだったのは砂時計までですから。"
+msgstr "The you at the coin pile and the you at the flowerpot walked the same path only up to the hourglass."
+
+msgctxt "dialogue"
+msgid "分岐点は、二人の歩みがまだ同じだった時点のコミット。片方のブランチが別のコミットへ移れば、分岐点も自然と別のコミットへと移っていくのです。"
+msgstr "The branch point is the commit from when both of you were still walking the same path. When one branch moves to another commit, the branch point naturally moves to another commit too."
 
 msgctxt "dialogue"
 msgid "出口は、地上をまっすぐ進んだ先にありますよ。"

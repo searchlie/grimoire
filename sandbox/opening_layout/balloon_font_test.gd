@@ -8,7 +8,7 @@ func _ready() -> void:
 	add_child(l)
 	var b := DialogueManager.show_dialogue_balloon_scene(
 		"res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn",
-		load("res://dialogues/crystal_ball.dialogue"), "start")
+		load("res://dialogues/crystal_ball.dialogue"), "a01")
 	await get_tree().process_frame
 	var balloon: Control = b.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()

@@ -3,8 +3,8 @@ class_name CrystalBall extends Area2D
 ## 部屋の状態を持たないので git 管理（versioned）には入れない。
 
 @export var dialogue: DialogueResource = preload("res://dialogues/crystal_ball.dialogue")
-## 会話の開始タイトル（部屋ごとに変える）
-@export var title: String = "start"
+## 会話の開始タイトル（部屋ごとに必ず設定する）
+@export var title: String = ""
 ## 2 回目以降に話しかけたときの開始タイトル（空なら毎回 title）。回数は部屋ごとにゲーム起動中だけ数える
 @export var title_again: String = ""
 ## この品（TreasureChest の item_id）を持っていたら title_after_item で始める（空なら使わない）。持っているかは TreasureChest.has_item で見る

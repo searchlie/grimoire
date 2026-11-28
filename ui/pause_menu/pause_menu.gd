@@ -1,11 +1,15 @@
 class_name pause_menu extends Control
 
 const Merge = preload("res://addons/pmap/merge.gd")
+const EnergyLine = preload("res://levels/objects/energy_line.gd")
 
 @export var children : MarginContainer
 @export var exitButton : Button
 @export var resumeButton : Button
 var ui_enabled : bool = false
+## マージできるときに × → + へ流すエネルギー線（フォーカス側・もう一方の先頭側）。印の奥、グラフの手前に置く
+var _focus_link: Node2D
+var _other_link: Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,7 +18,9 @@ func _ready() -> void:
 	$CommitGraph.gc_requested.connect(_on_gc_requested)
 	$CommitGraph.delete_branch_requested.connect(_on_delete_branch_requested)
 	$CommitGraph.commit_focused.connect(_on_commit_focused)
-	$CommitGraph.commit_unfocused.connect(func(): $PositionMarks.clear())
+	$CommitGraph.commit_unfocused.connect(_clear_marks)
+	_focus_link = _make_link()
+	_other_link = _make_link()
 	$CommitGraph.title_requested.connect(_on_title_requested)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	disableUI()
@@ -99,11 +105,53 @@ func _on_commit_focused(cid: int) -> void:
 	var other: String = main._other_branch(current)
 	var marks: Array[Dictionary] = []
 	if branches.has(other):
-		_add_mark(marks, main, Merge.find_lca(store, cid, branches[other]),
-			CommitGraph.LCA_COLOR, PositionMarks.Shape.CROSS, false)
+		var lca_id := Merge.find_lca(store, cid, branches[other])
+		_add_mark(marks, main, lca_id, CommitGraph.LCA_COLOR, PositionMarks.Shape.CROSS, false)
+		_update_links(main, lca_id, cid, branches[other], current, other)
+	else:
+		_focus_link.visible = false
+		_other_link.visible = false
 		_add_mark(marks, main, branches[other], _branch_color(other), PositionMarks.Shape.PLUS, false)
 	_add_mark(marks, main, cid, _branch_color(current), PositionMarks.Shape.PLUS, true)
 	$PositionMarks.set_marks(marks)
+
+
+func _clear_marks() -> void:
+	$PositionMarks.clear()
+	_focus_link.visible = false
+	_other_link.visible = false
+
+
+func _make_link() -> Node2D:
+	var line := Node2D.new()
+	line.set_script(EnergyLine)
+	line.visible = false
+	add_child(line)
+	move_child(line, $PositionMarks.get_index())
+	return line
+
+
+## プレイ中のエネルギー線と同じ条件・同じ形で、「フォーカス中のコミットに戻ってからマージしたら通る」ときに
+## 分岐点（×）→ フォーカス（+）と、× → もう一方の先頭（+）に線を出す
+func _update_links(main: Node, lca_id: int, focus_cid: int, other_cid: int,
+		focus_branch: String, other_branch: String) -> void:
+	var clean: bool = lca_id >= 0 and main.merge_is_clean(lca_id, focus_cid, other_cid)
+	for pair in [[_focus_link, focus_cid, focus_branch], [_other_link, other_cid, other_branch]]:
+		var line: Node2D = pair[0]
+		var ends: Variant = main.lca_link_ends(lca_id, pair[1]) if clean else null
+		if ends == null:
+			line.visible = false
+			continue
+		# 印と同じく、足元から絵の中心へずらす
+		var off: Vector2 = main.animated_sprite.position
+		line.color = _link_color(main, pair[2])
+		line.set_points(_level_to_local(main, ends[0] + off), _level_to_local(main, ends[1] + off))
+		line.visible = true
+
+
+## プレイ中の線と同じ色（main.tscn の LcaToRuby / LcaToSapphire）
+func _link_color(main: Node, branch: String) -> Color:
+	return main.lca_to_sapphire.color if branch == "sapphire" else main.lca_to_ruby.color
 
 
 func _add_mark(marks: Array[Dictionary], main: Node, cid: int, color: Color,

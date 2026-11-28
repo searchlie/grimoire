@@ -6,8 +6,6 @@
 [ext_resource type="Script" uid="uid://dq6pvas43xy2w" path="res://levels/objects/shutter.gd" id="3_daim7"]
 [ext_resource type="TileSet" uid="uid://dw7jda854rddb" path="res://resources/tilesets/tileset_32.tres" id="4_88v8i"]
 [ext_resource type="PackedScene" uid="uid://dtfihkej4tlrl" path="res://levels/objects/breakable_floor_single.tscn" id="5_875uh"]
-[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
-[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_875uh"]
 size = Vector2(32, 8)
@@ -107,15 +105,3 @@ position = Vector2(368, 80)
 [node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
 position = Vector2(144, 320)
 title = "a03"
-
-[node name="DecoPot0" type="Sprite2D" parent="."]
-position = Vector2(208, 305)
-texture = ExtResource("deco_props")
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-
-[node name="DecoJar1" type="Sprite2D" parent="."]
-position = Vector2(568, 305)
-texture = ExtResource("deco_props")
-region_enabled = true
-region_rect = Rect2(128, 0, 32, 32)

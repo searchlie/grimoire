@@ -2,8 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_ivjbk"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_fanmf"]
-[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
-[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A08" unique_id=555758844 instance=ExtResource("1_ivjbk")]
 room_name = "閃光少女"
@@ -41,9 +39,3 @@ rotation = 1.5707964
 scale = Vector2(1, 1.5)
 target_room = "uid://ndnp4suqnydv"
 target_entrance = &"up-left"
-
-[node name="DecoJar0" type="Sprite2D" parent="."]
-position = Vector2(576, 305)
-texture = ExtResource("deco_props")
-region_enabled = true
-region_rect = Rect2(128, 0, 32, 32)

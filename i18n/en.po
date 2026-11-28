@@ -143,8 +143,8 @@ msgid "こういうときは、あなた自身も分岐するのが良いでし�
 msgstr "At times like this, it is wise for you to branch as well."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]SHIFTを押して、ブランチを作成[/color]しなさい。"
-msgstr "[color=#ffd866]Press SHIFT to create a branch[/color]."
+msgid "[color=#ffd866]Shiftを押して、ブランチを作成[/color]しなさい。"
+msgstr "[color=#ffd866]Press Shift to create a branch[/color]."
 
 msgctxt "dialogue"
 msgid "ブランチとは、あなたが行き来できる並行世界への扉です。"
@@ -424,8 +424,8 @@ msgid "ほら、また部屋と同じように、新しい二股ができてい�
 msgstr "See? Just like the room, it has split in two again."
 
 msgctxt "dialogue"
-msgid "最後に、[color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。"
-msgstr "Finally, use the [color=#ffd866]arrow keys[/color] to select [color=#ffd866]the commit at the flowerpot[/color] on the upper level."
+msgid "最後に、[color=#ffd866]矢印キー[/color]で、[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。"
+msgstr "Finally, use the [color=#ffd866]arrow keys[/color] to select [color=#ffd866]the commit at the flowerpot[/color]."
 
 msgctxt "dialogue"
 msgid "選んでいるのは植木鉢でのコミットですが、[color=#ffd866]破線の菱形[/color]は砂時計でのコミットに出ていますね。"
@@ -481,8 +481,8 @@ msgstr "Then try it in the pause menu on your journey too, watching the dashed d
 
 # --- a09 ---
 msgctxt "dialogue"
-msgid "ふたつのブランチの分岐点は、あなたが最後にSHIFTを押したタイミングとは限りません。"
-msgstr "The branch point between your two branches is not necessarily the moment you last pressed SHIFT."
+msgid "ふたつのブランチの分岐点は、あなたが最後にShiftを押したタイミングとは限りません。"
+msgstr "The branch point between your two branches is not necessarily the moment you last pressed Shift."
 
 msgctxt "dialogue"
 msgid "ポーズメニューで片方のブランチを別のコミットに移したなら、分岐点もおのずと移り変わります。"
@@ -517,8 +517,8 @@ msgid "分岐点の前に戻りましょう。"
 msgstr "Let us go back to before the branch point."
 
 msgctxt "dialogue"
-msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、もう一方の並行世界へ[/color]移れますよ。"
-msgstr "Once you have a branch, [color=#ffd866]press SHIFT again to cross to the other parallel world[/color]."
+msgid "ブランチを作った状態でもう一度[color=#ffd866]Shiftを押すと、もう一方の並行世界へ[/color]移れますよ。"
+msgstr "Once you have a branch, [color=#ffd866]press Shift again to cross to the other parallel world[/color]."
 
 msgctxt "dialogue"
 msgid "もしあなたがブランチを作るのを忘れていたら...安心してください。"

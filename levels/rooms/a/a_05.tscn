@@ -4,8 +4,6 @@
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_gwwwq"]
 [ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="3_n8nq2"]
 [ext_resource type="PackedScene" uid="uid://cfudl5qxhkmip" path="res://levels/objects/key_door.tscn" id="4_5kloe"]
-[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
-[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A05" unique_id=555758844 instance=ExtResource("1_ju328")]
 room_name = "開かずの扉"
@@ -40,12 +38,3 @@ title = "a05"
 
 [node name="KeyDoor" parent="." index="5" unique_id=1865293965 instance=ExtResource("4_5kloe")]
 position = Vector2(300, 320)
-
-[node name="DecoBooks0" type="Sprite2D" parent="."]
-position = Vector2(128, 305)
-texture = ExtResource("deco_props")
-region_enabled = true
-region_rect = Rect2(64, 0, 32, 32)
-
-[node name="DecoCandle1" parent="." instance=ExtResource("deco_candle")]
-position = Vector2(304, 113)

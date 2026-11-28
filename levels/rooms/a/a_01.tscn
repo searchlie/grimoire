@@ -5,8 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://ub74q0l1fysa" path="res://levels/objects/breakable_floor_right.tscn" id="breakable"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
 [ext_resource type="PackedScene" path="res://levels/objects/no_return.tscn" id="no_return"]
-[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
-[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A01" unique_id=987486484 instance=ExtResource("base")]
 room_name = "時間よ戻れ"
@@ -40,15 +38,3 @@ stuck_below_y = 164.0
 
 [node name="NoReturn" parent="." index="6" instance=ExtResource("no_return")]
 position = Vector2(-16, 128)
-
-[node name="DecoBooks0" type="Sprite2D" parent="."]
-position = Vector2(64, 305)
-texture = ExtResource("deco_props")
-region_enabled = true
-region_rect = Rect2(64, 0, 32, 32)
-
-[node name="DecoJar1" type="Sprite2D" parent="."]
-position = Vector2(512, 305)
-texture = ExtResource("deco_props")
-region_enabled = true
-region_rect = Rect2(128, 0, 32, 32)

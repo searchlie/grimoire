@@ -4,8 +4,6 @@
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_6g30g"]
 [ext_resource type="PackedScene" uid="uid://cfudl5qxhkmip" path="res://levels/objects/key_door.tscn" id="4_6oqoy"]
 [ext_resource type="PackedScene" uid="uid://0146j7s7psli" path="res://levels/objects/key.tscn" id="5_ie6w4"]
-[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
-[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A10" unique_id=555758844 instance=ExtResource("1_onujb")]
 room_name = "行きて帰りし物語"
@@ -33,12 +31,3 @@ position = Vector2(435, 320)
 
 [node name="Key" parent="." index="5" unique_id=1235471177 instance=ExtResource("5_ie6w4")]
 position = Vector2(336, 152)
-
-[node name="DecoCandle0" parent="." instance=ExtResource("deco_candle")]
-position = Vector2(160, 305)
-
-[node name="DecoPot1" type="Sprite2D" parent="."]
-position = Vector2(600, 305)
-texture = ExtResource("deco_props")
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)

@@ -7,7 +7,7 @@ const EnergyLine = preload("res://levels/objects/energy_line.gd")
 @export var exitButton : Button
 @export var resumeButton : Button
 var ui_enabled : bool = false
-## マージできるときに × → + へ流すエネルギー線（フォーカス側・もう一方の先頭側）。印の奥、グラフの手前に置く
+## マージできるときに × → + へ流すエネルギー線（フォーカス側・もう一方の先頭側）。印の奥に置く（グラフよりも奥）
 var _focus_link: Node2D
 var _other_link: Node2D
 

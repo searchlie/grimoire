@@ -23,6 +23,12 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
+[node name="PositionMarks" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("3_warpdot")
+
 [node name="CommitGraph" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -35,9 +41,3 @@ offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_cgraph")
-[node name="PositionMarks" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 2
-script = ExtResource("3_warpdot")
-

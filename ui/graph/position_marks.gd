@@ -13,7 +13,12 @@ enum Shape { PLUS, CROSS }
 ## 明滅で一番暗くなるときの明るさ
 @export_range(0.0, 1.0) var pulse_min := 0.4
 
-const OUTLINE_COLOR := Color(0, 0, 0, 0.85)
+## にじみの半径（px）
+@export var glow_radius := 9.0
+## にじみの不透明度
+@export_range(0.0, 1.0) var glow_alpha := 0.35
+## 芯を白に寄せる割合
+@export_range(0.0, 1.0) var core_whiteness := 0.5
 
 ## {pos: Vector2, color: Color, shape: Shape, pulse: bool}。後ろのものほど手前に描く
 var _marks: Array[Dictionary] = []
@@ -50,14 +55,14 @@ func _draw() -> void:
 		if m.pulse:
 			c.a *= pulse_a
 		var center := Vector2i(m.pos.round())
-		var px := _pixels(m.shape)
-		# 縁：各ピクセルの上下左右に暗い 1px
-		for p: Vector2i in px:
-			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				if not px.has(p + d):
-					draw_rect(Rect2(center + p + d, Vector2.ONE), Color(OUTLINE_COLOR, OUTLINE_COLOR.a * c.a))
-		for p: Vector2i in px:
-			draw_rect(Rect2(center + p, Vector2.ONE), c)
+		var mid := Vector2(center) + Vector2(0.5, 0.5)
+		# にじみ：印の色の半透明の円を 2 重に（前の白い光る点と同じ作り）
+		draw_circle(mid, glow_radius, Color(c, glow_alpha * c.a), true, -1.0, true)
+		draw_circle(mid, glow_radius * 0.55, Color(c, glow_alpha * c.a), true, -1.0, true)
+		# 芯：白に寄せて明るくし、光って見えるようにする
+		var core := Color(c.lerp(Color.WHITE, core_whiteness), c.a)
+		for p: Vector2i in _pixels(m.shape):
+			draw_rect(Rect2(center + p, Vector2.ONE), core)
 
 
 ## 印を作るピクセル（中心からの相対位置）

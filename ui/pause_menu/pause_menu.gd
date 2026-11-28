@@ -52,12 +52,22 @@ func enableUI() -> void:
 	self.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_refresh_graph()
+	# メニューの線と見分けにくいので、レベル側のエネルギー線は開いているあいだ隠す
+	var main := get_tree().current_scene
+	if "lca_to_ruby" in main:
+		main.lca_to_ruby.visible = false
+		main.lca_to_sapphire.visible = false
 
 func disableUI() -> void:
+	var was_open := ui_enabled
 	ui_enabled = false
 	get_tree().paused = false
 	self.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# 隠したレベル側のエネルギー線を戻す（reset で状態が変わっても、ここで今の状態から出し直す）
+	var main := get_tree().current_scene
+	if was_open and main != null and main.has_method("_refresh_lca_links"):
+		main._refresh_lca_links()
 
 
 ## メニューの中の会話が終わったら、グラフの操作に戻す（フォーカスを今のブランチの先頭へ）
@@ -74,7 +84,6 @@ func exitGame() -> void:
 
 
 func _on_resume_pressed() -> void:
-	ui_enabled = false
 	disableUI()
 
 
@@ -167,10 +176,7 @@ func _add_mark(marks: Array[Dictionary], main: Node, cid: int, color: Color,
 
 
 func _branch_color(branch: String) -> Color:
-	match branch:
-		"ruby": return CommitGraph.RUBY_COLOR
-		"sapphire": return CommitGraph.SAPPHIRE_COLOR
-	return CommitGraph.AMETHYST_COLOR
+	return CommitGraph.branch_color(branch)
 
 
 ## Stage 内の座標 → このメニューのローカル座標。

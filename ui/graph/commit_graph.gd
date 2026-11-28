@@ -34,7 +34,6 @@ const SAPPHIRE_COLOR := Color(0.35, 0.5, 1.0)
 const AMETHYST_COLOR := Color(0.75, 0.4, 1.0)
 const PLAIN_COLOR := Color(1, 1, 1)
 const ORPHAN_COLOR := Color(0.6, 0.6, 0.6, 0.35)
-const SELECTED_RING_COLOR := Color(1, 1, 0.4)
 ## 今の 2 本のブランチの分岐点（LCA）に付ける菱形。ゲーム中の LCA のアメジストと同じ色
 const LCA_COLOR := AMETHYST_COLOR
 const LCA_R := NODE_R + 7.0  ## 菱形の中心から頂点まで
@@ -246,10 +245,19 @@ func _make_node_button(cid: int) -> Button:
 
 
 func _set_selected_style(button: Button, selected: bool) -> void:
-	var base: StyleBox = _ring(SELECTED_RING_COLOR) if selected else StyleBoxEmpty.new()
+	# 選択中の輪は今のブランチの色（位置の印のフォーカスの + と揃える）
+	var base: StyleBox = _ring(branch_color(_current_branch)) if selected else StyleBoxEmpty.new()
 	button.add_theme_stylebox_override("normal", base)
 	button.add_theme_stylebox_override("pressed", base)
 	button.add_theme_stylebox_override("hover", base if selected else _ring(Color(1, 1, 1, 0.5)))
+
+
+## ブランチの色
+static func branch_color(branch: String) -> Color:
+	match branch:
+		"ruby": return RUBY_COLOR
+		"sapphire": return SAPPHIRE_COLOR
+	return AMETHYST_COLOR
 
 
 ## ノードの外側に出る輪（選択・ホバー表示）

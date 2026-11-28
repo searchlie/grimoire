@@ -17,12 +17,12 @@ const NEAR_Y := 8.0
 
 const Merge = preload("res://addons/pmap/merge.gd")
 
-enum Step { IDLE, SPLIT, UP, SIDE, MERGE, SPLIT2, JAR_BOOKS, CONFLICT, FREE }
+enum Step { IDLE, SPLIT, UP, SIDE, MERGE, SPLIT2, JAR, JAR_BOOKS, CONFLICT, FREE }
 
 ## 段階ごとに、↑で話しかけたときにくり返す説明
 const REPEAT := {
 	Step.IDLE: "p01_intro", Step.SPLIT: "p01_split", Step.UP: "p01_up", Step.SIDE: "p01_right", Step.MERGE: "p01_merge",
-	Step.SPLIT2: "p01_split2", Step.JAR_BOOKS: "p01_jar", Step.CONFLICT: "p01_try", Step.FREE: "p01_free",
+	Step.SPLIT2: "p01_split2", Step.JAR: "p01_jar", Step.JAR_BOOKS: "p01_jar_books", Step.CONFLICT: "p01_try", Step.FREE: "p01_free",
 }
 
 var _step := Step.IDLE
@@ -89,7 +89,7 @@ func _physics_process(_delta: float) -> void:
 func _on_split() -> void:
 	if _step == Step.SPLIT or _step == Step.SPLIT2:
 		if _near(_lca_pos(), HOURGLASS):
-			_go(Step.UP if _step == Step.SPLIT else Step.JAR_BOOKS)
+			_go(Step.UP if _step == Step.SPLIT else Step.JAR)
 		else:
 			_say(REPEAT[_step])
 
@@ -103,6 +103,10 @@ func _on_commit() -> void:
 		Step.SIDE:
 			if (_straight_above(a) and _near(b, BOOKS)) or (_straight_above(b) and _near(a, BOOKS)):
 				_go(Step.MERGE)
+		Step.JAR:
+			# 指図は 1 回に 1 つ。まず片方が壺でコミットしたら、もう一人の分を言う
+			if _near(a, JAR) or _near(b, JAR):
+				_go(Step.JAR_BOOKS)
 		Step.JAR_BOOKS:
 			if (_near(a, JAR) and _near(b, BOOKS)) or (_near(b, JAR) and _near(a, BOOKS)):
 				_go(Step.CONFLICT)
@@ -113,7 +117,7 @@ func _on_merged() -> void:
 	elif _step in [Step.UP, Step.SIDE, Step.MERGE]:
 		# 手順の途中で 1 本に戻った（マージ・削除）。分岐からやり直す
 		_go(Step.SPLIT)
-	elif _step in [Step.JAR_BOOKS, Step.CONFLICT]:
+	elif _step in [Step.JAR, Step.JAR_BOOKS, Step.CONFLICT]:
 		_go(Step.SPLIT2)
 
 func _on_merge_failed() -> void:

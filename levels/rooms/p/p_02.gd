@@ -26,13 +26,13 @@ const NEAR_Y := 8.0
 
 const Merge = preload("res://addons/pmap/merge.gd")
 
-enum Step { IDLE, COMMIT_A, SPLIT_B, ENDS, OPEN, RESET, LOWER, FORWARD, SPLIT_C, FREE }
+enum Step { IDLE, COMMIT_A, SPLIT_B, ENDS, ENDS2, OPEN, RESET, LOWER, FORWARD, SPLIT_C, SPLIT_C2, FREE }
 
 ## 段階ごとに、↑で話しかけたときにくり返す説明
 const REPEAT := {
-	Step.IDLE: "p02_intro", Step.COMMIT_A: "p02_commit", Step.SPLIT_B: "p02_split", Step.ENDS: "p02_ends",
+	Step.IDLE: "p02_intro", Step.COMMIT_A: "p02_commit", Step.SPLIT_B: "p02_split", Step.ENDS: "p02_ends", Step.ENDS2: "p02_ends2",
 	Step.OPEN: "p02_open", Step.RESET: "p02_reset", Step.LOWER: "p02_lower", Step.FORWARD: "p02_forward_again",
-	Step.SPLIT_C: "p02_split_c", Step.FREE: "p02_free",
+	Step.SPLIT_C: "p02_split_c", Step.SPLIT_C2: "p02_split_c2", Step.FREE: "p02_free",
 }
 
 var _step := Step.IDLE
@@ -113,6 +113,10 @@ func _on_split_change() -> void:
 			else:
 				_say(REPEAT[_step])
 		Step.ENDS:
+			# 指図は 1 回に 1 つ。片方が植木鉢でコミットしたら、もう一人の分を言う
+			if _near(lca, B) and (_near(a, END1) or _near(b, END1)):
+				_go(Step.ENDS2)
+		Step.ENDS2:
 			if _near(lca, B) and ((_near(a, END1) and _near(b, END2)) or (_near(b, END1) and _near(a, END2))):
 				_go(Step.OPEN)
 		Step.OPEN, Step.RESET:
@@ -125,6 +129,9 @@ func _on_split_change() -> void:
 			if _near(lca, C):
 				_go(Step.SPLIT_C, "p02_forward")
 		Step.SPLIT_C:
+			if _near(lca, C) and (_at_end(a, END3_Y) or _at_end(b, END3_Y)):
+				_go(Step.SPLIT_C2)
+		Step.SPLIT_C2:
 			if _near(lca, C) and ((_at_end(a, END3_Y) and _at_end(b, END4_Y)) or (_at_end(b, END3_Y) and _at_end(a, END4_Y))):
 				_go(Step.FREE, "p02_done")
 

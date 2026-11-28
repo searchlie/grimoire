@@ -80,9 +80,9 @@ var resume := false
 ## 今いる部屋のノードの状態は退室時・コミット時にここへ書き込む。未コミットの変更も残る。
 ## コミット履歴（store）はワールドで 1 つ。部屋ごとには持たない
 var world_state := {}
-## 入ったことのある部屋の記録のキーの頭。"visited/a_10" = true を作業ツリーに置き、コミットに入れる。
+## 入ったことのある部屋の記録のキーの末尾。"a_10/visited" = true を作業ツリーに置き、コミットに入れる（部屋の状態と同じ "<部屋名>/…" の形）。
 ## 値は true だけで消さないので、マージで矛盾しない。過去のコミットへ戻ると記録も戻る。台詞の分岐に使う（a_05 で a_10 を通ったか）
-const VISITED_PREFIX := "visited/"
+const VISITED_SUFFIX := "/visited"
 ## チェックアウト直後にプレイヤーの物理を止めるフレーム数。戻した床・シャッターの当たり判定は
 ## 物理が 1〜2 歩進むまで反映されず、その間に古い壁へ押し出されてしまうため（3 面のシャッターで発生）
 const CHECKOUT_HOLD_FRAMES := 3
@@ -187,7 +187,8 @@ func persist_store() -> void:
 ## 立ち位置は未コミットの変更になる。ゲーム開始時だけ最初のコミット（git init）を作る
 func enter_room(path: String, entrance: StringName) -> void:
 	_load_room(path, true)
-	world_state[VISITED_PREFIX + Room.name_for_path(path)] = true
+	# path は uid のこともあるので、読み込んだ部屋のパスから名前を取る
+	world_state[Room.name_for_path(room.scene_file_path) + VISITED_SUFFIX] = true
 	player.position = room.entrance_position(entrance)
 	player.velocity = Vector2.ZERO
 	# 持っている鍵は入口に立ったプレイヤーの頭上へすぐ置く（前の部屋の位置から飛んでこないように）
@@ -629,7 +630,7 @@ func _versioned_nodes() -> Array[Node]:
 
 ## 部屋 room_name_（例 "a_10"）に入ったことがあるか（作業ツリーの記録）
 func has_visited(room_name_: String) -> bool:
-	return world_state.has(VISITED_PREFIX + room_name_)
+	return world_state.has(room_name_ + VISITED_SUFFIX)
 
 func _state_key(node: Node) -> String:
 	return _room_prefix() + String(node.name).to_snake_case()

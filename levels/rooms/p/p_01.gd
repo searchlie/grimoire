@@ -10,12 +10,14 @@ extends Room
 ## 締めの説明は長いので 2 つに分ける。マージした直後に前半、次に話しかけたときに後半を話し、
 ## 続けてもう一度練習するか尋ねる（はい → practice_again）
 
-## 小物の足元の位置（p_01.tscn の配置と同じ。右の入口から来て水晶玉に話しかけたあと、中央の床から左の床へ進む）
-const HOURGLASS := Vector2(336, 320)
-const CANDLE := Vector2(336, 128)
-const BOOKS := Vector2(112, 320)
+## 小物の足元の位置（p_01.tscn の配置と同じ。右の入口から来て水晶玉に話しかけたあと、左へ進む）。
+## 小物はどれも一方通行の足場の上。下の段（y=256）は左から本の山・壺・砂時計を 4 マスおきに、
+## 上の段（y=128）は本の山・砂時計の真上に植木鉢・燭台。足場は 3 段 × 3 列（列は 4 マスおき）
+const HOURGLASS := Vector2(368, 256)
+const CANDLE := Vector2(368, 128)
+const BOOKS := Vector2(112, 256)
 const POT := Vector2(112, 128)
-const JAR := Vector2(256, 320)
+const JAR := Vector2(240, 256)
 ## 小物の前に「いる」とみなす距離（x）。y は床の高さが合っていればよい
 const NEAR_X := 16.0
 const NEAR_Y := 8.0

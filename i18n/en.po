@@ -213,12 +213,12 @@ msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合�
 msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
 
 msgctxt "dialogue"
-msgid "まず、床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
-msgstr "First, stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+msgid "まず、足場の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "First, stand in front of the [color=#ffd866]hourglass[/color] on the ledge and press [color=#ffd866]Shift[/color] to split the parallel worlds."
 
 msgctxt "dialogue"
-msgid "床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
-msgstr "Stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+msgid "足場の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "Stand in front of the [color=#ffd866]hourglass[/color] on the ledge and press [color=#ffd866]Shift[/color] to split the parallel worlds."
 
 msgctxt "dialogue"
 msgid "いいですね。では片方のあなたは、左の[color=#ffd866]本の山[/color]の前まで歩いて、[color=#ffd866]C[/color]でコミットしてください。"
@@ -420,12 +420,12 @@ msgid "いいですね。今度の分岐点は本の山です。"
 msgstr "Good. This time the branch point is the books."
 
 msgctxt "dialogue"
-msgid "では、本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color]でコミットしてください。"
-msgstr "Now, climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
+msgid "では、本の山の先の縦穴を登って、通路の奥の[color=#ffd866]コインの山[/color]の前でコミットしてください。"
+msgstr "Now, climb the shaft past the books, and commit in front of the [color=#ffd866]coin pile[/color] at the end of that passage."
 
 msgctxt "dialogue"
-msgid "本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color]でコミットしてください。"
-msgstr "Climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
+msgid "本の山の先の縦穴を登って、通路の奥の[color=#ffd866]コインの山[/color]の前でコミットしてください。"
+msgstr "Climb the shaft past the books, and commit in front of the [color=#ffd866]coin pile[/color] at the end of that passage."
 
 msgctxt "dialogue"
 msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま[color=#ffd866]出口の手前[/color]まで歩き、コミットしてください。"
@@ -448,8 +448,8 @@ msgid "[color=#ffd866]Enter[/color]で、植木鉢でのコミットへ移して
 msgstr "Press [color=#ffd866]Enter[/color] to move to the commit at the flowerpot."
 
 msgctxt "dialogue"
-msgid "分岐点が砂時計へ移りました。通路の奥のあなたと植木鉢のあなた、二人の歩みが同じだったのは砂時計までですから。"
-msgstr "The branch point has moved to the hourglass. The you at the end of the passage and the you at the flowerpot walked the same path only up to the hourglass."
+msgid "分岐点が砂時計へ移りました。コインの山のあなたと植木鉢のあなた、二人の歩みが同じだったのは砂時計までですから。"
+msgstr "The branch point has moved to the hourglass. The you at the coin pile and the you at the flowerpot walked the same path only up to the hourglass."
 
 msgctxt "dialogue"
 msgid "分岐点は、二人の歩みがまだ同じだった最後のコミット。どのコミットへ移るかで、過去へも未来へも動くのです。"
@@ -607,6 +607,12 @@ msgstr "Double-Slit Experiment"
 
 msgid "星が私の目的地"
 msgstr "The Stars My Destination"
+
+msgid "利益相反"
+msgstr "Conflict of Interest"
+
+msgid "共通祖先"
+msgstr "Common Ancestor"
 
 msgid "閃光少女"
 msgstr "Flash Girl"

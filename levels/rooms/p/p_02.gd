@@ -18,7 +18,7 @@ const B := Vector2(400, 160)
 const C := Vector2(368, 320)
 const END1 := Vector2(560, 96)
 const END2 := Vector2(560, 160)
-## 通路 3・通路 4 の床の高さと、奥とみなす x（小物は置いていない）
+## 通路 3・通路 4 の床の高さと、奥とみなす x（通路 3 の奥にはコインの山を目印に置いている）
 const END3_Y := 256.0
 const END4_Y := 320.0
 const END_X := 496.0

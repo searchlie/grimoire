@@ -116,11 +116,11 @@ func _on_commit_focused(cid: int) -> void:
 	if branches.has(other):
 		var lca_id := Merge.find_lca(store, cid, branches[other])
 		_add_mark(marks, main, lca_id, CommitGraph.LCA_COLOR, PositionMarks.Shape.CROSS, false)
+		_add_mark(marks, main, branches[other], _branch_color(other), PositionMarks.Shape.PLUS, false)
 		_update_links(main, lca_id, cid, branches[other], current, other)
 	else:
 		_focus_link.visible = false
 		_other_link.visible = false
-		_add_mark(marks, main, branches[other], _branch_color(other), PositionMarks.Shape.PLUS, false)
 	_add_mark(marks, main, cid, _branch_color(current), PositionMarks.Shape.PLUS, true)
 	$PositionMarks.set_marks(marks)
 

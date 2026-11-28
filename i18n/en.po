@@ -456,6 +456,10 @@ msgid "分岐点は、二人の歩みがまだ同じだった時点のコミッ�
 msgstr "The branch point is the commit from when both of you were still walking the same path. When one branch moves to another commit, the branch point naturally moves to another commit too."
 
 msgctxt "dialogue"
+msgid "講義は以上です。"
+msgstr "That concludes the lecture."
+
+msgctxt "dialogue"
 msgid "出口は、地上をまっすぐ進んだ先にありますよ。"
 msgstr "The exit is straight ahead along the ground."
 

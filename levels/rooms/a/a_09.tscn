@@ -37,5 +37,5 @@ target_entrance = &"up"
 position = Vector2(303, 193)
 title = "a09"
 
-[node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
-position = Vector2(400, 165)
+[node name="WallCandle0" parent="." index="5" unique_id=1205536107 instance=ExtResource("wall_candle")]
+position = Vector2(303, 111)

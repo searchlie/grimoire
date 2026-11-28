@@ -33,8 +33,8 @@ position = Vector2(435, 320)
 [node name="Key" parent="." index="5" unique_id=1235471177 instance=ExtResource("5_ie6w4")]
 position = Vector2(336, 152)
 
-[node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
-position = Vector2(250, 290)
+[node name="WallCandle0" parent="." index="6" unique_id=201999325 instance=ExtResource("wall_candle")]
+position = Vector2(207, 78)
 
-[node name="WallCandle1" parent="." instance=ExtResource("wall_candle")]
+[node name="WallCandle1" parent="." index="7" unique_id=1563164488 instance=ExtResource("wall_candle")]
 position = Vector2(600, 260)

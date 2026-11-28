@@ -53,8 +53,5 @@ position = Vector2(462, 186)
 [node name="KeyB" parent="." index="8" unique_id=1993957146 instance=ExtResource("6_gqmgc")]
 position = Vector2(272, 187)
 
-[node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
+[node name="WallCandle0" parent="." index="9" unique_id=491078085 instance=ExtResource("wall_candle")]
 position = Vector2(410, 70)
-
-[node name="WallCandle1" parent="." instance=ExtResource("wall_candle")]
-position = Vector2(330, 270)

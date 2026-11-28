@@ -13,6 +13,7 @@ func _ready() -> void:
 	$CommitGraph.delete_branch_requested.connect(_on_delete_branch_requested)
 	$CommitGraph.commit_focused.connect(_on_commit_focused)
 	$CommitGraph.title_requested.connect(_on_title_requested)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	disableUI()
 
 
@@ -24,6 +25,10 @@ func _process(delta: float) -> void:
 
 func _input(event):
 	if CrystalBall.talking:
+		# メニューの中で学院長が話しているあいだは、矢印キーでグラフのノードへフォーカスが移らないようにする
+		# （フォーカスがグラフに移ると、台詞を送る Enter でコミットを選んでしまう）
+		if ui_enabled and (event.is_action("ui_left") or event.is_action("ui_right") 				or event.is_action("ui_up") or event.is_action("ui_down")):
+			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("pause"):
 		if ui_enabled:
@@ -44,6 +49,12 @@ func disableUI() -> void:
 	get_tree().paused = false
 	self.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+## メニューの中の会話が終わったら、グラフの操作に戻す（フォーカスを今のブランチの先頭へ）
+func _on_dialogue_ended(_resource) -> void:
+	if ui_enabled:
+		_refresh_graph()
 
 
 func exitGame() -> void:

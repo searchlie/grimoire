@@ -45,6 +45,10 @@ var _balloon: Node
 var extra_states: Array = []
 ## speak で、近くにいないプレイヤーに話しかけている
 var _remote := false
+## ポーズメニューの中で話している（speak_in_menu）。ゲームが止まっていても動き、吹き出しは画面の下に出す
+var _in_menu := false
+## メニューの中の吹き出しの、画面の下からの余白（画面 px。メニューの下のボタンの上に出す）
+const MENU_BOTTOM_MARGIN := 48.0
 
 @onready var _hint: Hint = $Hint
 
@@ -80,6 +84,15 @@ func speak(title_: String, player: CharacterBody2D) -> void:
 	_player = player
 	_start_talk(title_)
 
+## ポーズメニューを開いているあいだに話す（練習部屋で、グラフを見ながら聞かせる説明）。
+## ゲームは止まっているので、自分と吹き出しだけ止まらないようにする
+func speak_in_menu(title_: String, player: CharacterBody2D) -> void:
+	if _talking or talking:
+		return
+	_in_menu = true
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	speak(title_, player)
+
 func _start_talk(forced_title := "") -> void:
 	_talking = true
 	talking = true
@@ -92,6 +105,8 @@ func _start_talk(forced_title := "") -> void:
 	var talks := _count_talk()
 	var states := [{"branched": branch != null and branch != "amethyst", "talks": talks}] + extra_states
 	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, forced_title if forced_title != "" else _pick_title(talks), states)
+	if _in_menu:
+		_balloon.process_mode = Node.PROCESS_MODE_ALWAYS
 	var balloon: Control = _balloon.get_node("Balloon")
 	balloon.theme = balloon.theme.duplicate()
 	balloon.theme.default_font_size = BALLOON_FONT_SIZE
@@ -182,6 +197,11 @@ func _process(_delta: float) -> void:
 	var y := p.y - h - BALLOON_GAP - box_size.y
 	if y < 0.0:
 		y = p.y + BALLOON_GAP
+	if _in_menu:
+		# メニューの中では、グラフ（上）を隠さないよう画面の下の中央に出す
+		var full := get_tree().root.get_visible_rect().size
+		x = (full.x - box_size.x) / 2.0
+		y = full.y - MENU_BOTTOM_MARGIN * shrink - box_size.y
 	box.position = Vector2(x, y)
 	box.modulate.a = 1.0
 
@@ -193,6 +213,9 @@ func _on_dialogue_ended(resource: DialogueResource) -> void:
 	await get_tree().physics_frame
 	_talking = false
 	talking = false
+	if _in_menu:
+		_in_menu = false
+		process_mode = Node.PROCESS_MODE_INHERIT
 	if is_instance_valid(_player):
 		_player.set_physics_process(true)
 		_hint.visible = true

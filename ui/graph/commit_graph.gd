@@ -490,6 +490,12 @@ func _on_node_focused(cid: int) -> void:
 	_scroll_to_center(_buttons[cid])
 
 
+## cid のコミットを選ぶ（無ければ何もしない）
+func focus_commit(cid: int) -> void:
+	if _buttons.has(cid):
+		_buttons[cid].grab_focus()
+
+
 ## クリックはフォーカスを移してから button_down が来る。
 ## 同じフレームでフォーカスが移ったなら、それは選択のためのクリックなのでロードしない。
 func _on_node_down(cid: int) -> void:

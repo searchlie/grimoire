@@ -54,7 +54,10 @@ func disableUI() -> void:
 ## メニューの中の会話が終わったら、グラフの操作に戻す（フォーカスを今のブランチの先頭へ）
 func _on_dialogue_ended(_resource) -> void:
 	if ui_enabled:
+		# 話す前に選んでいたコミットを選び直す（話を聞いてすぐ Enter で移せるように）
+		var keep: int = $CommitGraph._focused_cid
 		_refresh_graph()
+		$CommitGraph.focus_commit.call_deferred(keep)
 
 
 func exitGame() -> void:

@@ -1,8 +1,12 @@
 extends Room
 ## マージの練習部屋。プレイヤーの操作（分岐・コミット・マージ）を見張り、
 ## 段階が進むたびに水晶玉の学院長が自分から次の一言を話す。水晶玉に話しかけると始まる。
-## 前半：砂時計で分岐 → 燭台（真上）と本の山（左）でコミット → マージで植木鉢へ。
-## 後半：砂時計で分岐 → 壺（左上）と本の山でコミット → マージがコンフリクトになる。
+## 指図は 1 回に 1 つ（二人それぞれへの指図は、1 人目がコミットしてから 2 人目の分を言う）。
+## 位置のマージは軸ごとに比べる：片方だけが動いたか、二人が同じだけ（POS_TOLERANCE 以内）動いたなら成功、
+## 二人が違うだけ動いたら矛盾。それを 3 段階で見せる。
+##   1. 同じ向き・同じ幅：砂時計で分岐 → 二人とも本の山でコミット → マージは成功（本の山に出る）
+##   2. 同じ向き・違う幅：砂時計で分岐 → 壺（床、左へ少し）と本の山（左へ大きく）でコミット → マージは矛盾
+##   3. 違う向き：Shift で壺のほうへ移り、燭台（砂時計の真上）でコミットし直す → マージで植木鉢へ（上＋左）
 ## 終わったあと話しかけると、もう一度練習するか尋ねられる（はい → practice_again）
 
 ## 小物の足元の位置（p_01.tscn の配置と同じ。右の入口から来るので、右から左へ進む）
@@ -10,20 +14,28 @@ const HOURGLASS := Vector2(560, 320)
 const CANDLE := Vector2(560, 128)
 const BOOKS := Vector2(336, 320)
 const POT := Vector2(336, 128)
-const JAR := Vector2(432, 192)
+const JAR := Vector2(480, 320)
 ## 小物の前に「いる」とみなす距離（x）。y は床の高さが合っていればよい
 const NEAR_X := 16.0
 const NEAR_Y := 8.0
+## main.gd の POS_TOLERANCE と同じ（これ以内の差は同じ位置とみなされる）
+const POS_TOLERANCE := 8.0
 
 const Merge = preload("res://addons/pmap/merge.gd")
 
-enum Step { IDLE, SPLIT, UP, SIDE, MERGE, SPLIT2, JAR, JAR_BOOKS, CONFLICT, FREE }
+enum Step { IDLE, SPLIT, SAME1, SAME2, SAME_MERGE, SPLIT2, JAR, JAR_BOOKS, CONFLICT, SWITCH, CANDLE, MERGE3, FREE }
 
 ## 段階ごとに、↑で話しかけたときにくり返す説明
 const REPEAT := {
-	Step.IDLE: "p01_intro", Step.SPLIT: "p01_split", Step.UP: "p01_up", Step.SIDE: "p01_right", Step.MERGE: "p01_merge",
-	Step.SPLIT2: "p01_split2", Step.JAR: "p01_jar", Step.JAR_BOOKS: "p01_jar_books", Step.CONFLICT: "p01_try", Step.FREE: "p01_free",
+	Step.IDLE: "p01_intro", Step.SPLIT: "p01_split", Step.SAME1: "p01_same1", Step.SAME2: "p01_same2",
+	Step.SAME_MERGE: "p01_same_merge", Step.SPLIT2: "p01_split2", Step.JAR: "p01_jar", Step.JAR_BOOKS: "p01_jar_books",
+	Step.CONFLICT: "p01_try", Step.SWITCH: "p01_switch", Step.CANDLE: "p01_candle", Step.MERGE3: "p01_merge3",
+	Step.FREE: "p01_free",
 }
+## 段階 1 の途中（1 本に戻ったら砂時計の分岐からやり直す）
+const STAGE1 := [Step.SAME1, Step.SAME2, Step.SAME_MERGE]
+## 段階 2・3 の途中
+const STAGE23 := [Step.JAR, Step.JAR_BOOKS, Step.CONFLICT, Step.SWITCH, Step.CANDLE, Step.MERGE3]
 
 var _step := Step.IDLE
 var _heads := {}
@@ -73,6 +85,10 @@ func _physics_process(_delta: float) -> void:
 			_pending = ""
 			_say(t)
 		return
+	# Shift でブランチを移ってもコミットは増えないので、今いるブランチの先頭が壺の前かで見る
+	if _step == Step.SWITCH and _near(_head_pos(main.current_branch), JAR):
+		_go(Step.CANDLE)
+		return
 	if Input.is_action_just_pressed("merge_branch") and branches.size() == 2:
 		_merge_pressed = true
 	if branches == _heads:
@@ -89,7 +105,7 @@ func _physics_process(_delta: float) -> void:
 func _on_split() -> void:
 	if _step == Step.SPLIT or _step == Step.SPLIT2:
 		if _near(_lca_pos(), HOURGLASS):
-			_go(Step.UP if _step == Step.SPLIT else Step.JAR)
+			_go(Step.SAME1 if _step == Step.SPLIT else Step.JAR)
 		else:
 			_say(REPEAT[_step])
 
@@ -97,32 +113,41 @@ func _on_commit() -> void:
 	var a: Variant = _head_pos("ruby")
 	var b: Variant = _head_pos("sapphire")
 	match _step:
-		Step.UP:
-			if _straight_above(a) or _straight_above(b):
-				_go(Step.SIDE)
-		Step.SIDE:
-			if (_straight_above(a) and _near(b, BOOKS)) or (_straight_above(b) and _near(a, BOOKS)):
-				_go(Step.MERGE)
+		Step.SAME1:
+			if _near(a, BOOKS) or _near(b, BOOKS):
+				_go(Step.SAME2)
+		Step.SAME2:
+			if _near(a, BOOKS) and _near(b, BOOKS):
+				# 二人の x が POS_TOLERANCE を超えてずれていると、同じ動きとみなされず矛盾になる
+				if absf(a.x - b.x) <= POS_TOLERANCE:
+					_go(Step.SAME_MERGE)
+				else:
+					_say("p01_same_off")
 		Step.JAR:
-			# 指図は 1 回に 1 つ。まず片方が壺でコミットしたら、もう一人の分を言う
 			if _near(a, JAR) or _near(b, JAR):
 				_go(Step.JAR_BOOKS)
 		Step.JAR_BOOKS:
 			if (_near(a, JAR) and _near(b, BOOKS)) or (_near(b, JAR) and _near(a, BOOKS)):
 				_go(Step.CONFLICT)
+		Step.CANDLE:
+			if (_straight_above(a) and _near(b, BOOKS)) or (_straight_above(b) and _near(a, BOOKS)):
+				_go(Step.MERGE3)
 
 func _on_merged() -> void:
-	if _step == Step.MERGE and _near(_player().position, POT):
-		_go(Step.SPLIT2, "p01_done")
-	elif _step in [Step.UP, Step.SIDE, Step.MERGE]:
+	var pos := _player().position
+	if _step == Step.SAME_MERGE and _near(pos, BOOKS):
+		_go(Step.SPLIT2, "p01_same_done")
+	elif _step == Step.MERGE3 and _near(pos, POT):
+		_go(Step.FREE, "p01_done")
+	elif _step in STAGE1:
 		# 手順の途中で 1 本に戻った（マージ・削除）。分岐からやり直す
 		_go(Step.SPLIT)
-	elif _step in [Step.JAR, Step.JAR_BOOKS, Step.CONFLICT]:
+	elif _step in STAGE23:
 		_go(Step.SPLIT2)
 
 func _on_merge_failed() -> void:
 	if _step == Step.CONFLICT:
-		_step = Step.FREE
+		_step = Step.SWITCH
 		_ball.title = REPEAT[_step]
 		_pending = "p01_conflict"
 
@@ -161,6 +186,3 @@ func _near(pos: Variant, target: Vector2) -> bool:
 func _straight_above(pos: Variant) -> bool:
 	var lca: Variant = _lca_pos()
 	return _near(pos, CANDLE) and lca != null and absf(pos.x - lca.x) <= POS_TOLERANCE
-
-## main.gd の POS_TOLERANCE と同じ（コミットの吸着の幅）
-const POS_TOLERANCE := 8.0

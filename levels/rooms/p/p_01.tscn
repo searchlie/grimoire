@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
 [ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="props"]
+[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="candle"]
 [ext_resource type="Script" uid="uid://bjgqskvf84g5j" path="res://levels/rooms/p/p_01.gd" id="script"]
 
 [node name="P01" unique_id=70772843 instance=ExtResource("base")]
@@ -39,31 +40,28 @@ position = Vector2(436, 321)
 title = "p01"
 
 [node name="Hourglass" type="Sprite2D" parent="." index="5" unique_id=1206322293]
-position = Vector2(368, 240)
+position = Vector2(368, 241)
 texture = ExtResource("props")
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 32)
 
-[node name="Candle" type="Sprite2D" parent="." index="6" unique_id=1016805974]
-position = Vector2(368, 112)
-texture = ExtResource("props")
-region_enabled = true
-region_rect = Rect2(32, 0, 32, 32)
+[node name="Candle" parent="." index="6" unique_id=1016805974 instance=ExtResource("candle")]
+position = Vector2(368, 113)
 
 [node name="Books" type="Sprite2D" parent="." index="7" unique_id=36261978]
-position = Vector2(112, 240)
+position = Vector2(112, 241)
 texture = ExtResource("props")
 region_enabled = true
 region_rect = Rect2(64, 0, 32, 32)
 
 [node name="Pot" type="Sprite2D" parent="." index="8" unique_id=1535752823]
-position = Vector2(112, 112)
+position = Vector2(112, 113)
 texture = ExtResource("props")
 region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
 
 [node name="Jar" type="Sprite2D" parent="." index="9" unique_id=369444107]
-position = Vector2(240, 240)
+position = Vector2(240, 241)
 texture = ExtResource("props")
 region_enabled = true
 region_rect = Rect2(128, 0, 32, 32)

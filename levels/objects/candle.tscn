@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="props"]
+
+[sub_resource type="AtlasTexture" id="flame_1"]
+atlas = ExtResource("props")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="flame_2"]
+atlas = ExtResource("props")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("flame_1")
+}, {
+"duration": 2.0,
+"texture": SubResource("flame_2")
+}],
+"loop": true,
+"name": &"flicker",
+"speed": 10.0
+}]
+
+[node name="Candle" type="AnimatedSprite2D"]
+sprite_frames = SubResource("frames")
+animation = &"flicker"
+autoplay = "flicker"

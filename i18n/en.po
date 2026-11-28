@@ -420,8 +420,8 @@ msgid "本の山の先の縦穴を登って、通路の奥の[color=#ffd866]コ�
 msgstr "Climb the shaft past the books, and commit in front of the [color=#ffd866]coin pile[/color] at the end of that passage."
 
 msgctxt "dialogue"
-msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま[color=#ffd866]出口の手前[/color]まで歩き、コミットしてください。"
-msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the ground to [color=#ffd866]just before the exit[/color]. Commit there."
+msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま出口の手前の[color=#ffd866]宝石の山[/color]まで歩き、その前でコミットしてください。"
+msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the ground to the [color=#ffd866]pile of gems[/color] just before the exit. Commit in front of it."
 
 msgctxt "dialogue"
 msgid "[color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。"

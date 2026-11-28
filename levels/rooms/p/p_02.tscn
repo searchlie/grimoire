@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
 [ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="props"]
 [ext_resource type="Texture2D" uid="uid://cyv6ity0pj0q0" path="res://assets/sprites/coin_piles.png" id="coins"]
+[ext_resource type="Texture2D" uid="uid://c6xmll6dp67j4" path="res://assets/sprites/gem_pile.png" id="gems"]
 [ext_resource type="Script" uid="uid://db1208gqi028i" path="res://levels/rooms/p/p_02.gd" id="script"]
 
 [node name="P02" unique_id=795805750 instance=ExtResource("base")]
@@ -74,3 +75,7 @@ position = Vector2(568, 248)
 texture = ExtResource("coins")
 region_enabled = true
 region_rect = Rect2(32, 0, 16, 16)
+
+[node name="GemPile" type="Sprite2D" parent="." index="11"]
+position = Vector2(568, 312)
+texture = ExtResource("gems")

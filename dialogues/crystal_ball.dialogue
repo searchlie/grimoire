@@ -236,7 +236,7 @@ do queue_menu("p02_graph")
 => END
 
 ~ p02_split_c2
-学院長: 次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま[color=#ffd866]出口の手前[/color]まで歩き、コミットしてください。
+学院長: 次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま出口の手前の[color=#ffd866]宝石の山[/color]まで歩き、その前でコミットしてください。
 => END
 
 ~ p02_pick

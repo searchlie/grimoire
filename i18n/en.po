@@ -633,8 +633,8 @@ msgid "では、片方のあなたを、[color=#ffd866]砂時計でのコミッ�
 msgstr "Now send one of you back to [color=#ffd866]the commit at the hourglass[/color]. When you hover over it, a [color=#ffd866]dashed diamond[/color] shows where the branch point will move."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]P[/color]でポーズメニューを開いて、片方のあなたを[color=#ffd866]砂時計でのコミット[/color]へ戻してください。"
-msgstr "Open the pause menu with [color=#ffd866]P[/color], and send one of you back to [color=#ffd866]the commit at the hourglass[/color]."
+msgid "[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。"
+msgstr "Open the pause menu with [color=#ffd866]P[/color]."
 
 msgctxt "dialogue"
 msgid "分岐点が砂時計へ移りました。"
@@ -661,8 +661,8 @@ msgid "今度は逆です。[color=#ffd866]Shift[/color]で、上の段に残っ
 msgstr "Now the other way round. Press [color=#ffd866]Shift[/color] to move to the other you, still on the upper level."
 
 msgctxt "dialogue"
-msgid "では、ポーズメニューを開いて、[color=#ffd866]本の山でのコミット[/color]へ移してください。"
-msgstr "Now open the pause menu, and move to [color=#ffd866]the commit at the books[/color]."
+msgid "では、[color=#ffd866]P[/color]でポーズメニューを開いてください。"
+msgstr "Now open the pause menu with [color=#ffd866]P[/color]."
 
 msgctxt "dialogue"
 msgid "分岐点が、砂時計から本の山へ進みました。"
@@ -681,8 +681,8 @@ msgid "本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color
 msgstr "Climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
 
 msgctxt "dialogue"
-msgid "ポーズメニューを開いてみなさい。今度は本の山で二股に分かれています。部屋の下半分と同じ形でしょう。"
-msgstr "Open the pause menu. This time it forks at the books. The same shape as the lower half of this room."
+msgid "ポーズメニューを開いてみなさい。"
+msgstr "Open the pause menu."
 
 msgctxt "dialogue"
 msgid "分岐点は、二人の歩みがまだ同じだった最後のコミット。過去へも、未来へも動くのです。"
@@ -715,3 +715,11 @@ msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and w
 msgctxt "dialogue"
 msgid "[color=#ffd866]Shift[/color]で、上の段に残っているもう一人のあなたに移ってください。"
 msgstr "Press [color=#ffd866]Shift[/color] to move to the other you, still on the upper level."
+
+msgctxt "dialogue"
+msgid "ここで、[color=#ffd866]本の山でのコミット[/color]へ移してください。カーソルを合わせると、分岐点の移り先が[color=#ffd866]破線の菱形[/color]で見えますよ。"
+msgstr "Here, move to [color=#ffd866]the commit at the books[/color]. When you hover over it, a [color=#ffd866]dashed diamond[/color] shows where the branch point will move."
+
+msgctxt "dialogue"
+msgid "今度は本の山で二股に分かれています。部屋の下半分と同じ形でしょう。"
+msgstr "This time it forks at the books. The same shape as the lower half of this room."

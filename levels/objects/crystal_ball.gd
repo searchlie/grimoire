@@ -58,6 +58,23 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	var main := get_tree().current_scene
+	var menu: Control = main.get_node_or_null("CanvasLayer2/pauseMenu") if main else null
+	if menu:
+		menu.visibility_changed.connect(_on_menu_visibility_changed.bind(menu))
+
+## ポーズメニューが開いた。続きの台詞が入っていれば、メニューの中で話す
+func _on_menu_visibility_changed(menu: Control) -> void:
+	if not menu.visible or _menu_title == "":
+		return
+	var title_ := _menu_title
+	_menu_title = ""
+	# メニューがグラフのノードにフォーカスを渡し終えてから話す（吹き出しがフォーカスを取れるように）
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var player: CharacterBody2D = get_tree().current_scene.get("player")
+	if player != null and menu.visible:
+		speak_in_menu(title_, player)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
@@ -84,6 +101,14 @@ func speak(title_: String, player: CharacterBody2D) -> void:
 	_player = player
 	_start_talk(title_)
 
+## ポーズメニューを開いたときに話す続きのタイトル（空なら話さない）。台詞の do queue_menu("...") で入れる。
+## 「ポーズメニューを開いて」と言ったら会話をいったん区切り、次の指図はメニューを開いてから出すため
+var _menu_title := ""
+
+## 台詞から呼ぶ：次にポーズメニューが開いたら、メニューの中で title_ を話す
+func queue_menu(title_: String) -> void:
+	_menu_title = title_
+
 ## ポーズメニューを開いているあいだに話す（練習部屋で、グラフを見ながら聞かせる説明）。
 ## ゲームは止まっているので、自分と吹き出しだけ止まらないようにする
 func speak_in_menu(title_: String, player: CharacterBody2D) -> void:
@@ -103,7 +128,7 @@ func _start_talk(forced_title := "") -> void:
 	# 台詞の if で使う状態（branched = 分岐中＝紫以外のブランチにいる、talks = この部屋で前に話しかけた回数）
 	var branch = get_tree().current_scene.get("current_branch")
 	var talks := _count_talk()
-	var states := [{"branched": branch != null and branch != "amethyst", "talks": talks}] + extra_states
+	var states := [{"branched": branch != null and branch != "amethyst", "talks": talks}, self] + extra_states
 	_balloon = DialogueManager.show_dialogue_balloon_scene(BALLOON_SCENE, dialogue, forced_title if forced_title != "" else _pick_title(talks), states)
 	if _in_menu:
 		_balloon.process_mode = Node.PROCESS_MODE_ALWAYS

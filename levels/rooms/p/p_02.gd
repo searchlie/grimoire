@@ -8,7 +8,7 @@ extends Room
 ##   3. 戻したほうは地上をそのまま歩き、C でコミット。グラフも部屋と同じ形に分かれる
 ##   4. Shift で上の段に残ったほうへ移り、ポーズメニューで C のコミットへ移す。分岐点が A から C へ（未来へ）進む
 ##   5. 一人は C の縦穴を登って通路 3 の奥、もう一人は地上を通路 4 の奥（出口の手前）まで歩いてコミット
-## ポーズメニューを開くよう言ったあと、開いたメニューの中で続きを話す（グラフを見ながら聞けるように）
+## 「ポーズメニューを開いて」と言ったら会話を区切り、続きはメニューを開いたときに水晶玉が話す（台詞の do queue_menu）
 ## 終わったあと話しかけると、もう一度練習するか尋ねられる（はい → practice_again）。出口は通路 4 の右端
 
 ## 小物の足元の位置（p_02.tscn の配置と同じ）
@@ -44,33 +44,12 @@ func _ready() -> void:
 	super()
 	_ball.title = REPEAT[_step]
 	_ball.extra_states = [self]
-	var menu := _pause_menu()
-	if menu:
-		menu.visibility_changed.connect(_on_menu_visibility_changed)
 
 func _main() -> Node:
 	return get_tree().current_scene
 
 func _player() -> CharacterBody2D:
 	return _main().get("player")
-
-func _pause_menu() -> Control:
-	var main := _main()
-	return main.get_node_or_null("CanvasLayer2/pauseMenu") if main else null
-
-## ポーズメニューを開いた。「開いてごらんなさい」の段階なら、メニューの中で続きを話す
-func _on_menu_visibility_changed() -> void:
-	var menu := _pause_menu()
-	if menu == null or not menu.visible or _step != Step.OPEN:
-		return
-	_step = Step.RESET
-	_ball.title = REPEAT[_step]
-	# メニューがグラフのノードにフォーカスを渡し終えてから話す（吹き出しがフォーカスを取れるように）
-	await get_tree().process_frame
-	await get_tree().process_frame
-	var p := _player()
-	if p != null and menu.visible:
-		_ball.speak_in_menu("p02_graph", p)
 
 func _physics_process(_delta: float) -> void:
 	var main := _main()

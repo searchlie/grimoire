@@ -26,6 +26,10 @@
 学院長: それでは、Rでクイックロードしても穴の中に戻るだけですね。
 学院長: 落ち着きなさい。時間の魔導書は、これまでのセーブをすべて覚えています。
 学院長: [color=#ffd866]Pを押して、ポーズメニュー[/color]を開きなさい。
+do queue_menu("a01_stuck_menu")
+=> END
+
+~ a01_stuck_menu
 学院長: [color=#ffd866]穴に落ちる前のセーブを選んで、Enter[/color]を押せば、そこへ戻れますよ。
 => END
 
@@ -34,6 +38,10 @@
 学院長: それでは、Rでクイックロードしても床は直りません。
 学院長: 時間の魔導書は、これまでのセーブをすべて覚えています。
 学院長: [color=#ffd866]Pを押して、ポーズメニュー[/color]を開きなさい。
+do queue_menu("a02_stuck_menu")
+=> END
+
+~ a02_stuck_menu
 学院長: [color=#ffd866]床が壊れる前のセーブを選んで、Enter[/color]を押せば、そこへ戻れますよ。
 => END
 
@@ -209,6 +217,7 @@ else
 
 ~ p02_open
 学院長: 二人とも着きましたね。では、[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。
+do queue_menu("p02_graph")
 => END
 
 ~ p02_graph
@@ -217,7 +226,8 @@ else
 => END
 
 ~ p02_reset
-学院長: [color=#ffd866]P[/color]でポーズメニューを開いて、片方のあなたを[color=#ffd866]砂時計でのコミット[/color]へ戻してください。
+学院長: [color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。
+do queue_menu("p02_graph")
 => END
 
 ~ p02_moved
@@ -240,7 +250,12 @@ else
 => END
 
 ~ p02_forward_again
-学院長: では、ポーズメニューを開いて、[color=#ffd866]本の山でのコミット[/color]へ移してください。
+学院長: では、[color=#ffd866]P[/color]でポーズメニューを開いてください。
+do queue_menu("p02_forward_menu")
+=> END
+
+~ p02_forward_menu
+学院長: ここで、[color=#ffd866]本の山でのコミット[/color]へ移してください。カーソルを合わせると、分岐点の移り先が[color=#ffd866]破線の菱形[/color]で見えますよ。
 => END
 
 ~ p02_forward
@@ -258,7 +273,12 @@ else
 => END
 
 ~ p02_done
-学院長: ポーズメニューを開いてみなさい。今度は本の山で二股に分かれています。部屋の下半分と同じ形でしょう。
+学院長: ポーズメニューを開いてみなさい。
+do queue_menu("p02_done_menu")
+=> END
+
+~ p02_done_menu
+学院長: 今度は本の山で二股に分かれています。部屋の下半分と同じ形でしょう。
 学院長: 分岐点は、二人の歩みがまだ同じだった最後のコミット。過去へも、未来へも動くのです。
 学院長: 出口は、地上をまっすぐ進んだ先にありますよ。
 => END

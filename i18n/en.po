@@ -400,8 +400,8 @@ msgid "[color=#ffd866]Delete[/color]を長押しして、上の段に残って�
 msgstr "Hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
 
 msgctxt "dialogue"
-msgid "では、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"
-msgstr "Now, without climbing the shaft, walk along the ground and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]pile of books[/color] to split the parallel worlds."
+msgid "次は、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"
+msgstr "Next, without climbing the shaft, walk along the ground and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]pile of books[/color] to split the parallel worlds."
 
 msgctxt "dialogue"
 msgid "縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"

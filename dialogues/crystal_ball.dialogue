@@ -219,7 +219,7 @@ do queue_menu("p02_graph")
 => END
 
 ~ p02_deleted
-学院長: では、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。
+学院長: 次は、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。
 => END
 
 ~ p02_lower

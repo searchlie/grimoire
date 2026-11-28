@@ -7,7 +7,8 @@ extends Room
 ##   1. 同じ向き・同じ幅：砂時計で分岐 → 二人とも本の山でコミット → マージは成功（本の山に出る）
 ##   2. 同じ向き・違う幅：砂時計で分岐 → 壺（床、左へ少し）と本の山（左へ大きく）でコミット → マージは矛盾
 ##   3. 違う向き：Shift で壺のほうへ移り、燭台（砂時計の真上）でコミットし直す → マージで植木鉢へ（上＋左）
-## 終わったあと話しかけると、もう一度練習するか尋ねられる（はい → practice_again）
+## 締めの説明は長いので 2 つに分ける。マージした直後に前半、次に話しかけたときに後半を話し、
+## 続けてもう一度練習するか尋ねる（はい → practice_again）
 
 ## 小物の足元の位置（p_01.tscn の配置と同じ。右の入口から来るので、右から左へ進む）
 const HOURGLASS := Vector2(560, 320)
@@ -23,13 +24,13 @@ const POS_TOLERANCE := 8.0
 
 const Merge = preload("res://addons/pmap/merge.gd")
 
-enum Step { IDLE, SPLIT, SAME1, SAME2, SAME_MERGE, SPLIT2, JAR, JAR_BOOKS, CONFLICT, SWITCH, CANDLE, MERGE3, FREE }
+enum Step { IDLE, SPLIT, SAME1, SAME2, SAME_MERGE, SPLIT2, JAR, JAR_BOOKS, CONFLICT, SWITCH, CANDLE, MERGE3, DONE, FREE }
 
 ## 段階ごとに、↑で話しかけたときにくり返す説明
 const REPEAT := {
 	Step.IDLE: "p01_intro", Step.SPLIT: "p01_split", Step.SAME1: "p01_same1", Step.SAME2: "p01_same2",
 	Step.SAME_MERGE: "p01_same_merge", Step.SPLIT2: "p01_split2", Step.JAR: "p01_jar", Step.JAR_BOOKS: "p01_jar_books",
-	Step.CONFLICT: "p01_try", Step.SWITCH: "p01_switch", Step.CANDLE: "p01_candle", Step.MERGE3: "p01_merge3",
+	Step.CONFLICT: "p01_try", Step.SWITCH: "p01_switch", Step.CANDLE: "p01_candle", Step.MERGE3: "p01_merge3", Step.DONE: "p01_done2",
 	Step.FREE: "p01_free",
 }
 ## 段階 1 の途中（1 本に戻ったら砂時計の分岐からやり直す）
@@ -138,7 +139,7 @@ func _on_merged() -> void:
 	if _step == Step.SAME_MERGE and _near(pos, BOOKS):
 		_go(Step.SPLIT2, "p01_same_done")
 	elif _step == Step.MERGE3 and _near(pos, POT):
-		_go(Step.FREE, "p01_done")
+		_go(Step.DONE, "p01_done")
 	elif _step in STAGE1:
 		# 手順の途中で 1 本に戻った（マージ・削除）。分岐からやり直す
 		_go(Step.SPLIT)
@@ -150,6 +151,11 @@ func _on_merge_failed() -> void:
 		_step = Step.SWITCH
 		_ball.title = REPEAT[_step]
 		_pending = "p01_conflict"
+
+## 締めの説明の後半（p01_done2）を聞き終えた（台詞の do から呼ばれる）。次からは「もう一度？」だけを尋ねる
+func done_heard() -> void:
+	_step = Step.FREE
+	_ball.title = REPEAT[_step]
 
 ## 終わったあとの「もう一度練習しますか？」で「はい」を選んだ（台詞の do から呼ばれる）
 func practice_again() -> void:

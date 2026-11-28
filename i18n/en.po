@@ -649,12 +649,12 @@ msgid "二人とも着きましたね。では、[color=#ffd866]P[/color]でポ�
 msgstr "You've both arrived. Now, open the pause menu with [color=#ffd866]P[/color]."
 
 msgctxt "dialogue"
-msgid "ほら、ここでも燭台のところで二股に分かれているでしょう。分岐点は燭台です。"
-msgstr "See? Here too, it forks in two at the candlestick. The branch point is the candlestick."
+msgid "ほら、ここでも部屋と同じように、二股に分かれているでしょう。分岐点はさっきの燭台でのコミットです。"
+msgstr "See? Just like the room, it forks in two here too. The branch point is the commit you made at the candlestick."
 
 msgctxt "dialogue"
-msgid "では、片方のあなたを、[color=#ffd866]砂時計でのコミット[/color]へ戻してください。カーソルを合わせると、分岐点の移り先が[color=#ffd866]破線の菱形[/color]で見えますよ。"
-msgstr "Now send one of you back to [color=#ffd866]the commit at the hourglass[/color]. When you hover over it, a [color=#ffd866]dashed diamond[/color] shows where the branch point will move."
+msgid "では、今のあなたを、[color=#ffd866]砂時計でのコミット[/color]へ戻してください。カーソルを合わせると、分岐点の移り先が[color=#ffd866]破線の菱形[/color]で見えますよ。"
+msgstr "Now send the you of this moment back to [color=#ffd866]the commit at the hourglass[/color]. When you hover over it, a [color=#ffd866]dashed diamond[/color] shows where the branch point will move."
 
 msgctxt "dialogue"
 msgid "[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。"

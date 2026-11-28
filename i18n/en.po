@@ -188,8 +188,12 @@ msgid "扉が閉じても、コミット...セーブポイントは消えない�
 msgstr "Do not worry: closing the door does not erase your commits... your save points."
 
 msgctxt "dialogue"
-msgid "Pでポーズメニューを開けば、またどのコミットにでも行ける...つまり、扉の行き先を変えることができます。"
-msgstr "Open the pause menu with P and you can go to any commit again... in other words, change where the door leads."
+msgid "Pでポーズメニューを開くと、[color=#ffd866]コミットの系譜図...コミットグラフ[/color]が見られます。"
+msgstr "Open the pause menu with P and you'll see the [color=#ffd866]genealogy of commits... the commit graph[/color]."
+
+msgctxt "dialogue"
+msgid "そこからまたどのコミットにでも行ける...つまり、扉の行き先を変えることができます。"
+msgstr "From there you can go to any commit again... in other words, change where the door leads."
 
 msgctxt "dialogue"
 msgid "そう、[color=#ffd866]ブランチというのは、コミットそのものではなく、あくまでもコミットへ通じる扉[/color]に過ぎないのです。"
@@ -352,8 +356,8 @@ msgstr "Even space twisted by magic can be conquered with time magic."
 
 # --- p02（分岐点の練習部屋） ---
 msgctxt "dialogue"
-msgid "この部屋は、ポーズメニューを開いたときに見える形と、よく似ていますね。分岐点の講義にちょうどいいでしょう。"
-msgstr "This room looks a lot like what you see when you open the pause menu. Just right for a lecture on branch points."
+msgid "この部屋は、コミットグラフの形と、よく似ていますね。分岐点の講義にちょうどいいでしょう。"
+msgstr "This room looks a lot like the commit graph. Just right for a lecture on branch points."
 
 msgctxt "dialogue"
 msgid "まず、入口の近くの[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
@@ -440,8 +444,8 @@ msgid "実際にそのコミットを選んで、植木鉢に戻ってくださ�
 msgstr "Now actually choose that commit, and go back to the flowerpot."
 
 msgctxt "dialogue"
-msgid "ポーズメニューで示されていたように、アメジストが砂時計へ移りましたね。"
-msgstr "Just as the pause menu showed, the amethyst has moved to the hourglass."
+msgid "コミットグラフで示されていたように、アメジストが砂時計へ移りましたね。"
+msgstr "Just as the commit graph showed, the amethyst has moved to the hourglass."
 
 msgctxt "dialogue"
 msgid "コインの山のあなたと植木鉢のあなた、二人の歩みが同じだったのは砂時計までですから。"
@@ -464,8 +468,8 @@ msgid "出口は、地上をまっすぐ進んだ先にありますよ。"
 msgstr "The exit is straight ahead along the ground."
 
 msgctxt "dialogue"
-msgid "ポーズメニューから下の通路に戻る方法は...わかりますね？"
-msgstr "And how to get back to the lower passage from the pause menu... you know that, don't you?"
+msgid "コミットグラフから下の通路に戻る方法は...わかりますね？"
+msgstr "And how to get back to the lower passage from the commit graph... you know that, don't you?"
 
 msgctxt "dialogue"
 msgid "これで練習はおしまいです。もう一度、分岐点の講義をしますか？"
@@ -476,8 +480,8 @@ msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の�
 msgstr "Very well. Commit in front of the [color=#ffd866]hourglass[/color] again."
 
 msgctxt "dialogue"
-msgid "では、あとは本編のポーズメニューでも、破線の菱形を見ながら試してみてください。"
-msgstr "Then try it in the pause menu on your journey too, watching the dashed diamond."
+msgid "では、あとは本編のコミットグラフでも、破線の菱形を見ながら試してみてください。"
+msgstr "Then try it with the commit graph on your journey too, watching the dashed diamond."
 
 # --- a09 ---
 msgctxt "dialogue"
@@ -485,8 +489,8 @@ msgid "ふたつのブランチの分岐点は、あなたが最後にShiftを�
 msgstr "The branch point between your two branches is not necessarily the moment you last pressed Shift."
 
 msgctxt "dialogue"
-msgid "ポーズメニューで片方のブランチを別のコミットに移したなら、分岐点もおのずと移り変わります。"
-msgstr "If you move one branch to another commit from the pause menu, the branch point moves along with it."
+msgid "コミットグラフで片方のブランチを別のコミットに移したなら、分岐点もおのずと移り変わります。"
+msgstr "If you move one branch to another commit in the commit graph, the branch point moves along with it."
 
 msgctxt "dialogue"
 msgid "マージとは、分岐点からそれぞれが歩んだ道のりを足し合わせる魔法。"

@@ -7,7 +7,7 @@ extends Room
 ##   2. ポーズメニューで片方を A のコミットへ戻す。分岐点が A へ移る
 ##   3. Delete 長押しで上の段のほうを消し、地上を歩いて C で分岐し直す。分岐点は C
 ##   4. 一人は C の縦穴を登って通路 3 の奥、もう一人は地上を通路 4 の奥（出口の手前の宝石の山）まで歩いてコミット
-##   5. ポーズメニューで植木鉢のコミットを選ぶ。黄色い丸（選んでいるコミット）は植木鉢、破線の菱形（移したときの
+##   5. ポーズメニューで植木鉢のコミットを選ぶ。選んでいるコミット（今のブランチの色の輪）は植木鉢、破線の菱形（移したときの
 ##      分岐点）は A と分かれて見えるので、菱形の意味が分かる。そこへ移すと分岐点は A へ
 ## 「ポーズメニューを開いて」と言ったら会話を区切り、続きはメニューを開いたときに水晶玉が話す（台詞の do queue_menu）
 ## 終わったあと話しかけると、もう一度練習するか尋ねられる（はい → practice_again）。出口は通路 4 の右端
@@ -54,7 +54,7 @@ func _ready() -> void:
 		graph.commit_focused.connect(_on_commit_focused)
 
 ## ポーズメニューで植木鉢のコミットを選んだら、メニューの中で破線の菱形の意味を話す
-## （黄色い丸＝選んでいるコミットは植木鉢、破線の菱形＝移したときの分岐点は砂時計、と分かれて見える）
+## （選んでいるコミットは植木鉢、破線の菱形＝移したときの分岐点は砂時計、と分かれて見える）
 func _on_commit_focused(cid: int) -> void:
 	if _step != Step.PICK or cid != _pot_cid:
 		return
@@ -143,16 +143,26 @@ func _on_split_change() -> void:
 			if _near(lca, A):
 				_go(Step.FREE, "p02_done")
 
-## B の分岐点の 1 つ前のコミットが A か（A でコミットしてから B へ来たか）
+## B の分岐点より前に、A のコミットがあるか（A でコミットしてから B へ来たか）。
+## 分岐点の 1 つ前だけを見ると、B（燭台の前）や縦穴の途中でコミットしてから Shift で分けたときに外れるので、
+## 祖先をさかのぼって探す（A のコミットが祖先にあれば、あとで片方を A へ戻して分岐点を A へ移せる）
 func _has_a_before_b() -> bool:
 	var main := _main()
 	var lca: int = Merge.find_lca(main.store, _heads["ruby"], _heads["sapphire"])
-	var commit = main.store.commits.get(lca)
-	if commit == null:
-		return false
-	for parent in commit.parents:
-		if _near(main.commit_local_position(parent), A):
-			return true
+	var seen := {}
+	var queue: Array = [lca] if lca >= 0 else []
+	while not queue.is_empty():
+		var cid: int = queue.pop_back()
+		if seen.has(cid):
+			continue
+		seen[cid] = true
+		var commit = main.store.commits.get(cid)
+		if commit == null:
+			continue
+		for parent in commit.parents:
+			if _near(main.commit_local_position(parent), A):
+				return true
+			queue.append(parent)
 	return false
 
 ## 終わったあとの「もう一度練習しますか？」で「はい」を選んだ（台詞の do から呼ばれる）

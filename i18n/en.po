@@ -289,8 +289,12 @@ msgid "ほら、[color=#ffd866]植木鉢[/color]の前に出ました。違う�
 msgstr "See, you came out at the [color=#ffd866]flowerpot[/color]. Moves in different directions add up without contradiction."
 
 msgctxt "dialogue"
-msgid "これで練習はおしまいです。もう一度、マージの練習をしますか？"
-msgstr "That's the end of the practice. Would you like to practice merging once more?"
+msgid "これで練習はおしまいです。"
+msgstr "That's the end of the practice."
+
+msgctxt "dialogue"
+msgid "もう一度、マージの練習をしますか？"
+msgstr "Would you like to practice merging once more?"
 
 msgctxt "dialogue"
 msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の前で、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
@@ -302,8 +306,8 @@ msgstr "Then feel free to try it in all sorts of places."
 
 # --- a06 ---
 msgctxt "dialogue"
-msgid "さきほどの練習で見たとおり、マージできるのは、向きごとに見て、片方だけが動いたか、二人がまったく同じだけ動いたときです。"
-msgstr "As you saw in the practice, you can merge when, direction by direction, only one of you moved, or you both moved by exactly the same amount."
+msgid "マージできるのは、向きごとに見て、片方だけが動いたか、二人がまったく同じだけ動いたときです。"
+msgstr "You can merge when, direction by direction, only one of you moved, or you both moved by exactly the same amount."
 
 msgctxt "dialogue"
 msgid "そのときは、分岐点のアメジストから二人の幻影へ、魔力の線が見えますよ。"

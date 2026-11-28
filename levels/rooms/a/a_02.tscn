@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dtfihkej4tlrl" path="res://levels/objects/breakable_floor_single.tscn" id="3_1ms5f"]
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
+[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A02" unique_id=555758844 instance=ExtResource("base")]
 room_name = "もっと端っこ"
@@ -45,3 +47,12 @@ position = Vector2(250, 320)
 title = "a02"
 title_stuck = "a02_stuck"
 stuck_if_floor_broken = true
+
+[node name="DecoCandle0" parent="." instance=ExtResource("deco_candle")]
+position = Vector2(400, 305)
+
+[node name="DecoPot1" type="Sprite2D" parent="."]
+position = Vector2(584, 305)
+texture = ExtResource("deco_props")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="3_7ec4b"]
 [ext_resource type="PackedScene" uid="uid://cfudl5qxhkmip" path="res://levels/objects/key_door.tscn" id="5_pisip"]
 [ext_resource type="PackedScene" uid="uid://0146j7s7psli" path="res://levels/objects/key.tscn" id="6_gqmgc"]
+[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
+[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A06" unique_id=555758844 instance=ExtResource("1_3lcfm")]
 room_name = "二重スリット実験"
@@ -51,3 +53,15 @@ position = Vector2(462, 186)
 
 [node name="KeyB" parent="." index="8" unique_id=1993957146 instance=ExtResource("6_gqmgc")]
 position = Vector2(272, 187)
+
+[node name="DecoBooks0" type="Sprite2D" parent="."]
+position = Vector2(320, 305)
+texture = ExtResource("deco_props")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="DecoJar1" type="Sprite2D" parent="."]
+position = Vector2(400, 305)
+texture = ExtResource("deco_props")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)

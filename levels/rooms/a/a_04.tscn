@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://0146j7s7psli" path="res://levels/objects/key.tscn" id="3_bp7ff"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="3_exit"]
 [ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="crystal_ball"]
+[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
+[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A04" unique_id=555758844 instance=ExtResource("1_c6o66")]
 room_name = "足し算の記号"
@@ -101,3 +103,9 @@ position = Vector2(407, 89.00001)
 [node name="CrystalBall" parent="." index="5" unique_id=1832621226 instance=ExtResource("crystal_ball")]
 position = Vector2(96, 320)
 title = "a04"
+
+[node name="DecoBooks0" type="Sprite2D" parent="."]
+position = Vector2(576, 113)
+texture = ExtResource("deco_props")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)

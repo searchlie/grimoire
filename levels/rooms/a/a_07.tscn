@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_11jdi"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_h5gwg"]
 [ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="3_bun14"]
+[ext_resource type="Texture2D" uid="uid://7rfr48plw8rv" path="res://assets/sprites/practice_props.png" id="deco_props"]
+[ext_resource type="PackedScene" path="res://levels/objects/candle.tscn" id="deco_candle"]
 
 [node name="A07" unique_id=555758844 instance=ExtResource("1_11jdi")]
 room_name = "トンネル効果"
@@ -44,3 +46,12 @@ target_entrance = &"up"
 [node name="CrystalBall" parent="." index="4" unique_id=1576950924 instance=ExtResource("3_bun14")]
 position = Vector2(564, 320)
 title = "a07"
+
+[node name="DecoPot0" type="Sprite2D" parent="."]
+position = Vector2(320, 305)
+texture = ExtResource("deco_props")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="DecoCandle1" parent="." instance=ExtResource("deco_candle")]
+position = Vector2(600, 113)

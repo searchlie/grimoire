@@ -601,8 +601,8 @@ msgstr "Then feel free to try it in all sorts of places."
 
 # --- p02（分岐点の練習部屋） ---
 msgctxt "dialogue"
-msgid "この部屋は、時間の魔導書のグラフとよく似た形をしていますね。分岐点の練習にちょうどいいでしょう。"
-msgstr "This room is shaped much like the graph in the Grimoire of Time. Just right for practicing branch points."
+msgid "この部屋は、ポーズメニューを開いたときに見える形と、よく似ていますね。分岐点の練習にちょうどいいでしょう。"
+msgstr "This room looks a lot like what you see when you open the pause menu. Just right for practicing branch points."
 
 msgctxt "dialogue"
 msgid "まず、入口の近くの[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
@@ -625,8 +625,8 @@ msgid "二人とも着きましたね。では、[color=#ffd866]P[/color]でポ�
 msgstr "You've both arrived. Now, open the pause menu with [color=#ffd866]P[/color]."
 
 msgctxt "dialogue"
-msgid "グラフも、燭台のところで二股に分かれているでしょう。分岐点は燭台です。"
-msgstr "See? The graph also forks in two at the candlestick. The branch point is the candlestick."
+msgid "ほら、ここでも燭台のところで二股に分かれているでしょう。分岐点は燭台です。"
+msgstr "See? Here too, it forks in two at the candlestick. The branch point is the candlestick."
 
 msgctxt "dialogue"
 msgid "では、片方のあなたを、[color=#ffd866]砂時計でのコミット[/color]へ戻してください。カーソルを合わせると、分岐点の移り先が[color=#ffd866]破線の菱形[/color]で見えますよ。"
@@ -653,15 +653,15 @@ msgid "縦穴を登らずに、そのまま地上を歩いて、[color=#ffd866]�
 msgstr "Don't climb the shaft. Walk on along the ground, and commit in front of the [color=#ffd866]pile of books[/color]."
 
 msgctxt "dialogue"
-msgid "砂時計で上下に分かれ、上は燭台でまた分かれる...グラフも、この部屋とそっくりになりました。"
-msgstr "Forking at the hourglass, and the upper path forking again at the candlestick... the graph now looks just like this room."
+msgid "砂時計で上下に分かれ、上は燭台でまた分かれる...ポーズメニューの中も、この部屋とそっくりになりました。"
+msgstr "Forking at the hourglass, and the upper path forking again at the candlestick... the pause menu now looks just like this room."
 
 msgctxt "dialogue"
-msgid "今度は逆です。[color=#ffd866]Shift[/color]で上の段に残っているあなたに移り、ポーズメニューで[color=#ffd866]本の山でのコミット[/color]へ戻してください。"
+msgid "今度は逆です。[color=#ffd866]Shift[/color]で上の段に残っているあなたに移り、ポーズメニューで[color=#ffd866]本の山でのコミット[/color]へ移してください。"
 msgstr "Now the other way round. Press [color=#ffd866]Shift[/color] to move to the you still on the upper level, and use the pause menu to go to [color=#ffd866]the commit at the books[/color]."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Shift[/color]で上の段に残っているあなたに移り、ポーズメニューで[color=#ffd866]本の山でのコミット[/color]へ戻してください。"
+msgid "[color=#ffd866]Shift[/color]で上の段に残っているあなたに移り、ポーズメニューで[color=#ffd866]本の山でのコミット[/color]へ移してください。"
 msgstr "Press [color=#ffd866]Shift[/color] to move to the you still on the upper level, and use the pause menu to go to [color=#ffd866]the commit at the books[/color]."
 
 msgctxt "dialogue"
@@ -681,8 +681,8 @@ msgid "本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color
 msgstr "Climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
 
 msgctxt "dialogue"
-msgid "グラフを開いてみなさい。今度は本の山で二股に分かれています。部屋の下半分と同じ形でしょう。"
-msgstr "Open the graph. This time it forks at the books. The same shape as the lower half of this room."
+msgid "ポーズメニューを開いてみなさい。今度は本の山で二股に分かれています。部屋の下半分と同じ形でしょう。"
+msgstr "Open the pause menu. This time it forks at the books. The same shape as the lower half of this room."
 
 msgctxt "dialogue"
 msgid "分岐点は、二人の歩みがまだ同じだった最後のコミット。過去へも、未来へも動くのです。"

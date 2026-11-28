@@ -321,7 +321,7 @@ func _add_lca_marker() -> void:
 	if not _layout.has(cid):
 		return
 	_lca_cid = cid
-	# 選んだコミットへ戻したときの分岐点（破線の菱形と、今の分岐点からの点線）
+	# 選んだコミットへ戻したときの分岐点（破線の菱形）
 	_preview = Control.new()
 	_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview.draw.connect(_draw_preview)
@@ -361,15 +361,12 @@ func _update_preview() -> void:
 func _draw_preview() -> void:
 	if _preview_cid < 0:
 		return
-	var from := _cell_pos(_layout[_lca_cid])
+	# 移り先を破線の菱形で囲むだけ（今の分岐点から線は引かない。画面が混み合うため）
 	var to := _cell_pos(_layout[_preview_cid])
 	var r := LCA_R + 3.0
 	var pts := PackedVector2Array([Vector2(0, -r), Vector2(r, 0), Vector2(0, r), Vector2(-r, 0), Vector2(0, -r)])
 	for i in 4:
 		_preview.draw_dashed_line(to + pts[i], to + pts[i + 1], LCA_COLOR, LCA_W, 4.0)
-	# 今の分岐点から移り先へ（菱形の外から外へ）
-	var dir := (to - from).normalized()
-	_preview.draw_dashed_line(from + dir * (LCA_R + 2.0), to - dir * (r + 2.0), Color(LCA_COLOR, 0.8), LCA_W, 3.0)
 
 
 func _cell_pos(cell: Vector2i) -> Vector2:

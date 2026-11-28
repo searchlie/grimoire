@@ -91,23 +91,6 @@ msgctxt "dialogue"
 msgid "[color=#ffd866]穴に落ちる前のセーブを選んで、Enter[/color]を押せば、そこへ戻れますよ。"
 msgstr "[color=#ffd866]Pick a save from before you fell and press Enter[/color], and you will return there."
 
-# --- a02_stuck ---
-msgctxt "dialogue"
-msgid "床が壊れたまま、クイックセーブしてしまったのですね。"
-msgstr "So you quick saved after the floor broke."
-
-msgctxt "dialogue"
-msgid "それでは、Rでクイックロードしても床は直りません。"
-msgstr "Then pressing R to quick load will not mend the floor."
-
-msgctxt "dialogue"
-msgid "時間の魔導書は、これまでのセーブをすべて覚えています。"
-msgstr "The Grimoire of Time remembers every save you have made."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]床が壊れる前のセーブを選んで、Enter[/color]を押せば、そこへ戻れますよ。"
-msgstr "[color=#ffd866]Pick a save from before the floor broke and press Enter[/color], and you will return there."
-
 # --- a02 ---
 msgctxt "dialogue"
 msgid "この城には、デスカルテスが仕掛けた巧妙な罠がたくさん潜んでいることでしょう。"
@@ -132,6 +115,23 @@ msgstr "Where you save, a phantom of you remains. It marks where you will return
 msgctxt "dialogue"
 msgid "時間の魔導書では、このセーブポイントのことを[color=#ffd866]コミット[/color]と呼びます。"
 msgstr "In the grimoire of time, such a save point is called a [color=#ffd866]commit[/color]."
+
+# --- a02_stuck ---
+msgctxt "dialogue"
+msgid "床が壊れたまま、クイックセーブしてしまったのですね。"
+msgstr "So you quick saved after the floor broke."
+
+msgctxt "dialogue"
+msgid "それでは、Rでクイックロードしても床は直りません。"
+msgstr "Then pressing R to quick load will not mend the floor."
+
+msgctxt "dialogue"
+msgid "時間の魔導書は、これまでのセーブをすべて覚えています。"
+msgstr "The Grimoire of Time remembers every save you have made."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]床が壊れる前のセーブを選んで、Enter[/color]を押せば、そこへ戻れますよ。"
+msgstr "[color=#ffd866]Pick a save from before the floor broke and press Enter[/color], and you will return there."
 
 # --- a03 ---
 msgctxt "dialogue"
@@ -170,27 +170,6 @@ msgctxt "dialogue"
 msgid "アメジスト、ルビー、サファイア...魔導書のインクに溶けた宝石の魔力が、あなたの衣にも影響を与えるのです。"
 msgstr "Amethyst, Ruby, Sapphire... The mana of the gems dissolved in the grimoire's ink colors your robe as well."
 
-# --- a05 ---
-msgctxt "dialogue"
-msgid "こちらが行き止まりでしたね。"
-msgstr "So this way was a dead end."
-
-msgctxt "dialogue"
-msgid "分岐点の前に戻りましょう。"
-msgstr "Let us go back to before the branch point."
-
-msgctxt "dialogue"
-msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、もう一方の並行世界へ[/color]移れますよ。"
-msgstr "Once you have a branch, [color=#ffd866]press SHIFT again to cross to the other parallel world[/color]."
-
-msgctxt "dialogue"
-msgid "もしあなたがブランチを作るのを忘れていたら...安心してください。"
-msgstr "And if you forgot to make a branch... do not worry."
-
-msgctxt "dialogue"
-msgid "Pでポーズメニューを開けば、いつでも過去のどの[color=#ffd866]コミット、つまりセーブポイント[/color]にでも戻ることができますよ。"
-msgstr "Press P to open the pause menu, and you can go back to any past [color=#ffd866]commit—that is, a save point[/color]—at any time."
-
 # --- a04 ---
 msgctxt "dialogue"
 msgid "そうそう、一つ言い忘れていましたが、"
@@ -219,6 +198,107 @@ msgstr "Yes, [color=#ffd866]a branch is not a commit itself; it is merely a door
 msgctxt "dialogue"
 msgid "気軽に扉を開いたり閉じたりして、その振る舞いを学ぶのが良いでしょう。"
 msgstr "Feel free to open and close these doors, and learn how they behave."
+
+# --- p01（マージの練習部屋） ---
+msgctxt "dialogue"
+msgid "おや、ここは...その魔導書に載っている最後の魔法、マージの練習にちょうどよさそうな部屋ですね。"
+msgstr "Oh, this room looks just right for practicing merges, the last spell in that grimoire."
+
+msgctxt "dialogue"
+msgid "少し寄り道していきましょう。"
+msgstr "Let's take a little detour."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合（マージ）[/color]します。"
+msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
+
+msgctxt "dialogue"
+msgid "まず、床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "First, stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "Stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "いいですね。では片方のあなたは、左の[color=#ffd866]本の山[/color]の前まで歩いて、[color=#ffd866]C[/color]でコミットしてください。"
+msgstr "Good. Now, one of you, walk left to the [color=#ffd866]pile of books[/color] and press [color=#ffd866]C[/color] to commit."
+
+msgctxt "dialogue"
+msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、同じ[color=#ffd866]本の山[/color]の前でコミットしてください。"
+msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and commit in front of the same [color=#ffd866]pile of books[/color]."
+
+msgctxt "dialogue"
+msgid "二人の立ち位置が、少しずれていますね。[color=#ffd866]本の山[/color]のちょうど前に立って、コミットし直してください。"
+msgstr "Your two positions are slightly off. Stand right in front of the [color=#ffd866]pile of books[/color] and commit again."
+
+msgctxt "dialogue"
+msgid "さあ、[color=#ffd866]Enter[/color]でマージ。二人とも、砂時計から「左へ」同じだけ動きました...？"
+msgstr "Now, merge with [color=#ffd866]Enter[/color]. Both of you moved \"left\" by the same amount from the hourglass...?"
+
+msgctxt "dialogue"
+msgid "マージできましたね。二人がまったく同じだけ動いたなら、矛盾はありません。"
+msgstr "It merged. If you both moved by exactly the same amount, there is no contradiction."
+
+msgctxt "dialogue"
+msgid "今度は、わざと失敗してみましょう。もう一度、[color=#ffd866]砂時計[/color]の前で分かれてください。"
+msgstr "Now, let's fail on purpose. Split again in front of the [color=#ffd866]hourglass[/color]."
+
+msgctxt "dialogue"
+msgid "もう一度、[color=#ffd866]砂時計[/color]の前で分かれてください。"
+msgstr "Split again in front of the [color=#ffd866]hourglass[/color]."
+
+msgctxt "dialogue"
+msgid "片方のあなたは、[color=#ffd866]ひびの入った壺[/color]の前でコミットしてください。"
+msgstr "One of you, commit in front of the [color=#ffd866]cracked jar[/color]."
+
+msgctxt "dialogue"
+msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、[color=#ffd866]本の山[/color]の前でコミットしてください。"
+msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and commit in front of the [color=#ffd866]pile of books[/color]."
+
+msgctxt "dialogue"
+msgid "では、マージしてみてください。"
+msgstr "Now, try merging."
+
+msgctxt "dialogue"
+msgid "...矛盾（コンフリクト）です。壺も本の山も、砂時計から見て左。でも、動いた幅が違います。"
+msgstr "...A contradiction (a conflict). Seen from the hourglass, the jar and the books are both to the left. But by different amounts."
+
+msgctxt "dialogue"
+msgid "二人が同じ向きに違うだけ動いたので、魔導書にはどちらの位置を採ればいいか決められないのです。"
+msgstr "You both moved the same way by different amounts, so the grimoire cannot decide which position to take."
+
+msgctxt "dialogue"
+msgid "では最後に、[color=#ffd866]Shift[/color]で壺の前のあなたに移ってください。"
+msgstr "Finally, press [color=#ffd866]Shift[/color] to move to the you at the jar."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Shift[/color]で、壺の前のあなたに移ってください。"
+msgstr "Press [color=#ffd866]Shift[/color] to move to the you at the jar."
+
+msgctxt "dialogue"
+msgid "そのあなたは、足場を登って、砂時計の真上の[color=#ffd866]燭台[/color]の前でコミットしてください。"
+msgstr "Now climb the platforms, and commit in front of the [color=#ffd866]candlestick[/color] right above the hourglass."
+
+msgctxt "dialogue"
+msgid "さあ、[color=#ffd866]Enter[/color]でマージ。燭台の「上へ」と本の山の「左へ」が足されると...？"
+msgstr "Now, merge with [color=#ffd866]Enter[/color]. Add the candlestick's \"up\" to the books' \"left\" and...?"
+
+msgctxt "dialogue"
+msgid "ほら、[color=#ffd866]植木鉢[/color]の前に出ました。違う向きの動きは、矛盾せずに足されるのです。"
+msgstr "See, you came out at the [color=#ffd866]flowerpot[/color]. Moves in different directions add up without contradiction."
+
+msgctxt "dialogue"
+msgid "これで練習はおしまいです。もう一度、マージの練習をしますか？"
+msgstr "That's the end of the practice. Would you like to practice merging once more?"
+
+msgctxt "dialogue"
+msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の前で、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "Very well. Once more, stand in front of the [color=#ffd866]hourglass[/color] and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "では、あとは自由に、いろいろな場所で試してみてください。"
+msgstr "Then feel free to try it in all sorts of places."
 
 # --- a06 ---
 msgctxt "dialogue"
@@ -249,6 +329,148 @@ msgctxt "dialogue"
 msgid "マージしたいときは、書き換えたい状態を除いて、すべての条件を二つの並行世界で揃えることです。"
 msgstr "When you want to merge, make everything match between the two worlds, except for whatever you want to rewrite."
 
+# --- a07 ---
+msgctxt "dialogue"
+msgid "この上の小部屋は、壁に囲まれていて、どこからも入れないようですね。"
+msgstr "The little room above is walled in on every side. There seems to be no way in."
+
+msgctxt "dialogue"
+msgid "でも、マージで変わるのは座標そのもの。あなたは歩いて移るのではなく、その場所に現れるのです。"
+msgstr "But a merge changes your position itself. You don't walk there; you simply appear there."
+
+msgctxt "dialogue"
+msgid "そう、[color=#ffd866]間にある壁など、関係ありません[/color]。"
+msgstr "Yes, [color=#ffd866]any walls in between don't matter at all[/color]."
+
+msgctxt "dialogue"
+msgid "空間魔法で捻じ曲げられたこの城の攻略に、あなたが選ばれた最大の理由がこれです。"
+msgstr "This is the main reason you were chosen to conquer this castle twisted by space magic."
+
+# --- p02（分岐点の練習部屋） ---
+msgctxt "dialogue"
+msgid "この部屋は、ポーズメニューを開いたときに見える形と、よく似ていますね。分岐点の練習にちょうどいいでしょう。"
+msgstr "This room looks a lot like what you see when you open the pause menu. Just right for practicing branch points."
+
+msgctxt "dialogue"
+msgid "まず、入口の近くの[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
+msgstr "First, press [color=#ffd866]C[/color] in front of the [color=#ffd866]hourglass[/color] near the entrance to commit."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
+msgstr "Press [color=#ffd866]C[/color] in front of the [color=#ffd866]hourglass[/color] to commit."
+
+msgctxt "dialogue"
+msgid "次は、砂時計の先の縦穴を跳んで登り、上の段の[color=#ffd866]燭台[/color]の前で[color=#ffd866]Shift[/color]を押して並行世界を分けてください。"
+msgstr "Next, jump up the shaft past the hourglass, and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]candlestick[/color] on the upper level to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "二人で別々の道へ進みましょう。まず、縦穴を登った先の[color=#ffd866]植木鉢[/color]の前でコミットしてください。"
+msgstr "Now you two take separate paths. First, climb the shaft and commit in front of the [color=#ffd866]flowerpot[/color]."
+
+msgctxt "dialogue"
+msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、上の段をそのまま奥の[color=#ffd866]壺[/color]の前まで歩き、コミットしてください。"
+msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the upper level to the [color=#ffd866]jar[/color]. Commit there."
+
+msgctxt "dialogue"
+msgid "二人とも着きましたね。では、[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。"
+msgstr "You've both arrived. Now, open the pause menu with [color=#ffd866]P[/color]."
+
+msgctxt "dialogue"
+msgid "ほら、ここでも部屋と同じように、二股に分かれているでしょう。分岐点はさっきの燭台でのコミットです。"
+msgstr "See? Just like the room, it forks in two here too. The branch point is the commit you made at the candlestick."
+
+msgctxt "dialogue"
+msgid "では、今のあなたを、[color=#ffd866]砂時計でのコミット[/color]へ戻してください。"
+msgstr "Now send the you of this moment back to [color=#ffd866]the commit at the hourglass[/color]."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。"
+msgstr "Open the pause menu with [color=#ffd866]P[/color]."
+
+msgctxt "dialogue"
+msgid "分岐点が砂時計へ移りました。"
+msgstr "The branch point has moved to the hourglass."
+
+msgctxt "dialogue"
+msgid "分岐点とは、[color=#ffd866]二人の歩みがまだ同じだった最後のコミット[/color]。片方を過去へ戻せば、分岐点も過去へ下がるのです。"
+msgstr "The branch point is [color=#ffd866]the last commit where both of you were still walking the same path[/color]. Send one of you into the past, and the branch point moves back too."
+
+msgctxt "dialogue"
+msgid "では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
+msgstr "Now hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
+msgstr "Hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
+
+msgctxt "dialogue"
+msgid "扉を閉じても、上の段でのコミットはポーズメニューに残っています。"
+msgstr "Even with the door closed, the commits on the upper level stay in the pause menu."
+
+msgctxt "dialogue"
+msgid "では、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"
+msgstr "Now, without climbing the shaft, walk along the ground and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]pile of books[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"
+msgstr "Without climbing the shaft, walk along the ground and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]pile of books[/color] to split the parallel worlds."
+
+msgctxt "dialogue"
+msgid "いいですね。今度の分岐点は本の山です。"
+msgstr "Good. This time the branch point is the books."
+
+msgctxt "dialogue"
+msgid "では、本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color]でコミットしてください。"
+msgstr "Now, climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
+
+msgctxt "dialogue"
+msgid "本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color]でコミットしてください。"
+msgstr "Climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
+
+msgctxt "dialogue"
+msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま[color=#ffd866]出口の手前[/color]まで歩き、コミットしてください。"
+msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the ground to [color=#ffd866]just before the exit[/color]. Commit there."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。"
+msgstr "Use the [color=#ffd866]arrow keys[/color] to select [color=#ffd866]the commit at the flowerpot[/color] on the upper level."
+
+msgctxt "dialogue"
+msgid "黄色い丸は植木鉢にありますが、[color=#ffd866]破線の菱形[/color]は砂時計に出ていますね。"
+msgstr "The yellow circle is on the flowerpot, but the [color=#ffd866]dashed diamond[/color] appears at the hourglass."
+
+msgctxt "dialogue"
+msgid "破線の菱形は、選んだコミットへ今のあなたを移したときの、新しい分岐点です。"
+msgstr "The dashed diamond is where the branch point would be if you moved the you of this moment to the selected commit."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Enter[/color]で、植木鉢でのコミットへ移してください。"
+msgstr "Press [color=#ffd866]Enter[/color] to move to the commit at the flowerpot."
+
+msgctxt "dialogue"
+msgid "分岐点が砂時計へ移りました。通路の奥のあなたと植木鉢のあなた、二人の歩みが同じだったのは砂時計までですから。"
+msgstr "The branch point has moved to the hourglass. The you at the end of the passage and the you at the flowerpot walked the same path only up to the hourglass."
+
+msgctxt "dialogue"
+msgid "分岐点は、二人の歩みがまだ同じだった最後のコミット。どのコミットへ移るかで、過去へも未来へも動くのです。"
+msgstr "The branch point is the last commit where both of you walked the same path. Depending on which commit you move to, it can move into the past or into the future."
+
+msgctxt "dialogue"
+msgid "出口は、地上をまっすぐ進んだ先にありますよ。"
+msgstr "The exit is straight ahead along the ground."
+
+msgctxt "dialogue"
+msgid "これで練習はおしまいです。もう一度、分岐点の練習をしますか？"
+msgstr "That's the end of the practice. Would you like to practice the branch point again?"
+
+msgctxt "dialogue"
+msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の前でコミットしてください。"
+msgstr "Very well. Commit in front of the [color=#ffd866]hourglass[/color] again."
+
+msgctxt "dialogue"
+msgid "では、あとは本編のポーズメニューでも、破線の菱形を見ながら試してみてください。"
+msgstr "Then try it in the pause menu on your journey too, watching the dashed diamond."
+
 # --- a09 ---
 msgctxt "dialogue"
 msgid "ふたつのブランチの分岐点は、あなたが最後にSHIFTを押したタイミングとは限りません。"
@@ -273,26 +495,30 @@ msgstr "Work backward from your destination. To get there, where would the branc
 msgid "分岐点"
 msgstr "branch point"
 
+# --- a05 ---
 msgctxt "dialogue"
 msgid "おや、元の場所に戻ってきてしまいましたね。一体デスカルテスの部屋はどこに...？"
 msgstr "Oh my, we've ended up back in a room we've already visited. Where on earth is Deathcartes's room...?"
 
-# --- a07 ---
 msgctxt "dialogue"
-msgid "この上の小部屋は、壁に囲まれていて、どこからも入れないようですね。"
-msgstr "The little room above is walled in on every side. There seems to be no way in."
+msgid "こちらが行き止まりでしたね。"
+msgstr "So this way was a dead end."
 
 msgctxt "dialogue"
-msgid "でも、マージで変わるのは座標そのもの。あなたは歩いて移るのではなく、その場所に現れるのです。"
-msgstr "But a merge changes your position itself. You don't walk there; you simply appear there."
+msgid "分岐点の前に戻りましょう。"
+msgstr "Let us go back to before the branch point."
 
 msgctxt "dialogue"
-msgid "そう、[color=#ffd866]間にある壁など、関係ありません[/color]。"
-msgstr "Yes, [color=#ffd866]any walls in between don't matter at all[/color]."
+msgid "ブランチを作った状態でもう一度[color=#ffd866]SHIFTを押すと、もう一方の並行世界へ[/color]移れますよ。"
+msgstr "Once you have a branch, [color=#ffd866]press SHIFT again to cross to the other parallel world[/color]."
 
 msgctxt "dialogue"
-msgid "空間魔法で捻じ曲げられたこの城の攻略に、あなたが選ばれた最大の理由がこれです。"
-msgstr "This is the main reason you were chosen to conquer this castle twisted by space magic."
+msgid "もしあなたがブランチを作るのを忘れていたら...安心してください。"
+msgstr "And if you forgot to make a branch... do not worry."
+
+msgctxt "dialogue"
+msgid "Pでポーズメニューを開けば、いつでも過去のどの[color=#ffd866]コミット、つまりセーブポイント[/color]にでも戻ることができますよ。"
+msgstr "Press P to open the pause menu, and you can go back to any past [color=#ffd866]commit—that is, a save point[/color]—at any time."
 
 # --- a12 ---
 msgctxt "dialogue"
@@ -489,229 +715,3 @@ msgstr "Yes"
 
 msgid "いいえ"
 msgstr "No"
-
-# --- p01（マージの練習部屋） ---
-msgctxt "dialogue"
-msgid "おや、ここは...その魔導書に載っている最後の魔法、マージの練習にちょうどよさそうな部屋ですね。"
-msgstr "Oh, this room looks just right for practicing merges, the last spell in that grimoire."
-
-msgctxt "dialogue"
-msgid "少し寄り道していきましょう。"
-msgstr "Let's take a little detour."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合（マージ）[/color]します。"
-msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
-
-msgctxt "dialogue"
-msgid "まず、床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
-msgstr "First, stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
-
-msgctxt "dialogue"
-msgid "床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
-msgstr "Stand in front of the [color=#ffd866]hourglass[/color] on the floor and press [color=#ffd866]Shift[/color] to split the parallel worlds."
-
-msgctxt "dialogue"
-msgid "いいですね。では片方のあなたは、左の[color=#ffd866]本の山[/color]の前まで歩いて、[color=#ffd866]C[/color]でコミットしてください。"
-msgstr "Good. Now, one of you, walk left to the [color=#ffd866]pile of books[/color] and press [color=#ffd866]C[/color] to commit."
-
-msgctxt "dialogue"
-msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、同じ[color=#ffd866]本の山[/color]の前でコミットしてください。"
-msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and commit in front of the same [color=#ffd866]pile of books[/color]."
-
-msgctxt "dialogue"
-msgid "二人の立ち位置が、少しずれていますね。[color=#ffd866]本の山[/color]のちょうど前に立って、コミットし直してください。"
-msgstr "Your two positions are slightly off. Stand right in front of the [color=#ffd866]pile of books[/color] and commit again."
-
-msgctxt "dialogue"
-msgid "さあ、[color=#ffd866]Enter[/color]でマージ。二人とも、砂時計から「左へ」同じだけ動きました...？"
-msgstr "Now, merge with [color=#ffd866]Enter[/color]. Both of you moved \"left\" by the same amount from the hourglass...?"
-
-msgctxt "dialogue"
-msgid "マージできましたね。二人がまったく同じだけ動いたなら、矛盾はありません。"
-msgstr "It merged. If you both moved by exactly the same amount, there is no contradiction."
-
-msgctxt "dialogue"
-msgid "今度は、わざと失敗してみましょう。もう一度、[color=#ffd866]砂時計[/color]の前で分かれてください。"
-msgstr "Now, let's fail on purpose. Split again in front of the [color=#ffd866]hourglass[/color]."
-
-msgctxt "dialogue"
-msgid "もう一度、[color=#ffd866]砂時計[/color]の前で分かれてください。"
-msgstr "Split again in front of the [color=#ffd866]hourglass[/color]."
-
-msgctxt "dialogue"
-msgid "片方のあなたは、[color=#ffd866]ひびの入った壺[/color]の前でコミットしてください。"
-msgstr "One of you, commit in front of the [color=#ffd866]cracked jar[/color]."
-
-msgctxt "dialogue"
-msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、[color=#ffd866]本の山[/color]の前でコミットしてください。"
-msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and commit in front of the [color=#ffd866]pile of books[/color]."
-
-msgctxt "dialogue"
-msgid "では、マージしてみてください。"
-msgstr "Now, try merging."
-
-msgctxt "dialogue"
-msgid "...矛盾（コンフリクト）です。壺も本の山も、砂時計から見て左。でも、動いた幅が違います。"
-msgstr "...A contradiction (a conflict). Seen from the hourglass, the jar and the books are both to the left. But by different amounts."
-
-msgctxt "dialogue"
-msgid "二人が同じ向きに違うだけ動いたので、魔導書にはどちらの位置を採ればいいか決められないのです。"
-msgstr "You both moved the same way by different amounts, so the grimoire cannot decide which position to take."
-
-msgctxt "dialogue"
-msgid "では最後に、[color=#ffd866]Shift[/color]で壺の前のあなたに移ってください。"
-msgstr "Finally, press [color=#ffd866]Shift[/color] to move to the you at the jar."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]Shift[/color]で、壺の前のあなたに移ってください。"
-msgstr "Press [color=#ffd866]Shift[/color] to move to the you at the jar."
-
-msgctxt "dialogue"
-msgid "そのあなたは、足場を登って、砂時計の真上の[color=#ffd866]燭台[/color]の前でコミットしてください。"
-msgstr "Now climb the platforms, and commit in front of the [color=#ffd866]candlestick[/color] right above the hourglass."
-
-msgctxt "dialogue"
-msgid "さあ、[color=#ffd866]Enter[/color]でマージ。燭台の「上へ」と本の山の「左へ」が足されると...？"
-msgstr "Now, merge with [color=#ffd866]Enter[/color]. Add the candlestick's \"up\" to the books' \"left\" and...?"
-
-msgctxt "dialogue"
-msgid "ほら、[color=#ffd866]植木鉢[/color]の前に出ました。違う向きの動きは、矛盾せずに足されるのです。"
-msgstr "See, you came out at the [color=#ffd866]flowerpot[/color]. Moves in different directions add up without contradiction."
-
-msgctxt "dialogue"
-msgid "これで練習はおしまいです。もう一度、マージの練習をしますか？"
-msgstr "That's the end of the practice. Would you like to practice merging once more?"
-
-msgctxt "dialogue"
-msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の前で、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
-msgstr "Very well. Once more, stand in front of the [color=#ffd866]hourglass[/color] and press [color=#ffd866]Shift[/color] to split the parallel worlds."
-
-msgctxt "dialogue"
-msgid "では、あとは自由に、いろいろな場所で試してみてください。"
-msgstr "Then feel free to try it in all sorts of places."
-
-# --- p02（分岐点の練習部屋） ---
-msgctxt "dialogue"
-msgid "この部屋は、ポーズメニューを開いたときに見える形と、よく似ていますね。分岐点の練習にちょうどいいでしょう。"
-msgstr "This room looks a lot like what you see when you open the pause menu. Just right for practicing branch points."
-
-msgctxt "dialogue"
-msgid "まず、入口の近くの[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
-msgstr "First, press [color=#ffd866]C[/color] in front of the [color=#ffd866]hourglass[/color] near the entrance to commit."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
-msgstr "Press [color=#ffd866]C[/color] in front of the [color=#ffd866]hourglass[/color] to commit."
-
-msgctxt "dialogue"
-msgid "次は、砂時計の先の縦穴を跳んで登り、上の段の[color=#ffd866]燭台[/color]の前で[color=#ffd866]Shift[/color]を押して並行世界を分けてください。"
-msgstr "Next, jump up the shaft past the hourglass, and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]candlestick[/color] on the upper level to split the parallel worlds."
-
-msgctxt "dialogue"
-msgid "二人で別々の道へ進みましょう。まず、縦穴を登った先の[color=#ffd866]植木鉢[/color]の前でコミットしてください。"
-msgstr "Now you two take separate paths. First, climb the shaft and commit in front of the [color=#ffd866]flowerpot[/color]."
-
-msgctxt "dialogue"
-msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、上の段をそのまま奥の[color=#ffd866]壺[/color]の前まで歩き、コミットしてください。"
-msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the upper level to the [color=#ffd866]jar[/color]. Commit there."
-
-msgctxt "dialogue"
-msgid "二人とも着きましたね。では、[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。"
-msgstr "You've both arrived. Now, open the pause menu with [color=#ffd866]P[/color]."
-
-msgctxt "dialogue"
-msgid "ほら、ここでも部屋と同じように、二股に分かれているでしょう。分岐点はさっきの燭台でのコミットです。"
-msgstr "See? Just like the room, it forks in two here too. The branch point is the commit you made at the candlestick."
-
-msgctxt "dialogue"
-msgid "では、今のあなたを、[color=#ffd866]砂時計でのコミット[/color]へ戻してください。"
-msgstr "Now send the you of this moment back to [color=#ffd866]the commit at the hourglass[/color]."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]P[/color]でポーズメニューを開いてごらんなさい。"
-msgstr "Open the pause menu with [color=#ffd866]P[/color]."
-
-msgctxt "dialogue"
-msgid "分岐点が砂時計へ移りました。"
-msgstr "The branch point has moved to the hourglass."
-
-msgctxt "dialogue"
-msgid "分岐点とは、[color=#ffd866]二人の歩みがまだ同じだった最後のコミット[/color]。片方を過去へ戻せば、分岐点も過去へ下がるのです。"
-msgstr "The branch point is [color=#ffd866]the last commit where both of you were still walking the same path[/color]. Send one of you into the past, and the branch point moves back too."
-
-msgctxt "dialogue"
-msgid "では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
-msgstr "Now hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたへの扉を閉じてください。"
-msgstr "Hold [color=#ffd866]Delete[/color] to close the door to the other you, still on the upper level."
-
-msgctxt "dialogue"
-msgid "扉を閉じても、上の段でのコミットはポーズメニューに残っています。"
-msgstr "Even with the door closed, the commits on the upper level stay in the pause menu."
-
-msgctxt "dialogue"
-msgid "では、縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"
-msgstr "Now, without climbing the shaft, walk along the ground and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]pile of books[/color] to split the parallel worlds."
-
-msgctxt "dialogue"
-msgid "縦穴を登らずに地上を歩いて、[color=#ffd866]本の山[/color]の前で[color=#ffd866]Shift[/color]を押し、並行世界を分けてください。"
-msgstr "Without climbing the shaft, walk along the ground and press [color=#ffd866]Shift[/color] in front of the [color=#ffd866]pile of books[/color] to split the parallel worlds."
-
-msgctxt "dialogue"
-msgid "いいですね。今度の分岐点は本の山です。"
-msgstr "Good. This time the branch point is the books."
-
-msgctxt "dialogue"
-msgid "では、本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color]でコミットしてください。"
-msgstr "Now, climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
-
-msgctxt "dialogue"
-msgid "本の山の先の縦穴を登って、[color=#ffd866]通路の奥[/color]でコミットしてください。"
-msgstr "Climb the shaft past the books, and commit at [color=#ffd866]the end of that passage[/color]."
-
-msgctxt "dialogue"
-msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま[color=#ffd866]出口の手前[/color]まで歩き、コミットしてください。"
-msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the ground to [color=#ffd866]just before the exit[/color]. Commit there."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]矢印キー[/color]で、上の段の[color=#ffd866]植木鉢でのコミット[/color]を選んでみてください。"
-msgstr "Use the [color=#ffd866]arrow keys[/color] to select [color=#ffd866]the commit at the flowerpot[/color] on the upper level."
-
-msgctxt "dialogue"
-msgid "黄色い丸は植木鉢にありますが、[color=#ffd866]破線の菱形[/color]は砂時計に出ていますね。"
-msgstr "The yellow circle is on the flowerpot, but the [color=#ffd866]dashed diamond[/color] appears at the hourglass."
-
-msgctxt "dialogue"
-msgid "破線の菱形は、選んだコミットへ今のあなたを移したときの、新しい分岐点です。"
-msgstr "The dashed diamond is where the branch point would be if you moved the you of this moment to the selected commit."
-
-msgctxt "dialogue"
-msgid "[color=#ffd866]Enter[/color]で、植木鉢でのコミットへ移してください。"
-msgstr "Press [color=#ffd866]Enter[/color] to move to the commit at the flowerpot."
-
-msgctxt "dialogue"
-msgid "分岐点が砂時計へ移りました。通路の奥のあなたと植木鉢のあなた、二人の歩みが同じだったのは砂時計までですから。"
-msgstr "The branch point has moved to the hourglass. The you at the end of the passage and the you at the flowerpot walked the same path only up to the hourglass."
-
-msgctxt "dialogue"
-msgid "分岐点は、二人の歩みがまだ同じだった最後のコミット。どのコミットへ移るかで、過去へも未来へも動くのです。"
-msgstr "The branch point is the last commit where both of you walked the same path. Depending on which commit you move to, it can move into the past or into the future."
-
-msgctxt "dialogue"
-msgid "出口は、地上をまっすぐ進んだ先にありますよ。"
-msgstr "The exit is straight ahead along the ground."
-
-msgctxt "dialogue"
-msgid "これで練習はおしまいです。もう一度、分岐点の練習をしますか？"
-msgstr "That's the end of the practice. Would you like to practice the branch point again?"
-
-msgctxt "dialogue"
-msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の前でコミットしてください。"
-msgstr "Very well. Commit in front of the [color=#ffd866]hourglass[/color] again."
-
-msgctxt "dialogue"
-msgid "では、あとは本編のポーズメニューでも、破線の菱形を見ながら試してみてください。"
-msgstr "Then try it in the pause menu on your journey too, watching the dashed diamond."

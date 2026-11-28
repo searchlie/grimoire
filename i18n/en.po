@@ -155,7 +155,7 @@ msgid "それぞれのブランチを使って、並行して作業を進める�
 msgstr "You can use each branch to make progress in parallel."
 
 msgctxt "dialogue"
-msgid "...おや、もう分岐していましたか。さすがですね。"
+msgid "...おや、もう分岐していましたか。やりますね。"
 msgstr "...Oh, you have already branched. Well done."
 
 msgctxt "dialogue"
@@ -314,8 +314,8 @@ msgid "位置だけではありません。拾った鍵や開けた扉も、同�
 msgstr "Not only positions. Keys you picked up and doors you opened are compared the same way."
 
 msgctxt "dialogue"
-msgid "片方の並行世界だけで変わったことなら、マージすると両方の変化が合わさります。でも、二人が同じものを別々に変えていたら...やはり矛盾になるのです。"
-msgstr "If something changed in only one parallel world, merging combines both changes. But if you both changed the same thing differently... that, too, is a contradiction."
+msgid "片方の並行世界だけで変わったことなら、マージすると両方の変化が合わさります。"
+msgstr "If something changed in only one parallel world, merging combines both changes."
 
 msgctxt "dialogue"
 msgid "魔導書が比べるのは、[color=#ffd866]分岐点の状態と、二つの並行世界の今の状態[/color]だけ。途中で何をしたかは関係ありません。"
@@ -343,13 +343,13 @@ msgid "そう、[color=#ffd866]間にある壁など、関係ありません[/co
 msgstr "Yes, [color=#ffd866]any walls in between don't matter at all[/color]."
 
 msgctxt "dialogue"
-msgid "空間魔法で捻じ曲げられたこの城の攻略に、あなたが選ばれた最大の理由がこれです。"
-msgstr "This is the main reason you were chosen to conquer this castle twisted by space magic."
+msgid "魔法で捻じ曲げられた空間すら、時間魔法は攻略できるのです。"
+msgstr "Even space twisted by magic can be conquered with time magic."
 
 # --- p02（分岐点の練習部屋） ---
 msgctxt "dialogue"
-msgid "この部屋は、ポーズメニューを開いたときに見える形と、よく似ていますね。分岐点の練習にちょうどいいでしょう。"
-msgstr "This room looks a lot like what you see when you open the pause menu. Just right for practicing branch points."
+msgid "この部屋は、ポーズメニューを開いたときに見える形と、よく似ていますね。分岐点の講義にちょうどいいでしょう。"
+msgstr "This room looks a lot like what you see when you open the pause menu. Just right for a lecture on branch points."
 
 msgctxt "dialogue"
 msgid "まず、入口の近くの[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
@@ -460,8 +460,8 @@ msgid "出口は、地上をまっすぐ進んだ先にありますよ。"
 msgstr "The exit is straight ahead along the ground."
 
 msgctxt "dialogue"
-msgid "これで練習はおしまいです。もう一度、分岐点の練習をしますか？"
-msgstr "That's the end of the practice. Would you like to practice the branch point again?"
+msgid "これで練習はおしまいです。もう一度、分岐点の講義をしますか？"
+msgstr "That's the end of the practice. Would you like to hear the lecture on branch points again?"
 
 msgctxt "dialogue"
 msgid "いいでしょう。もう一度、[color=#ffd866]砂時計[/color]の前でコミットしてください。"

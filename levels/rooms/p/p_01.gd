@@ -30,7 +30,7 @@ enum Step { IDLE, SPLIT, SAME1, SAME2, SAME_MERGE, SPLIT2, JAR, JAR_BOOKS, CONFL
 const REPEAT := {
 	Step.IDLE: "p01_intro", Step.SPLIT: "p01_split", Step.SAME1: "p01_same1", Step.SAME2: "p01_same2",
 	Step.SAME_MERGE: "p01_same_merge", Step.SPLIT2: "p01_split2", Step.JAR: "p01_jar", Step.JAR_BOOKS: "p01_jar_books",
-	Step.CONFLICT: "p01_try", Step.SWITCH: "p01_switch", Step.CANDLE: "p01_candle", Step.MERGE3: "p01_merge3", Step.DONE: "p01_done2",
+	Step.CONFLICT: "p01_try", Step.SWITCH: "p01_switch", Step.CANDLE: "p01_candle", Step.MERGE3: "p01_merge3", Step.DONE: "p01_free",
 	Step.FREE: "p01_free",
 }
 ## 段階 1 の途中（1 本に戻ったら砂時計の分岐からやり直す）
@@ -152,7 +152,7 @@ func _on_merge_failed() -> void:
 		_ball.title = REPEAT[_step]
 		_pending = "p01_conflict"
 
-## 締めの説明の後半（p01_done2）を聞き終えた（台詞の do から呼ばれる）。次からは「もう一度？」だけを尋ねる
+## 締めの説明（p01_done）を聞き終えた（台詞の do から呼ばれる）。次からは「もう一度？」だけを尋ねる
 func done_heard() -> void:
 	_step = Step.FREE
 	_ball.title = REPEAT[_step]

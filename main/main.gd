@@ -80,6 +80,8 @@ var resume := false
 ## 今いる部屋のノードの状態は退室時・コミット時にここへ書き込む。未コミットの変更も残る。
 ## コミット履歴（store）はワールドで 1 つ。部屋ごとには持たない
 var world_state := {}
+## 出口・開始位置から入ったことのある部屋（シーンのパス）。台詞の分岐に使う（a_05 で a_10 を通ったか）。保存はしない
+var visited_rooms := {}
 ## チェックアウト直後にプレイヤーの物理を止めるフレーム数。戻した床・シャッターの当たり判定は
 ## 物理が 1〜2 歩進むまで反映されず、その間に古い壁へ押し出されてしまうため（3 面のシャッターで発生）
 const CHECKOUT_HOLD_FRAMES := 3
@@ -184,6 +186,7 @@ func persist_store() -> void:
 ## 立ち位置は未コミットの変更になる。ゲーム開始時だけ最初のコミット（git init）を作る
 func enter_room(path: String, entrance: StringName) -> void:
 	_load_room(path, true)
+	visited_rooms[path] = true
 	player.position = room.entrance_position(entrance)
 	player.velocity = Vector2.ZERO
 	# 持っている鍵は入口に立ったプレイヤーの頭上へすぐ置く（前の部屋の位置から飛んでこないように）

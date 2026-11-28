@@ -161,6 +161,12 @@ func _start_talk(forced_title := "") -> void:
 	# 配置が決まるまで隠す（既定位置＝画面下に一瞬出るのを防ぐ）
 	box.modulate.a = 0.0
 
+## 台詞から呼ぶ：部屋 room_name_（例 "a_10"）に入ったことがあるか
+func visited(room_name_: String) -> bool:
+	var main := get_tree().current_scene
+	var rooms: Variant = main.get("visited_rooms") if main else null
+	return rooms is Dictionary and rooms.has(Room.path_for_name(room_name_))
+
 ## この部屋で前に話しかけた回数を返し、1 増やす
 func _count_talk() -> int:
 	var key := owner.scene_file_path if owner else String(get_path())

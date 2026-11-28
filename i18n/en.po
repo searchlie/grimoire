@@ -222,68 +222,32 @@ msgstr "Feel free to open and close these doors, and learn how they behave."
 
 # --- a06 ---
 msgctxt "dialogue"
-msgid "さて、その魔導書に載っている最後の魔法について教えましょう。よく聞いてください。"
-msgstr "Now, let me teach you the last spell in that grimoire. Listen carefully."
+msgid "さきほどの練習で見たとおり、マージできるのは、向きごとに見て、片方だけが動いたか、二人がまったく同じだけ動いたときです。"
+msgstr "As you saw in the practice, you can merge when, direction by direction, only one of you moved, or you both moved by exactly the same amount."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合（マージ）[/color]します。"
-msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
+msgid "そのときは、分岐点のアメジストから二人の幻影へ、魔力の線が見えますよ。"
+msgstr "Then you'll see lines of magic from the amethyst at the branch point to your two phantoms."
 
 msgctxt "dialogue"
-msgid "例えば、別の並行世界でしか手に入らなかったアイテムを、労せず手に入れることができます。"
-msgstr "For example, an item you could only get in the other parallel world becomes yours without effort."
+msgid "位置だけではありません。拾った鍵や開けた扉も、同じように比べられます。"
+msgstr "Not only positions. Keys you picked up and doors you opened are compared the same way."
 
 msgctxt "dialogue"
-msgid "これぞ時間魔法の奥義。そして、その魔導書の正式な名前...[color=#ffd866]綾なす時の魔導書（Grimoire of Interwoven Timelines）[/color]の由来です。"
-msgstr "This is the secret art of time magic, and the origin of that grimoire's true name... [color=#ffd866]the Grimoire of Interwoven Timelines[/color]."
+msgid "片方の並行世界だけで変わったことなら、マージすると両方の変化が合わさります。でも、二人が同じものを別々に変えていたら...やはり矛盾になるのです。"
+msgstr "If something changed in only one parallel world, merging combines both changes. But if you both changed the same thing differently... that, too, is a contradiction."
 
 msgctxt "dialogue"
-msgid "マージが成功するには条件があります。"
-msgstr "A merge only succeeds under one condition."
+msgid "魔導書が比べるのは、[color=#ffd866]分岐点の状態と、二つの並行世界の今の状態[/color]だけ。途中で何をしたかは関係ありません。"
+msgstr "The grimoire compares only [color=#ffd866]the state at the branch point and the current state of each world[/color]. What you did along the way does not matter."
 
 msgctxt "dialogue"
-msgid "それは、分岐点から変わったところが、[color=#ffd866]二つの並行世界で矛盾しないこと[/color]です。"
-msgstr "[color=#ffd866]What changed since the branch point must not conflict between the two parallel worlds[/color]."
+msgid "右に一歩進んでから左に一歩戻ったなら、分岐点から何も変わっていないのと同じこと。"
+msgstr "If you stepped right and then back left, it is the same as not having changed at all since the branch point."
 
 msgctxt "dialogue"
-msgid "魔導書が比べるのは、[color=#ffd866]分岐点の状態と、二つの並行世界の今の状態[/color]だけです。"
-msgstr "The grimoire compares only [color=#ffd866]the state at the branch point and the current state of each world[/color]."
-
-msgctxt "dialogue"
-msgid "途中で何をしたかは関係ありません。"
-msgstr "What you did along the way does not matter."
-
-msgctxt "dialogue"
-msgid "たとえば、ある並行世界では分岐点から右に一歩進んだのに、別の並行世界では分岐点から左に一歩進んだ...これだけでも矛盾（コンフリクト）になります。"
-msgstr "Say you took one step right from the branch point in one world, and one step left in the other... even that is a conflict."
-
-msgctxt "dialogue"
-msgid "では、ある並行世界では右に一歩進んでから左に一歩戻り、別の並行世界では左に一歩進んだなら？"
-msgstr "Then what if, in one world, you stepped right and then back left, and in the other, you stepped one step left?"
-
-msgctxt "dialogue"
-msgid "一つ目の並行世界は、分岐点から何も変わっていません。変わったのは二つ目だけなので、矛盾はありません。"
-msgstr "The first world has not changed since the branch point. Only the second has changed, so there is no conflict."
-
-msgctxt "dialogue"
-msgid "マージすると、あなたは分岐点から左に一歩の場所に立つことになります。"
-msgstr "After the merge, you will stand one step left of the branch point."
-
-msgctxt "dialogue"
-msgid "分岐点にはアメジストが現れます。"
-msgstr "An amethyst appears at the branch point."
-
-msgctxt "dialogue"
-msgid "矛盾がないとき、アメジストから二人の幻影へと流れる魔力が見えるでしょう。"
-msgstr "When there is no conflict, you will see mana flowing from the amethyst to your two phantoms."
-
-msgctxt "dialogue"
-msgid "マージしたいときは、可能な限り、すべての条件を二つの並行世界で揃えることです。"
-msgstr "When you want to merge, make everything match between the two worlds as much as you can."
-
-msgctxt "dialogue"
-msgid "あなたが書き換えたい状態を除いて、ね。"
-msgstr "Except, of course, for whatever you want to rewrite."
+msgid "マージしたいときは、書き換えたい状態を除いて、すべての条件を二つの並行世界で揃えることです。"
+msgstr "When you want to merge, make everything match between the two worlds, except for whatever you want to rewrite."
 
 # --- a09 ---
 msgctxt "dialogue"
@@ -309,18 +273,26 @@ msgstr "Work backward from your destination. To get there, where would the branc
 msgid "分岐点"
 msgstr "branch point"
 
+msgctxt "dialogue"
+msgid "おや、元の場所に戻ってきてしまいましたね。一体デスカルテスの部屋はどこに...？"
+msgstr "Oh my, we've ended up back in a room we've already visited. Where on earth is Deathcartes's room...?"
+
 # --- a07 ---
 msgctxt "dialogue"
-msgid "マージは、並行世界のすべての状態を融合します。そう、あなたの存在する座標すら...。"
-msgstr "A merge fuses every state of the parallel worlds. Yes, even your own position..."
+msgid "この上の小部屋は、壁に囲まれていて、どこからも入れないようですね。"
+msgstr "The little room above is walled in on every side. There seems to be no way in."
 
 msgctxt "dialogue"
-msgid "うまく条件を調整できれば、マージは空間魔法のように振る舞うことでしょう。"
-msgstr "Set up the conditions well, and a merge will behave just like space magic."
+msgid "でも、マージで変わるのは座標そのもの。あなたは歩いて移るのではなく、その場所に現れるのです。"
+msgstr "But a merge changes your position itself. You don't walk there; you simply appear there."
 
 msgctxt "dialogue"
-msgid "それが、この空間魔法で捻じ曲げられた城の攻略に、あなたが選ばれた最大の理由です。"
-msgstr "That is the main reason you were chosen to conquer this castle twisted by space magic."
+msgid "そう、[color=#ffd866]間にある壁など、関係ありません[/color]。"
+msgstr "Yes, [color=#ffd866]any walls in between don't matter at all[/color]."
+
+msgctxt "dialogue"
+msgid "空間魔法で捻じ曲げられたこの城の攻略に、あなたが選ばれた最大の理由がこれです。"
+msgstr "This is the main reason you were chosen to conquer this castle twisted by space magic."
 
 # --- a12 ---
 msgctxt "dialogue"
@@ -413,8 +385,8 @@ msgstr "The Stars My Destination"
 msgid "閃光少女"
 msgstr "Flash Girl"
 
-msgid "一方通行"
-msgstr "One Way"
+msgid "トンネル効果"
+msgstr "Quantum Tunneling"
 
 msgid "行きて帰りし物語"
 msgstr "There and Back Again"
@@ -520,8 +492,16 @@ msgstr "No"
 
 # --- p01（マージの練習部屋） ---
 msgctxt "dialogue"
-msgid "おや、ここは...マージの練習にちょうどよさそうな部屋ですね。少し寄り道していきましょう。"
-msgstr "Oh, this room looks just right for practicing merges. Let's take a little detour."
+msgid "おや、ここは...その魔導書に載っている最後の魔法、マージの練習にちょうどよさそうな部屋ですね。"
+msgstr "Oh, this room looks just right for practicing merges, the last spell in that grimoire."
+
+msgctxt "dialogue"
+msgid "少し寄り道していきましょう。"
+msgstr "Let's take a little detour."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合（マージ）[/color]します。"
+msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
 
 msgctxt "dialogue"
 msgid "まず、床の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
@@ -598,18 +578,6 @@ msgstr "Now, merge with [color=#ffd866]Enter[/color]. Add the candlestick's \"up
 msgctxt "dialogue"
 msgid "ほら、[color=#ffd866]植木鉢[/color]の前に出ました。違う向きの動きは、矛盾せずに足されるのです。"
 msgstr "See, you came out at the [color=#ffd866]flowerpot[/color]. Moves in different directions add up without contradiction."
-
-msgctxt "dialogue"
-msgid "マージできるのは、向きごとに見て、片方だけが動いたか、二人がまったく同じだけ動いたとき。そのときは、アメジストから二人の幻影へ魔力の線が見えます。"
-msgstr "You can merge when, direction by direction, only one of you moved, or you both moved by exactly the same amount. Then you'll see lines of magic from the amethyst to your two phantoms."
-
-msgctxt "dialogue"
-msgid "位置だけではありません。拾った鍵や開けた扉も、同じように比べられます。"
-msgstr "Not only positions. Keys you picked up and doors you opened are compared the same way."
-
-msgctxt "dialogue"
-msgid "片方の並行世界だけで変わったことなら、マージすると両方の変化が合わさります。でも、二人が同じものを別々に変えていたら...やはり矛盾になるのです。"
-msgstr "If something changed in only one parallel world, merging combines both changes. But if you both changed the same thing differently... that, too, is a contradiction."
 
 msgctxt "dialogue"
 msgid "これで練習はおしまいです。もう一度、マージの練習をしますか？"

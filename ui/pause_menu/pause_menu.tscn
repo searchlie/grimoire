@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ce8iomr6smhlk" path="res://ui/pause_menu/pause_menu.gd" id="1_7gexk"]
 [ext_resource type="Script" path="res://ui/graph/commit_graph.gd" id="2_cgraph"]
-[ext_resource type="Script" path="res://ui/graph/warp_dot.gd" id="3_warpdot"]
+[ext_resource type="Script" path="res://ui/graph/position_marks.gd" id="3_warpdot"]
 
 [node name="pauseMenu" type="Control" unique_id=1534778814]
 layout_mode = 3
@@ -23,12 +23,6 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="WarpDot" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 2
-script = ExtResource("3_warpdot")
-
 [node name="CommitGraph" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -41,3 +35,9 @@ offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_cgraph")
+[node name="PositionMarks" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("3_warpdot")
+

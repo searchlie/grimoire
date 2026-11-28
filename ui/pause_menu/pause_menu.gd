@@ -1,5 +1,7 @@
 class_name pause_menu extends Control
 
+const Merge = preload("res://addons/pmap/merge.gd")
+
 @export var children : MarginContainer
 @export var exitButton : Button
 @export var resumeButton : Button
@@ -12,7 +14,7 @@ func _ready() -> void:
 	$CommitGraph.gc_requested.connect(_on_gc_requested)
 	$CommitGraph.delete_branch_requested.connect(_on_delete_branch_requested)
 	$CommitGraph.commit_focused.connect(_on_commit_focused)
-	$CommitGraph.commit_unfocused.connect(func(): $WarpDot.visible = false)
+	$CommitGraph.commit_unfocused.connect(func(): $PositionMarks.clear())
 	$CommitGraph.title_requested.connect(_on_title_requested)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	disableUI()
@@ -86,14 +88,41 @@ func _on_commit_selected(cid: int) -> void:
 	get_tree().current_scene.reset_to(cid)
 
 
-## フォーカス中のコミットに保存されたプレイヤー位置へ光る点を出す（別の部屋のコミットなら出さない）
+## コミットに保存されたプレイヤー位置へ印を出す（別の部屋のコミットの印は出さない）。
+## 分岐点（紫の ×）→ もう一方のブランチの先頭（その色の +）→ フォーカス（今のブランチの色の +、明滅）の順に重ねる。
+## 分岐点は、グラフの先読みと同じ「フォーカス中のコミットと、もう一方の先頭の LCA」
 func _on_commit_focused(cid: int) -> void:
 	var main := get_tree().current_scene
+	var store: Store = main.store
+	var branches := store.list_branches()
+	var current: String = main.current_branch
+	var other: String = main._other_branch(current)
+	var marks: Array[Dictionary] = []
+	if branches.has(other):
+		_add_mark(marks, main, Merge.find_lca(store, cid, branches[other]),
+			CommitGraph.LCA_COLOR, PositionMarks.Shape.CROSS, false)
+		_add_mark(marks, main, branches[other], _branch_color(other), PositionMarks.Shape.PLUS, false)
+	_add_mark(marks, main, cid, _branch_color(current), PositionMarks.Shape.PLUS, true)
+	$PositionMarks.set_marks(marks)
+
+
+func _add_mark(marks: Array[Dictionary], main: Node, cid: int, color: Color,
+		shape: PositionMarks.Shape, pulse: bool) -> void:
+	if cid < 0:
+		return
 	var level_pos: Variant = main.commit_local_position(cid)
 	if level_pos == null:
-		$WarpDot.visible = false
 		return
-	$WarpDot.show_at(_level_to_local(main, level_pos))
+	# プレイヤーの原点は足元なので、ゴーストと同じく絵の中心へずらす
+	level_pos += main.animated_sprite.position
+	marks.append({pos = _level_to_local(main, level_pos), color = color, shape = shape, pulse = pulse})
+
+
+func _branch_color(branch: String) -> Color:
+	match branch:
+		"ruby": return CommitGraph.RUBY_COLOR
+		"sapphire": return CommitGraph.SAPPHIRE_COLOR
+	return CommitGraph.AMETHYST_COLOR
 
 
 ## Stage 内の座標 → このメニューのローカル座標。

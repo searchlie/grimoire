@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_ivjbk"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_fanmf"]
+[ext_resource type="PackedScene" path="res://levels/objects/wall_candle.tscn" id="wall_candle"]
 
 [node name="A08" unique_id=555758844 instance=ExtResource("1_ivjbk")]
 room_name = "閃光少女"
@@ -39,3 +40,6 @@ rotation = 1.5707964
 scale = Vector2(1, 1.5)
 target_room = "uid://ndnp4suqnydv"
 target_entrance = &"up-left"
+
+[node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
+position = Vector2(330, 60)

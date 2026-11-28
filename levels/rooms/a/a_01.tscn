@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ub74q0l1fysa" path="res://levels/objects/breakable_floor_right.tscn" id="breakable"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="exit"]
 [ext_resource type="PackedScene" path="res://levels/objects/no_return.tscn" id="no_return"]
+[ext_resource type="PackedScene" path="res://levels/objects/wall_candle.tscn" id="wall_candle"]
 
 [node name="A01" unique_id=987486484 instance=ExtResource("base")]
 room_name = "時間よ戻れ"
@@ -38,3 +39,9 @@ stuck_below_y = 164.0
 
 [node name="NoReturn" parent="." index="6" instance=ExtResource("no_return")]
 position = Vector2(-16, 128)
+
+[node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
+position = Vector2(250, 120)
+
+[node name="WallCandle1" parent="." instance=ExtResource("wall_candle")]
+position = Vector2(490, 120)

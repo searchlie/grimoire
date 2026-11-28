@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_llp4f"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_gikok"]
 [ext_resource type="PackedScene" uid="uid://enw0r0dqg6tv" path="res://levels/objects/crystal_ball.tscn" id="3_cb09"]
+[ext_resource type="PackedScene" path="res://levels/objects/wall_candle.tscn" id="wall_candle"]
 
 [node name="A09" unique_id=555758844 instance=ExtResource("1_llp4f")]
 room_name = "星が私の目的地"
@@ -35,3 +36,6 @@ target_entrance = &"up"
 [node name="CrystalBall" parent="." index="4" unique_id=848608960 instance=ExtResource("3_cb09")]
 position = Vector2(303, 193)
 title = "a09"
+
+[node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
+position = Vector2(400, 165)

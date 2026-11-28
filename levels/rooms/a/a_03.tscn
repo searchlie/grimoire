@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dq6pvas43xy2w" path="res://levels/objects/shutter.gd" id="3_daim7"]
 [ext_resource type="TileSet" uid="uid://dw7jda854rddb" path="res://resources/tilesets/tileset_32.tres" id="4_88v8i"]
 [ext_resource type="PackedScene" uid="uid://dtfihkej4tlrl" path="res://levels/objects/breakable_floor_single.tscn" id="5_875uh"]
+[ext_resource type="PackedScene" path="res://levels/objects/wall_candle.tscn" id="wall_candle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_875uh"]
 size = Vector2(32, 8)
@@ -105,3 +106,9 @@ position = Vector2(368, 80)
 [node name="CrystalBall" parent="." instance=ExtResource("crystal_ball")]
 position = Vector2(144, 320)
 title = "a03"
+
+[node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
+position = Vector2(210, 270)
+
+[node name="WallCandle1" parent="." instance=ExtResource("wall_candle")]
+position = Vector2(440, 270)

@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://cls0t1am1d526" path="res://main/main.gd" id="1_85g3d"]
 [ext_resource type="Shader" uid="uid://d0s07hlvauqpd" path="res://effects/vhs_effect.gdshader" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://2f5yb06ajnrv" path="res://player/player.tscn" id="2_ppgk2"]
-[ext_resource type="AudioStream" uid="uid://cbaebxrng5evo" path="res://assets/sfx/shutter.wav" id="5_ya4ey"]
-[ext_resource type="AudioStream" uid="uid://bsaev5mvyj5c2" path="res://assets/sfx/buzzer.wav" id="6_4dugh"]
+[ext_resource type="AudioStream" path="res://assets/sfx/shutter.wav" id="5_ya4ey"]
+[ext_resource type="AudioStream" path="res://assets/sfx/buzzer.wav" id="6_4dugh"]
 [ext_resource type="PackedScene" uid="uid://cfu60boabltbf" path="res://ui/pause_menu/pause_menu.tscn" id="6_eb6dy"]
-[ext_resource type="AudioStream" uid="uid://conu2yscfcl08" path="res://assets/sfx/rewind.wav" id="7_trceg"]
+[ext_resource type="AudioStream" path="res://assets/sfx/rewind.wav" id="7_trceg"]
 [ext_resource type="Script" uid="uid://bgxhqxdf5lrmu" path="res://levels/objects/energy_line.gd" id="8_energy"]
 [ext_resource type="Texture2D" uid="uid://c0kktgsygomr7" path="res://assets/sprites/lca_gem.png" id="9_lcagem"]
 
@@ -70,8 +70,8 @@ animations = [{
 
 [node name="Main" type="Node2D" unique_id=514992048]
 script = ExtResource("1_85g3d")
-start_room = "uid://dhe7n6klmc4ie"
-start_entrance = &"left"
+start_room = "uid://ndnp4suqnydv"
+start_entrance = &"left-down"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1571735494]
 material = SubResource("ShaderMaterial_85g3d")

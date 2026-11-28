@@ -918,9 +918,8 @@ func delete_other_branch() -> void:
 			amethyst_ghost.modulate = Color(c, amethyst_ghost.modulate.a)
 		set_rgb.call(old_ghost_color)
 		amethyst_ghost.create_tween().tween_method(set_rgb, old_ghost_color, purple, 0.25).set_delay(arrive)
-	if not doomed_here:
-		return
-	# 音は震え（溜め）が終わって砕ける瞬間に鳴らす
+	# 音は震え（溜め）が終わって砕ける瞬間に鳴らす。
+	# 消えるゴーストが別の部屋にいて砕ける姿が見えなくても、同じ時に鳴らす（消えたことを音で伝える）
 	get_tree().create_timer(BranchFx.SHATTER_SHAKE).timeout.connect(glass_shatter_sound.play)
 
 ## 座標キーの衝突を許容内で解決してマージする：

@@ -17,6 +17,7 @@ const PAGES := [
 	["Fonts", "", "DotGothic16 — Fontworks", "Righteous — Astigmatic", "alagard — Hewett Tsoi"],
 	["Assets", "", "Tiles — Kings and Pigs by Pixel Frog (CC0)", "Logo lettering — based on Super Bubble by fsuarez913", "Sound effects — Heigh-hoo, Jacco18, LuKaiX (freesound, CC0)"],
 	["Tools", "", "Godot Engine", "Dialogue Manager — Nathan Hoad", "Aseprite", "ComfyUI"],
+	["Special Thanks — Playtesting", "", "ooxon", "seg"],
 	["Thank you for playing!", "", "Made for GitHub Game Off 2026"],
 ]
 

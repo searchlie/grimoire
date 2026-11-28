@@ -6,7 +6,7 @@ extends Room
 ##   1. A でコミット → 縦穴を登った上の段の B で分岐 → 二人で通路 1（植木鉢）と通路 2（壺）の奥でコミット。分岐点は B
 ##   2. ポーズメニューで片方を A のコミットへ戻す。分岐点が A へ移る
 ##   3. 戻したほうは地上をそのまま歩き、C でコミット。グラフも部屋と同じ形に分かれる
-##   4. 上の段に残ったほうを、ポーズメニューで C のコミットへ戻す。分岐点が A から C へ（未来へ）進む
+##   4. Shift で上の段に残ったほうへ移り、ポーズメニューで C のコミットへ移す。分岐点が A から C へ（未来へ）進む
 ##   5. 一人は C の縦穴を登って通路 3 の奥、もう一人は地上を通路 4 の奥（出口の手前）まで歩いてコミット
 ## ポーズメニューを開くよう言ったあと、開いたメニューの中で続きを話す（グラフを見ながら聞けるように）
 ## 終わったあと話しかけると、もう一度練習するか尋ねられる（はい → practice_again）。出口は通路 4 の右端
@@ -26,12 +26,12 @@ const NEAR_Y := 8.0
 
 const Merge = preload("res://addons/pmap/merge.gd")
 
-enum Step { IDLE, COMMIT_A, SPLIT_B, ENDS, ENDS2, OPEN, RESET, LOWER, FORWARD, SPLIT_C, SPLIT_C2, FREE }
+enum Step { IDLE, COMMIT_A, SPLIT_B, ENDS, ENDS2, OPEN, RESET, LOWER, SWITCH, FORWARD, SPLIT_C, SPLIT_C2, FREE }
 
 ## 段階ごとに、↑で話しかけたときにくり返す説明
 const REPEAT := {
 	Step.IDLE: "p02_intro", Step.COMMIT_A: "p02_commit", Step.SPLIT_B: "p02_split", Step.ENDS: "p02_ends", Step.ENDS2: "p02_ends2",
-	Step.OPEN: "p02_open", Step.RESET: "p02_reset", Step.LOWER: "p02_lower", Step.FORWARD: "p02_forward_again",
+	Step.OPEN: "p02_open", Step.RESET: "p02_reset", Step.LOWER: "p02_lower", Step.SWITCH: "p02_switch", Step.FORWARD: "p02_forward_again",
 	Step.SPLIT_C: "p02_split_c", Step.SPLIT_C2: "p02_split_c2", Step.FREE: "p02_free",
 }
 
@@ -83,7 +83,13 @@ func _physics_process(_delta: float) -> void:
 			_step = Step.COMMIT_A
 			_ball.title = REPEAT[_step]
 		return
-	if CrystalBall.talking or branches == _heads:
+	if CrystalBall.talking:
+		return
+	# Shift でブランチを移ってもコミットは増えないので、今いるブランチの先頭が上の段にあるかで見る
+	if _step == Step.SWITCH and _on_upper_branch():
+		_go(Step.FORWARD)
+		return
+	if branches == _heads:
 		return
 	var was_split := _heads.size() == 2
 	_heads = branches.duplicate()
@@ -124,7 +130,7 @@ func _on_split_change() -> void:
 				_go(Step.LOWER, "p02_moved")
 		Step.LOWER:
 			if _near(lca, A) and (_near(a, C) or _near(b, C)):
-				_go(Step.FORWARD, "p02_lower_done")
+				_go(Step.SWITCH, "p02_lower_done")
 		Step.FORWARD:
 			if _near(lca, C):
 				_go(Step.SPLIT_C, "p02_forward")
@@ -134,6 +140,13 @@ func _on_split_change() -> void:
 		Step.SPLIT_C2:
 			if _near(lca, C) and ((_at_end(a, END3_Y) and _at_end(b, END4_Y)) or (_at_end(b, END3_Y) and _at_end(a, END4_Y))):
 				_go(Step.FREE, "p02_done")
+
+## 今いるブランチの先頭が、上の段（通路 1・通路 2）にあるか
+func _on_upper_branch() -> bool:
+	var main := _main()
+	var head: int = main.store.list_branches().get(main.current_branch, -1)
+	var pos: Variant = main.commit_local_position(head) if head >= 0 else null
+	return pos != null and pos.y < C.y - NEAR_Y
 
 ## B の分岐点の 1 つ前のコミットが A か（A でコミットしてから B へ来たか）
 func _has_a_before_b() -> bool:

@@ -657,12 +657,12 @@ msgid "砂時計で上下に分かれ、上は燭台でまた分かれる...ポ�
 msgstr "Forking at the hourglass, and the upper path forking again at the candlestick... the pause menu now looks just like this room."
 
 msgctxt "dialogue"
-msgid "今度は逆です。[color=#ffd866]Shift[/color]で上の段に残っているあなたに移り、ポーズメニューで[color=#ffd866]本の山でのコミット[/color]へ移してください。"
-msgstr "Now the other way round. Press [color=#ffd866]Shift[/color] to move to the you still on the upper level, and use the pause menu to go to [color=#ffd866]the commit at the books[/color]."
+msgid "今度は逆です。[color=#ffd866]Shift[/color]で、上の段に残っているもう一人のあなたに移ってください。"
+msgstr "Now the other way round. Press [color=#ffd866]Shift[/color] to move to the other you, still on the upper level."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Shift[/color]で上の段に残っているあなたに移り、ポーズメニューで[color=#ffd866]本の山でのコミット[/color]へ移してください。"
-msgstr "Press [color=#ffd866]Shift[/color] to move to the you still on the upper level, and use the pause menu to go to [color=#ffd866]the commit at the books[/color]."
+msgid "では、ポーズメニューを開いて、[color=#ffd866]本の山でのコミット[/color]へ移してください。"
+msgstr "Now open the pause menu, and move to [color=#ffd866]the commit at the books[/color]."
 
 msgctxt "dialogue"
 msgid "分岐点が、砂時計から本の山へ進みました。"
@@ -711,3 +711,7 @@ msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and w
 msgctxt "dialogue"
 msgid "次は、[color=#ffd866]Shift[/color]でもう一人のあなたに移って、地上をそのまま[color=#ffd866]出口の手前[/color]まで歩き、コミットしてください。"
 msgstr "Next, press [color=#ffd866]Shift[/color] to move to the other you, and walk on along the ground to [color=#ffd866]just before the exit[/color]. Commit there."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]Shift[/color]で、上の段に残っているもう一人のあなたに移ってください。"
+msgstr "Press [color=#ffd866]Shift[/color] to move to the other you, still on the upper level."

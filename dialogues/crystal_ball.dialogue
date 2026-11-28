@@ -210,7 +210,6 @@ do queue_menu("p02_graph")
 => END
 
 ~ p02_moved
-学院長: 分岐点が砂時計へ移りました。
 学院長: では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたを消してください。
 => END
 

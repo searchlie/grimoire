@@ -388,10 +388,6 @@ msgid "[color=#ffd866]P[/color]でポーズメニューを開いてごらんな�
 msgstr "Open the pause menu with [color=#ffd866]P[/color]."
 
 msgctxt "dialogue"
-msgid "分岐点が砂時計へ移りました。"
-msgstr "The branch point has moved to the hourglass."
-
-msgctxt "dialogue"
 msgid "では、[color=#ffd866]Delete[/color]を長押しして、上の段に残っているもう一人のあなたを消してください。"
 msgstr "Now hold [color=#ffd866]Delete[/color] to erase the other you, still on the upper level."
 

@@ -452,8 +452,8 @@ msgid "コインの山のあなたと植木鉢のあなた、二人の歩みが�
 msgstr "The you at the coin pile and the you at the flowerpot walked the same path only up to the hourglass."
 
 msgctxt "dialogue"
-msgid "分岐点は、二人の歩みがまだ同じだった時点のコミット。片方のブランチが別のコミットへ移れば、分岐点も自然と別のコミットへと移っていくのです。"
-msgstr "The branch point is the commit from when both of you were still walking the same path. When one branch moves to another commit, the branch point naturally moves to another commit too."
+msgid "分岐点は、[color=#ffd866]二人の歩みがまだ同じだった時点のコミット[/color]。片方のブランチが別のコミットへ移れば、分岐点も自然と別のコミットへと移っていくのです。"
+msgstr "The branch point is [color=#ffd866]the commit from when both of you were still walking the same path[/color]. When one branch moves to another commit, the branch point naturally moves to another commit too."
 
 msgctxt "dialogue"
 msgid "講義は以上です。"

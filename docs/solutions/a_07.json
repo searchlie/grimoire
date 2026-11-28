@@ -1,5 +1,5 @@
 {
- "title": "a_07「星が私の目的地」の解法",
+ "title": "a_07「トンネル効果」の解法",
  "subtitle": "座標は (x, y)。色はマージの段階（①②がそれぞれのブランチ）。解法スクリプト：test/integration/test_a07_solution.gd",
  "room_png": "a_07_room.png",
  "elements": [

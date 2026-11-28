@@ -1,5 +1,5 @@
 {
- "title": "a_09「一方通行」の別解：左下の小部屋へ通路から入る",
+ "title": "a_09「星が私の目的地」の別解：左下の小部屋へ通路から入る",
  "subtitle": "座標は (x, y)。色はマージの段階（①〜⑤）。白はスタートからの移動。③〜⑤は想定の解法と同じ。解法スクリプト：test/integration/test_a09_solution.gd の test_alt_left_room_via_corridor",
  "room_png": "a_09_room.png",
  "elements": [

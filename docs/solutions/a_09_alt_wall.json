@@ -1,5 +1,5 @@
 {
- "title": "a_09「一方通行」の別解：壁の中を経由する",
+ "title": "a_09「星が私の目的地」の別解：壁の中を経由する",
  "subtitle": "座標は (x, y)。色はマージの段階（①〜⑤）。白はスタートから広間まで。壁の中を経由するので、想定の解法ではない。解法スクリプト：test/integration/test_a09_solution.gd の test_five_merges_via_wall",
  "room_png": "a_09_room.png",
  "elements": [

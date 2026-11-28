@@ -1,5 +1,5 @@
 {
- "title": "a_09「一方通行」の解法",
+ "title": "a_09「星が私の目的地」の解法",
  "subtitle": "座標は (x, y)。色はマージの段階（①〜⑤）。白は準備（0）。②と④は同じ形を 180 度回したもの。壁の中には入らない。解法スクリプト：test/integration/test_a09_solution.gd の test_intended_solution",
  "room_png": "a_09_room.png",
  "elements": [

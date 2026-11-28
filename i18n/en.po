@@ -713,6 +713,9 @@ msgstr "reset the lever"
 msgid "柱が下りた"
 msgstr "the pillar dropped"
 
+msgid "砂時計をひっくり返した"
+msgstr "flipped the hourglass"
+
 msgid "床が崩れた"
 msgstr "the floor crumbled"
 

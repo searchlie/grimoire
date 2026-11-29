@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://blcitkhy4ftgs" path="res://levels/room.tscn" id="1_ju328"]
 [ext_resource type="PackedScene" path="res://levels/objects/room_exit.tscn" id="2_gwwwq"]
-[ext_resource type="PackedScene" path="res://levels/objects/hourglass_switch.tscn" id="3_hg"]
+[ext_resource type="PackedScene" path="res://levels/objects/lever.tscn" id="3_lever"]
+[ext_resource type="PackedScene" path="res://levels/objects/hourglass_timer.tscn" id="3_hg"]
 [ext_resource type="PackedScene" uid="uid://ck2y78bysibsq" path="res://levels/objects/lever_door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://levels/objects/wall_candle.tscn" id="wall_candle"]
 
@@ -33,12 +34,17 @@ scale = Vector2(1.071, 1.5)
 target_room = "uid://j3uvbpkmv4ia"
 target_entrance = &"right"
 
-[node name="HourglassSwitch" parent="." index="4" unique_id=1576950999 instance=ExtResource("3_hg")]
+[node name="Lever" parent="." index="4" unique_id=1576950999 instance=ExtResource("3_lever")]
 position = Vector2(64, 320)
+duration_frames = 60
 door = NodePath("../LeverDoor")
 
 [node name="LeverDoor" parent="." index="5" unique_id=1865293999 instance=ExtResource("4_door")]
 position = Vector2(300, 320)
+
+[node name="HourglassTimer" parent="." instance=ExtResource("3_hg")]
+position = Vector2(300, 288)
+lever = NodePath("../Lever")
 
 [node name="WallCandle0" parent="." instance=ExtResource("wall_candle")]
 position = Vector2(282, 70)

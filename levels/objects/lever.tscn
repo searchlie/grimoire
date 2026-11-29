@@ -1,21 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/objects/hourglass_switch.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/hourglass_timer.png" id="2_tex"]
-[ext_resource type="PackedScene" path="res://levels/objects/hint.tscn" id="3_hint"]
+[ext_resource type="Script" path="res://levels/objects/lever.gd" id="1_lever"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lever.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://c8wpo5s0cclh0" path="res://levels/objects/hint.tscn" id="3_hint"]
 
 [sub_resource type="RectangleShape2D" id="talk_shape"]
 size = Vector2(32, 32)
 
-[node name="HourglassSwitch" type="Area2D"]
-script = ExtResource("1_script")
+[node name="Lever" type="Area2D"]
+script = ExtResource("1_lever")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
 position = Vector2(0, -16)
 texture = ExtResource("2_tex")
-hframes = 9
-frame = 8
+hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -16)

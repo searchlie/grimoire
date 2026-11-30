@@ -31,7 +31,7 @@ const QUESTION := "~ start
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16
 ## 渦の中心の、プレイヤーの足元からの位置。x は魔導書と反対側（背後）にずらす量
-const VORTEX_OFFSET := Vector2(10, -16)
+const VORTEX_OFFSET := Vector2(28, -16)
 ## 渦が開ききってから吸い込みを始めるまで（秒）
 const SUCK_DELAY := 0.3
 ## 吸い込みの長さ（秒）と、その間の回転（ラジアン）

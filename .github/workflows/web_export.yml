@@ -58,10 +58,13 @@ jobs:
           test -s export/index.pck
           test -s export/index.wasm
 
+      # 書き出し結果の保管は確認用のおまけ。容量の上限に当たっても itch へのデプロイは止めない
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: web
           path: export/
+          retention-days: 3
 
       - name: Push to itch
         if: github.repository == env.DEPLOY_REPO && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')

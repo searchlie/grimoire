@@ -217,8 +217,8 @@ msgid "わかりました。気が向いたら、また話しかけてくださ�
 msgstr "Very well. Talk to me again whenever you feel like it."
 
 msgctxt "dialogue"
-msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合（マージ）[/color]します。"
-msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
+msgid "二人とも、砂時計から「左へ」同じだけ動きましたね？"
+msgstr "Both of you moved \"left\" by the same amount from the hourglass, didn't you?"
 
 msgctxt "dialogue"
 msgid "では、まず足場の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
@@ -241,12 +241,12 @@ msgid "二人の立ち位置が、少しずれていますね。[color=#ffd866]�
 msgstr "Your two positions are slightly off. Stand right in front of the [color=#ffd866]pile of books[/color] and commit again."
 
 msgctxt "dialogue"
-msgid "さあ、[color=#ffd866]Enter[/color]でマージ。二人とも、砂時計から「左へ」同じだけ動きましたか？"
-msgstr "Now, merge with [color=#ffd866]Enter[/color]. Did both of you move \"left\" by the same amount from the hourglass?"
+msgid "さあ、[color=#ffd866]Enterキーを押して、二つの並行世界を融合（マージ）[/color]してください。"
+msgstr "Now, [color=#ffd866]press Enter to merge the two parallel worlds into one[/color]."
 
 msgctxt "dialogue"
 msgid "マージできましたね。二人がまったく同じだけ動いたなら、矛盾はありません。"
-msgstr "It merged. If you both moved by exactly the same amount, there is no contradiction."
+msgstr "It merged. If you both moved by exactly the same amount, there is no conflict."
 
 msgctxt "dialogue"
 msgid "今度は、わざと失敗してみましょう。もう一度、[color=#ffd866]砂時計[/color]の前で分かれてください。"
@@ -270,7 +270,7 @@ msgstr "Now, try merging."
 
 msgctxt "dialogue"
 msgid "...矛盾（コンフリクト）です。壺も本の山も、砂時計から見て左。でも、動いた幅が違います。"
-msgstr "...A contradiction (a conflict). Seen from the hourglass, the jar and the books are both to the left. But by different amounts."
+msgstr "...A conflict. Seen from the hourglass, the jar and the books are both to the left. But by different amounts."
 
 msgctxt "dialogue"
 msgid "二人が同じ向きに違うだけ動いたので、魔導書にはどちらの位置を採ればいいか決められないのです。"
@@ -294,7 +294,7 @@ msgstr "Now, merge with [color=#ffd866]Enter[/color]. Add the candlestick's \"up
 
 msgctxt "dialogue"
 msgid "ほら、[color=#ffd866]植木鉢[/color]の前に出ました。違う向きの動きは、矛盾せずに足されるのです。"
-msgstr "See, you came out at the [color=#ffd866]flowerpot[/color]. Moves in different directions add up without contradiction."
+msgstr "See, you came out at the [color=#ffd866]flowerpot[/color]. Moves in different directions add up without conflict."
 
 msgctxt "dialogue"
 msgid "これで練習はおしまいです。"
@@ -343,8 +343,8 @@ msgstr "When you want to merge, make everything match between the two worlds, ex
 
 # --- a07 ---
 msgctxt "dialogue"
-msgid "この上の小部屋は、壁に囲まれていて、どこからも入れないようですね。"
-msgstr "The little room above is walled in on every side. There seems to be no way in."
+msgid "この上の小部屋は、壁に阻まれて、こちらからは入れないようですね。"
+msgstr "The walls block the way into the little room above. It seems there is no way in from this side."
 
 msgctxt "dialogue"
 msgid "でも、マージで変わるのは座標そのもの。あなたは歩いて移るのではなく、その場所に現れるのです。"

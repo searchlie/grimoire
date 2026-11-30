@@ -159,6 +159,10 @@ msgid "...おや、もう分岐していましたか。やりますね。"
 msgstr "...Oh, you have already branched. Well done."
 
 msgctxt "dialogue"
+msgid "そう、それで二つの並行世界に分かれました。"
+msgstr "Yes, now you have split into two parallel worlds."
+
+msgctxt "dialogue"
 msgid "自分が今どの並行世界にいるかは、色でわかりますよ。"
 msgstr "Your color tells you which parallel world you are in."
 
@@ -169,6 +173,10 @@ msgstr "Purple before you branch; red and blue after."
 msgctxt "dialogue"
 msgid "アメジスト、ルビー、サファイア...魔導書のインクに溶けた宝石の魔力が、あなたの衣にも影響を与えるのです。"
 msgstr "Amethyst, Ruby, Sapphire... The mana of the gems dissolved in the grimoire's ink colors your robe as well."
+
+msgctxt "dialogue"
+msgid "そして、分岐したところには、アメジストが残ります。そこが二つの並行世界の分かれ目...[color=#ffd866]分岐点[/color]です。"
+msgstr "And where you branched, an amethyst remains. That is where the two parallel worlds part... the [color=#ffd866]branch point[/color]."
 
 # --- a04 ---
 msgctxt "dialogue"

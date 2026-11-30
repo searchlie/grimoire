@@ -193,7 +193,7 @@ func _refresh_confirm() -> void:
 	for i in _confirm_items.size():
 		var selected := i == _confirm_index
 		_confirm_items[i].add_theme_color_override("font_color", COLOR_SELECTED if selected else COLOR_NORMAL)
-		_confirm_items[i].text = ("▶ " if selected else "　") + tr(["はい", "いいえ"][i])
+		_confirm_items[i].text = ("▷ " if selected else "　") + tr(["はい", "いいえ"][i])
 
 
 func _confirm_input(event: InputEvent) -> void:

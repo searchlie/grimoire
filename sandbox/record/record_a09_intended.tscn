@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sandbox/record/record_a09_intended.gd" id="1"]
+
+[node name="RecordA09Intended" type="Node"]
+script = ExtResource("1")

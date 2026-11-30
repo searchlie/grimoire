@@ -176,24 +176,52 @@ msgid "そうそう、一つ言い忘れていましたが、"
 msgstr "Oh yes, one thing I forgot to mention:"
 
 msgctxt "dialogue"
-msgid "いつでも[color=#ffd866]Deleteキーを長押しして、別のブランチを削除[/color]することができますよ。"
-msgstr "At any time, you can [color=#ffd866]hold the Delete key to delete the other branch[/color]."
+msgid "並行世界への扉は、閉じることもできるのです。"
+msgstr "The doors to parallel worlds can also be closed."
 
 msgctxt "dialogue"
-msgid "長押しすると、もう一方の並行世界への扉が閉じます。"
-msgstr "Holding it closes the door to the other parallel world."
+msgid "試しに今、[color=#ffd866]Deleteキーを長押しして、もう一方のブランチを削除[/color]してごらんなさい。"
+msgstr "Try it now: [color=#ffd866]hold the Delete key to delete the other branch[/color]."
 
 msgctxt "dialogue"
-msgid "扉が閉じても、コミット...セーブポイントは消えないので安心してください。"
-msgstr "Do not worry: closing the door does not erase your commits... your save points."
+msgid "まずは[color=#ffd866]Shiftで分岐[/color]して、それから[color=#ffd866]Deleteキーを長押しして、もう一方のブランチを削除[/color]してごらんなさい。"
+msgstr "First [color=#ffd866]press Shift to branch[/color], then [color=#ffd866]hold the Delete key to delete the other branch[/color]."
 
 msgctxt "dialogue"
-msgid "Pでポーズメニューを開くと、[color=#ffd866]コミットの系譜図...コミットグラフ[/color]が見られます。"
-msgstr "Open the pause menu with P and you'll see the [color=#ffd866]genealogy of commits... the commit graph[/color]."
+msgid "[color=#ffd866]Deleteキーを長押しして[/color]、もう一方のブランチを削除してごらんなさい。"
+msgstr "[color=#ffd866]Hold the Delete key[/color] to delete the other branch."
 
 msgctxt "dialogue"
-msgid "そこからまたどのコミットにでも行ける...つまり、扉の行き先を変えることができます。"
-msgstr "From there you can go to any commit again... in other words, change where the door leads."
+msgid "そう、それで扉が閉じました。"
+msgstr "Yes, that closed the door."
+
+msgctxt "dialogue"
+msgid "でも、扉が閉じても、コミット...セーブポイントは消えないので安心してください。"
+msgstr "But do not worry: closing the door does not erase your commits... your save points."
+
+msgctxt "dialogue"
+msgid "Pでポーズメニューを開いて、[color=#ffd866]コミットの系譜図...コミットグラフ[/color]を見てみましょう。"
+msgstr "Open the pause menu with P and look at the [color=#ffd866]genealogy of commits... the commit graph[/color]."
+
+msgctxt "dialogue"
+msgid "これがコミットグラフ。丸の一つ一つがコミット、左から右へと時が流れています。"
+msgstr "This is the commit graph. Each circle is a commit, and time flows from left to right."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]点滅している紫の丸[/color]が、今のあなたの扉が通じているコミットです。"
+msgstr "The [color=#ffd866]blinking purple circle[/color] is the commit your door now leads to."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]半透明の丸[/color]は、さっき閉じた扉の先にあったコミット。扉はもうありませんが、コミットはこうして残っているのです。"
+msgstr "The [color=#ffd866]translucent circles[/color] are the commits beyond the door you just closed. The door is gone, but the commits remain, as you see."
+
+msgctxt "dialogue"
+msgid "閉じた扉が通じていたコミットも、ちゃんとこの中に残っています。"
+msgstr "The commit the closed door led to is still here, too."
+
+msgctxt "dialogue"
+msgid "[color=#ffd866]矢印キー[/color]でコミットを選んで[color=#ffd866]Enter[/color]を押せば、扉の行き先をそこへ変えることができます。"
+msgstr "If you choose a commit with the [color=#ffd866]arrow keys[/color] and press [color=#ffd866]Enter[/color], you can make your door lead there."
 
 msgctxt "dialogue"
 msgid "そう、[color=#ffd866]ブランチというのは、コミットそのものではなく、あくまでもコミットへ通じる扉[/color]に過ぎないのです。"
@@ -594,8 +622,8 @@ msgstr "Another rat caught in the trap..."
 msgid "Pキー：ポーズ → グラフで過去のコミットへ"
 msgstr "P: Pause → go back to a past commit in the graph"
 
-msgid "置き去りのコミットを削除しますか？\n（元に戻せません）"
-msgstr "Delete the abandoned commits?\n(This cannot be undone.)"
+msgid "閉じた扉の先に残った、半透明のコミットを削除しますか？\n（元に戻せません）"
+msgstr "Delete the translucent commits left behind the closed doors?\n(This cannot be undone.)"
 
 msgid "タイトル画面に戻ります。コミットされていない状況は消えますが、\nよろしいですか？"
 msgstr "Return to the title screen. Anything not committed will be lost.\nAre you sure?"

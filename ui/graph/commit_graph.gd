@@ -140,7 +140,7 @@ func _ready() -> void:
 
 	_confirm_gc = ConfirmationDialog.new()
 	# dialog_text は翻訳キーとして自動で訳される。英語は i18n/en.po
-	_confirm_gc.dialog_text = "置き去りのコミットを削除しますか？\n（元に戻せません）"
+	_confirm_gc.dialog_text = "閉じた扉の先に残った、半透明のコミットを削除しますか？\n（元に戻せません）"
 	_confirm_gc.confirmed.connect(func() -> void: gc_requested.emit())
 	add_child(_confirm_gc)
 

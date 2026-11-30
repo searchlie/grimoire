@@ -364,8 +364,12 @@ msgid "この部屋は、コミットグラフの形と、よく似ています�
 msgstr "This room looks a lot like the commit graph. Just right for a lecture on branch points."
 
 msgctxt "dialogue"
-msgid "まず、入口の近くの[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
-msgstr "First, press [color=#ffd866]C[/color] in front of the [color=#ffd866]hourglass[/color] near the entrance to commit."
+msgid "講義を受けていきますか？"
+msgstr "Would you like to take the lecture?"
+
+msgctxt "dialogue"
+msgid "では、まず入口の近くの[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"
+msgstr "Then first, press [color=#ffd866]C[/color] in front of the [color=#ffd866]hourglass[/color] near the entrance to commit."
 
 msgctxt "dialogue"
 msgid "[color=#ffd866]砂時計[/color]の前で[color=#ffd866]C[/color]を押してコミットしてください。"

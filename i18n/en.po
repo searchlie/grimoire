@@ -448,8 +448,8 @@ msgid "破線の菱形は、選んだコミットへ今のブランチを移し�
 msgstr "The dashed diamond is where the branch point would be if you moved the current branch to the selected commit."
 
 msgctxt "dialogue"
-msgid "実際にそのコミットを選んで、植木鉢に戻ってください。"
-msgstr "Now actually choose that commit, and go back to the flowerpot."
+msgid "実際に植木鉢のコミットに戻ってみましょう。"
+msgstr "Now let's actually go back to the flowerpot commit."
 
 msgctxt "dialogue"
 msgid "コミットグラフで示されていたように、アメジストが砂時計へ移りましたね。"

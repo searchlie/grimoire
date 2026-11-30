@@ -533,8 +533,9 @@ func a09_walk_over_pit(dir: float, x: float) -> void:
 
 ## a_09 の想定の解法（座標は x, y）：
 ##   0. 上の通路の (80,64)=b でコミットしておく（最後のマージの LCA になる）。
-##   1. 通路 (214,64) で分岐。一方は通路を (132,64)、もう一方は縦穴から広間へ降り、
-##      穴の右の縁から底 (217,256) へ。マージ → (132,256) で Q の左の段の右端に立つ。
+##   1. 縦穴から広間へ降り、穴の右の縁 (225,192) で分岐。一方は穴を跳び越えて広間の左 (132,192)、
+##      もう一方は穴の底 (217,256) へ。マージ → (135,256)。段の右端より右なので縦の通り道の底 (135,320) へ落ちる。
+##      跳んで左の段へ乗り、段の右端 (≈133,256) へ寄せる。
 ##   2. 右上の小部屋への行き方を 180 度回したもの：段の右端で分岐し、一方は右へ一歩出て
 ##      縦の通り道の底 (135,320) へ落ち（y だけ）、もう一方は段を左 (80,256) へ歩く（x だけ）。
 ##      マージ → (80,320)＝左下の小部屋 L（=l）。
@@ -555,29 +556,44 @@ func a09_to_left_room() -> Array:
 	var b := head("amethyst")
 
 	# --- 1. Q の左の段の右端へ ---
-	await walk(1, A09_CORRIDOR_BRANCH_X)
-	trace("corridor branch")
-	t.assert_almost_eq(player.position.y, A09_CORRIDOR_Y, 2.0, "上の通路にいる")
+	await walk(1, A09_SHAFT_X)
+	await land()
+	t.assert_almost_eq(player.position.y, A09_HALL_Y, 2.0, "広間に降りた")
+	await walk(-1, A09_PIT_EDGE_X + 20.0)
+	await nudge(-1, A09_PIT_EDGE_X)
+	trace("hall branch")
+	var branch_x := player.position.x
 	await press(&"switch_branch")
 	t.assert_eq(main.current_branch, "sapphire")
-	await walk(-1, A09_Q_LEDGE_X + 8.0)
-	await nudge(-1, A09_Q_LEDGE_X)
+	# 広間の左の壁（x=128）で止まる。立てる左端は x≈135.07（実測）
+	await a09_walk_over_pit(-1, 136.0)
 	trace("c")
+	t.assert_almost_eq(player.position.y, A09_HALL_Y, 2.0, "広間の左にいる")
 	await press(&"quick_save")
 	await press(&"switch_branch")
 	t.assert_eq(main.current_branch, "ruby")
-	await walk(1, A09_SHAFT_X)
-	await land()
-	await walk(-1, A09_PIT_EDGE_X + 20.0)
-	await nudge(-1, A09_PIT_EDGE_X)
 	await step_off(-1)
 	trace("pit bottom")
 	t.assert_almost_eq(player.position.y, A09_PIT_Y, 2.0, "穴の底にいる")
-	t.assert_almost_eq(player.position.x, A09_CORRIDOR_BRANCH_X, main.POS_TOLERANCE, "分岐位置の真下")
+	t.assert_almost_eq(player.position.x, branch_x, main.POS_TOLERANCE, "分岐位置の真下")
 	await press(&"quick_save")
 	await press(&"merge_branch")  # マージ 1
 	t.assert_eq(main.current_branch, "amethyst", "マージ 1")
 	await land()
+	trace("Q bottom after merge 1")
+	t.assert_almost_eq(player.position.y, A09_Q_Y, 2.0, "縦の通り道の底に落ちた（広間の左の壁で x=135 より左へ行けないため）")
+	# 跳んで左の段（床 y=256）へ乗り、段の右端へ寄せる
+	Input.action_press("jump")
+	for i in 60:
+		if player.position.y <= A09_PIT_Y:
+			break
+		await frames(1)
+	Input.action_press("move_left")
+	await land()
+	Input.action_release("move_left")
+	Input.action_release("jump")
+	await walk(1, A09_Q_LEDGE_X - 8.0)
+	await nudge(1, A09_Q_LEDGE_X - 1.0)
 	trace("Q ledge")
 	t.assert_almost_eq(player.position.y, A09_PIT_Y, 2.0, "Q の左の段に立っている")
 	t.assert_lt(player.position.x, 134.5, "段の右端（縦の通り道に落ちない位置）")

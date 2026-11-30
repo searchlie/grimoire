@@ -1,6 +1,7 @@
 extends Node
 ## 記事用の録画：a_09 の想定の解法（5 回マージ、壁の中に入らない）を最初から最後まで。
 ## 手順は test/integration/room_steps.gd の a09_to_left_room と a09_upper_right_then_goal と同じ。reset はグラフ操作の代わりに main.reset_to(id)。
+## ① の分岐は広間（穴の右の縁）で行う。
 ## 見栄えのため、各マージの前後に間を入れてある。
 ## Movie Maker で撮る：
 ##   Godot --path . --write-movie out.avi --fixed-fps 60 --resolution 640x352 res://sandbox/record/record_a09_intended.tscn
@@ -16,7 +17,7 @@ const EAST_X := 500.0
 const GOAL_X := 560.0
 const P_Y := 128.0
 const R_Y := 64.0
-const CORRIDOR_BRANCH_X := 214.0
+const PIT_Y := 256.0
 const L_X := 80.0
 const Q_LEDGE_X := 133.5
 const PAUSE := 40
@@ -38,23 +39,29 @@ func _ready() -> void:
 	await _press(&"quick_save")
 	var b := _head("amethyst")
 	await _frames(PAUSE)
-	# 1. Q の左の段の右端へ
-	await _walk(1, CORRIDOR_BRANCH_X)
-	await _press(&"switch_branch")
-	await _walk(-1, Q_LEDGE_X + 8.0)
-	await _nudge(-1, Q_LEDGE_X)
-	await _press(&"quick_save")
-	await _press(&"switch_branch")
+	# 1. 広間の穴の右の縁で分岐 → Q の底へ落ち、跳んで左の段の右端へ
 	await _walk(1, SHAFT_X)
 	await _land()
 	await _walk(-1, PIT_EDGE_X + 20.0)
 	await _nudge(-1, PIT_EDGE_X)
+	await _press(&"switch_branch")
+	await _walk_over_pit(-1, 136.0)
+	await _press(&"quick_save")
+	await _press(&"switch_branch")
 	await _step_off(-1)
 	await _press(&"quick_save")
 	await _frames(PAUSE)
 	await _press(&"merge_branch")  # マージ 1
 	await _land()
 	await _frames(PAUSE)
+	await _jump_until(PIT_Y)
+	Input.action_press("move_left")
+	await _land()
+	Input.action_release("move_left")
+	Input.action_release("jump")
+	await _walk(1, Q_LEDGE_X - 8.0)
+	await _nudge(1, Q_LEDGE_X - 1.0)
+	await _frames(20)
 	# 2. 左下の小部屋 L へ
 	await _press(&"switch_branch")
 	await _step_off(1)
@@ -188,3 +195,19 @@ func _step_off(dir: float) -> void:
 		await _frames(1)
 	await _land()
 
+func _walk_over_pit(dir: float, x: float) -> void:
+	var takeoff := 194.0 if dir > 0 else 222.0
+	Input.action_press(_key(dir))
+	for i in 600:
+		if _past(takeoff, dir):
+			break
+		await _frames(1)
+	Input.action_press("jump")
+	await _frames(10)
+	Input.action_release("jump")
+	for i in 600:
+		if _past(x, dir) and player.is_on_floor():
+			break
+		await _frames(1)
+	Input.action_release(_key(dir))
+	await _land()

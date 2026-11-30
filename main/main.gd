@@ -121,6 +121,8 @@ var _room_title: Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# static なのでシーンをまたいで残る。クリア後にタイトルから再開すると、ベッドが空・指輪が効かないままになるので戻す
+	GrimoireTrap.deathcartes_gone = false
 	criss_cross_sound = AudioStreamPlayer.new()
 	criss_cross_sound.stream = preload("res://assets/sfx/criss_cross.wav")
 	add_child(criss_cross_sound)

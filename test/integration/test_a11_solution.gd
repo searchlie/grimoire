@@ -176,3 +176,20 @@ func test_grimoire_no():
 	await s.frames(30)
 	assert_true(CrystalBall.talking, "もう一度調べられる")
 	await _close_dialogue()
+
+## クリア後にタイトルから始め直すと、デスカルテスがベッドに戻っている（static のフラグが残ると、ベッドが空で指輪も効かない）
+func test_restart_after_clear_resets_deathcartes():
+	main.queue_free()
+	await wait_physics_frames(2)
+	GrimoireTrap.deathcartes_gone = true
+	main = load("res://main/main.tscn").instantiate()
+	main.start_room = A11
+	main.start_entrance = &"down"
+	get_tree().root.add_child(main)
+	get_tree().current_scene = main
+	await wait_physics_frames(2)
+	assert_false(GrimoireTrap.deathcartes_gone, "main に入るとフラグが戻る")
+	var traps := main.find_children("*", "GrimoireTrap", true, false)
+	assert_eq(traps.size(), 1)
+	if traps.size() == 1:
+		assert_eq(traps[0].bed.animation, &"sleep", "デスカルテスがベッドで寝ている")

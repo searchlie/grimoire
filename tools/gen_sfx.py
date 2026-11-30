@@ -53,12 +53,61 @@ def write(name, samples):
 	print("wrote", OUT / name)
 
 
-# 作成：1 つの音（A5）が上下 2 つ（E6 / E5）に割れて離れていく
+# 作成：異次元とつながる「ブオン」。低いのこぎり波 2 本（少しずらす）が下から持ち上がり、
+# 風のノイズを重ねて、フェイザー（動くノッチ）でうねらせる。ノッチは高い所から低い所へ降りていく
+BRANCH_DUR = 0.5
+BRANCH_SWELL = 0.04  # 立ち上がり（ブ → オン）
+PHASER_HI = 1800.0  # ノッチが動き始める周波数
+PHASER_LO = 150.0  # ノッチが降りきる周波数
+PHASER_FEEDBACK = 0.6
+
+
 def branch():
-	d = 0.35
-	up = tone(glide(880, 1319, 0.18, 0.6), d)
-	down = tone(glide(880, 659, 0.18, 0.6), d)
-	return mix(up, down)
+	import random
+	rng = random.Random(7)
+	n = int(RATE * BRANCH_DUR)
+	src = [0.0] * n
+
+	# 芯：D1〜A1 あたりの低いのこぎり波（倍音 24 本、高い倍音を強めにして小さいスピーカーでも聞こえるようにする）。最初の 0.04 秒で音程が持ち上がる
+	for detune in (1.0, 1.012):
+		phase = 0.0
+		for i in range(n):
+			t = i / RATE
+			f = (38 + 20 * min(t / BRANCH_SWELL, 1.0) ** 0.5) * detune
+			phase += 2 * math.pi * f / RATE
+			src[i] += sum(math.sin(phase * k) / k ** 0.8 for k in range(1, 25)) * 0.25
+
+	# 風：こもったノイズ
+	lp = 0.0
+	for i in range(n):
+		lp += 0.08 * (rng.uniform(-1, 1) - lp)
+		src[i] += lp * 0.9
+
+	# フェイザー：1 次オールパス 6 段。係数をずらしてノッチを高 → 低へ動かす（途中で一度揺らす）
+	stages = 6
+	x1 = [0.0] * stages
+	y1 = [0.0] * stages
+	fb = 0.0
+	out = []
+	for i in range(n):
+		t = i / RATE
+		p = t / BRANCH_DUR
+		sweep = PHASER_HI * (PHASER_LO / PHASER_HI) ** p
+		sweep *= 1.0 + 0.35 * math.sin(2 * math.pi * 6.0 * t)
+		w = math.tan(math.pi * min(sweep, RATE * 0.45) / RATE)
+		a = (w - 1) / (w + 1)
+		x = src[i] + PHASER_FEEDBACK * fb
+		for s in range(stages):
+			y = a * x + x1[s] - a * y1[s]
+			x1[s] = x
+			y1[s] = y
+			x = y
+		fb = x
+		v = src[i] + x
+
+		env = min(t / BRANCH_SWELL, 1.0) ** 1.5 * (1.0 - p) ** 1.2
+		out.append(math.tanh(v * 3.0) * env * 0.5)
+	return out
 
 
 # 切替：短い「ピッ・ポン」（ruby / sapphire の違いはゲーム側の pitch_scale で出す）
@@ -211,7 +260,7 @@ def glass_shatter():
 	for i in range(int(0.12 * RATE)):
 		t = i / RATE
 		x = rnd.uniform(-1, 1)
-		lp += 0.15 * (x - lp)
+		lp += 0.08 * (x - lp)
 		buf[i] += (x - lp) * min(t / 0.001, 1.0) * math.exp(-t / 0.025) * 0.9
 
 	# ガラス片：2〜7kHz の短い響き。倍音は 2.76 倍（鈴寄り）

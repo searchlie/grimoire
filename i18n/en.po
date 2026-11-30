@@ -209,16 +209,20 @@ msgid "おや、ここは...その魔導書に載っている最後の魔法、�
 msgstr "Oh, this room looks just right for practicing merges, the last spell in that grimoire."
 
 msgctxt "dialogue"
-msgid "少し寄り道していきましょう。"
-msgstr "Let's take a little detour."
+msgid "少し寄り道して、マージの練習をしていきますか？"
+msgstr "Shall we take a little detour and practice merging?"
+
+msgctxt "dialogue"
+msgid "わかりました。気が向いたら、また話しかけてください。"
+msgstr "Very well. Talk to me again whenever you feel like it."
 
 msgctxt "dialogue"
 msgid "[color=#ffd866]Enterキーを押すと、二つの並行世界が融合（マージ）[/color]します。"
 msgstr "[color=#ffd866]Press Enter, and the two parallel worlds merge into one[/color]."
 
 msgctxt "dialogue"
-msgid "まず、足場の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
-msgstr "First, stand in front of the [color=#ffd866]hourglass[/color] on the ledge and press [color=#ffd866]Shift[/color] to split the parallel worlds."
+msgid "では、まず足場の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
+msgstr "Then first, stand in front of the [color=#ffd866]hourglass[/color] on the ledge and press [color=#ffd866]Shift[/color] to split the parallel worlds."
 
 msgctxt "dialogue"
 msgid "足場の[color=#ffd866]砂時計[/color]の前に立って、[color=#ffd866]Shift[/color]で並行世界を分けてください。"
@@ -237,8 +241,8 @@ msgid "二人の立ち位置が、少しずれていますね。[color=#ffd866]�
 msgstr "Your two positions are slightly off. Stand right in front of the [color=#ffd866]pile of books[/color] and commit again."
 
 msgctxt "dialogue"
-msgid "さあ、[color=#ffd866]Enter[/color]でマージ。二人とも、砂時計から「左へ」同じだけ動きました...？"
-msgstr "Now, merge with [color=#ffd866]Enter[/color]. Both of you moved \"left\" by the same amount from the hourglass...?"
+msgid "さあ、[color=#ffd866]Enter[/color]でマージ。二人とも、砂時計から「左へ」同じだけ動きましたか？"
+msgstr "Now, merge with [color=#ffd866]Enter[/color]. Did both of you move \"left\" by the same amount from the hourglass?"
 
 msgctxt "dialogue"
 msgid "マージできましたね。二人がまったく同じだけ動いたなら、矛盾はありません。"

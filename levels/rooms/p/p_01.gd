@@ -1,6 +1,6 @@
 extends Room
 ## マージの練習部屋。プレイヤーの操作（分岐・コミット・マージ）を見張り、
-## 段階が進むたびに水晶玉の学院長が自分から次の一言を話す。水晶玉に話しかけると始まる。
+## 段階が進むたびに水晶玉の学院長が自分から次の一言を話す。水晶玉に話しかけ、練習するかに「はい」と答えると始まる。
 ## 指図は 1 回に 1 つ（二人それぞれへの指図は、1 人目がコミットしてから 2 人目の分を言う）。
 ## 位置のマージは軸ごとに比べる：片方だけが動いたか、二人が同じだけ（POS_TOLERANCE 以内）動いたなら成功、
 ## 二人が違うだけ動いたら矛盾。それを 3 段階で見せる。
@@ -66,11 +66,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var branches: Dictionary = main.store.list_branches()
 	if _step == Step.IDLE:
-		# 話しかけられるまでは見張らない。話しかけられたら（p01_intro）、分岐の段階へ
+		# 練習するか尋ねて（p01_intro）「はい」を選ばれるまでは見張らない。「はい」で practice_again が分岐の段階へ進める
 		_heads = branches.duplicate()
-		if CrystalBall.talking and _ball._talking:
-			_step = Step.SPLIT
-			_ball.title = REPEAT[_step]
 		return
 	if CrystalBall.talking:
 		return
@@ -159,7 +156,7 @@ func done_heard() -> void:
 	_step = Step.FREE
 	_ball.title = REPEAT[_step]
 
-## 終わったあとの「もう一度練習しますか？」で「はい」を選んだ（台詞の do から呼ばれる）
+## 「練習していきますか？」（p01_intro）や「もう一度練習しますか？」（p01_free）で「はい」を選んだ（台詞の do から呼ばれる）
 func practice_again() -> void:
 	_step = Step.SPLIT
 	_ball.title = REPEAT[_step]

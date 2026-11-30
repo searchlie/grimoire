@@ -37,6 +37,7 @@ var _type_time := 0.0
 
 
 func _ready() -> void:
+	_start_bgm()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = BG_COLOR
@@ -139,12 +140,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		tw.tween_callback(_go_next)
 
 
-func _go_next() -> void:
-	# BGM は止めずにクレジットへ持ち越す（ルートに付け替えるとシーンを替えても消えない。クレジットが引き取る）
+## BGM を最初からルートに置いて鳴らす。シーンを替えても消えないので、クレジットへ途切れずに持ち越せる。
+## 鳴っている途中で付け替えると一度止まり、play(位置) で鳴らし直すことになる。Web 版ではそこで途切れる
+func _start_bgm() -> void:
+	var old := get_tree().root.get_node_or_null(CARRIED_BGM)
+	if old:
+		old.queue_free()
+		old.name = CARRIED_BGM + "_old"
 	var bgm: AudioStreamPlayer = $Bgm
-	# 付け替えるとツリーから一度外れて頭から鳴り直すので、位置を覚えて続きから鳴らす
-	var pos := bgm.get_playback_position()
-	bgm.reparent(get_tree().root)
+	remove_child(bgm)
 	bgm.name = CARRIED_BGM
-	bgm.play(pos)
+	# Web の既定（Sample 再生）は途中から鳴らし直しが苦手なので、main の BGM と同じく Stream 再生にする
+	bgm.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+	get_tree().root.add_child.call_deferred(bgm)
+
+
+func _go_next() -> void:
+	# BGM は _ready でルートに置いてあるので、止めずにクレジットへ持ち越す（クレジットが引き取る）
 	get_tree().change_scene_to_file(next_scene)

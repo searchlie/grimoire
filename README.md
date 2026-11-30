@@ -192,6 +192,7 @@ ui/graph/commit_graph_layout.gd — 純粋関数：コミット群 → 各コミ
 ui/graph/commit_graph_classify.gd — 純粋関数：コミットの色分類（ruby の先頭 / sapphire の先頭 / 両方の先頭 / 到達可能 / 置き去り）
 docs/commit_graph.md        — コミットグラフの仕様書
 sandbox/commit_graph_preview.tscn — グラフ見た目確認用シーン（サンプル履歴を表示）
+dev/mcp_loader.gd           — 開発用：Open Godot MCP のランタイムを、エディタ起動時かつアドオンがあるときだけ読み込む
 dialogues/                  — Dialogue Manager アドオン用の会話データ
 test/unit/                  — GUT テスト（test_hamt / test_pmap / test_store / test_merge / test_commit_graph_layout / test_commit_graph_classify）
 i18n/                       — 日英の翻訳（lang.gd = autoload Lang、en.po = 英語訳）
@@ -215,7 +216,9 @@ addons/pmap/                — GDScript 移植：HAMT ベース不変辞書型�
 2. zip 内の `addons/gut/` を、このプロジェクトの `addons/gut/` に配置する。
 3. **配置してから** プロジェクトを開く。gut はプロジェクト設定で有効化済みなので、追加の操作は不要（配置前に開くと「プラグインが見つからない」エラーが出るが、ゲームの起動には影響しない）。テストの設定は `.gutconfig.json`。
 
-開発者向け（任意）: `open_godot_mcp` は Open Godot MCP のエディタブリッジ（`open-godot-mcp` の uv キャッシュ内 `share/open_godot_mcp/addons/open_godot_mcp` からコピー）。開発専用のため、コードフリーズ時に `project.godot` から参照（autoload `McpRuntimeAutoload` と有効プラグイン）を外す（Issue #14）。
+開発者向け（任意）: `open_godot_mcp` は Open Godot MCP のエディタブリッジ（`open-godot-mcp` の uv キャッシュ内 `share/open_godot_mcp/addons/open_godot_mcp` からコピー）。ランタイム（`McpRuntimeAutoload`）は `project.godot` に直接書かず、autoload `McpLoader`（`dev/mcp_loader.gd`）が「エディタから起動し、かつ `addons/open_godot_mcp/` があるとき」だけ読み込む。clean clone や書き出したゲームでは何もしない（書き出しは `export_presets.cfg` の `exclude_filter` でアドオンごと除く）。
+  - **エディタ設定 `open_godot_mcp/runtime/auto_inject` を `false` にしておく。** `true` のままだと、プラグインがエディタ起動時に `project.godot` へ `McpRuntimeAutoload` を書き戻す。
+  - 有効プラグインの行（`enabled=`）はエディタでしか読まれないので残している。アドオンが無い環境では、エディタを開いたときに「プラグインが見つからない」と出るだけ（gut と同じ）。
 
 ## テストの実行
 

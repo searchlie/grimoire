@@ -21,7 +21,7 @@ config/icon="uid://2lk4g8u2kxib"
 
 DialogueManager="*uid://c3rodes2l3gxb"
 Lang="*res://i18n/lang.gd"
-McpRuntimeAutoload="*res://addons/open_godot_mcp/runtime/runtime_autoload.gd"
+McpLoader="*res://dev/mcp_loader.gd"
 
 [debug]
 

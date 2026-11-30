@@ -163,12 +163,10 @@ func _suck_player(player: CharacterBody2D, vortex: ColorRect, center: Vector2, s
 
 ## 指輪あり：指輪がキラリと光って罠が跳ね返り、デスカルテスがベッドから飛び出して渦に吸われる
 func _reflect(player: CharacterBody2D, vortex: ColorRect, center: Vector2, side: float) -> void:
-	var sparkle := TreasureChest.Sparkle.new()
-	sparkle.position = Vector2(0, -16)
-	sparkle.z_index = 2
-	player.add_child(sparkle)
-	await get_tree().create_timer(0.4).timeout
-	sparkle.queue_free()
+	# 頭上の指輪が「カキーン」と光って跳ね返す
+	var ring: HeldRing = player.get_node_or_null("HeldRing")
+	if ring:
+		await ring.reflect()
 
 	bed.play(&"pop")
 	await get_tree().create_timer(POP_TIME).timeout

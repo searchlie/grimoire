@@ -194,6 +194,9 @@ func enter_room(path: String, entrance: StringName) -> void:
 	# 持っている鍵は入口に立ったプレイヤーの頭上へすぐ置く（前の部屋の位置から飛んでこないように）
 	for k in Key.held_keys(get_tree()):
 		k.snap_to_holder()
+	var ring: HeldRing = player.get_node_or_null("HeldRing")
+	if ring:
+		ring.snap_to_holder()
 	# 入口は石の中に置かない約束なので、前の部屋の「石の中」は持ち越さない
 	player.in_wall = false
 	_set_bgm_paused(false)

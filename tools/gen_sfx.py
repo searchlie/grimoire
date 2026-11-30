@@ -341,6 +341,31 @@ def criss_cross():
 		buf[n - fade + i] *= 1.0 - i / fade
 	return buf
 
+# 指輪が魔法を跳ね返す「カキーン」：明るいノイズの「カ」（打撃）＋高い金属の響き「キーン」。
+# 響きは整数倍からずらした部分音（ベル・金属板っぽい）。少しずらした 2 本でうなりを付けて光り物っぽくする
+REFLECT_BASE = 2100.0
+REFLECT_DUR = 0.8
+
+
+def reflect():
+	import random
+	rnd = random.Random(23)
+	n = int(RATE * REFLECT_DUR)
+	buf = [0.0] * n
+	# カ：高域だけのノイズの短い破裂（1 次ハイパス）
+	lp = 0.0
+	for i in range(int(0.03 * RATE)):
+		x = rnd.uniform(-1, 1)
+		lp += 0.3 * (x - lp)
+		buf[i] += (x - lp) * math.exp(-i / RATE / 0.006) * 0.8
+	# キーン：部分音（周波数比, 強さ, 減衰の長さ）
+	for ratio, vol, dur in ((1.0, 0.30, 0.8), (1.006, 0.22, 0.8), (2.76, 0.12, 0.35), (5.4, 0.06, 0.15)):
+		tr = tone(lambda t, r=ratio: REFLECT_BASE * r, dur, attack=0.001, release=dur, vol=vol, harmonics=(1.0, 0.0, 0.0))
+		for i, v in enumerate(tr):
+			if i < n:
+				buf[i] += v
+	return buf
+
 if __name__ == "__main__":
 	OUT.mkdir(parents=True, exist_ok=True)
 	write("branch.wav", branch())
@@ -353,3 +378,4 @@ if __name__ == "__main__":
 	write("glass_shatter.wav", glass_shatter())
 	write("delete_buzz.wav", delete_buzz())
 	write("criss_cross.wav", criss_cross())
+	write("reflect.wav", reflect())

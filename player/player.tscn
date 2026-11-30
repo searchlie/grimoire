@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://di4mu4uf0vldy" path="res://player/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://dxon75ehdux4r" path="res://player/sprites/everetta/witch_spritesheet_448x40.png" id="2_rkbax"]
+[ext_resource type="Script" path="res://player/held_ring.gd" id="3_heldring"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1dw6"]
 atlas = ExtResource("2_rkbax")
@@ -139,3 +140,6 @@ frame_progress = 0.48050153
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589095777]
 position = Vector2(0.5, -13.5)
 shape = SubResource("RectangleShape2D_fulsm")
+
+[node name="HeldRing" type="Sprite2D" parent="."]
+script = ExtResource("3_heldring")

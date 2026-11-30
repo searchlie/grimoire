@@ -2,7 +2,7 @@ extends Room
 ## 分岐点の練習部屋。部屋そのものがコミットツリーの形をしている（地形は tools/build_practice_rooms.gd の図）。
 ## 分かれ道はどれも「縦穴を跳んで登る」か「そのまま歩く」か。縦穴の一方通行の床は上から降りられないので、
 ## 分かれた先から歩いては戻れない。戻るにはポーズメニューを使う。
-## 水晶玉に話しかけると始まり、段階が進むたびに学院長が次の一言を話す。
+## 水晶玉に話しかけ、講義を受けるかに「はい」と答えると始まり、段階が進むたびに学院長が次の一言を話す。
 ##   1. A でコミット → 縦穴を登った上の段の B で分岐 → 二人で通路 1（植木鉢）と通路 2（壺）の奥でコミット。分岐点は B
 ##   2. ポーズメニューで片方を A のコミットへ戻す。分岐点が A へ移る
 ##   3. Delete 長押しで上の段のほうを消し、地上を歩いて C で分岐し直す。分岐点は C
@@ -76,10 +76,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var branches: Dictionary = main.store.list_branches()
 	if _step == Step.IDLE:
+		# 講義を受けるか尋ねて（p02_intro）「はい」を選ばれるまでは見張らない。「はい」で practice_again がコミットの段階へ進める
 		_heads = branches.duplicate()
-		if CrystalBall.talking and _ball._talking:
-			_step = Step.COMMIT_A
-			_ball.title = REPEAT[_step]
 		return
 	if CrystalBall.talking:
 		return

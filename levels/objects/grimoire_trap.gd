@@ -26,7 +26,7 @@ const QUESTION := "~ start
 - はい
 	set answer_yes = true
 - いいえ
-	エヴェレッタ: ...やめておこう。
+	...やめておこう。
 => END"
 const BALLOON_SCENE := "res://addons/dialogue_manager/example_balloon/small_example_balloon.tscn"
 const BALLOON_FONT_SIZE := 16

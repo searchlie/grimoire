@@ -49,7 +49,7 @@
 ## エンディングシーン
 
 - `ui/ending/ending.tscn`、`ui/ending/ending.gd`。オープニング（`ui/opening/`）と同じ見た目と操作で、左にスチル、右にナレーションを文字送りで出す。
-- 決定キーで次のカットへ進み、2 枚目の次でタイトル画面（`ui/title/title_screen.tscn`）へ戻る。キャンセルキーで飛ばしてタイトルへ戻る。
+- 決定キーで次のカットへ進み、2 枚目の次でクレジット（`ui/credits/credits.tscn`。タイトルの Credits と同じ画面）へ移り、その最後でタイトルへ戻る。キャンセルキーで飛ばしてクレジットへ移る。
 - BGM は `assets/bgm/ending.ogg`（`Bgm` ノードで自動再生、ループなし。[bgm-workflow.md](bgm-workflow.md)）。
 - 最終レベルのクリアからこのシーンへ移る処理は、まだない。
 
@@ -64,4 +64,4 @@
   - エヴェレッタが落ちこぼれ扱いされていたこと
   - 「二つの魔導書」のもう一冊
   - 魔導書の力で彼女が一時的に強くなっていたこと
-- 2 枚目のスチルの後は「fin.」（alagard 32px）を出し、決定キーでタイトルへ戻る。クレジットはタイトルの Credits から見る（`ui/credits/credits.gd`）。
+- 2 枚目のスチルの後はクレジット（`ui/credits/credits.gd`）を出す。「fin.」は出さない（クレジットの最後の「Thank you for playing!」で締める）。

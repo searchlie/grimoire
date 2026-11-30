@@ -21,12 +21,22 @@ const PAGES := [
 	["Thank you for playing!", "", "Made for GitHub Game Off 2026"],
 ]
 
+## エンディングから持ち越した BGM の、ルートでの名前（ending.gd と同じ）
+const CARRIED_BGM := "CarriedBgm"
+
 var _index := 0
+## エンディングから持ち越した BGM（タイトルから来たときは null）
+var _carried_bgm: AudioStreamPlayer
 var _busy := false
 var _content: VBoxContainer
 
 
 func _ready() -> void:
+	# エンディングから来たときは、流れている BGM をそのまま使い、自分の BGM は鳴らさない
+	_carried_bgm = get_tree().root.get_node_or_null(CARRIED_BGM)
+	if _carried_bgm:
+		$Bgm.autoplay = false
+		$Bgm.stop()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = BG_COLOR
@@ -91,4 +101,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _return_to_title() -> void:
+	if is_instance_valid(_carried_bgm):
+		_carried_bgm.queue_free()
 	get_tree().change_scene_to_file(title_scene)

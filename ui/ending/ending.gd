@@ -1,10 +1,13 @@
 extends Control
 ## エンディング。左にスチル（172×172を2倍）、右にナレーション（docs/ending.md）。
-## 決定キーで次のカットへ進み、最後のカットの次で「fin.」を出す。fin. の後に決定キーでタイトル画面に戻る。
-## キャンセルキーで飛ばしてすぐタイトル画面に戻る。
+## 決定キーで次のカットへ進み、最後のカットの次でクレジット（ui/credits/）へ移る。クレジットの最後でタイトル画面に戻る。
+## キャンセルキーで飛ばしてすぐクレジットへ移る。
 
-## 終わったら戻るシーン
-@export_file("*.tscn") var title_scene := "res://ui/title/title_screen.tscn"
+## クレジットへ持ち越す BGM の、ルートでの名前（credits.gd と同じ）
+const CARRIED_BGM := "CarriedBgm"
+
+## 終わったら移るシーン（クレジット）
+@export_file("*.tscn") var next_scene := "res://ui/credits/credits.tscn"
 
 const STILL_SCALE := 2
 const STILL_SIZE := Vector2i(172, 172)
@@ -14,10 +17,6 @@ const FRAME_COLOR := Color("1a1626")
 const BG_COLOR := Color("0b0a12")
 const TEXT_COLOR := Color("e8e4f0")
 const FADE_SEC := 0.4
-## fin. の文字。alagard は 16px のドット書体なので、その整数倍で出す
-const FIN_FONT := preload("res://assets/fonts/alagard.ttf")
-const FIN_SIZE := 32
-const FIN_FADE_SEC := 1.2
 ## 一文字を出す間隔（秒）
 const CHAR_SEC := 0.05
 
@@ -32,9 +31,6 @@ var _busy := false
 var _still: TextureRect
 var _label: Label
 var _content: Control
-var _fin: Label
-## fin. を出している（次の決定キーでタイトルへ戻る）
-var _at_fin := false
 ## 文字送り中か。経過時間から表示文字数を決める
 var _typing := false
 var _type_time := 0.0
@@ -88,17 +84,6 @@ func _ready() -> void:
 	_label.size = Vector2(view.x - text_x - MARGIN, still_px.y)
 	_content.add_child(_label)
 
-	_fin = Label.new()
-	_fin.text = "fin."
-	_fin.add_theme_font_override("font", FIN_FONT)
-	_fin.add_theme_font_size_override("font_size", FIN_SIZE)
-	_fin.add_theme_color_override("font_color", TEXT_COLOR)
-	_fin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_fin.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_fin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_fin.modulate.a = 0.0
-	add_child(_fin)
-
 	_show(0)
 
 
@@ -133,12 +118,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
-		if _at_fin:
-			_busy = true
-			var out := create_tween()
-			out.tween_property(_fin, "modulate:a", 0.0, FADE_SEC)
-			out.tween_callback(_return_to_title)
-			return
 		# 文字送り中なら、まず全文を出すだけ
 		if _typing:
 			_finish_typing()
@@ -147,11 +126,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var tw := create_tween()
 		tw.tween_property(_content, "modulate:a", 0.0, FADE_SEC)
 		if _index + 1 >= CUTS.size():
-			tw.tween_interval(0.6)
-			tw.tween_property(_fin, "modulate:a", 1.0, FIN_FADE_SEC)
-			tw.tween_callback(func() -> void:
-				_at_fin = true
-				_busy = false)
+			tw.tween_callback(_go_next)
 			return
 		tw.tween_callback(func() -> void: _show(_index + 1))
 		tw.tween_property(_content, "modulate:a", 1.0, FADE_SEC)
@@ -161,9 +136,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		_busy = true
 		var tw := create_tween()
 		tw.tween_property(_content, "modulate:a", 0.0, FADE_SEC)
-		tw.parallel().tween_property(_fin, "modulate:a", 0.0, FADE_SEC)
-		tw.tween_callback(_return_to_title)
+		tw.tween_callback(_go_next)
 
 
-func _return_to_title() -> void:
-	get_tree().change_scene_to_file(title_scene)
+func _go_next() -> void:
+	# BGM は止めずにクレジットへ持ち越す（ルートに付け替えるとシーンを替えても消えない。クレジットが引き取る）
+	var bgm: AudioStreamPlayer = $Bgm
+	# 付け替えるとツリーから一度外れて頭から鳴り直すので、位置を覚えて続きから鳴らす
+	var pos := bgm.get_playback_position()
+	bgm.reparent(get_tree().root)
+	bgm.name = CARRIED_BGM
+	bgm.play(pos)
+	get_tree().change_scene_to_file(next_scene)

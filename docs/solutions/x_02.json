@@ -1,0 +1,36 @@
+{
+ "title": "x_02「置き去りの鍵」（試作）の解法",
+ "subtitle": "座標は (x, y)。色はマージの段階（①②）。白は準備。鍵の穴（4 マス）は跳び越えられず、落ちると戻れない。扉への縦穴の一番上と、上の通路の穴から先へは戻れない。解法スクリプト：test/integration/test_x02_solution.gd",
+ "room_png": "x_02_room.png",
+ "elements": [
+  {"type": "point", "stage": 0, "at": [48, 220], "label": "スタート", "offset": [-4, -30], "anchor": "middle"},
+  {"type": "point", "stage": 0, "at": [76, 220], "label": "P", "offset": [10, -8]},
+  {"type": "line", "stage": 0, "kind": "walk", "pts": [[72, 214], [72, 96]]},
+  {"type": "point", "stage": 0, "at": [76, 92], "label": "T", "offset": [10, -8]},
+  {"type": "line", "stage": 0, "kind": "reset", "pts": [[100, 100], [100, 214]]},
+
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[82, 220], [132, 220], [150, 312], [218, 316]]},
+  {"type": "point", "stage": 1, "at": [222, 316], "label": "鍵", "offset": [0, -14], "anchor": "middle"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[214, 324], [82, 324]]},
+  {"type": "point", "stage": 1, "at": [76, 316], "label": "P の真下", "offset": [10, -10], "anchor": "start"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[82, 88], [420, 88], [426, 214]]},
+  {"type": "point", "stage": 1, "at": [426, 220], "label": "A", "offset": [-12, -6], "anchor": "end"},
+  {"type": "line", "stage": 1, "kind": "merge", "pts": [[90, 340], [420, 340]]},
+  {"type": "line", "stage": 1, "kind": "merge", "pts": [[436, 226], [436, 310]]},
+  {"type": "point", "stage": 1, "at": [426, 316], "label": "①", "offset": [-12, 0], "anchor": "end"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[422, 310], [422, 232], [532, 220]]},
+  {"type": "point", "stage": 1, "at": [538, 220], "label": "K", "offset": [8, -10], "anchor": "start"},
+
+  {"type": "line", "stage": 2, "kind": "reset", "pts": [[530, 226], [300, 200], [90, 98]]},
+  {"type": "line", "stage": 2, "kind": "merge", "pts": [[82, 70], [530, 70]]},
+  {"type": "line", "stage": 2, "kind": "merge", "pts": [[546, 214], [546, 100]]},
+  {"type": "point", "stage": 2, "at": [538, 92], "label": "②", "offset": [-12, -8], "anchor": "end"},
+  {"type": "line", "stage": 2, "kind": "walk", "pts": [[544, 92], [630, 64]]},
+  {"type": "point", "stage": 2, "at": [632, 64], "label": "ゴール", "offset": [-4, -12], "anchor": "end"}
+ ],
+ "steps": [
+  [0, "準備", "縦穴の真下 P (76,224) でコミット。縦穴を登って上の通路 T (76,96) でコミット。グラフで P へ reset。鍵を取ると上の通路へは戻れないので、T は先に置いておく。"],
+  [1, "鍵を右側へ", "P で分岐。片方は鍵の穴に落ちて鍵を取り、P の真下 (76,320) へ（y と鍵）。もう片方は縦穴を登り、上の通路の穴から落ちて A (426,224) へ（x だけ）。マージで、鍵を持ったままマージ先の穴 (426,320) へ。一方通行床を登り、右側を K (538,224) まで歩いてコミット。"],
+  [2, "扉の前へ", "K で分岐し、片方を T へ reset。切り替えてマージ。LCA は P なので (538,96)、鍵を持って扉の前へ。↑ で扉を開け、右上の出口から出る。"]
+ ]
+}

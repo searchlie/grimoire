@@ -17,6 +17,7 @@ const A08 := "res://levels/rooms/a/a_08.tscn"
 const A09 := "res://levels/rooms/a/a_09.tscn"
 const A10 := "res://levels/rooms/a/a_10.tscn"
 const P02 := "res://levels/rooms/p/p_02.tscn"
+const X02 := "res://levels/rooms/x/x_02.tscn"
 
 var t: GutTest
 var main: Node
@@ -891,3 +892,88 @@ func solve_a05() -> void:
 	await walk_out(-1, A05)
 	await land()
 	t.assert_eq(main.room.scene_file_path, A04, "a_05：左下の出口から a_04 へ")
+
+# ---- x_02（試作：スタート → 右上の出口）----
+# 地形と正解の説明は test_x02_solution.gd。
+
+## 扉への縦穴（1 マス幅、x 64〜96）の真ん中。P と T の x
+const X02_SHAFT_X := 80.0
+## 鍵の x
+const X02_KEY_X := 222.0
+## 上の通路の穴（x 416〜448）へ落ちるために歩く x
+const X02_HOLE_X := 426.0
+## 扉の手前のコミット位置（扉は x=560）
+const X02_DOOR_X := 536.0
+const X02_TOP_Y := 96.0
+const X02_MID_Y := 224.0
+const X02_BOTTOM_Y := 320.0
+
+## 1 マス幅の縦穴で、真上に跳んで一方通行床を 1 段ずつ登る。足元が y に着くまで
+func x02_climb(y: float) -> void:
+	for n in 6:
+		if player.position.y <= y + 2.0:
+			return
+		Input.action_press("jump")
+		await frames(20)
+		Input.action_release("jump")
+		await land()
+		await frames(2)
+
+func x02_to_exit() -> void:
+	await land()
+	# --- 0. P と T ---
+	await walk(1, X02_SHAFT_X)
+	await nudge(-1, X02_SHAFT_X + 0.5)
+	trace("P")
+	await press(&"quick_save")
+	var p := head("amethyst")
+	await x02_climb(X02_TOP_Y)
+	t.assert_almost_eq(player.position.y, X02_TOP_Y, 2.0, "x_02：上の通路に登った")
+	trace("T")
+	await press(&"quick_save")
+	var tc := head("amethyst")
+	await reset(p)
+	# --- 1. マージ 1：鍵を右側へ ---
+	await press(&"switch_branch")
+	await frames(30)
+	# sapphire：鍵の穴に落ちて鍵を取り、P の真下へ（y と鍵）
+	await walk(1, X02_KEY_X)
+	await land()
+	t.assert_almost_eq(player.position.y, X02_BOTTOM_Y, 2.0, "x_02：鍵の部屋に落ちた")
+	await frames(30)
+	t.assert_eq(Key.held_keys(t.get_tree()).size(), 1, "x_02：鍵を取った")
+	await walk(-1, X02_SHAFT_X)
+	trace("under P")
+	await press(&"quick_save")
+	# ruby：縦穴を登り、上の通路の穴から中段の右側へ落ちる（x だけ）
+	await press(&"switch_branch")
+	await frames(30)
+	await x02_climb(X02_TOP_Y)
+	await walk(1, X02_HOLE_X)
+	await land()
+	t.assert_almost_eq(player.position.y, X02_MID_Y, 2.0, "x_02：中段の右側に落ちた")
+	trace("A")
+	await press(&"quick_save")
+	await merge("x_02 マージ 1")
+	await land()
+	trace("pit")
+	t.assert_almost_eq(player.position.y, X02_BOTTOM_Y, 2.0, "x_02：マージ先の穴に移った")
+	t.assert_eq(Key.held_keys(t.get_tree()).size(), 1, "x_02：鍵を持ったまま")
+	await x02_climb(X02_MID_Y)
+	await walk(1, X02_DOOR_X)
+	trace("K")
+	await press(&"quick_save")
+	# --- 2. マージ 2：T と合わせて扉の前へ ---
+	await press(&"switch_branch")
+	await frames(30)
+	await reset(tc)
+	await press(&"switch_branch")
+	await frames(30)
+	await merge("x_02 マージ 2")
+	await land()
+	trace("door")
+	t.assert_almost_eq(player.position.y, X02_TOP_Y, 2.0, "x_02：上の通路に移った")
+	t.assert_eq(Key.held_keys(t.get_tree()).size(), 1, "x_02：鍵を持ったまま")
+	await press_up(5)
+	await frames(88)
+	t.assert_true(main.room.get_node("KeyDoor").opened, "x_02：扉が開いた")

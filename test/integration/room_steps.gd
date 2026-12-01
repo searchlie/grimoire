@@ -980,3 +980,55 @@ func x02_to_exit() -> void:
 	await press_up(5)
 	await frames(88)
 	t.assert_true(main.room.get_node("KeyDoor").opened, "x_02：扉が開いた")
+
+# ---- x_03（落とし戸のレバー、試作） ----
+const X03 := "res://levels/rooms/x/x_03.tscn"
+## 上の通路の P（通路の穴 x 288〜320 の左の縁の手前）
+const X03_P_X := 276.0
+const X03_Q_X := 528.0
+const X03_TOP_Y := 96.0
+const X03_BOTTOM_Y := 320.0
+
+func x03_to_door() -> void:
+	await land()
+	# --- 0. 縦穴を登り、上の通路の穴の手前 P でコミット ---
+	await walk(1, X02_SHAFT_X)
+	await nudge(-1, X02_SHAFT_X + 0.5)
+	await x02_climb(X03_TOP_Y)
+	t.assert_almost_eq(player.position.y, X03_TOP_Y, 2.0, "x_03：上の通路に登った")
+	await walk(1, X03_P_X - 6.0)
+	await nudge(1, X03_P_X)
+	trace("P")
+	await press(&"quick_save")
+	# --- 1. 分岐 ---
+	await press(&"switch_branch")
+	await frames(30)
+	# sapphire：穴から落ちて橋を壊し、下でレバーを倒して P の真下へ（y と世界の状態）
+	await walk(1, 300)
+	await land()
+	await frames(20)
+	await land()
+	t.assert_true(main.room.get_node("BreakableBridge").broken, "x_03：橋が崩れた")
+	t.assert_almost_eq(player.position.y, X03_BOTTOM_Y, 2.0, "x_03：橋の下に落ちた")
+	if player.position.x > X03_P_X:
+		await nudge(-1, X03_P_X)
+	else:
+		await nudge(1, X03_P_X)
+	await press_up(5)
+	await frames(10)
+	t.assert_true(main.room.get_node("Lever").is_pulled(), "x_03：レバーを倒した")
+	trace("A")
+	await press(&"quick_save")
+	# ruby：穴を跳び越え、通路の右端 Q へ（x だけ）
+	await press(&"switch_branch")
+	await frames(30)
+	await jump(1, X03_P_X - 2.0, 345)
+	t.assert_almost_eq(player.position.y, X03_TOP_Y, 2.0, "x_03：穴を跳び越えた")
+	await walk(1, X03_Q_X)
+	trace("Q")
+	await press(&"quick_save")
+	await merge("x_03 マージ")
+	await land()
+	trace("door")
+	t.assert_almost_eq(player.position.y, X03_BOTTOM_Y, 2.0, "x_03：右下の扉の前に移った")
+	t.assert_true(main.room.get_node("Lever").is_pulled(), "x_03：レバーは倒れたまま")

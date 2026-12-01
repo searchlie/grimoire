@@ -900,8 +900,10 @@ func solve_a05() -> void:
 const X02_SHAFT_X := 80.0
 ## 鍵の x
 const X02_KEY_X := 222.0
-## 上の通路の穴（x 416〜448）へ落ちるために歩く x
-const X02_HOLE_X := 426.0
+## 上の通路の穴（x 320〜448、跳び越えられない）へ落ちるために歩く x
+const X02_HOLE_X := 330.0
+## マージ先の穴（x 416〜448）の真上。A のコミット位置
+const X02_PIT_X := 426.0
 ## 扉の手前のコミット位置（扉は x=560）
 const X02_DOOR_X := 536.0
 const X02_TOP_Y := 96.0
@@ -952,6 +954,7 @@ func x02_to_exit() -> void:
 	await walk(1, X02_HOLE_X)
 	await land()
 	t.assert_almost_eq(player.position.y, X02_MID_Y, 2.0, "x_02：中段の右側に落ちた")
+	await walk(1, X02_PIT_X)
 	trace("A")
 	await press(&"quick_save")
 	await merge("x_02 マージ 1")

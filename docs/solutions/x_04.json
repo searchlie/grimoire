@@ -1,6 +1,6 @@
 {
  "title": "x_04「跳んだ高さ」（試作）の解法",
- "subtitle": "座標は (x, y)。色はマージの段階（①）。白は準備。地形は p_02 と同じで、縦穴は一方通行（上から降りられない）。3 段目の鍵はおとり。解法スクリプト：test/integration/test_x04_solution.gd",
+ "subtitle": "座標は (x, y)。色はマージの段階（①）。白は準備。地形は p_02 と同じで、縦穴は一方通行（上から降りられない）。3 段目の鍵はおとり（S1 の中へ持ち出せるが、1 本では 2 段目の扉 2 枚を通れない）。解法スクリプト：test/integration/test_x04_solution.gd",
  "room_png": "x_04_room.png",
  "elements": [
   {"type": "point", "stage": 0, "at": [24, 316], "label": "スタート", "offset": [0, -16], "anchor": "start"},

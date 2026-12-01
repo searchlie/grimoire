@@ -60,3 +60,6 @@ position = Vector2(592, 96)
 
 [node name="Key" parent="." instance=ExtResource("key")]
 position = Vector2(560, 248)
+
+[node name="KeyDoor3" parent="." instance=ExtResource("door")]
+position = Vector2(368, 160)

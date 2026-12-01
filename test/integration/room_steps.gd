@@ -1032,3 +1032,67 @@ func x03_to_door() -> void:
 	trace("door")
 	t.assert_true(main.room.get_node("Lever").is_pulled(), "x_03：レバーは倒れている")
 	t.assert_true(main.room.get_node("BreakableBridge").broken, "x_03：橋は崩れている")
+
+# ---- x_04（跳んだ高さ、試作。p_02 の地形を流用） ----
+const X04 := "res://levels/rooms/x/x_04.tscn"
+## L：地上の、2 段目へ登る縦穴 S1（x 160〜192）の真下。右の壁寄りに立つ
+const X04_L_X := 181.0
+## 2 段目の左端のへり（床は x 192 から。L.x と 8px 以内）
+const X04_EDGE_X := 187.0
+## 地上の右端（真上が 2 段目の右端の鍵 Key2）
+const X04_FAR_X := 560.0
+## 2 段目から一番上へ登る縦穴 S2（x 448〜480）
+const X04_S2_X := 464.0
+const X04_DOOR_X := 566.0
+const X04_TOP_Y := 96.0
+const X04_MID_Y := 160.0
+const X04_GROUND_Y := 320.0
+
+func x04_to_door() -> void:
+	await land()
+	# --- 0. S1 の真下 L でコミット ---
+	await walk(1, X04_L_X - 6.0)
+	await nudge(1, X04_L_X)
+	trace("L")
+	await press(&"quick_save")
+	# --- 1. 分岐 ---
+	await press(&"switch_branch")
+	await frames(30)
+	# sapphire：地上を右端まで歩く（x だけ）
+	await walk(1, X04_FAR_X)
+	t.assert_almost_eq(player.position.y, X04_GROUND_Y, 2.0, "x_04：地上の右端")
+	trace("K")
+	await press(&"quick_save")
+	# ruby：S1 を登り、2 段目の左端のへりに立つ（y だけ）
+	await press(&"switch_branch")
+	await frames(30)
+	await x02_climb(X04_MID_Y + 32.0)
+	Input.action_press("jump")
+	Input.action_press("move_right")
+	for i in 60:
+		if player.position.x >= X04_EDGE_X - 1.0:
+			Input.action_release("move_right")
+		if player.position.y <= X04_MID_Y + 2.0 and player.is_on_floor():
+			break
+		await frames(1)
+	Input.action_release("move_right")
+	Input.action_release("jump")
+	await land()
+	t.assert_almost_eq(player.position.y, X04_MID_Y, 2.0, "x_04：2 段目に登った")
+	trace("O")
+	await press(&"quick_save")
+	await merge("x_04 マージ")
+	await land()
+	await frames(30)
+	trace("merged")
+	t.assert_almost_eq(player.position.y, X04_MID_Y, 2.0, "x_04：2 段目の扉の向こうへ移った")
+	t.assert_eq(Key.held_keys(t.get_tree()).size(), 1, "x_04：鍵を拾った")
+	# --- 2. S2 を登って扉を開ける ---
+	await walk(-1, X04_S2_X + 6.0)
+	await nudge(-1, X04_S2_X)
+	await x02_climb(X04_TOP_Y)
+	t.assert_almost_eq(player.position.y, X04_TOP_Y, 2.0, "x_04：一番上に登った")
+	await walk(1, X04_DOOR_X)
+	await press_up(5)
+	await frames(88)
+	t.assert_true(main.room.get_node("KeyDoor").opened, "x_04：扉が開いた")

@@ -1,0 +1,26 @@
+{
+ "title": "x_04「跳んだ高さ」（試作）の解法",
+ "subtitle": "座標は (x, y)。色はマージの段階（①）。白は準備。地形は p_02 と同じで、縦穴は一方通行（上から降りられない）。3 段目の鍵はおとり。解法スクリプト：test/integration/test_x04_solution.gd",
+ "room_png": "x_04_room.png",
+ "elements": [
+  {"type": "point", "stage": 0, "at": [24, 316], "label": "スタート", "offset": [0, -16], "anchor": "start"},
+  {"type": "line", "stage": 0, "kind": "walk", "pts": [[30, 316], [176, 316]]},
+  {"type": "point", "stage": 0, "at": [181, 316], "label": "L", "offset": [0, 20], "anchor": "middle"},
+
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[188, 324], [554, 324]]},
+  {"type": "point", "stage": 1, "at": [560, 316], "label": "K", "offset": [12, 0], "anchor": "start"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[176, 308], [176, 168], [184, 158]]},
+  {"type": "point", "stage": 1, "at": [187, 156], "label": "O", "offset": [-14, -8], "anchor": "end"},
+  {"type": "line", "stage": 1, "kind": "merge", "pts": [[196, 150], [552, 150]]},
+  {"type": "line", "stage": 1, "kind": "merge", "pts": [[566, 308], [566, 166]]},
+  {"type": "point", "stage": 1, "at": [560, 156], "label": "① 鍵", "offset": [-8, -14], "anchor": "end"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[552, 158], [464, 158], [464, 92], [586, 92]]},
+  {"type": "point", "stage": 1, "at": [592, 92], "label": "扉", "offset": [0, -16], "anchor": "middle"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[598, 88], [632, 64]]},
+  {"type": "point", "stage": 1, "at": [632, 64], "label": "ゴール", "offset": [-4, -12], "anchor": "end"}
+ ],
+ "steps": [
+  [0, "準備", "地上の、縦穴 S1 の真下 L (181,320) でコミット。縦穴の壁に当たらないよう、壁から半歩離れて立つ。"],
+  [1, "鍵の上へ", "L で分岐。片方は地上を右端 K (560,320) まで歩く（x だけ）。もう片方は S1 を登り、2 段目の左端のへり O (≈187,160) に立つ（x は L と 8px 以内なので y だけ）。マージで (560,160)、2 段目の扉の向こうの鍵の上へ移り、鍵を拾う。縦穴 S2 を登って一番上の扉を開け、右の出口から出る。"]
+ ]
+}

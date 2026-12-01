@@ -1,26 +1,26 @@
 {
- "title": "x_03「落とし戸のレバー」（試作）の解法",
- "subtitle": "座標は (x, y)。色はマージの段階（①）。白は準備。橋（4 マス）は乗ると崩れ、下の穴からは出られない。右下の区画には普通には行けない。解法スクリプト：test/integration/test_x03_solution.gd",
+ "title": "x_03「渡る橋、壊す橋」（試作）の解法",
+ "subtitle": "座標は (x, y)。色はマージの段階（①）。白は準備。橋（4 マス）は中央を踏むと崩れ、端の方なら崩れない。橋を崩さないとレバーへ行けず、崩すと向こう岸へ渡れない。解法スクリプト：test/integration/test_x03_solution.gd",
  "room_png": "x_03_room.png",
  "elements": [
   {"type": "point", "stage": 0, "at": [48, 220], "label": "スタート", "offset": [-4, -30], "anchor": "middle"},
-  {"type": "line", "stage": 0, "kind": "walk", "pts": [[56, 220], [76, 220], [76, 92], [270, 92]]},
-  {"type": "point", "stage": 0, "at": [276, 92], "label": "P", "offset": [-6, -12], "anchor": "end"},
+  {"type": "line", "stage": 0, "kind": "walk", "pts": [[56, 220], [106, 220]]},
+  {"type": "point", "stage": 0, "at": [112, 220], "label": "S", "offset": [0, -16], "anchor": "middle"},
 
-  {"type": "line", "stage": 1, "kind": "walk", "pts": [[282, 92], [300, 100], [304, 214]]},
-  {"type": "point", "stage": 1, "at": [320, 224], "label": "橋が崩れる", "offset": [12, -8], "anchor": "start"},
-  {"type": "line", "stage": 1, "kind": "walk", "pts": [[304, 230], [304, 310], [282, 316]]},
-  {"type": "point", "stage": 1, "at": [276, 316], "label": "レバー（P の真下）", "offset": [-10, -24], "anchor": "end"},
-  {"type": "line", "stage": 1, "kind": "walk", "pts": [[282, 84], [304, 60], [345, 84], [522, 88]]},
-  {"type": "point", "stage": 1, "at": [528, 92], "label": "Q", "offset": [10, -8]},
-  {"type": "line", "stage": 1, "kind": "merge", "pts": [[284, 340], [520, 340]]},
-  {"type": "line", "stage": 1, "kind": "merge", "pts": [[528, 100], [528, 308]]},
-  {"type": "point", "stage": 1, "at": [528, 316], "label": "①", "offset": [-12, 0], "anchor": "end"},
-  {"type": "line", "stage": 1, "kind": "walk", "pts": [[534, 316], [630, 300]]},
-  {"type": "point", "stage": 1, "at": [632, 300], "label": "ゴール", "offset": [-4, -24], "anchor": "end"}
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[118, 214], [314, 214], [320, 310]]},
+  {"type": "point", "stage": 1, "at": [320, 224], "label": "中央を踏んで崩す", "offset": [0, 26], "anchor": "middle"},
+  {"type": "point", "stage": 1, "at": [320, 316], "label": "レバー", "offset": [10, -14], "anchor": "start"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[314, 324], [112, 324], [112, 232]]},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[118, 196], [286, 196], [318, 160], [350, 196], [530, 214]]},
+  {"type": "point", "stage": 1, "at": [318, 160], "label": "中央を跳び越える", "offset": [0, -12], "anchor": "middle"},
+  {"type": "point", "stage": 1, "at": [536, 220], "label": "D", "offset": [-10, -12], "anchor": "end"},
+  {"type": "line", "stage": 1, "kind": "merge", "pts": [[120, 236], [526, 236]]},
+  {"type": "point", "stage": 1, "at": [546, 220], "label": "①", "offset": [0, 26], "anchor": "middle"},
+  {"type": "line", "stage": 1, "kind": "walk", "pts": [[542, 214], [630, 196]]},
+  {"type": "point", "stage": 1, "at": [632, 196], "label": "ゴール", "offset": [-4, -16], "anchor": "end"}
  ],
  "steps": [
-  [0, "準備", "縦穴を登り、上の通路の穴の手前 P (276,96) でコミット。"],
-  [1, "レバーを倒した世界で扉の前へ", "P で分岐。片方は穴から落ちて橋を崩し、橋の下でレバーを倒して P の真下 (276,320) でコミット（y と世界の状態）。もう片方は穴を跳び越え、通路の右端 Q (528,96) でコミット（x だけ）。マージで (528,320) の右下の区画へ。扉は開いているので、右の出口から出る。"]
+  [0, "準備", "スタートの右、縦穴の真上の一方通行床 S (112,224) でコミット。"],
+  [1, "壊す自分と渡る自分", "S で分岐。片方は橋の中央を踏んで崩し、下でレバーを倒し、左の通路から縦穴を登って S へ戻ってコミット（変化は橋とレバーだけ）。もう片方は橋の中央を跳び越えて渡り、扉の前 D (536,224) でコミット（変化は位置だけ）。マージすると、扉が開いた世界で扉の前に立つ。橋は崩れているが、もう向こう岸にいる。右の出口から出る。"]
  ]
 }

@@ -11,6 +11,7 @@ size = Vector2(128, 4)
 
 [node name="BreakableBridge" type="StaticBody2D"]
 script = ExtResource("1_script")
+break_half_width = 16.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")

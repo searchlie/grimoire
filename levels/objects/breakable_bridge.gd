@@ -1,5 +1,6 @@
 class_name BreakableBridge extends BreakableFloor
-## 数マス幅の壊れる橋。幅が広いので跳び越えられず、乗ると崩れる。
+## 数マス幅の壊れる橋。幅が広いので一跳びでは越えられない。
+## 中央（break_half_width 以内）を踏むと崩れる。端の方なら踏んでも崩れないので、中央を跳び越えれば渡れる。
 ## 状態の保存・戻し方は BreakableFloor と同じ（グループ "versioned"）。
 ## ノードの位置は橋の左端のタイルの中心。そこから右へ tiles マス並ぶ。
 
@@ -25,8 +26,6 @@ func _ready() -> void:
 	top.shape = top.shape.duplicate()
 	(top.shape as RectangleShape2D).size.x = width
 	top.position.x = cx
-	# 端に足を掛けただけでも崩れる（橋のどこに立っても）
-	break_half_width = width / 2.0 + 6.5
 	# 絵を左端・中・右端の板で並べる
 	var tex: Texture2D = $Sprite2D.texture
 	$Sprite2D.queue_free()
